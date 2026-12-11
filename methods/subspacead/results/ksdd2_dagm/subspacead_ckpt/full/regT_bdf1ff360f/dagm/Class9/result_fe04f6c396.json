@@ -1,0 +1,46 @@
+{
+ "dataset": "dagm",
+ "category": "Class9",
+ "regime": "T",
+ "n_test": 1150,
+ "n_anomalous": 150,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1052,
+   "img_auroc": 0.9469133333333332,
+   "img_ap": 0.6117693030053483,
+   "img_f1_max_oracle": 0.6914893617021277,
+   "img_aupr": 0.606846006276822,
+   "img_tpr_at_fpr1": 0.12666666666666668,
+   "img_tpr_at_fpr5": 0.6133333333333333,
+   "pix_auroc": 0.9991010595465422,
+   "pix_ap": 0.26113710802634155,
+   "pix_f1_max_oracle": 0.3940056361768811,
+   "pix_aupr": 0.2611212372717022,
+   "pix_pr_area_adeval": 0.26108841565279467,
+   "aupro_30": 0.9967551690054526,
+   "aupro_5": 0.9822668991166711,
+   "pro30_mrad": 0.996442394526206
+  }
+ ],
+ "seconds": 1.9,
+ "maps_crc": "ccc31499",
+ "ids": {
+  "regime": "T",
+  "regime_id": "bdf1ff360f",
+  "eval": "fe04f6c396"
+ },
+ "eval_cfg": {
+  "metrics": "v2",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

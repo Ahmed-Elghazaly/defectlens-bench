@@ -114,7 +114,9 @@ def apply(root: Path, staging: Path, moves: list[tuple[str, str]],
           removals: list[tuple[str, str, str]], date: str | None = None) -> dict[str, int]:
     """Run a whole plan (see the module docstring). Returns counts of moved and removed files."""
     pairs = [p for old, new in moves for p in expand(root, old, new)]
-    rem: list[tuple[str, str, str]] = [(p, why, by) for path, why, by in removals for p in expand_removal(root, path)]
+    moving = {old for old, _ in pairs}  # a removed folder means what is left in it after the plan's moves
+    rem: list[tuple[str, str, str]] = [(p, why, by) for path, why, by in removals for p in expand_removal(root, path)
+                                       if p not in moving or path == p]
     validate(root, staging, pairs, [p for p, _, _ in rem])
     known = known_paths(root)
     date = date or datetime.date.today().isoformat()

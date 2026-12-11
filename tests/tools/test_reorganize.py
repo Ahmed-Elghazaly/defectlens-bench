@@ -177,3 +177,17 @@ def test_removed_header_mismatch_is_refused(repo):
     put(root / "ledgers/REMOVED.csv", ["dest_path", "other"], [])
     with pytest.raises(ValueError, match="header"):
         ro.apply(root, stage, [], [("m/v0/r.csv", "r", "x")])
+
+
+def test_removing_a_folder_spares_files_the_plan_moves_out_of_it(repo):
+    root, stage = repo
+    out = ro.apply(root, stage, [("m/old/sub/b.txt", "m/b.txt")], [("m/old", "older", "m/keep.txt")])
+    assert out == {"moved": 1, "removed": 4}
+    assert (root / "m/b.txt").read_text() == "b\n" and not (root / "m/old").exists()
+    assert "m/old/sub/b.txt" not in {r["dest_path"] for r in rows(root / "ledgers/REMOVED.csv")}
+
+
+def test_naming_one_file_both_moved_and_removed_is_refused(repo):
+    root, stage = repo
+    with pytest.raises(ValueError, match="used twice"):
+        ro.apply(root, stage, [("m/keep.txt", "m/k2.txt")], [("m/keep.txt", "r", "x")])

@@ -1,16 +1,16 @@
 dest_path,date,reason
-methods/anomalyvfm/tests/test_upstream.py,2026-12-11,"test_gitmodules_urls_match_the_pins reads the combined repo's top-level .gitmodules (submodule paths carry the methods/anomalyvfm/ prefix)"
-methods/adaptclip/tests/test_upstream_and_patches.py,2026-12-11,"test_submodule_is_the_pinned_commit asks git for the submodule's checked-out commit (its git dir moved under the combined repo's .git)"
+methods/anomalyvfm/tests/test_upstream.py,2026-12-11,test_gitmodules_urls_match_the_pins reads the combined repo's top-level .gitmodules (submodule paths carry the methods/anomalyvfm/ prefix)
+methods/adaptclip/tests/test_upstream_and_patches.py,2026-12-11,test_submodule_is_the_pinned_commit asks git for the submodule's checked-out commit (its git dir moved under the combined repo's .git)
 methods/adaptclip/.gitignore,2026-12-11,"!kaggle/data/ appended: the original data/ rule hid the adaptclip-repro-data notebook source, which was never committed (imported from the working tree, see PROVENANCE)"
 methods/mrad/.gitignore,2026-12-11,"cache/, checkpoints/, data/, tmp/ anchored to the code root (they hid results/*/checkpoints metadata); ref_repo_1fedf0e/ rule removed (now a pinned submodule)"
-methods/mrad/tests_v2/test_py311_compat_and_immutability.py,2026-12-11,"bundle drift check ignores CRLF vs LF only (bundles built on Windows; repo keeps the GitHub LF copy); the stored SHA-256 now checks the embedded bytes"
+methods/mrad/tests_v2/test_py311_compat_and_immutability.py,2026-12-11,bundle drift check ignores CRLF vs LF only (bundles built on Windows; repo keeps the GitHub LF copy); the stored SHA-256 now checks the embedded bytes
 methods/mrad/requirements_v2.txt,2026-12-11,"tabulate added (imported by src/test_mrad.py; missing from the original list, so tests_v2 failed to collect in a clean environment)"
 enhancements/tests/enhance/test_v1_w1_analyse.py,2026-12-11,"the two real-output tests also skip when the score files (*.npz, on Hugging Face) are not fetched; with them fetched they run and pass"
 methods/anomalyvfm/.gitignore,2026-12-11,"!reference/paper/ appended: the original kept paper files out of git (copyright, public repo); this private repo keeps them on the owner's request (PDFs on Hugging Face)"
 methods/adaptclip/.gitignore,2026-12-11,"!reference/paper/ appended: the original kept paper files out of git (copyright, public repo); this private repo keeps them on the owner's request (PDFs on Hugging Face)"
-enhancements/docs/enhancements_guide.md,2026-12-11,"one pointer to a decision log outside this repo removed (owner: no references to the separate research)"
-enhancements/experiments/enhance/t0_fusion/README.md,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
-enhancements/experiments/enhance/t0b_gated/README.md,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
-enhancements/experiments/enhance/v1_goodphoto/README.md,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
-enhancements/experiments/enhance/v2_maps/README.md,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
-enhancements/experiments/registry.yaml,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
+enhancements/docs/enhancements_guide.md,2026-12-11,one pointer to a decision log outside this repo removed (owner: no references to the separate research)
+enhancements/experiments/enhance/t0_fusion/README.md,2026-12-11,pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged
+enhancements/experiments/enhance/t0b_gated/README.md,2026-12-11,pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged
+enhancements/experiments/enhance/v1_goodphoto/README.md,2026-12-11,pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged
+enhancements/experiments/enhance/v2_maps/README.md,2026-12-11,pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged
+enhancements/experiments/registry.yaml,2026-12-11,pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged

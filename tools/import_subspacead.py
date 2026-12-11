@@ -10,6 +10,7 @@ Tracks (SubspaceAD's code lives only in notebooks):
   official             official protocol on MVTec AD and VisA, regimes R (1/2/4-shot x 5 seeds) and T (batched 0-shot)
   benchmark_6datasets  the 6-dataset benchmark (MVTec AD, VisA, MPDD, BTAD, DTD-Synthetic, KSDD2)
   all_metrics          all team metrics: the 6 old datasets and 9 new ones (+ the last 2 datasets notebook)
+Afterwards the three tracks were merged into one version: see tools/consolidate_subspacead.py.
 Usage: python tools/import_subspacead.py <Subspace_Anamoly clone> <commit> <Comparison folder>
 """
 
