@@ -1,0 +1,21 @@
+# Root project: shared tools and checks only (tools/, tests/). Each method has its own pinned environment in
+# methods/<name>/ (AGENTS.md section 3), because the upstream pins conflict.
+[project]
+name = "defectlens-bench-tools"
+version = "0.1.0"
+description = "Shared tools and checks of defectlens-bench"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["methods", "enhancements"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "SIM", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
