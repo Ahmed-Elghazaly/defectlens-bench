@@ -12,6 +12,7 @@ Layout (method root = the team's runnable code root, so its relative paths keep 
   v1_paper_exact  the 6-benchmark PAPER_EXACT reproduction ("Week 11", All_benchmarks_master/)
   v2              18 datasets x 14 metrics, Phase 0-3 audits, Phase 2 improvements ("Week 12", Week12_MRAD_v2/)
 Usage: python tools/import_mrad.py <MRAD_Anamoly clone> <commit> <Comparison folder>
+Afterwards the generations were merged into one staged pipeline: see tools/consolidate_mrad.py.
 """
 
 from __future__ import annotations
