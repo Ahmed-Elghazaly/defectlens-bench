@@ -119,11 +119,22 @@ def rel_to_root(path: Path) -> str:
     return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
 
 
+def has_outputs(data: bytes) -> bool:
+    """True if a notebook has any code-cell output (an executed record); unreadable notebooks count as executed."""
+    try:
+        nb = json.loads(data.decode("utf-8-sig"))
+    except (ValueError, UnicodeDecodeError):
+        return True
+    return any(c.get("outputs") for c in nb.get("cells", []) if c.get("cell_type") == "code")
+
+
 def place(data: bytes, dest_rel: str, executable: bool, meta: dict, dest: Path, staging: Path) -> tuple[list, list]:
-    """Write one file where it belongs; returns (provenance rows, artifact rows)."""
+    """Write one file where it belongs; returns (provenance rows, artifact rows). A big notebook WITHOUT outputs is a
+    code template (e.g. one embedding a code bundle) that code and tests read, so it stays in git whole."""
     target = dest / dest_rel
     prov, arts = [], []
-    if is_artifact(dest_rel, len(data)):
+    big_template = dest_rel.lower().endswith(".ipynb") and len(data) <= SIZE_LIMIT and not has_outputs(data)
+    if is_artifact(dest_rel, len(data)) and not big_template:
         staged = staging / rel_to_root(target) if target.is_relative_to(ROOT) else staging / dest_rel
         if staged.exists() or target.exists():
             raise FileExistsError(f"{staged if staged.exists() else target} exists; nothing is overwritten")

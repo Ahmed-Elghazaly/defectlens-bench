@@ -241,3 +241,18 @@ def test_ledger_header_mismatch_is_refused(tmp_path):
     ("t.csv", ig.SIZE_LIMIT, False), ("t.csv", ig.SIZE_LIMIT + 1, True), ("code.py", 100, False)])
 def test_is_artifact(name, size, expected):
     assert ig.is_artifact(name, size) is expected
+
+
+def test_big_notebook_without_outputs_stays_in_git_whole(tmp_path):
+    src = tmp_path / "src"
+    src.mkdir()
+    big_template = _nb(False)[:-1] + b" " * (ig.NOTEBOOK_LIMIT + 1) + b"}"
+    (src / "template.ipynb").write_bytes(big_template)
+    led = _ledgers(tmp_path)
+    ig.import_dir(src, tmp_path / "dest", "s", "u", **led)
+    assert (tmp_path / "dest" / "template.ipynb").read_bytes() == big_template
+    assert not (tmp_path / "dest" / "template.stripped.ipynb").exists() and not led["artifacts"].exists()
+
+
+def test_has_outputs():
+    assert ig.has_outputs(_nb(True)) and not ig.has_outputs(_nb(False)) and ig.has_outputs(b"not json")
