@@ -27,9 +27,8 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
    files verified 12-11 (path+size, 5 SHA-256 downloads); after consolidation the mirror = 907 files.
 
 ## In progress
-- HF sync to the new layout (upload_folder with delete_patterns="*", background; script in the session scratchpad:
-  checks mirror == ARTIFACTS.csv first). Then verify (path+size of all 907, 5 random SHA-256 downloads) and set
-  ARTIFACTS 'uploaded' (313 rows are blank until then). If the scratchpad is gone: re-create from this description.
+- none. HF store synced 12-11 ~19:00 UTC: 907 files = ARTIFACTS.csv (path + size all match, 0 extra, 5 SHA-256
+  downloads OK, private); all rows marked uploaded.
 
 ## Next (in order)
 a. DONE: one README per method + enhancements/ + root README.md + docs/README.md (numbers copied from named files,
