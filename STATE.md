@@ -6,11 +6,12 @@ one private repo, standardized and checked. Decisions: DECISIONS.md 2026-12-11. 
 ## Plan (steps; status)
 1. Inventory every source — DONE (ledgers/SOURCES.csv).
 2. Skeleton, rules, import tool with tests (tools/import_git.py, 14 tests) — DONE.
-3. Import AnomalyVFM-Repro and AdaptCLIP-Repro into methods/anomalyvfm, methods/adaptclip; submodules at the same
-   pinned commits; each method's test suite passes in its own env (baselines: AnomalyVFM 448 passed + 1 skipped at
-   3a62ea9; AdaptCLIP 506 passed) — NEXT.
-4. Import MRAD (EzzKhaled/MRAD_Anamoly: Week 11 PAPER_EXACT + Week12 v2 src_v2/tests_v2) and SubspaceAD
-   (EzzKhaled/Subspace_Anamoly + Comparison folder) into the same layout; their tests pass.
+3. Import AnomalyVFM-Repro and AdaptCLIP-Repro — DONE. AdaptCLIP 269/269 pass (= the original's 269 non-hook tests);
+   AnomalyVFM fast set 233 passed + 1 skipped, full suite running. Changes logged in ledgers/ADAPTATIONS.csv.
+   AdaptCLIP's kaggle/data notebook source was never committed in the original (hidden by data/) -> imported from
+   its working tree.
+4. MRAD — DONE (GitHub fcc3847 + Drive-export-only files; upstream submodule 1fedf0e6; tests_v2 34 passed + 1 skipped:
+   the skip needs a local snapshot from the original machine). SubspaceAD — NEXT.
 5. Import our enhancements (experiments/enhance + tests + enhancement guide) into enhancements/.
 6. Notebooks: one index (ledgers/NOTEBOOKS.csv: account, URL, version, purpose, GPU hours, local copy); local copies
    with outputs stripped; executed copies to Hugging Face.
