@@ -1,0 +1,2 @@
+dest_path,date,reason
+methods/anomalyvfm/tests/test_upstream.py,2026-12-11,"test_gitmodules_urls_match_the_pins reads the combined repo's top-level .gitmodules (submodule paths carry the methods/anomalyvfm/ prefix)"
