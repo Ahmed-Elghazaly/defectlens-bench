@@ -1,6 +1,6 @@
 # STATE (resume point; rewrite each session, <= 60 lines)
 
-Updated 2026-12-11 (session 1, Mac). Owner request 2026-12-11: combine all reproduction and enhancement work into this
+Updated 2026-12-11 (session 1, Mac; paused 11:30 UTC at 82% of the 5-hour usage window, resets 15:10 UTC). Owner request 2026-12-11: combine all reproduction and enhancement work into this
 one private repo, standardized and checked. Decisions: DECISIONS.md 2026-12-11. Rules: AGENTS.md.
 
 ## Done (all committed; provenance check passes: `python3 tools/check_provenance.py`)
@@ -38,8 +38,15 @@ d. RUNNING (2026-12-11 ~13:20 local): HF private dataset NanoPhotonic/defectlens
 e. READMEs: root README (what, layout, how to run each suite, where big files are) + one README per method/enhancements
    from docs/templates/METHOD_README.md; docs index; notebooks index (ledgers/NOTEBOOKS.csv from the link documents);
    datasets matrix (datasets/DATASETS.csv from both teams' audits).
-f. Owner questions: include ENHANCE.md (enhancement design + results log; ~13 lines cite research files)? Drive
-   "Week 11" folder (MRAD) not opened.
+f. OWNER 2026-12-11 (answers): (1) include ENHANCE.md with every research reference trimmed (~12 'ledger/ROUTE/F-xxx'
+   lines + ~25 'G1/TASK/DECISIONS/Codex' lines; also 1 line in enhancements_guide.md; also bring
+   research/ledgers/fewshot_bars_2026-12-10.csv as enhancements/docs/ since ENHANCE cites it); record as a derived
+   file (PROVENANCE transform 'research references trimmed'). (2) "keep working till you finish". (3) Friends' versions:
+   owner wants ONE clean, most complete form per method, not old + new side by side. Plan: per method, check by content
+   what each newer version re-uses / replaces / adds (MRAD v0_initial -> v1_paper_exact -> v2; SubspaceAD official vs
+   benchmark_6datasets vs all_metrics); keep the one current pipeline (older runs that it re-uses, e.g. v1 checkpoints
+   re-scored in v2, become part of it); remove what is fully superseded (still in the friends' GitHub/Drive and in our
+   history; log every removal in ledgers/REMOVED.csv with the reason). Drive "Week 11" folder (MRAD) not opened.
 Later (owner): shared evaluator (merge fullmetrics.py 10 metrics + MRAD unified_metrics.py 14), then re-score.
 
 ## Not done / open
