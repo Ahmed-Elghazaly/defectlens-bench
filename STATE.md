@@ -32,13 +32,11 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   ARTIFACTS 'uploaded' (313 rows are blank until then). If the scratchpad is gone: re-create from this description.
 
 ## Next (in order)
-a. DONE (4eb3c33): one README per method + enhancements/ (numbers copied from named files, each checked). Also done:
-   enhancement registry made valid YAML (imported file did not parse); enhancement source recorded as "owner's private
-   working repository" (no link to the separate research). TODO: root README.md (what, layout table, how to run each
-   suite, big files via tools/fetch_artifacts.py, ledgers, rules) + docs/README.md index.
-b. ledgers/NOTEBOOKS.csv (every Kaggle/Colab notebook: account, URL, local copy, purpose) from docs/links files +
-   Kaggle listings (ahmed03aymann, ezzkhaled04, nanonanite, hamadacghcvg; skip unrelated chartqa-dt-run,
-   lab3-nmt-translation); datasets/DATASETS.csv matrix (MRAD DATASET_PROTOCOL_MATRIX + our eval sets).
+a. DONE: one README per method + enhancements/ + root README.md + docs/README.md (numbers copied from named files,
+   each checked). Enhancement registry made valid YAML; enhancement source recorded as "owner's private working
+   repository" (no link to the separate research). AnomalyVFM: KSDD2 + DAGM were measured (P7-gpu8; REPORT C.4 predates).
+b. DONE: ledgers/NOTEBOOKS.csv (90 notebooks, incl. friends' accounts listed via the Kaggle API) and
+   ledgers/DATASETS.csv (18 datasets; MRAD "sdd" = KolektorSDD = "ksdd").
 c. Final checks: all suites, check_provenance, secret scan, .gitignore block, push.
 
 ## Open / flagged for the owner
