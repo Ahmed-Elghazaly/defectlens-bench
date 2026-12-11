@@ -1,6 +1,6 @@
 # STATE (resume point; rewrite each session, <= 60 lines)
 
-Updated 2026-12-11 ~17:45 UTC (session 1, Mac). Owner request 2026-12-11: combine all reproduction and enhancement
+Updated 2026-12-11 ~17:45 UTC (session 1, Mac; paused ~18:45 UTC at 87% of the 5-hour window, resets 20:10 UTC). Owner request 2026-12-11: combine all reproduction and enhancement
 work into this one private repo, standardized and checked. Decisions: DECISIONS.md 2026-12-11. Rules: AGENTS.md.
 
 ## Done (all committed and pushed; `python3 tools/check_provenance.py` passes)
@@ -32,8 +32,10 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   ARTIFACTS 'uploaded' (313 rows are blank until then). If the scratchpad is gone: re-create from this description.
 
 ## Next (in order)
-a. READMEs: root README (what, layout, how to run each suite, big files) + one README per method and enhancements/
-   from docs/templates/METHOD_README.md; docs index.
+a. DONE (4eb3c33): one README per method + enhancements/ (numbers copied from named files, each checked). Also done:
+   enhancement registry made valid YAML (imported file did not parse); enhancement source recorded as "owner's private
+   working repository" (no link to the separate research). TODO: root README.md (what, layout table, how to run each
+   suite, big files via tools/fetch_artifacts.py, ledgers, rules) + docs/README.md index.
 b. ledgers/NOTEBOOKS.csv (every Kaggle/Colab notebook: account, URL, local copy, purpose) from docs/links files +
    Kaggle listings (ahmed03aymann, ezzkhaled04, nanonanite, hamadacghcvg; skip unrelated chartqa-dt-run,
    lab3-nmt-translation); datasets/DATASETS.csv matrix (MRAD DATASET_PROTOCOL_MATRIX + our eval sets).
