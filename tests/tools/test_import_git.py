@@ -119,3 +119,26 @@ def test_longest_rename_wins():
     r = {"docs/": "d/", "docs/history/": "h/"}
     assert ig.renamed("docs/history/x.md", r) == "h/x.md" and ig.renamed("docs/y.md", r) == "d/y.md"
     assert ig.renamed("other.md", r) == "other.md"
+
+
+def test_untracked_import_copies_working_tree_files_with_mtime(source, tmp_path):
+    (source / "hidden.txt").write_text("never committed\n")
+    prov = tmp_path / "p.csv"
+    rows = ig.import_untracked(source, ["hidden.txt"], tmp_path / "dest", "s", "u", provenance=prov)
+    assert (tmp_path / "dest" / "hidden.txt").read_text() == "never committed\n"
+    assert rows[0]["commit"].startswith("working-tree 20") and rows[0]["commit"].endswith("Z")
+    assert rows[0]["sha256"] == hashlib.sha256(b"never committed\n").hexdigest()
+
+
+def test_untracked_import_refuses_tracked_files(source, tmp_path):
+    with pytest.raises(ValueError, match="tracked"):
+        ig.import_untracked(source, ["a.txt"], tmp_path / "dest", "s", "u", provenance=tmp_path / "p.csv")
+
+
+def test_untracked_import_never_overwrites(source, tmp_path):
+    (source / "hidden.txt").write_text("x\n")
+    (tmp_path / "dest").mkdir()
+    (tmp_path / "dest" / "hidden.txt").write_text("keep\n")
+    with pytest.raises(FileExistsError):
+        ig.import_untracked(source, ["hidden.txt"], tmp_path / "dest", "s", "u", provenance=tmp_path / "p.csv")
+    assert (tmp_path / "dest" / "hidden.txt").read_text() == "keep\n"

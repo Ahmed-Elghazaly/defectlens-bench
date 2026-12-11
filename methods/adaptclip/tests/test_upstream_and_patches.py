@@ -2,6 +2,7 @@
 
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -13,7 +14,9 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def test_submodule_is_the_pinned_commit():
-    head = (REPO / ".git" / "modules" / "third_party" / "AdaptCLIP" / "HEAD").read_text().strip()
+    # defectlens-bench: the submodule's git dir now sits under the combined repo's .git; ask git for the checked-out commit
+    head = subprocess.run(["git", "-C", str(REPO / "third_party" / "AdaptCLIP"), "rev-parse", "HEAD"], check=True,
+                          capture_output=True, text=True).stdout.strip()
     assert head == protocol.UPSTREAM_SHA
     assert MANIFEST.read_text().splitlines()[0] == f"# upstream commit {protocol.UPSTREAM_SHA}"
 

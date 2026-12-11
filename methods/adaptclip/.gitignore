@@ -24,3 +24,7 @@ kaggle.json
 access_token
 .claude/settings.local.json
 .DS_Store
+
+# defectlens-bench: the adaptclip-repro-data notebook source lives in kaggle/data/ (hidden by the data/ rule above in
+# the original repo, so it was never committed there)
+!kaggle/data/

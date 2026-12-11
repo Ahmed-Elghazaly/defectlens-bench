@@ -34,7 +34,7 @@ FIELDS = ["dest_path", "source_id", "source_url", "commit", "source_path", "sha2
 
 @dataclass(frozen=True)
 class Entry:
-    """One tracked path of the source at the commit: mode ('100644', '100755', '160000' = submodule), object id, path."""
+    """One tracked path at the commit: mode ('100644', '100755', '160000' = submodule), object id, path."""
 
     mode: str
     oid: str
@@ -58,10 +58,7 @@ def entries(src: Path, commit: str) -> list[Entry]:
 
 def excluded(path: str, patterns: list[str]) -> bool:
     """fnmatch on the full path; a pattern ending in '/**' also matches the folder's files at any depth."""
-    for p in patterns:
-        if fnmatch.fnmatchcase(path, p) or (p.endswith("/**") and path.startswith(p[:-2])):
-            return True
-    return False
+    return any(fnmatch.fnmatchcase(path, p) or (p.endswith("/**") and path.startswith(p[:-2])) for p in patterns)
 
 
 def renamed(path: str, renames: dict[str, str]) -> str:
@@ -100,6 +97,32 @@ def import_repo(src: Path, dest: Path, source_id: str, source_url: str, commit: 
                      "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
     write_rows(provenance, rows)
     return rows, subs
+
+
+def import_untracked(src: Path, paths: list[str], dest: Path, source_id: str, source_url: str,
+                     provenance: Path = PROVENANCE) -> list[dict]:
+    """Copy files that exist only in the source's working tree (never committed there, e.g. hidden by a too-broad
+    .gitignore) into dest at the same relative paths; the provenance commit field reads 'working-tree <mtime UTC>'.
+    Refuses tracked files (they must come from import_repo, i.e. from a commit) and never overwrites."""
+    import datetime
+
+    rows = []
+    for rel in paths:
+        if git(src, "ls-files", "--", rel).strip():
+            raise ValueError(f"{rel} is tracked in {src}; import it from a commit with import_repo")
+        source = src / rel
+        data = source.read_bytes()
+        target = dest / rel
+        if target.exists():
+            raise FileExistsError(f"{target} exists; nothing is overwritten")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        mtime = datetime.datetime.fromtimestamp(source.stat().st_mtime, datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+        rows.append({"dest_path": target.relative_to(ROOT).as_posix() if target.is_relative_to(ROOT) else str(target),
+                     "source_id": source_id, "source_url": source_url, "commit": f"working-tree {mtime}",
+                     "source_path": rel, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
+    write_rows(provenance, rows)
+    return rows
 
 
 def write_rows(path: Path, rows: list[dict]) -> None:
