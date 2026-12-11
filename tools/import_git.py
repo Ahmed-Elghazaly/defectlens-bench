@@ -128,13 +128,24 @@ def has_outputs(data: bytes) -> bool:
     return any(c.get("outputs") for c in nb.get("cells", []) if c.get("cell_type") == "code")
 
 
+def notebook_stays_whole(data: bytes) -> bool:
+    """A notebook stays whole in git when its outputs are not what makes it big: no outputs at all (a code template,
+    e.g. one embedding a code bundle, that code and tests read), or stripping would not even halve it."""
+    if not has_outputs(data):
+        return True
+    try:
+        return len(strip_notebook(data)) * 2 > len(data)
+    except (ValueError, UnicodeDecodeError):
+        return False
+
+
 def place(data: bytes, dest_rel: str, executable: bool, meta: dict, dest: Path, staging: Path) -> tuple[list, list]:
-    """Write one file where it belongs; returns (provenance rows, artifact rows). A big notebook WITHOUT outputs is a
-    code template (e.g. one embedding a code bundle) that code and tests read, so it stays in git whole."""
+    """Write one file where it belongs; returns (provenance rows, artifact rows)."""
     target = dest / dest_rel
     prov, arts = [], []
-    big_template = dest_rel.lower().endswith(".ipynb") and len(data) <= SIZE_LIMIT and not has_outputs(data)
-    if is_artifact(dest_rel, len(data)) and not big_template:
+    if dest_rel.lower().endswith(".ipynb") and len(data) <= SIZE_LIMIT and notebook_stays_whole(data):
+        return write_file(data, target, executable, meta, ""), arts
+    if is_artifact(dest_rel, len(data)):
         staged = staging / rel_to_root(target) if target.is_relative_to(ROOT) else staging / dest_rel
         if staged.exists() or target.exists():
             raise FileExistsError(f"{staged if staged.exists() else target} exists; nothing is overwritten")

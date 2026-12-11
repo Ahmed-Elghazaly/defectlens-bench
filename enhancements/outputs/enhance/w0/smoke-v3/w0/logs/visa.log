@@ -1,0 +1,35 @@
+14:15:04 INFO [train visa 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w0/flow/visa/visa/1-image-shot/logs/train-20261209T141504-a4390e5f.log device=Tesla T4
+Using cache found in /tmp/w0/torch_home/hub/facebookresearch_dinov2_main
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+14:15:35 INFO [train visa 1shot] Loading encoder | elapsed=00:00:31 ETA=estimating
+14:15:46 INFO [train visa 1shot] Loading encoder completed | elapsed=00:00:42
+14:15:47 INFO [train visa 1shot s42/candle] Extracting features started | 0/34 views elapsed=00:00:01 ETA=estimating
+14:16:14 INFO [train visa 1shot s42/candle] Extracting features completed | 34/34 views elapsed=00:00:28
+14:16:15 INFO [train visa 1shot s42/candle] Training started | epoch=0/1000 elapsed=00:00:01 ETA(limit)=estimating
+14:16:46 INFO [train visa 1shot s42/candle] Training | epoch=47/1000 loss=0.57919 val=0.60337 best=0.60337 patience=0/10 checks best_epoch=45 elapsed=00:00:31 ETA(limit)=00:10:27 stop_if_unchanged=00:00:20
+14:17:16 INFO [train visa 1shot s42/candle] Training | epoch=92/1000 loss=0.49451 val=0.53694 best=0.53694 patience=0/10 checks best_epoch=90 elapsed=00:01:01 ETA(limit)=00:10:07 stop_if_unchanged=00:00:20
+14:17:46 INFO [train visa 1shot s42/candle] Training | epoch=136/1000 loss=0.46305 val=0.51628 best=0.51628 patience=0/10 checks best_epoch=135 elapsed=00:01:31 ETA(limit)=00:09:44 stop_if_unchanged=00:00:20
+14:18:16 INFO [train visa 1shot s42/candle] Training | epoch=180/1000 loss=0.44627 val=0.50862 best=0.50853 patience=4/10 checks best_epoch=165 elapsed=00:02:01 ETA(limit)=00:09:21 stop_if_unchanged=00:00:11
+14:18:46 INFO [train visa 1shot s42/candle] Training | epoch=223/1000 loss=0.43478 val=0.50428 best=0.503 patience=3/10 checks best_epoch=213 elapsed=00:02:31 ETA(limit)=00:09:10 stop_if_unchanged=00:00:15
+14:19:16 INFO [train visa 1shot s42/candle] Training | epoch=266/1000 loss=0.42932 val=0.50046 best=0.50046 patience=0/10 checks best_epoch=264 elapsed=00:03:01 ETA(limit)=00:08:28 stop_if_unchanged=00:00:20
+14:19:46 INFO [train visa 1shot s42/candle] Training | epoch=310/1000 loss=0.41987 val=0.49862 best=0.49862 patience=0/10 checks best_epoch=309 elapsed=00:03:31 ETA(limit)=00:07:57 stop_if_unchanged=00:00:21
+14:20:06 INFO [train visa 1shot s42/candle] Training completed | epoch=339/1000 loss=0.42037 val=0.50014 best=0.49862 patience=10/10 checks best_epoch=309 stop=early_stopping elapsed=00:03:52
+14:20:07 INFO [train visa 1shot s42/candle] Calibration started | 0/3 views elapsed=00:00:01 ETA=estimating
+14:20:38 INFO [train visa 1shot s42/candle] Calibration | 327/912 JVPs elapsed=00:00:31 ETA=00:00:49
+14:21:08 INFO [train visa 1shot s42/candle] Calibration | 669/912 JVPs elapsed=00:01:01 ETA=00:00:23
+14:21:30 INFO [train visa 1shot s42/candle] Calibration completed | 912/912 JVPs t=0.7 elapsed=00:01:24
+14:21:30 INFO [train visa 1shot] run completed | seeds=[42] elapsed=00:06:26
+14:21:30 INFO [infer visa 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w0/flow/visa/visa/1-image-shot/logs/infer-20261209T142130-93be04dd.log device=Tesla T4
+Using cache found in /tmp/w0/torch_home/hub/facebookresearch_dinov2_main
+14:21:53 INFO [infer visa 1shot s42/candle] Inference started | 0/200 images elapsed=00:00:01 ETA=estimating
+14:22:23 INFO [infer visa 1shot s42/candle] Inference | 56/200 images elapsed=00:00:31 ETA=00:01:02
+14:22:53 INFO [infer visa 1shot s42/candle] Inference | 116/200 images elapsed=00:01:01 ETA=00:00:43
+14:23:23 INFO [infer visa 1shot s42/candle] Inference | 188/200 images elapsed=00:01:31 ETA=00:00:05
+14:23:28 INFO [infer visa 1shot s42/candle] Inference completed | 200/200 images elapsed=00:01:36
+14:23:28 INFO [infer visa 1shot] run completed | seeds=[42] elapsed=00:01:59
+{"result": {"dataset": "visa", "classes": {"candle": 200}, "train_s": 386, "infer_s": 118}}

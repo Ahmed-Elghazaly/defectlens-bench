@@ -1,0 +1,74 @@
+{
+ "ok": true,
+ "phase": "done",
+ "mode": "full",
+ "started_utc": "2026-12-08T17:45:01Z",
+ "elapsed_s": 11248,
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "released_weights": {
+  "key": "hf_radio",
+  "file": "hf/anomalyvfm_radio/model.safetensors",
+  "bytes": 1421491228,
+  "sha256": "50a219ba436ed656ad3c0405f9e81df8ad00b2e715c98be66d7e2edb62a83a37",
+  "kept": false,
+  "seconds": 21.6,
+  "source": "https://huggingface.co/MaticFuc/anomalyvfm_radio/resolve/17654e763c8fae5ae1c44e2ec421a427783d6196/model.safetensors"
+ },
+ "parity": {
+  "ok": true,
+  "why": "ok",
+  "rows": [
+   {
+    "dataset": "visa",
+    "class": "candle",
+    "score_max_abs": 0.00024312734603881836,
+    "map_mean_abs": 3.271285322625772e-06,
+    "map_max_abs": 0.000244140625,
+    "i_auroc_ours": 98.545,
+    "i_auroc_p7": 98.53500000000001
+   }
+  ]
+ },
+ "train": {
+  "result": {
+   "steps": 200,
+   "seconds": 9194.5,
+   "last": {
+    "step": 199,
+    "loss": 0.16861408948898315,
+    "l_img": 0.06288883090019226,
+    "l_mask": 0.10572526603937149,
+    "seconds": 44.21,
+    "w2_norm": 1.1308344602584839,
+    "img_w": [
+     0.00934446882456541,
+     0.00763940904289484
+    ],
+    "peak_gb": 6.85
+   }
+  }
+ },
+ "summary": {
+  "mpdd/k0": 86.25657798964772,
+  "mpdd/k1": 88.23222101884866,
+  "mpdd/k2": 88.86492846081262,
+  "mpdd/k4": 89.8065087560295,
+  "visa/k0": 92.65160341034102,
+  "visa/k1": 93.97219911991199,
+  "visa/k2": 94.3703206820682,
+  "visa/k4": 94.60366501650165,
+  "zero_shot_guard_pass": false,
+  "zero_shot_delta": {
+   "mpdd": 0.5306814437968796,
+   "visa": -0.24274889988998893
+  },
+  "gain_k1_vs_anomalyvfm": {
+   "mpdd": 2.506324472997818,
+   "visa": 1.0778468096809775
+  },
+  "anomalyvfm_released": {
+   "mpdd": 85.72589654585084,
+   "visa": 92.89435231023101
+  }
+ }
+}

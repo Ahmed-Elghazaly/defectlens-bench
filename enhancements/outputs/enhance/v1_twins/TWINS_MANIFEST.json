@@ -1,0 +1,18 @@
+{
+ "kind": "defectlens-v1-twins",
+ "root": "twins",
+ "count": 2846,
+ "list_sha256": "5717a97af19dc347044b0b54291c75a25318c7d8b4636bb31e2e6c7487b11af3",
+ "zip_url": "https://huggingface.co/datasets/MaticFuc/AnomalyVFM_Synthetic_Dataset/resolve/0187207aba275abc207f6edf9c1fa409851a07e2/dataset.zip",
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "pull": {
+  "requested": 2846,
+  "fetched": 2846,
+  "kept": 0,
+  "bytes": 4730598413,
+  "seconds": 149.48069861,
+  "resolves": 1,
+  "mb_per_s": 31.6
+ },
+ "finished_utc": "2026-12-08T14:51:22Z"
+}

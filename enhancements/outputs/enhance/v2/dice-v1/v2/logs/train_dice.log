@@ -1,0 +1,33 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/tmp/v2/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+/tmp/v2/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"step": 0, "loss": 3.254729747772217, "l_img": 0.11938762664794922, "l_mask": 2.136652708053589, "seconds": 37.73, "kept_released_masks": 0, "peak_gb": 6.25}
+{"step": 10, "loss": 1.1807098388671875, "l_img": 0.07516604661941528, "l_mask": 0.11684800684452057, "seconds": 39.7, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 20, "loss": 1.1682310104370117, "l_img": 0.06676862388849258, "l_mask": 0.1022021472454071, "seconds": 39.91, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 30, "loss": 1.1612187623977661, "l_img": 0.058930523693561554, "l_mask": 0.10763315111398697, "seconds": 39.98, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 40, "loss": 1.134950041770935, "l_img": 0.06472194194793701, "l_mask": 0.1049119234085083, "seconds": 39.99, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 50, "loss": 1.1697518825531006, "l_img": 0.07696734368801117, "l_mask": 0.13156434893608093, "seconds": 39.9, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 60, "loss": 1.0940462350845337, "l_img": 0.07910490781068802, "l_mask": 0.15935082733631134, "seconds": 39.76, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 70, "loss": 0.9442652463912964, "l_img": 0.057984575629234314, "l_mask": 0.11395205557346344, "seconds": 39.83, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 80, "loss": 1.1324458122253418, "l_img": 0.0682816281914711, "l_mask": 0.1031622514128685, "seconds": 39.78, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 90, "loss": 1.15730881690979, "l_img": 0.06312767416238785, "l_mask": 0.10212145000696182, "seconds": 39.69, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 100, "loss": 0.8078747987747192, "l_img": 0.06808245182037354, "l_mask": 0.11021556705236435, "seconds": 39.93, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 110, "loss": 0.7191966772079468, "l_img": 0.0702521875500679, "l_mask": 0.13065338134765625, "seconds": 39.79, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 120, "loss": 0.44965240359306335, "l_img": 0.0568171888589859, "l_mask": 0.10394164174795151, "seconds": 39.72, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 130, "loss": 0.46887362003326416, "l_img": 0.06759840250015259, "l_mask": 0.12657302618026733, "seconds": 39.65, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 140, "loss": 0.6336610913276672, "l_img": 0.06530416756868362, "l_mask": 0.10403470695018768, "seconds": 39.72, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 150, "loss": 1.1706103086471558, "l_img": 0.07625139504671097, "l_mask": 0.10440627485513687, "seconds": 39.72, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 160, "loss": 0.5567037463188171, "l_img": 0.06395907700061798, "l_mask": 0.11628067493438721, "seconds": 39.74, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 170, "loss": 0.3955535888671875, "l_img": 0.06128337234258652, "l_mask": 0.10402672737836838, "seconds": 39.66, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 180, "loss": 0.7722342610359192, "l_img": 0.0493210144340992, "l_mask": 0.12646912038326263, "seconds": 39.77, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 190, "loss": 0.8689601421356201, "l_img": 0.06602311134338379, "l_mask": 0.10565664619207382, "seconds": 39.65, "kept_released_masks": 0, "peak_gb": 6.51}
+{"step": 199, "loss": 0.34682703018188477, "l_img": 0.061983272433280945, "l_mask": 0.109503835439682, "seconds": 39.89, "kept_released_masks": 0, "peak_gb": 6.51}
+/tmp/v2/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"result": {"flag": "dice", "steps": 200, "seconds": 7948.1, "last": {"step": 199, "loss": 0.5994532108306885, "l_img": 0.055772311985492706, "l_mask": 0.1214769035577774, "seconds": 39.89, "kept_released_masks": 0, "peak_gb": 6.51}}}
+{"result": {"flag": "dice", "steps": 200, "seconds": 7948.5, "last": {"step": 199, "loss": 0.34682703018188477, "l_img": 0.061983272433280945, "l_mask": 0.109503835439682, "seconds": 39.89, "kept_released_masks": 0, "peak_gb": 6.51}}}

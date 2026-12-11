@@ -1,0 +1,11 @@
+[
+ {
+  "dataset": "visa",
+  "class": "candle",
+  "score_max_abs": 0.00024312734603881836,
+  "map_mean_abs": 3.1337322070612572e-06,
+  "map_max_abs": 0.000244140625,
+  "i_auroc_ours": 98.545,
+  "i_auroc_p7": 98.53500000000001
+ }
+]

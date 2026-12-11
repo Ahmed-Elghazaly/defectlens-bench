@@ -1,0 +1,16 @@
+{
+ "ok": true,
+ "phase": "done",
+ "started_utc": "2026-12-08T14:48:35Z",
+ "elapsed_s": 166.6,
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "pull": {
+  "requested": 2846,
+  "fetched": 2846,
+  "kept": 0,
+  "bytes": 4730598413,
+  "seconds": 149.48069861,
+  "resolves": 1,
+  "mb_per_s": 31.6
+ }
+}

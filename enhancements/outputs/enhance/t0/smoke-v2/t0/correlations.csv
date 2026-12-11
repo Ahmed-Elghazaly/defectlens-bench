@@ -1,0 +1,9 @@
+dataset,class,seed,scorer,label,rho
+mpdd,bracket_black,42,pca,0,0.2984307256185534
+mpdd,bracket_black,42,pca,1,0.299702678544793
+mpdd,bracket_black,42,knn,0,0.12031234615327698
+mpdd,bracket_black,42,knn,1,0.005027674730716425
+visa,candle,42,pca,0,0.4806534829235723
+visa,candle,42,pca,1,0.5794855878893936
+visa,candle,42,knn,0,0.35753296175863336
+visa,candle,42,knn,1,0.6524922673474896

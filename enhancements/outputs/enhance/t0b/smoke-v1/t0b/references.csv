@@ -1,0 +1,3 @@
+dataset,class,seed,views,references,pseudo_normal,pseudo_normal_true_anomalies
+mvtec_ad,bottle,42,31,037.png,17,1
+btad,01,42,31,0249.bmp,14,2

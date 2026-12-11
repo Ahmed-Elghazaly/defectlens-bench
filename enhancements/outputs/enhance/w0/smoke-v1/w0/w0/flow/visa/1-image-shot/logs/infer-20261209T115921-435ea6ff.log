@@ -1,0 +1,58 @@
+11:59:21 INFO [infer visa 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w0/flow/visa/1-image-shot/logs/infer-20261209T115921-435ea6ff.log device=Tesla T4
+11:59:45 INFO [infer visa 1shot s42/candle] Inference started | 0/200 images elapsed=00:00:01 ETA=estimating
+11:59:53 ERROR [infer visa 1shot s42/candle] run failed | seeds=[42] stage=inference error=CUDA out of memory. Tried to allocate 1.76 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.35 GiB is free. Including non-PyTorch memory, this process has 13.21 GiB memory in use. Of the allocated memory 11.37 GiB is allocated by PyTorch, and 1.70 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf) elapsed=00:00:33
+Traceback (most recent call last):
+  File "/tmp/w0/Flownomaly/src/flownomaly/workflow.py", line 270, in infer_main_results
+    maps.append(model.score_batch(images))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/src/flownomaly/detector.py", line 720, in score_batch
+    features = self._normalize_and_average(self._extract_raw(images))
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/src/flownomaly/detector.py", line 100, in _extract_raw
+    self.encoder(images.to(encoder_dtype))
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/models/vision_transformer.py", line 349, in forward
+    ret = self.forward_features(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/models/vision_transformer.py", line 264, in forward_features
+    x = blk(x)
+        ^^^^^^
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/block.py", line 310, in forward
+    return super().forward(x_or_x_list)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/block.py", line 113, in forward
+    x = x + ffn_residual_func(x)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/block.py", line 94, in ffn_residual_func
+    return self.ls2(self.mlp(self.norm2(x)))
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py", line 33, in forward
+    hidden = F.silu(x1) * x2
+             ^^^^^^^^^^
+  File "/tmp/w0/Flownomaly/.venv/lib/python3.11/site-packages/torch/nn/functional.py", line 2397, in silu
+    return torch._C._nn.silu(input)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.76 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.35 GiB is free. Including non-PyTorch memory, this process has 13.21 GiB memory in use. Of the allocated memory 11.37 GiB is allocated by PyTorch, and 1.70 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)

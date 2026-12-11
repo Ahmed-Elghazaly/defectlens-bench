@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "metal_plates": {
+   "bytes": 139887546,
+   "file": "metal_plates.npz",
+   "n": 1004,
+   "sha256": "85c64418429c7912410e02d14db1c5eb00b085524bb4827c83dbf1aca110ec5b"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "ksdd2",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

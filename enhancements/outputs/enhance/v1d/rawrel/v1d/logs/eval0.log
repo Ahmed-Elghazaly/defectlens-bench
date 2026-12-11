@@ -1,0 +1,21 @@
+/tmp/v1d/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"done": "visa/candle", "seconds": 254}
+{"done": "visa/capsules", "seconds": 207}
+{"done": "visa/cashew", "seconds": 194}
+{"done": "visa/chewinggum", "seconds": 194}
+{"done": "visa/fryum", "seconds": 193}
+{"done": "visa/macaroni1", "seconds": 252}
+{"done": "visa/macaroni2", "seconds": 252}
+{"done": "visa/pcb1", "seconds": 252}
+{"done": "visa/pcb2", "seconds": 252}
+{"done": "visa/pcb3", "seconds": 254}
+{"done": "visa/pcb4", "seconds": 253}
+{"done": "visa/pipe_fryum", "seconds": 193}
+{"done": "mpdd/bracket_black", "seconds": 113}
+{"done": "mpdd/bracket_brown", "seconds": 112}
+{"done": "mpdd/bracket_white", "seconds": 91}
+{"done": "mpdd/connector", "seconds": 71}
+{"done": "mpdd/metal_plate", "seconds": 132}
+{"done": "mpdd/tubes", "seconds": 138}
+{"result": {"image_rows": 288, "pixel_rows": 54, "classes": 18}}

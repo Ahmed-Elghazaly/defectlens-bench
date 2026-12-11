@@ -1,0 +1,5 @@
+dataset,class,n_test,score_s,metrics_s
+visa,candle,200,479.1,2.9
+mpdd,bracket_black,79,288.2,1.2
+mvtec_ad,bottle,83,283.0,1.9
+btad,01,70,269.0,1.4

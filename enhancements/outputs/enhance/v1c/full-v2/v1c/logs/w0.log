@@ -1,0 +1,21 @@
+/tmp/v1c/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"done": "visa/candle", "settings": 92, "seconds": 467}
+{"done": "visa/capsules", "settings": 92, "seconds": 404}
+{"done": "visa/cashew", "settings": 92, "seconds": 389}
+{"done": "visa/chewinggum", "settings": 92, "seconds": 387}
+{"done": "visa/fryum", "settings": 92, "seconds": 385}
+{"done": "visa/macaroni1", "settings": 92, "seconds": 473}
+{"done": "visa/macaroni2", "settings": 92, "seconds": 471}
+{"done": "visa/pcb1", "settings": 92, "seconds": 474}
+{"done": "visa/pcb2", "settings": 92, "seconds": 474}
+{"done": "visa/pcb3", "settings": 92, "seconds": 475}
+{"done": "visa/pcb4", "settings": 92, "seconds": 478}
+{"done": "visa/pipe_fryum", "settings": 92, "seconds": 386}
+{"done": "mpdd/bracket_black", "settings": 92, "seconds": 282}
+{"done": "mpdd/bracket_brown", "settings": 92, "seconds": 276}
+{"done": "mpdd/bracket_white", "settings": 92, "seconds": 243}
+{"done": "mpdd/connector", "settings": 92, "seconds": 219}
+{"done": "mpdd/metal_plate", "settings": 92, "seconds": 300}
+{"done": "mpdd/tubes", "settings": 92, "seconds": 319}
+{"result": {"image_rows": 1656, "pixel_rows": 270, "classes": 18}}

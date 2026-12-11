@@ -263,3 +263,24 @@ def test_include_takes_only_matching_paths(source, tmp_path):
                                 **_ledgers(tmp_path))
     got = sorted(p.relative_to(tmp_path / "dest").as_posix() for p in (tmp_path / "dest").rglob("*") if p.is_file())
     assert got == ["AGENTS.md", "sub/b c.txt"] and subs == []
+
+
+def test_big_notebook_whose_size_is_not_outputs_stays_whole(tmp_path):
+    import json as _json
+    nb = _json.loads(_nb(True))
+    nb["cells"][0]["source"] = ["x = '" + "a" * (ig.NOTEBOOK_LIMIT + 10) + "'\n"]  # big source, tiny output
+    data = _json.dumps(nb).encode()
+    assert ig.has_outputs(data) and ig.notebook_stays_whole(data)
+    src = tmp_path / "src"
+    src.mkdir()
+    (src / "bundle.ipynb").write_bytes(data)
+    led = _ledgers(tmp_path)
+    ig.import_dir(src, tmp_path / "dest", "s", "u", **led)
+    assert (tmp_path / "dest" / "bundle.ipynb").read_bytes() == data and not led["artifacts"].exists()
+
+
+def test_big_notebook_whose_size_is_outputs_goes_to_staging():
+    import json as _json
+    nb = _json.loads(_nb(True))
+    nb["cells"][0]["outputs"][0]["text"] = ["y" * (ig.NOTEBOOK_LIMIT + 10)]
+    assert not ig.notebook_stays_whole(_json.dumps(nb).encode())

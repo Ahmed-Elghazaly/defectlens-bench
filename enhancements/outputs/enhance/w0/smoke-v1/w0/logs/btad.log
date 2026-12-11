@@ -1,0 +1,19 @@
+Using cache found in /tmp/w0/torch_home/hub/facebookresearch_dinov2_main
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+12:02:43 ERROR [train mvtec 1shot] run failed | seeds=[42] error=refusing to mix a new seeded run with existing checkpoints in /kaggle/working/w0/w1/flow/mvtec/1-image-shot/checkpoints/seed=42 elapsed=00:00:23
+Traceback (most recent call last):
+  File "/tmp/w0/w0_main.py", line 358, in <module>
+    worker(sys.argv[1:])
+  File "/tmp/w0/w0_main.py", line 238, in worker
+    print(json.dumps({"result": flow_role(p.parse_args(argv))}, default=str), flush=True)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/w0/w0_main.py", line 201, in flow_role
+    wf.train_main_results(flow_ds, root, str(out / "flow"), plan["shot"], seeds, 2, quiet=True)
+  File "/tmp/w0/Flownomaly/src/flownomaly/workflow.py", line 137, in train_main_results
+    raise FileExistsError(
+FileExistsError: refusing to mix a new seeded run with existing checkpoints in /kaggle/working/w0/w1/flow/mvtec/1-image-shot/checkpoints/seed=42

@@ -1,0 +1,28 @@
+{
+ "ok": true,
+ "phase": "done",
+ "mode": "smoke",
+ "flag": "rawhead",
+ "started_utc": "2026-12-10T10:13:35Z",
+ "elapsed_s": 1634,
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "classes": {
+  "mpdd": [
+   "bracket_black"
+  ],
+  "visa": [
+   "candle"
+  ],
+  "mvtec_ad": [
+   "bottle"
+  ],
+  "btad": [
+   "01"
+  ]
+ },
+ "v1_weights": "/kaggle/input/datasets/hamadacghcvg/defectlens-v1-weights/v1_trainable.pt",
+ "scorers": {
+  "classes": 4,
+  "seconds": 1825.6
+ }
+}

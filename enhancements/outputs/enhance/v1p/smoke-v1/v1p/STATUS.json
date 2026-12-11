@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "phase": "done",
+ "mode": "smoke",
+ "started_utc": "2026-12-09T09:47:10Z",
+ "elapsed_s": 908,
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "v1_weights": {
+  "path": "/kaggle/input/notebooks/nanonanite/defectlens-v1-goodphoto/v1/v1_trainable.pt",
+  "sha256": "e2a1817622a695fc95d747f6da0153e7d3ffcd593a5a53f5db450685c8244fea",
+  "run_started_utc": "2026-12-08T17:45:01Z"
+ },
+ "classes": {
+  "mpdd": [
+   "bracket_black"
+  ],
+  "visa": [
+   "candle"
+  ],
+  "mvtec_ad": [
+   "bottle"
+  ],
+  "btad": [
+   "01"
+  ]
+ },
+ "parity_pack": {
+  "n": 4320,
+  "classes": 4,
+  "missing": [],
+  "max_abs": 0.0,
+  "worst": "",
+  "ok": true
+ }
+}

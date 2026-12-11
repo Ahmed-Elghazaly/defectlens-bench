@@ -1,0 +1,27 @@
+14:25:11 INFO [train mvtec 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w1/flow/btad/mvtec/1-image-shot/logs/train-20261209T142511-38ee9dac.log device=Tesla T4
+14:25:35 INFO [train mvtec 1shot s42/01] Extracting features started | 0/34 views elapsed=00:00:01 ETA=estimating
+14:26:02 INFO [train mvtec 1shot s42/01] Extracting features completed | 34/34 views elapsed=00:00:27
+14:26:03 INFO [train mvtec 1shot s42/01] Training started | epoch=0/1000 elapsed=00:00:01 ETA(limit)=estimating
+14:26:34 INFO [train mvtec 1shot s42/01] Training | epoch=42/1000 loss=0.4869 val=0.51071 best=0.51071 patience=0/10 checks best_epoch=39 elapsed=00:00:31 ETA(limit)=00:11:57 stop_if_unchanged=00:00:21
+14:27:04 INFO [train mvtec 1shot s42/01] Training | epoch=83/1000 loss=0.41651 val=0.44104 best=0.44104 patience=0/10 checks best_epoch=81 elapsed=00:01:01 ETA(limit)=00:11:02 stop_if_unchanged=00:00:21
+14:27:34 INFO [train mvtec 1shot s42/01] Training | epoch=125/1000 loss=0.38347 val=0.4114 best=0.4114 patience=0/10 checks best_epoch=123 elapsed=00:01:31 ETA(limit)=00:10:27 stop_if_unchanged=00:00:21
+14:28:04 INFO [train mvtec 1shot s42/01] Training | epoch=166/1000 loss=0.36064 val=0.39816 best=0.39768 patience=2/10 checks best_epoch=159 elapsed=00:02:01 ETA(limit)=00:10:10 stop_if_unchanged=00:00:18
+14:28:34 INFO [train mvtec 1shot s42/01] Training | epoch=207/1000 loss=0.35314 val=0.38895 best=0.3886 patience=1/10 checks best_epoch=201 elapsed=00:02:31 ETA(limit)=00:09:32 stop_if_unchanged=00:00:18
+14:29:04 INFO [train mvtec 1shot s42/01] Training | epoch=249/1000 loss=0.34314 val=0.38199 best=0.38191 patience=1/10 checks best_epoch=243 elapsed=00:03:01 ETA(limit)=00:09:05 stop_if_unchanged=00:00:18
+14:29:34 INFO [train mvtec 1shot s42/01] Training | epoch=290/1000 loss=0.33596 val=0.37899 best=0.37831 patience=1/10 checks best_epoch=285 elapsed=00:03:31 ETA(limit)=00:08:36 stop_if_unchanged=00:00:19
+14:30:04 INFO [train mvtec 1shot s42/01] Training | epoch=332/1000 loss=0.33124 val=0.37524 best=0.37524 patience=0/10 checks best_epoch=330 elapsed=00:04:01 ETA(limit)=00:08:05 stop_if_unchanged=00:00:21
+14:30:34 INFO [train mvtec 1shot s42/01] Training | epoch=373/1000 loss=0.32707 val=0.37389 best=0.37358 patience=2/10 checks best_epoch=366 elapsed=00:04:31 ETA(limit)=00:07:33 stop_if_unchanged=00:00:17
+14:31:04 INFO [train mvtec 1shot s42/01] Training | epoch=415/1000 loss=0.32277 val=0.37199 best=0.3713 patience=7/10 checks best_epoch=393 elapsed=00:05:01 ETA(limit)=00:07:03 stop_if_unchanged=00:00:07
+14:31:34 INFO [train mvtec 1shot s42/01] Training | epoch=456/1000 loss=0.31958 val=0.37103 best=0.37029 patience=2/10 checks best_epoch=447 elapsed=00:05:31 ETA(limit)=00:06:40 stop_if_unchanged=00:00:16
+14:32:04 INFO [train mvtec 1shot s42/01] Training | epoch=497/1000 loss=0.31638 val=0.36909 best=0.36909 patience=0/10 checks best_epoch=495 elapsed=00:06:01 ETA(limit)=00:06:03 stop_if_unchanged=00:00:21
+14:32:34 INFO [train mvtec 1shot s42/01] Training | epoch=539/1000 loss=0.31375 val=0.36839 best=0.36834 patience=2/10 checks best_epoch=531 elapsed=00:06:31 ETA(limit)=00:05:35 stop_if_unchanged=00:00:17
+14:33:04 INFO [train mvtec 1shot s42/01] Training | epoch=580/1000 loss=0.3122 val=0.36787 best=0.36728 patience=1/10 checks best_epoch=576 elapsed=00:07:01 ETA(limit)=00:05:05 stop_if_unchanged=00:00:20
+14:33:34 INFO [train mvtec 1shot s42/01] Training | epoch=622/1000 loss=0.3104 val=0.3668 best=0.36677 patience=4/10 checks best_epoch=609 elapsed=00:07:31 ETA(limit)=00:04:35 stop_if_unchanged=00:00:13
+14:34:04 INFO [train mvtec 1shot s42/01] Training | epoch=663/1000 loss=0.30718 val=0.36657 best=0.36569 patience=1/10 checks best_epoch=657 elapsed=00:08:01 ETA(limit)=00:04:05 stop_if_unchanged=00:00:18
+14:34:21 INFO [train mvtec 1shot s42/01] Training completed | epoch=687/1000 loss=0.3066 val=0.36569 best=0.36569 patience=10/10 checks best_epoch=657 stop=early_stopping elapsed=00:08:19
+14:34:22 INFO [train mvtec 1shot s42/01] Calibration started | 0/3 views elapsed=00:00:01 ETA=estimating
+14:34:53 INFO [train mvtec 1shot s42/01] Calibration | 307/912 JVPs elapsed=00:00:31 ETA=00:01:27
+14:35:23 INFO [train mvtec 1shot s42/01] Calibration | 538/912 JVPs elapsed=00:01:01 ETA=00:00:52
+14:35:53 INFO [train mvtec 1shot s42/01] Calibration | 840/912 JVPs elapsed=00:01:31 ETA=00:00:08
+14:35:59 INFO [train mvtec 1shot s42/01] Calibration completed | 912/912 JVPs t=0.75 elapsed=00:01:38
+14:35:59 INFO [train mvtec 1shot] run completed | seeds=[42] elapsed=00:10:49

@@ -1,0 +1,438 @@
+{
+ "started_utc": "2026-12-08T15:30:50Z",
+ "mode": "full",
+ "phases": [
+  [
+   "load backbone",
+   0.0
+  ],
+  [
+   "mpdd/bracket_black: 79 test images",
+   35.9
+  ],
+  [
+   "mpdd/bracket_brown: 77 test images",
+   218.4
+  ],
+  [
+   "mpdd/bracket_white: 60 test images",
+   399.5
+  ],
+  [
+   "mpdd/connector: 44 test images",
+   563.2
+  ],
+  [
+   "mpdd/metal_plate: 97 test images",
+   712.2
+  ],
+  [
+   "mpdd/tubes: 101 test images",
+   911.0
+  ],
+  [
+   "visa/candle: 200 test images",
+   1115.3
+  ],
+  [
+   "visa/capsules: 160 test images",
+   1406.0
+  ],
+  [
+   "visa/cashew: 150 test images",
+   1663.9
+  ],
+  [
+   "visa/chewinggum: 150 test images",
+   1912.5
+  ],
+  [
+   "visa/fryum: 150 test images",
+   2161.2
+  ],
+  [
+   "visa/macaroni1: 200 test images",
+   2405.9
+  ],
+  [
+   "visa/macaroni2: 200 test images",
+   2695.5
+  ],
+  [
+   "visa/pcb1: 200 test images",
+   2986.3
+  ],
+  [
+   "visa/pcb2: 200 test images",
+   3284.6
+  ],
+  [
+   "visa/pcb3: 201 test images",
+   3582.6
+  ],
+  [
+   "visa/pcb4: 201 test images",
+   3880.4
+  ],
+  [
+   "visa/pipe_fryum: 150 test images",
+   4178.8
+  ],
+  [
+   "fusion and metrics",
+   4420.5
+  ],
+  [
+   "done",
+   4437.8
+  ]
+ ],
+ "done": [
+  "mpdd/bracket_black/s42",
+  "mpdd/bracket_black/s43",
+  "mpdd/bracket_black/s44",
+  "mpdd/bracket_black/s45",
+  "mpdd/bracket_black/s46",
+  "mpdd/bracket_brown/s42",
+  "mpdd/bracket_brown/s43",
+  "mpdd/bracket_brown/s44",
+  "mpdd/bracket_brown/s45",
+  "mpdd/bracket_brown/s46",
+  "mpdd/bracket_white/s42",
+  "mpdd/bracket_white/s43",
+  "mpdd/bracket_white/s44",
+  "mpdd/bracket_white/s45",
+  "mpdd/bracket_white/s46",
+  "mpdd/connector/s42",
+  "mpdd/connector/s43",
+  "mpdd/connector/s44",
+  "mpdd/connector/s45",
+  "mpdd/connector/s46",
+  "mpdd/metal_plate/s42",
+  "mpdd/metal_plate/s43",
+  "mpdd/metal_plate/s44",
+  "mpdd/metal_plate/s45",
+  "mpdd/metal_plate/s46",
+  "mpdd/tubes/s42",
+  "mpdd/tubes/s43",
+  "mpdd/tubes/s44",
+  "mpdd/tubes/s45",
+  "mpdd/tubes/s46",
+  "visa/candle/s42",
+  "visa/candle/s43",
+  "visa/candle/s44",
+  "visa/candle/s45",
+  "visa/candle/s46",
+  "visa/capsules/s42",
+  "visa/capsules/s43",
+  "visa/capsules/s44",
+  "visa/capsules/s45",
+  "visa/capsules/s46",
+  "visa/cashew/s42",
+  "visa/cashew/s43",
+  "visa/cashew/s44",
+  "visa/cashew/s45",
+  "visa/cashew/s46",
+  "visa/chewinggum/s42",
+  "visa/chewinggum/s43",
+  "visa/chewinggum/s44",
+  "visa/chewinggum/s45",
+  "visa/chewinggum/s46",
+  "visa/fryum/s42",
+  "visa/fryum/s43",
+  "visa/fryum/s44",
+  "visa/fryum/s45",
+  "visa/fryum/s46",
+  "visa/macaroni1/s42",
+  "visa/macaroni1/s43",
+  "visa/macaroni1/s44",
+  "visa/macaroni1/s45",
+  "visa/macaroni1/s46",
+  "visa/macaroni2/s42",
+  "visa/macaroni2/s43",
+  "visa/macaroni2/s44",
+  "visa/macaroni2/s45",
+  "visa/macaroni2/s46",
+  "visa/pcb1/s42",
+  "visa/pcb1/s43",
+  "visa/pcb1/s44",
+  "visa/pcb1/s45",
+  "visa/pcb1/s46",
+  "visa/pcb2/s42",
+  "visa/pcb2/s43",
+  "visa/pcb2/s44",
+  "visa/pcb2/s45",
+  "visa/pcb2/s46",
+  "visa/pcb3/s42",
+  "visa/pcb3/s43",
+  "visa/pcb3/s44",
+  "visa/pcb3/s45",
+  "visa/pcb3/s46",
+  "visa/pcb4/s42",
+  "visa/pcb4/s43",
+  "visa/pcb4/s44",
+  "visa/pcb4/s45",
+  "visa/pcb4/s46",
+  "visa/pipe_fryum/s42",
+  "visa/pipe_fryum/s43",
+  "visa/pipe_fryum/s44",
+  "visa/pipe_fryum/s45",
+  "visa/pipe_fryum/s46"
+ ],
+ "errors": [],
+ "elapsed_s": 4437.8,
+ "info": {
+  "versions": {
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "gpu": "Tesla T4",
+   "transformers": "5.20.2",
+   "torchvision": "0.26.0+cu130",
+   "cv2": "4.14.0",
+   "sklearn": "1.6.1",
+   "numpy": "2.1.3",
+   "scipy": "1.16.3",
+   "pandas": "2.3.3"
+  },
+  "inputs": {
+   "bundle": "/kaggle/input/datasets/nanonanite/anomalyvfm-repro-code",
+   "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+   "visa_tar": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/visa/VisA_20220922.tar",
+   "visa_split": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/visa/split_csv/1cls.csv",
+   "mpdd_tar": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2/mpdd/mpdd.tar",
+   "zmaps": "{'mpdd': PosixPath('/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/mpdd'), 'visa': PosixPath('/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/visa')}"
+  },
+  "hash_checks": {
+   "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/visa/VisA_20220922.tar": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+   "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/visa/split_csv/1cls.csv": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995",
+   "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2/mpdd/mpdd.tar": "940cc8b1ed2a23663a87bbba46483251d479a324e54e6a524a3cceb11c448715"
+  },
+  "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+  "mode": "full",
+  "subspacead_commit": "ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7",
+  "model": "facebook/dinov2-with-registers-giant",
+  "revision": "8d0d49f77fb8b5dd78842496ff14afe7dd4d85cb",
+  "deviations": "fp16 + SDPA; per-class seeded references and rotations"
+ },
+ "summary_image": {
+  "zero_shot_feature": "logit",
+  "datasets": {
+   "mpdd": {
+    "I-AUROC": {
+     "F1_knn": {
+      "mean": 79.81940987775525,
+      "sd": 2.280060435577008
+     },
+     "F1_pca": {
+      "mean": 74.30759147476444,
+      "sd": 2.2317845125174687
+     },
+     "F3_knn": {
+      "mean": 83.33403172913954,
+      "sd": 1.330805720019274
+     },
+     "F3_pca": {
+      "mean": 80.91331275868154,
+      "sd": 1.2221619477611736
+     },
+     "R_knn": {
+      "mean": 73.90889365975272,
+      "sd": 2.692906046925622
+     },
+     "R_pca": {
+      "mean": 70.43766117787517,
+      "sd": 2.192933467864876
+     },
+     "Z": {
+      "mean": 85.72589654585084,
+      "sd": 0.0
+     },
+     "oracle_best_of_two_pca": {
+      "mean": 87.3144575751741
+     }
+    },
+    "rho_pca": 0.1740895904345768,
+    "prediction_pca": 86.99214774355282,
+    "rho_knn": 0.21113507780370863,
+    "prediction_knn": 87.48019033156157
+   },
+   "visa": {
+    "I-AUROC": {
+     "F1_knn": {
+      "mean": 94.92137733773379,
+      "sd": 0.3578419617257875
+     },
+     "F1_pca": {
+      "mean": 94.18019306930694,
+      "sd": 0.1513607290945601
+     },
+     "F3_knn": {
+      "mean": 95.36856710671067,
+      "sd": 0.5079852520591435
+     },
+     "F3_pca": {
+      "mean": 95.7841113861386,
+      "sd": 0.28378642195147963
+     },
+     "R_knn": {
+      "mean": 90.43702805280527,
+      "sd": 1.268376266106345
+     },
+     "R_pca": {
+      "mean": 92.56329702970297,
+      "sd": 0.6799845611280444
+     },
+     "Z": {
+      "mean": 92.89435231023101,
+      "sd": 0.0
+     },
+     "oracle_best_of_two_pca": {
+      "mean": 94.49817299229923
+     }
+    },
+    "rho_pca": 0.36758295173563305,
+    "prediction_pca": 96.08704185923017,
+    "rho_knn": 0.3279682474405862,
+    "prediction_knn": 95.62115084068706
+   }
+  },
+  "weights": {
+   "pca/mpdd": [
+    2.413228722010048,
+    0.48500900871726027
+   ],
+   "pca/visa": [
+    4.943682112566186,
+    0.038161110598536115
+   ],
+   "knn/mpdd": [
+    2.1304907646794566,
+    0.897109904114154
+   ],
+   "knn/visa": [
+    4.842047379068859,
+    0.1357452452567992
+   ]
+  },
+  "kill_rule_F1_pca": {
+   "gains": {
+    "mpdd": -11.418305071086408,
+    "visa": 1.2858407590759242
+   },
+   "rule": "gain >= 1.0 on one dataset and >= -0.5 on all",
+   "pass": false
+  },
+  "secondary_F1_knn_gain": {
+   "mpdd": -5.906486668095596,
+   "visa": 2.0270250275027735
+  },
+  "pixel": {
+   "mpdd/F1_pca": {
+    "P-AUROC": 98.31758931430875,
+    "P-AP": 39.42988323075432,
+    "P-F1max": 41.25133470886083,
+    "AUPRO@30": 95.71070986327739,
+    "AUPRO@5": 79.0378359339996
+   },
+   "mpdd/R_pca": {
+    "P-AUROC": 97.73363079538616,
+    "P-AP": 34.478806944784104,
+    "P-F1max": 36.75679532775138,
+    "AUPRO@30": 94.50321728428456,
+    "AUPRO@5": 75.43198924341955
+   },
+   "mpdd/Z": {
+    "P-AUROC": 96.79728646841914,
+    "P-AP": 34.891402442275236,
+    "P-F1max": 36.69356241870867,
+    "AUPRO@30": 90.01461958432685,
+    "AUPRO@5": 61.878138070100135
+   },
+   "visa/F1_pca": {
+    "P-AUROC": 98.45535877372556,
+    "P-AP": 39.851289446798596,
+    "P-F1max": 46.588340485875364,
+    "AUPRO@30": 96.50516629666036,
+    "AUPRO@5": 87.88443251863244
+   },
+   "visa/R_pca": {
+    "P-AUROC": 98.26682052519125,
+    "P-AP": 36.51133779770963,
+    "P-F1max": 44.250398807637815,
+    "AUPRO@30": 96.1707376546726,
+    "AUPRO@5": 86.71143937849617
+   },
+   "visa/Z": {
+    "P-AUROC": 95.750110884033,
+    "P-AP": 26.42952168540168,
+    "P-F1max": 31.75043794236939,
+    "AUPRO@30": 90.36913397880481,
+    "AUPRO@5": 68.98736210153436
+   },
+   "weights": {
+    "mpdd": [
+     1.6529682477120762,
+     0.6775479591532428
+    ],
+    "visa": [
+     1.249802176670473,
+     0.5015437987851492
+    ]
+   }
+  }
+ },
+ "summary_pixel": {
+  "mpdd/F1_pca": {
+   "P-AUROC": 98.31758931430875,
+   "P-AP": 39.42988323075432,
+   "P-F1max": 41.25133470886083,
+   "AUPRO@30": 95.71070986327739,
+   "AUPRO@5": 79.0378359339996
+  },
+  "mpdd/R_pca": {
+   "P-AUROC": 97.73363079538616,
+   "P-AP": 34.478806944784104,
+   "P-F1max": 36.75679532775138,
+   "AUPRO@30": 94.50321728428456,
+   "AUPRO@5": 75.43198924341955
+  },
+  "mpdd/Z": {
+   "P-AUROC": 96.79728646841914,
+   "P-AP": 34.891402442275236,
+   "P-F1max": 36.69356241870867,
+   "AUPRO@30": 90.01461958432685,
+   "AUPRO@5": 61.878138070100135
+  },
+  "visa/F1_pca": {
+   "P-AUROC": 98.45535877372556,
+   "P-AP": 39.851289446798596,
+   "P-F1max": 46.588340485875364,
+   "AUPRO@30": 96.50516629666036,
+   "AUPRO@5": 87.88443251863244
+  },
+  "visa/R_pca": {
+   "P-AUROC": 98.26682052519125,
+   "P-AP": 36.51133779770963,
+   "P-F1max": 44.250398807637815,
+   "AUPRO@30": 96.1707376546726,
+   "AUPRO@5": 86.71143937849617
+  },
+  "visa/Z": {
+   "P-AUROC": 95.750110884033,
+   "P-AP": 26.42952168540168,
+   "P-F1max": 31.75043794236939,
+   "AUPRO@30": 90.36913397880481,
+   "AUPRO@5": 68.98736210153436
+  },
+  "weights": {
+   "mpdd": [
+    1.6529682477120762,
+    0.6775479591532428
+   ],
+   "visa": [
+    1.249802176670473,
+    0.5015437987851492
+   ]
+  }
+ }
+}

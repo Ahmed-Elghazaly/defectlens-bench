@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":2.33511818,"data":"===== [     0 s] V1 file\n"}
+,{"stream_name":"stdout","time":2.384861826,"data":"===== [     0 s] bundle\n"}
+,{"stream_name":"stdout","time":82.465998083,"data":"===== [    80 s] venv\n"}
+,{"stream_name":"stdout","time":145.849899964,"data":"===== [   144 s] inputs\n"}
+,{"stream_name":"stdout","time":232.206027737,"data":"===== [   230 s] data\n"}
+,{"stream_name":"stdout","time":306.170135344,"data":"===== [   304 s] references (V1's k = 1 photo = T0b's photo)\n"}
+,{"stream_name":"stdout","time":306.557249568,"data":"===== [   304 s] parity gate (released checkpoint, k = 0)\n"}
+,{"stream_name":"stdout","time":401.488617253,"data":"===== [   399 s] evaluate V1 (k = 0, 1, 2, 4)\n"}
+,{"stream_name":"stdout","time":2101.31388142,"data":"===== [  2099 s] summary\n"}
+,{"stream_name":"stdout","time":2116.266312746,"data":"===== [  2114 s] done\n"}
+,{"stream_name":"stderr","time":2123.906439001,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2123.906484543,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2124.364538087,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2124.364565996,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2125.385836714,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2126.875134312,"data":"[NbConvertApp] Writing 407582 bytes to __results__.html\n"}
+]

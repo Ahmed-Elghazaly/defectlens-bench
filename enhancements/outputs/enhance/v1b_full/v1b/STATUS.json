@@ -1,0 +1,70 @@
+{
+ "ok": true,
+ "phase": "done",
+ "mode": "full",
+ "started_utc": "2026-12-09T00:04:11Z",
+ "elapsed_s": 2114,
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "v1_weights": {
+  "path": "/kaggle/input/defectlens-v1-goodphoto/v1/v1_trainable.pt",
+  "sha256": "e2a1817622a695fc95d747f6da0153e7d3ffcd593a5a53f5db450685c8244fea",
+  "run_started_utc": "2026-12-08T17:45:01Z"
+ },
+ "references_checked": 90,
+ "released_weights": {
+  "key": "hf_radio",
+  "file": "hf/anomalyvfm_radio/model.safetensors",
+  "bytes": 1421491228,
+  "sha256": "50a219ba436ed656ad3c0405f9e81df8ad00b2e715c98be66d7e2edb62a83a37",
+  "kept": false,
+  "seconds": 15.9,
+  "source": "https://huggingface.co/MaticFuc/anomalyvfm_radio/resolve/17654e763c8fae5ae1c44e2ec421a427783d6196/model.safetensors"
+ },
+ "parity": {
+  "ok": true,
+  "why": "ok",
+  "rows": [
+   {
+    "dataset": "mvtec_ad",
+    "class": "bottle",
+    "score_max_abs": 0.0002409815788269043,
+    "map_mean_abs": 4.439013537194114e-06,
+    "map_max_abs": 0.000244140625,
+    "i_auroc_ours": 98.4126984126984,
+    "i_auroc_p7": 98.41269841269842
+   },
+   {
+    "dataset": "btad",
+    "class": "01",
+    "score_max_abs": 0.00011861324310302734,
+    "map_mean_abs": 3.397798309379141e-06,
+    "map_max_abs": 0.000244140625,
+    "i_auroc_ours": 97.27891156462584,
+    "i_auroc_p7": 97.18172983479106
+   }
+  ]
+ },
+ "summary": {
+  "btad/k0": 93.77101930202976,
+  "btad/k1": 94.92543482898387,
+  "btad/k2": 94.75219915143757,
+  "btad/k4": 94.92374137808433,
+  "mvtec_ad/k0": 96.55599015666006,
+  "mvtec_ad/k1": 96.62205577519123,
+  "mvtec_ad/k2": 96.81059232340155,
+  "mvtec_ad/k4": 96.9964568265543,
+  "zero_shot_guard_pass": true,
+  "zero_shot_delta": {
+   "mvtec_ad": 0.10648978999179803,
+   "btad": 0.14655380154385966
+  },
+  "gain_k1_vs_anomalyvfm": {
+   "mvtec_ad": 0.17255540852296747,
+   "btad": 1.3009693284979704
+  },
+  "anomalyvfm_released": {
+   "mvtec_ad": 96.44950036666826,
+   "btad": 93.6244655004859
+  }
+ }
+}

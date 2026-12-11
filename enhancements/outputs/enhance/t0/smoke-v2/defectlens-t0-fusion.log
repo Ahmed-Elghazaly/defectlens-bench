@@ -1,0 +1,93 @@
+[{"stream_name":"stdout","time":135.427700902,"data":"[     0.0s] load backbone\n"}
+,{"stream_name":"stderr","time":146.10121212,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":146.207996353,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":176.216925793,"data":"\rLoading weights:   0%|          | 0/728 [00:00\u003c?, ?it/s]\rLoading weights:  10%|▉         | 72/728 [00:00\u003c00:00, 659.76it/s]\rLoading weights:  20%|█▉        | 144/728 [00:00\u003c00:00, 676.68it/s]\rLoading weights:  32%|███▏      | 234/728 [00:00\u003c00:00, 670.69it/s]\rLoading weights:  44%|████▍     | 319/728 [00:00\u003c00:00, 733.69it/s]\rLoading weights:  54%|█████▍    | 394/728 [00:00\u003c00:00, 729.43it/s]\rLoading weights:  64%|██████▍   | 468/728 [00:00\u003c00:00, 647.67it/s]\rLoading weights:  77%|███████▋  | 557/728 [00:00\u003c00:00, 712.17it/s]\rLoading weights:  87%|████████▋ | 630/728 [00:00\u003c00:00, 644.21it/s]\rLoading weights: 100%|██████████| 728/728 [00:01\u003c00:00, 720.90it/s]\n"}
+,{"stream_name":"stdout","time":177.320704296,"data":"[    41.9s] mpdd/bracket_black: 79 test images\n"}
+,{"stream_name":"stdout","time":240.195124037,"data":"[   104.8s] visa/candle: 200 test images\n"}
+,{"stream_name":"stdout","time":367.08281326,"data":"[   231.7s] fusion and metrics\n"}
+,{"stream_name":"stdout","time":369.86734951,"data":"[   234.4s] done\n"}
+,{"stream_name":"stdout","time":369.885168336,"data":"{\n"}
+,{"stream_name":"stdout","time":369.885191182,"data":" \"kill_rule\": {\n"}
+,{"stream_name":"stdout","time":369.885196256,"data":"  \"gains\": {\n"}
+,{"stream_name":"stdout","time":369.885201165,"data":"   \"mpdd\": -3.8563829787234027,\n"}
+,{"stream_name":"stdout","time":369.885205661,"data":"   \"visa\": -11.305000000000021\n"}
+,{"stream_name":"stdout","time":369.885209816,"data":"  },\n"}
+,{"stream_name":"stdout","time":369.885220562,"data":"  \"rule\": \"gain \u003e= 1.0 on one dataset and \u003e= -0.5 on all\",\n"}
+,{"stream_name":"stdout","time":369.885245186,"data":"  \"pass\": false\n"}
+,{"stream_name":"stdout","time":369.885250979,"data":" },\n"}
+,{"stream_name":"stdout","time":369.88525577,"data":" \"image\": {\n"}
+,{"stream_name":"stdout","time":369.885260647,"data":"  \"mpdd\": {\n"}
+,{"stream_name":"stdout","time":369.885264825,"data":"   \"F1_knn\": {\n"}
+,{"stream_name":"stdout","time":369.885269006,"data":"    \"mean\": 86.50265957446808,\n"}
+,{"stream_name":"stdout","time":369.885273522,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885277817,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885281687,"data":"   \"F1_pca\": {\n"}
+,{"stream_name":"stdout","time":369.885285675,"data":"    \"mean\": 83.97606382978724,\n"}
+,{"stream_name":"stdout","time":369.885289587,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885293679,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885297834,"data":"   \"F3_knn\": {\n"}
+,{"stream_name":"stdout","time":369.885301869,"data":"    \"mean\": 71.84175531914893,\n"}
+,{"stream_name":"stdout","time":369.885306002,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885310254,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885314373,"data":"   \"F3_pca\": {\n"}
+,{"stream_name":"stdout","time":369.885318385,"data":"    \"mean\": 71.67553191489363,\n"}
+,{"stream_name":"stdout","time":369.88532268,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885326817,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885343351,"data":"   \"R_knn\": {\n"}
+,{"stream_name":"stdout","time":369.885346809,"data":"    \"mean\": 45.81117021276596,\n"}
+,{"stream_name":"stdout","time":369.885350268,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885353345,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885356452,"data":"   \"R_pca\": {\n"}
+,{"stream_name":"stdout","time":369.885359534,"data":"    \"mean\": 45.27925531914894,\n"}
+,{"stream_name":"stdout","time":369.885362567,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885365574,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885368726,"data":"   \"Z\": {\n"}
+,{"stream_name":"stdout","time":369.885371966,"data":"    \"mean\": 87.83244680851064,\n"}
+,{"stream_name":"stdout","time":369.885374974,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885378147,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.8853811,"data":"   \"oracle_best_of_two_pca\": {\n"}
+,{"stream_name":"stdout","time":369.885384201,"data":"    \"mean\": 87.83244680851064\n"}
+,{"stream_name":"stdout","time":369.885387317,"data":"   }\n"}
+,{"stream_name":"stdout","time":369.885390517,"data":"  },\n"}
+,{"stream_name":"stdout","time":369.885393427,"data":"  \"visa\": {\n"}
+,{"stream_name":"stdout","time":369.885396539,"data":"   \"F1_knn\": {\n"}
+,{"stream_name":"stdout","time":369.885399859,"data":"    \"mean\": 96.39,\n"}
+,{"stream_name":"stdout","time":369.885402929,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885406181,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885409566,"data":"   \"F1_pca\": {\n"}
+,{"stream_name":"stdout","time":369.88541289,"data":"    \"mean\": 87.22999999999999,\n"}
+,{"stream_name":"stdout","time":369.885416027,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885419214,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885422352,"data":"   \"F3_knn\": {\n"}
+,{"stream_name":"stdout","time":369.885425362,"data":"    \"mean\": 97.565,\n"}
+,{"stream_name":"stdout","time":369.885428844,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.88543215,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885435146,"data":"   \"F3_pca\": {\n"}
+,{"stream_name":"stdout","time":369.885438349,"data":"    \"mean\": 97.985,\n"}
+,{"stream_name":"stdout","time":369.885441454,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885444808,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885447811,"data":"   \"R_knn\": {\n"}
+,{"stream_name":"stdout","time":369.885451541,"data":"    \"mean\": 93.32,\n"}
+,{"stream_name":"stdout","time":369.885454933,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885458215,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885461409,"data":"   \"R_pca\": {\n"}
+,{"stream_name":"stdout","time":369.885464956,"data":"    \"mean\": 94.89,\n"}
+,{"stream_name":"stdout","time":369.885467796,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885470694,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885473634,"data":"   \"Z\": {\n"}
+,{"stream_name":"stdout","time":369.885476759,"data":"    \"mean\": 98.53500000000001,\n"}
+,{"stream_name":"stdout","time":369.885479903,"data":"    \"sd\": 0.0\n"}
+,{"stream_name":"stdout","time":369.885483046,"data":"   },\n"}
+,{"stream_name":"stdout","time":369.885486114,"data":"   \"oracle_best_of_two_pca\": {\n"}
+,{"stream_name":"stdout","time":369.885489091,"data":"    \"mean\": 98.53500000000001\n"}
+,{"stream_name":"stdout","time":369.885497012,"data":"   }\n"}
+,{"stream_name":"stdout","time":369.885500214,"data":"  }\n"}
+,{"stream_name":"stdout","time":369.885503207,"data":" }\n"}
+,{"stream_name":"stdout","time":369.885506209,"data":"}\n"}
+,{"stream_name":"stderr","time":376.750786047,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":376.750823699,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":376.962840423,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":376.962867723,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":377.699827542,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":378.759655537,"data":"[NbConvertApp] Writing 461505 bytes to __results__.html\n"}
+]

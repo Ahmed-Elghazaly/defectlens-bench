@@ -5,3 +5,4 @@ methods/adaptclip/.gitignore,2026-12-11,"!kaggle/data/ appended: the original da
 methods/mrad/.gitignore,2026-12-11,"cache/, checkpoints/, data/, tmp/ anchored to the code root (they hid results/*/checkpoints metadata); ref_repo_1fedf0e/ rule removed (now a pinned submodule)"
 methods/mrad/tests_v2/test_py311_compat_and_immutability.py,2026-12-11,"bundle drift check ignores CRLF vs LF only (bundles built on Windows; repo keeps the GitHub LF copy); the stored SHA-256 now checks the embedded bytes"
 methods/mrad/requirements_v2.txt,2026-12-11,"tabulate added (imported by src/test_mrad.py; missing from the original list, so tests_v2 failed to collect in a clean environment)"
+enhancements/tests/enhance/test_v1_w1_analyse.py,2026-12-11,"the two real-output tests also skip when the score files (*.npz, on Hugging Face) are not fetched; with them fetched they run and pass"

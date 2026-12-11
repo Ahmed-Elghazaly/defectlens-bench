@@ -1,0 +1,25 @@
+11:51:41 INFO [train mvtec 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w1/flow/mvtec/1-image-shot/logs/train-20261209T115141-454037d2.log device=Tesla T4
+11:52:11 INFO [train mvtec 1shot] Loading encoder | elapsed=00:00:31 ETA=estimating
+11:52:23 INFO [train mvtec 1shot] Loading encoder completed | elapsed=00:00:43
+11:52:23 INFO [train mvtec 1shot s42/bottle] Extracting features started | 0/34 views elapsed=00:00:01 ETA=estimating
+11:52:52 INFO [train mvtec 1shot s42/bottle] Extracting features completed | 34/34 views elapsed=00:00:29
+11:52:53 INFO [train mvtec 1shot s42/bottle] Training started | epoch=0/1000 elapsed=00:00:01 ETA(limit)=estimating
+11:53:24 INFO [train mvtec 1shot s42/bottle] Training | epoch=45/1000 loss=0.52825 val=0.54833 best=0.54833 patience=0/10 checks best_epoch=42 elapsed=00:00:31 ETA(limit)=00:11:21 stop_if_unchanged=00:00:20
+11:53:54 INFO [train mvtec 1shot s42/bottle] Training | epoch=86/1000 loss=0.45622 val=0.47422 best=0.47422 patience=0/10 checks best_epoch=84 elapsed=00:01:01 ETA(limit)=00:11:24 stop_if_unchanged=00:00:22
+11:54:24 INFO [train mvtec 1shot s42/bottle] Training | epoch=124/1000 loss=0.42279 val=0.44611 best=0.44611 patience=0/10 checks best_epoch=123 elapsed=00:01:31 ETA(limit)=00:12:13 stop_if_unchanged=00:00:26
+11:54:54 INFO [train mvtec 1shot s42/bottle] Training | epoch=160/1000 loss=0.40482 val=0.43268 best=0.43268 patience=0/10 checks best_epoch=159 elapsed=00:02:01 ETA(limit)=00:10:59 stop_if_unchanged=00:00:23
+11:55:24 INFO [train mvtec 1shot s42/bottle] Training | epoch=199/1000 loss=0.394 val=0.42482 best=0.42416 patience=2/10 checks best_epoch=192 elapsed=00:02:32 ETA(limit)=00:10:21 stop_if_unchanged=00:00:18
+11:55:54 INFO [train mvtec 1shot s42/bottle] Training | epoch=236/1000 loss=0.38396 val=0.4206 best=0.41981 patience=2/10 checks best_epoch=228 elapsed=00:03:02 ETA(limit)=00:10:23 stop_if_unchanged=00:00:19
+11:56:24 INFO [train mvtec 1shot s42/bottle] Training | epoch=274/1000 loss=0.37755 val=0.41479 best=0.41479 patience=0/10 checks best_epoch=273 elapsed=00:03:32 ETA(limit)=00:09:26 stop_if_unchanged=00:00:23
+11:56:54 INFO [train mvtec 1shot s42/bottle] Training | epoch=312/1000 loss=0.37184 val=0.41356 best=0.41356 patience=0/10 checks best_epoch=309 elapsed=00:04:02 ETA(limit)=00:09:11 stop_if_unchanged=00:00:22
+11:57:24 INFO [train mvtec 1shot s42/bottle] Training | epoch=350/1000 loss=0.37002 val=0.41102 best=0.41051 patience=1/10 checks best_epoch=345 elapsed=00:04:32 ETA(limit)=00:08:40 stop_if_unchanged=00:00:21
+11:57:54 INFO [train mvtec 1shot s42/bottle] Training | epoch=388/1000 loss=0.36846 val=0.40959 best=0.40965 patience=1/10 checks best_epoch=384 elapsed=00:05:02 ETA(limit)=00:08:05 stop_if_unchanged=00:00:22
+11:58:24 INFO [train mvtec 1shot s42/bottle] Training | epoch=425/1000 loss=0.36255 val=0.40811 best=0.40782 patience=2/10 checks best_epoch=417 elapsed=00:05:32 ETA(limit)=00:07:39 stop_if_unchanged=00:00:18
+11:58:54 INFO [train mvtec 1shot s42/bottle] Training | epoch=463/1000 loss=0.36144 val=0.40729 best=0.40712 patience=2/10 checks best_epoch=456 elapsed=00:06:02 ETA(limit)=00:07:12 stop_if_unchanged=00:00:19
+11:59:24 INFO [train mvtec 1shot s42/bottle] Training | epoch=501/1000 loss=0.35728 val=0.40618 best=0.4062 patience=8/10 checks best_epoch=474 elapsed=00:06:32 ETA(limit)=00:06:38 stop_if_unchanged=00:00:04
+11:59:27 INFO [train mvtec 1shot s42/bottle] Training completed | epoch=504/1000 loss=0.35623 val=0.40638 best=0.4062 patience=10/10 checks best_epoch=474 stop=early_stopping elapsed=00:06:35
+11:59:28 INFO [train mvtec 1shot s42/bottle] Calibration started | 0/3 views elapsed=00:00:01 ETA=estimating
+11:59:58 INFO [train mvtec 1shot s42/bottle] Calibration | 291/912 JVPs elapsed=00:00:31 ETA=00:00:59
+12:00:28 INFO [train mvtec 1shot s42/bottle] Calibration | 613/912 JVPs elapsed=00:01:01 ETA=00:00:33
+12:00:58 INFO [train mvtec 1shot s42/bottle] Calibration completed | 912/912 JVPs t=0.75 elapsed=00:01:30
+12:00:58 INFO [train mvtec 1shot] run completed | seeds=[42] elapsed=00:09:17

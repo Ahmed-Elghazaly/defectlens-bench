@@ -1,0 +1,21 @@
+/tmp/v1b/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"done": "mvtec_ad/bottle", "settings": 16}
+{"done": "mvtec_ad/cable", "settings": 16}
+{"done": "mvtec_ad/capsule", "settings": 16}
+{"done": "mvtec_ad/carpet", "settings": 16}
+{"done": "mvtec_ad/grid", "settings": 16}
+{"done": "mvtec_ad/hazelnut", "settings": 16}
+{"done": "mvtec_ad/leather", "settings": 16}
+{"done": "mvtec_ad/metal_nut", "settings": 16}
+{"done": "mvtec_ad/pill", "settings": 16}
+{"done": "mvtec_ad/screw", "settings": 16}
+{"done": "mvtec_ad/tile", "settings": 16}
+{"done": "mvtec_ad/toothbrush", "settings": 16}
+{"done": "mvtec_ad/transistor", "settings": 16}
+{"done": "mvtec_ad/wood", "settings": 16}
+{"done": "mvtec_ad/zipper", "settings": 16}
+{"done": "btad/01", "settings": 16}
+{"done": "btad/02", "settings": 16}
+{"done": "btad/03", "settings": 16}
+{"result": {"image_rows": 288, "pixel_rows": 54, "parity": []}}

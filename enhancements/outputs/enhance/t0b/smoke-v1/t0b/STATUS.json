@@ -1,0 +1,329 @@
+{
+ "started_utc": "2026-12-08T17:12:11Z",
+ "mode": "smoke",
+ "phases": [
+  [
+   "load backbone",
+   0.0
+  ],
+  [
+   "mvtec_ad/bottle: 83 test images",
+   45.8
+  ],
+  [
+   "btad/01: 70 test images",
+   109.6
+  ],
+  [
+   "fusion and metrics",
+   166.5
+  ],
+  [
+   "done",
+   167.7
+  ]
+ ],
+ "done": [
+  "mvtec_ad/bottle/s42",
+  "btad/01/s42"
+ ],
+ "errors": [],
+ "elapsed_s": 167.7,
+ "info": {
+  "versions": {
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "gpu": "Tesla T4",
+   "transformers": "5.20.2",
+   "torchvision": "0.26.0+cu130",
+   "cv2": "4.14.0",
+   "sklearn": "1.6.1",
+   "numpy": "2.1.3",
+   "scipy": "1.16.3",
+   "pandas": "2.3.3"
+  },
+  "inputs": {
+   "bundle": "/kaggle/input/datasets/nanonanite/anomalyvfm-repro-code",
+   "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+   "mvtec_tar": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/mvtec/mvtec_anomaly_detection.tar.xz",
+   "btad_zip": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2/btad/btad.zip",
+   "zmaps": "{'mvtec_ad': PosixPath('/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/mvtec_ad'), 'btad': PosixPath('/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/btad')}"
+  },
+  "hash_checks": {
+   "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/mvtec/mvtec_anomaly_detection.tar.xz": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+   "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2/btad/btad.zip": "461c9387e515bfed41ecaae07c50cf6b10def647b36c9e31d239ab2736b10d2a"
+  },
+  "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+  "mode": "smoke",
+  "subspacead_commit": "ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7",
+  "model": "facebook/dinov2-with-registers-giant",
+  "revision": "8d0d49f77fb8b5dd78842496ff14afe7dd4d85cb",
+  "boot_q": 0.2,
+  "deviations": "as T0 (fp16 + SDPA; per-class seeded references and rotations); kNN and null dropped"
+ },
+ "summary_image": {
+  "zero_shot_feature": "logit",
+  "datasets": {
+   "btad": {
+    "I-AUROC": {
+     "B_F3": {
+      "mean": 99.36831875607386,
+      "sd": 0.0
+     },
+     "B_G1": {
+      "mean": 99.22254616132167,
+      "sd": 0.0
+     },
+     "F3": {
+      "mean": 99.65986394557824,
+      "sd": 0.0
+     },
+     "G1": {
+      "mean": 99.41690962099126,
+      "sd": 0.0
+     },
+     "G2": {
+      "mean": 100.0,
+      "sd": 0.0
+     },
+     "G3": {
+      "mean": 99.65986394557824,
+      "sd": 0.0
+     },
+     "R_boot": {
+      "mean": 100.0,
+      "sd": 0.0
+     },
+     "R_pca": {
+      "mean": 100.0,
+      "sd": 0.0
+     },
+     "Z": {
+      "mean": 97.18172983479106,
+      "sd": 0.0
+     }
+    },
+    "better_single": 100.0
+   },
+   "mvtec_ad": {
+    "I-AUROC": {
+     "B_F3": {
+      "mean": 99.64285714285714,
+      "sd": 0.0
+     },
+     "B_G1": {
+      "mean": 99.36507936507937,
+      "sd": 0.0
+     },
+     "F3": {
+      "mean": 99.56349206349205,
+      "sd": 0.0
+     },
+     "G1": {
+      "mean": 99.44444444444443,
+      "sd": 0.0
+     },
+     "G2": {
+      "mean": 99.76190476190476,
+      "sd": 0.0
+     },
+     "G3": {
+      "mean": 99.52380952380952,
+      "sd": 0.0
+     },
+     "R_boot": {
+      "mean": 99.84126984126985,
+      "sd": 0.0
+     },
+     "R_pca": {
+      "mean": 100.0,
+      "sd": 0.0
+     },
+     "Z": {
+      "mean": 98.41269841269842,
+      "sd": 0.0
+     }
+    },
+    "better_single": 100.0
+   }
+  },
+  "kill_rule_G1": {
+   "gains": {
+    "btad": -0.5830903790087376,
+    "mvtec_ad": -0.5555555555555713
+   },
+   "rule": "gain >= 1.0 on one dataset and >= -0.5 on all",
+   "pass": false
+  },
+  "secondary_gains": {
+   "F3": {
+    "btad": -0.3401360544217624,
+    "mvtec_ad": -0.43650793650795094
+   },
+   "G2": {
+    "btad": 0.0,
+    "mvtec_ad": -0.2380952380952408
+   },
+   "G3": {
+    "btad": -0.3401360544217624,
+    "mvtec_ad": -0.4761904761904816
+   },
+   "R_boot": {
+    "btad": 0.0,
+    "mvtec_ad": -0.15873015873015106
+   },
+   "B_F3": {
+    "btad": -0.6316812439261383,
+    "mvtec_ad": -0.3571428571428612
+   },
+   "B_G1": {
+    "btad": -0.7774538386783263,
+    "mvtec_ad": -0.6349206349206327
+   }
+  },
+  "pixel": {
+   "btad/PB": {
+    "P-AUROC": 96.95127232147857,
+    "P-AP": 64.36668653688183,
+    "P-F1max": 66.28610814716406,
+    "AUPRO@30": 84.29347040445379,
+    "AUPRO@5": 60.979072382634705
+   },
+   "btad/PG": {
+    "P-AUROC": 97.13358983479294,
+    "P-AP": 65.16874094301096,
+    "P-F1max": 67.0371027490185,
+    "AUPRO@30": 85.5171325554419,
+    "AUPRO@5": 63.3893780974607
+   },
+   "btad/R_boot": {
+    "P-AUROC": 98.89781022440789,
+    "P-AP": 73.26834619962034,
+    "P-F1max": 71.08086522169492,
+    "AUPRO@30": 94.3076212532666,
+    "AUPRO@5": 74.36655838863689
+   },
+   "btad/R_pca": {
+    "P-AUROC": 98.95263731668742,
+    "P-AP": 74.09035099719347,
+    "P-F1max": 71.88732256527047,
+    "AUPRO@30": 94.79889330938548,
+    "AUPRO@5": 75.88456775228086
+   },
+   "btad/Z": {
+    "P-AUROC": 78.54325374974373,
+    "P-AP": 22.026938446351615,
+    "P-F1max": 28.959365331773284,
+    "AUPRO@30": 27.742612699782715,
+    "AUPRO@5": 12.933365880411657
+   },
+   "mvtec_ad/PB": {
+    "P-AUROC": 98.34144901220955,
+    "P-AP": 81.0016179564332,
+    "P-F1max": 74.92253238156019,
+    "AUPRO@30": 96.45864681677223,
+    "AUPRO@5": 83.12813120963578
+   },
+   "mvtec_ad/PG": {
+    "P-AUROC": 98.31094228856114,
+    "P-AP": 81.2077354477824,
+    "P-F1max": 75.36844494597446,
+    "AUPRO@30": 96.46716536768064,
+    "AUPRO@5": 83.71404458455714
+   },
+   "mvtec_ad/R_boot": {
+    "P-AUROC": 98.57318212783677,
+    "P-AP": 78.48882769360863,
+    "P-F1max": 75.92808799690683,
+    "AUPRO@30": 96.61142665552913,
+    "AUPRO@5": 82.40273979718147
+   },
+   "mvtec_ad/R_pca": {
+    "P-AUROC": 98.57331944047965,
+    "P-AP": 78.850373806535,
+    "P-F1max": 76.46468149314151,
+    "AUPRO@30": 96.51740507425546,
+    "AUPRO@5": 82.55926977801681
+   },
+   "mvtec_ad/Z": {
+    "P-AUROC": 94.90591209027693,
+    "P-AP": 73.63394489064002,
+    "P-F1max": 69.86559221965396,
+    "AUPRO@30": 88.77775986799811,
+    "AUPRO@5": 77.48626346752349
+   }
+  }
+ },
+ "summary_pixel": {
+  "btad/PB": {
+   "P-AUROC": 96.95127232147857,
+   "P-AP": 64.36668653688183,
+   "P-F1max": 66.28610814716406,
+   "AUPRO@30": 84.29347040445379,
+   "AUPRO@5": 60.979072382634705
+  },
+  "btad/PG": {
+   "P-AUROC": 97.13358983479294,
+   "P-AP": 65.16874094301096,
+   "P-F1max": 67.0371027490185,
+   "AUPRO@30": 85.5171325554419,
+   "AUPRO@5": 63.3893780974607
+  },
+  "btad/R_boot": {
+   "P-AUROC": 98.89781022440789,
+   "P-AP": 73.26834619962034,
+   "P-F1max": 71.08086522169492,
+   "AUPRO@30": 94.3076212532666,
+   "AUPRO@5": 74.36655838863689
+  },
+  "btad/R_pca": {
+   "P-AUROC": 98.95263731668742,
+   "P-AP": 74.09035099719347,
+   "P-F1max": 71.88732256527047,
+   "AUPRO@30": 94.79889330938548,
+   "AUPRO@5": 75.88456775228086
+  },
+  "btad/Z": {
+   "P-AUROC": 78.54325374974373,
+   "P-AP": 22.026938446351615,
+   "P-F1max": 28.959365331773284,
+   "AUPRO@30": 27.742612699782715,
+   "AUPRO@5": 12.933365880411657
+  },
+  "mvtec_ad/PB": {
+   "P-AUROC": 98.34144901220955,
+   "P-AP": 81.0016179564332,
+   "P-F1max": 74.92253238156019,
+   "AUPRO@30": 96.45864681677223,
+   "AUPRO@5": 83.12813120963578
+  },
+  "mvtec_ad/PG": {
+   "P-AUROC": 98.31094228856114,
+   "P-AP": 81.2077354477824,
+   "P-F1max": 75.36844494597446,
+   "AUPRO@30": 96.46716536768064,
+   "AUPRO@5": 83.71404458455714
+  },
+  "mvtec_ad/R_boot": {
+   "P-AUROC": 98.57318212783677,
+   "P-AP": 78.48882769360863,
+   "P-F1max": 75.92808799690683,
+   "AUPRO@30": 96.61142665552913,
+   "AUPRO@5": 82.40273979718147
+  },
+  "mvtec_ad/R_pca": {
+   "P-AUROC": 98.57331944047965,
+   "P-AP": 78.850373806535,
+   "P-F1max": 76.46468149314151,
+   "AUPRO@30": 96.51740507425546,
+   "AUPRO@5": 82.55926977801681
+  },
+  "mvtec_ad/Z": {
+   "P-AUROC": 94.90591209027693,
+   "P-AP": 73.63394489064002,
+   "P-F1max": 69.86559221965396,
+   "AUPRO@30": 88.77775986799811,
+   "AUPRO@5": 77.48626346752349
+  }
+ }
+}

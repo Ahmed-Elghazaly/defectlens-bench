@@ -1,0 +1,60 @@
+{
+ "ok": true,
+ "phase": "done",
+ "mode": "full",
+ "flag": "rawhead",
+ "started_utc": "2026-12-10T07:56:35Z",
+ "elapsed_s": 1444,
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "classes": {
+  "mpdd": [
+   "bracket_black",
+   "bracket_brown",
+   "bracket_white",
+   "connector",
+   "metal_plate",
+   "tubes"
+  ],
+  "visa": [
+   "candle",
+   "capsules",
+   "cashew",
+   "chewinggum",
+   "fryum",
+   "macaroni1",
+   "macaroni2",
+   "pcb1",
+   "pcb2",
+   "pcb3",
+   "pcb4",
+   "pipe_fryum"
+  ],
+  "mvtec_ad": [
+   "bottle",
+   "cable",
+   "capsule",
+   "carpet",
+   "grid",
+   "hazelnut",
+   "leather",
+   "metal_nut",
+   "pill",
+   "screw",
+   "tile",
+   "toothbrush",
+   "transistor",
+   "wood",
+   "zipper"
+  ],
+  "btad": [
+   "01",
+   "02",
+   "03"
+  ]
+ },
+ "v1_weights": "/kaggle/input/datasets/hamadacghcvg/defectlens-v1-weights/v1_trainable.pt",
+ "calib": {
+  "rows": 7380,
+  "self_max": 0.00032848119735717773
+ }
+}

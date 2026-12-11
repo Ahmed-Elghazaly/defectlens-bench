@@ -1,0 +1,24 @@
+{
+  "id": "nanonanite/defectlens-v1d-rawrel",
+  "title": "defectlens-v1d-rawrel",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "nanonanite/anomalyvfm-repro-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "nanonanite/anomalyvfm-repro-weights",
+    "nanonanite/anomalyvfm-repro-sample",
+    "nanonanite/defectlens-v1-twins",
+    "nanonanite/anomalyvfm-repro-gpu8",
+    "nanonanite/adaptclip-repro-data",
+    "nanonanite/adaptclip-repro-data2"
+  ],
+  "model_sources": []
+}

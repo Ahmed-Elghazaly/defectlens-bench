@@ -1,0 +1,16 @@
+[{"stream_name":"stdout","time":0.831918239,"data":"===== [     0 s] bundle\n"}
+,{"stream_name":"stdout","time":94.080014195,"data":"===== [    93 s] venv\n"}
+,{"stream_name":"stdout","time":157.211869154,"data":"===== [   156 s] inputs\n"}
+,{"stream_name":"stdout","time":250.725458954,"data":"===== [   250 s] data\n"}
+,{"stream_name":"stdout","time":285.820619874,"data":"===== [   285 s] parity gate (released checkpoint, k = 0)\n"}
+,{"stream_name":"stdout","time":383.086701464,"data":"===== [   382 s] train (edge)\n"}
+,{"stream_name":"stdout","time":8722.450120405,"data":"===== [  8722 s] evaluate (edge, k = 0)\n"}
+,{"stream_name":"stdout","time":9283.789976782,"data":"===== [  9283 s] summary\n"}
+,{"stream_name":"stdout","time":9323.705694174,"data":"===== [  9323 s] done\n"}
+,{"stream_name":"stderr","time":9328.034831044,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9328.034858765,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9328.27970564,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9328.279728457,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9329.066317548,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9330.196056585,"data":"[NbConvertApp] Writing 500508 bytes to __results__.html\n"}
+]

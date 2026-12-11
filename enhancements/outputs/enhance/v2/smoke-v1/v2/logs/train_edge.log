@@ -1,0 +1,14 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/tmp/v2/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+/tmp/v2/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"step": 0, "loss": 2.256040334701538, "l_img": 0.11938762664794922, "l_mask": 2.136652708053589, "seconds": 42.36, "kept_released_masks": 0, "peak_gb": 6.85}
+{"step": 1, "loss": 0.20905910432338715, "l_img": 0.09523887187242508, "l_mask": 0.11382023245096207, "seconds": 39.21, "kept_released_masks": 0, "peak_gb": 7.11}
+/tmp/v2/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"result": {"flag": "edge", "steps": 2, "seconds": 82.3, "last": {"step": 1, "loss": 0.20905910432338715, "l_img": 0.09523887187242508, "l_mask": 0.11382023245096207, "seconds": 39.21, "kept_released_masks": 0, "peak_gb": 7.11}}}
+{"result": {"flag": "edge", "steps": 2, "seconds": 82.5, "last": {"step": 1, "loss": 0.2553711533546448, "l_img": 0.09780794382095337, "l_mask": 0.1575632095336914, "seconds": 39.21, "kept_released_masks": 0, "peak_gb": 7.11}}}

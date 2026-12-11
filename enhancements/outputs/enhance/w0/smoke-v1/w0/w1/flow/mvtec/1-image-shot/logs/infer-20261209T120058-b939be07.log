@@ -1,0 +1,5 @@
+12:00:58 INFO [infer mvtec 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w1/flow/mvtec/1-image-shot/logs/infer-20261209T120058-b939be07.log device=Tesla T4
+12:01:19 INFO [infer mvtec 1shot s42/bottle] Inference started | 0/83 images elapsed=00:00:01 ETA=estimating
+12:01:50 INFO [infer mvtec 1shot s42/bottle] Inference | 42/83 images elapsed=00:00:31 ETA=00:00:23
+12:02:14 INFO [infer mvtec 1shot s42/bottle] Inference completed | 83/83 images elapsed=00:00:56
+12:02:14 INFO [infer mvtec 1shot] run completed | seeds=[42] elapsed=00:01:17

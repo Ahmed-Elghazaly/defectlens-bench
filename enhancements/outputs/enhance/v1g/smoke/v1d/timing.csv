@@ -1,0 +1,5 @@
+dataset,class,n_test,seconds
+visa,candle,200,730.3
+mpdd,bracket_black,79,380.5
+mvtec_ad,bottle,83,371.6
+btad,01,70,343.2

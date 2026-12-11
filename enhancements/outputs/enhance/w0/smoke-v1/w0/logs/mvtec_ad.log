@@ -1,0 +1,9 @@
+Using cache found in /tmp/w0/torch_home/hub/facebookresearch_dinov2_main
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+Using cache found in /tmp/w0/torch_home/hub/facebookresearch_dinov2_main
+{"result": {"dataset": "mvtec_ad", "classes": {"bottle": 83}, "train_s": 557, "infer_s": 77}}

@@ -1,0 +1,51 @@
+[{"stream_name":"stdout","time":200.696671798,"data":"[     0.0s] load backbone\n"}
+,{"stream_name":"stderr","time":212.662996243,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":212.779815246,"data":"[transformers] `torch_dtype` is deprecated! Use `dtype` instead!\n"}
+,{"stream_name":"stderr","time":245.384932425,"data":"\rLoading weights:   0%|          | 0/728 [00:00\u003c?, ?it/s]\rLoading weights:   9%|▉         | 67/728 [00:00\u003c00:01, 639.75it/s]\rLoading weights:  18%|█▊        | 131/728 [00:00\u003c00:00, 638.36it/s]\rLoading weights:  27%|██▋       | 198/728 [00:00\u003c00:00, 618.28it/s]\rLoading weights:  37%|███▋      | 270/728 [00:00\u003c00:00, 642.72it/s]\rLoading weights:  47%|████▋     | 342/728 [00:00\u003c00:00, 667.00it/s]\rLoading weights:  57%|█████▋    | 414/728 [00:00\u003c00:00, 626.19it/s]\rLoading weights:  69%|██████▉   | 504/728 [00:00\u003c00:00, 651.06it/s]\rLoading weights:  82%|████████▏ | 594/728 [00:00\u003c00:00, 687.58it/s]\rLoading weights:  91%|█████████▏| 666/728 [00:01\u003c00:00, 632.53it/s]\rLoading weights: 100%|██████████| 728/728 [00:01\u003c00:00, 670.75it/s]\n"}
+,{"stream_name":"stdout","time":246.478587134,"data":"[    45.8s] mvtec_ad/bottle: 83 test images\n"}
+,{"stream_name":"stdout","time":310.283577689,"data":"[   109.6s] btad/01: 70 test images\n"}
+,{"stream_name":"stdout","time":367.209125343,"data":"[   166.5s] fusion and metrics\n"}
+,{"stream_name":"stdout","time":368.442639627,"data":"[   167.7s] done\n"}
+,{"stream_name":"stdout","time":368.462568771,"data":"{\n"}
+,{"stream_name":"stdout","time":368.462593004,"data":" \"kill_rule\": {\n"}
+,{"stream_name":"stdout","time":368.462600939,"data":"  \"gains\": {\n"}
+,{"stream_name":"stdout","time":368.462609444,"data":"   \"btad\": -0.5830903790087376,\n"}
+,{"stream_name":"stdout","time":368.46261283,"data":"   \"mvtec_ad\": -0.5555555555555713\n"}
+,{"stream_name":"stdout","time":368.462616074,"data":"  },\n"}
+,{"stream_name":"stdout","time":368.462619133,"data":"  \"rule\": \"gain \u003e= 1.0 on one dataset and \u003e= -0.5 on all\",\n"}
+,{"stream_name":"stdout","time":368.462623268,"data":"  \"pass\": false\n"}
+,{"stream_name":"stdout","time":368.462626288,"data":" },\n"}
+,{"stream_name":"stdout","time":368.462629251,"data":" \"secondary\": {\n"}
+,{"stream_name":"stdout","time":368.462632245,"data":"  \"F3\": {\n"}
+,{"stream_name":"stdout","time":368.462635181,"data":"   \"btad\": -0.3401360544217624,\n"}
+,{"stream_name":"stdout","time":368.462638181,"data":"   \"mvtec_ad\": -0.43650793650795094\n"}
+,{"stream_name":"stdout","time":368.462641193,"data":"  },\n"}
+,{"stream_name":"stdout","time":368.462644075,"data":"  \"G2\": {\n"}
+,{"stream_name":"stdout","time":368.462647048,"data":"   \"btad\": 0.0,\n"}
+,{"stream_name":"stdout","time":368.462650033,"data":"   \"mvtec_ad\": -0.2380952380952408\n"}
+,{"stream_name":"stdout","time":368.462653012,"data":"  },\n"}
+,{"stream_name":"stdout","time":368.46265586,"data":"  \"G3\": {\n"}
+,{"stream_name":"stdout","time":368.462658941,"data":"   \"btad\": -0.3401360544217624,\n"}
+,{"stream_name":"stdout","time":368.462661945,"data":"   \"mvtec_ad\": -0.4761904761904816\n"}
+,{"stream_name":"stdout","time":368.462664922,"data":"  },\n"}
+,{"stream_name":"stdout","time":368.462667786,"data":"  \"R_boot\": {\n"}
+,{"stream_name":"stdout","time":368.46267076,"data":"   \"btad\": 0.0,\n"}
+,{"stream_name":"stdout","time":368.462673727,"data":"   \"mvtec_ad\": -0.15873015873015106\n"}
+,{"stream_name":"stdout","time":368.462695431,"data":"  },\n"}
+,{"stream_name":"stdout","time":368.462698293,"data":"  \"B_F3\": {\n"}
+,{"stream_name":"stdout","time":368.462700727,"data":"   \"btad\": -0.6316812439261383,\n"}
+,{"stream_name":"stdout","time":368.462703141,"data":"   \"mvtec_ad\": -0.3571428571428612\n"}
+,{"stream_name":"stdout","time":368.462705571,"data":"  },\n"}
+,{"stream_name":"stdout","time":368.462707857,"data":"  \"B_G1\": {\n"}
+,{"stream_name":"stdout","time":368.46271025,"data":"   \"btad\": -0.7774538386783263,\n"}
+,{"stream_name":"stdout","time":368.462713417,"data":"   \"mvtec_ad\": -0.6349206349206327\n"}
+,{"stream_name":"stdout","time":368.462716037,"data":"  }\n"}
+,{"stream_name":"stdout","time":368.462718335,"data":" }\n"}
+,{"stream_name":"stdout","time":368.462720844,"data":"}\n"}
+,{"stream_name":"stderr","time":375.349195822,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":375.349225124,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":375.569689025,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":375.569714989,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":376.343479717,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":377.420471136,"data":"[NbConvertApp] Writing 447578 bytes to __results__.html\n"}
+]

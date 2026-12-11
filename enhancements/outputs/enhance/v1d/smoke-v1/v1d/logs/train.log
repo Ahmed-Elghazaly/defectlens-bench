@@ -1,0 +1,20 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/tmp/v1d/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+/tmp/v1d/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+/tmp/v1d/v1d_main.py:489: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  "w2_norm": float(compare.w2.weight.norm()), "img_w": compare.img.weight.detach().cpu().tolist()[0],
+/tmp/v1d/v1d_main.py:489: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  "w2_norm": float(compare.w2.weight.norm()), "img_w": compare.img.weight.detach().cpu().tolist()[0],
+{"step": 0, "loss": 2.256040334701538, "l_img": 0.11938762664794922, "l_mask": 2.136652708053589, "seconds": 72.11, "w2_norm": 0.051153674721717834, "img_w": [-9.999998292187229e-05, -9.99999901978299e-05], "head_w": [-0.02, -0.02, -0.02, -0.02, -0.02, -0.02, -0.02, -0.02, -0.02, -0.02, -0.02, -0.02], "peak_gb": 7.85}
+{"step": 1, "loss": 0.20864304900169373, "l_img": 0.09445123374462128, "l_mask": 0.11419182270765305, "seconds": 68.25, "w2_norm": 0.08520655333995819, "img_w": [-0.00018574472051113844, -0.00018483390158507973], "head_w": [-0.03684, -0.03627, -0.03775, -0.03836, -0.03799, -0.03802, -0.03824, -0.03814, -0.0369, -0.03652, -0.03832, -0.0379], "peak_gb": 7.99}
+/tmp/v1d/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"result": {"steps": 2, "seconds": 141.1, "last": {"step": 1, "loss": 0.25321003794670105, "l_img": 0.0954655334353447, "l_mask": 0.15774451196193695, "seconds": 68.25, "w2_norm": 0.08520655333995819, "img_w": [-0.00018574472051113844, -0.00018483390158507973], "head_w": [-0.03684, -0.03627, -0.03775, -0.03836, -0.03799, -0.03802, -0.03824, -0.03814, -0.0369, -0.03652, -0.03832, -0.0379], "peak_gb": 7.87}}}
+{"result": {"steps": 2, "seconds": 141.0, "last": {"step": 1, "loss": 0.20864304900169373, "l_img": 0.09445123374462128, "l_mask": 0.11419182270765305, "seconds": 68.25, "w2_norm": 0.08520655333995819, "img_w": [-0.00018574472051113844, -0.00018483390158507973], "head_w": [-0.03684, -0.03627, -0.03775, -0.03836, -0.03799, -0.03802, -0.03824, -0.03814, -0.0369, -0.03652, -0.03832, -0.0379], "peak_gb": 7.99}}}

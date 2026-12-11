@@ -1,0 +1,481 @@
+{
+ "started_utc": "2026-12-08T17:49:05Z",
+ "mode": "full",
+ "phases": [
+  [
+   "load backbone",
+   0.0
+  ],
+  [
+   "mvtec_ad/bottle: 83 test images",
+   48.9
+  ],
+  [
+   "mvtec_ad/cable: 150 test images",
+   243.3
+  ],
+  [
+   "mvtec_ad/capsule: 132 test images",
+   547.9
+  ],
+  [
+   "mvtec_ad/carpet: 117 test images",
+   813.9
+  ],
+  [
+   "mvtec_ad/grid: 78 test images",
+   1064.7
+  ],
+  [
+   "mvtec_ad/hazelnut: 110 test images",
+   1260.4
+  ],
+  [
+   "mvtec_ad/leather: 124 test images",
+   1500.4
+  ],
+  [
+   "mvtec_ad/metal_nut: 115 test images",
+   1754.1
+  ],
+  [
+   "mvtec_ad/pill: 167 test images",
+   1999.1
+  ],
+  [
+   "mvtec_ad/screw: 160 test images",
+   2310.3
+  ],
+  [
+   "mvtec_ad/tile: 117 test images",
+   2605.8
+  ],
+  [
+   "mvtec_ad/toothbrush: 42 test images",
+   2854.2
+  ],
+  [
+   "mvtec_ad/transistor: 100 test images",
+   3013.0
+  ],
+  [
+   "mvtec_ad/wood: 79 test images",
+   3138.2
+  ],
+  [
+   "mvtec_ad/zipper: 151 test images",
+   3342.8
+  ],
+  [
+   "btad/01: 70 test images",
+   3633.0
+  ],
+  [
+   "btad/02: 230 test images",
+   3814.3
+  ],
+  [
+   "btad/03: 441 test images",
+   4200.3
+  ],
+  [
+   "fusion and metrics",
+   4811.0
+  ],
+  [
+   "done",
+   4828.8
+  ]
+ ],
+ "done": [
+  "mvtec_ad/bottle/s42",
+  "mvtec_ad/bottle/s43",
+  "mvtec_ad/bottle/s44",
+  "mvtec_ad/bottle/s45",
+  "mvtec_ad/bottle/s46",
+  "mvtec_ad/cable/s42",
+  "mvtec_ad/cable/s43",
+  "mvtec_ad/cable/s44",
+  "mvtec_ad/cable/s45",
+  "mvtec_ad/cable/s46",
+  "mvtec_ad/capsule/s42",
+  "mvtec_ad/capsule/s43",
+  "mvtec_ad/capsule/s44",
+  "mvtec_ad/capsule/s45",
+  "mvtec_ad/capsule/s46",
+  "mvtec_ad/carpet/s42",
+  "mvtec_ad/carpet/s43",
+  "mvtec_ad/carpet/s44",
+  "mvtec_ad/carpet/s45",
+  "mvtec_ad/carpet/s46",
+  "mvtec_ad/grid/s42",
+  "mvtec_ad/grid/s43",
+  "mvtec_ad/grid/s44",
+  "mvtec_ad/grid/s45",
+  "mvtec_ad/grid/s46",
+  "mvtec_ad/hazelnut/s42",
+  "mvtec_ad/hazelnut/s43",
+  "mvtec_ad/hazelnut/s44",
+  "mvtec_ad/hazelnut/s45",
+  "mvtec_ad/hazelnut/s46",
+  "mvtec_ad/leather/s42",
+  "mvtec_ad/leather/s43",
+  "mvtec_ad/leather/s44",
+  "mvtec_ad/leather/s45",
+  "mvtec_ad/leather/s46",
+  "mvtec_ad/metal_nut/s42",
+  "mvtec_ad/metal_nut/s43",
+  "mvtec_ad/metal_nut/s44",
+  "mvtec_ad/metal_nut/s45",
+  "mvtec_ad/metal_nut/s46",
+  "mvtec_ad/pill/s42",
+  "mvtec_ad/pill/s43",
+  "mvtec_ad/pill/s44",
+  "mvtec_ad/pill/s45",
+  "mvtec_ad/pill/s46",
+  "mvtec_ad/screw/s42",
+  "mvtec_ad/screw/s43",
+  "mvtec_ad/screw/s44",
+  "mvtec_ad/screw/s45",
+  "mvtec_ad/screw/s46",
+  "mvtec_ad/tile/s42",
+  "mvtec_ad/tile/s43",
+  "mvtec_ad/tile/s44",
+  "mvtec_ad/tile/s45",
+  "mvtec_ad/tile/s46",
+  "mvtec_ad/toothbrush/s42",
+  "mvtec_ad/toothbrush/s43",
+  "mvtec_ad/toothbrush/s44",
+  "mvtec_ad/toothbrush/s45",
+  "mvtec_ad/toothbrush/s46",
+  "mvtec_ad/transistor/s42",
+  "mvtec_ad/transistor/s43",
+  "mvtec_ad/transistor/s44",
+  "mvtec_ad/transistor/s45",
+  "mvtec_ad/transistor/s46",
+  "mvtec_ad/wood/s42",
+  "mvtec_ad/wood/s43",
+  "mvtec_ad/wood/s44",
+  "mvtec_ad/wood/s45",
+  "mvtec_ad/wood/s46",
+  "mvtec_ad/zipper/s42",
+  "mvtec_ad/zipper/s43",
+  "mvtec_ad/zipper/s44",
+  "mvtec_ad/zipper/s45",
+  "mvtec_ad/zipper/s46",
+  "btad/01/s42",
+  "btad/01/s43",
+  "btad/01/s44",
+  "btad/01/s45",
+  "btad/01/s46",
+  "btad/02/s42",
+  "btad/02/s43",
+  "btad/02/s44",
+  "btad/02/s45",
+  "btad/02/s46",
+  "btad/03/s42",
+  "btad/03/s43",
+  "btad/03/s44",
+  "btad/03/s45",
+  "btad/03/s46"
+ ],
+ "errors": [],
+ "elapsed_s": 4828.8,
+ "info": {
+  "versions": {
+   "python": "3.13.16",
+   "torch": "2.11.0+cu130",
+   "gpu": "Tesla T4",
+   "transformers": "5.20.2",
+   "torchvision": "0.26.0+cu130",
+   "cv2": "4.14.0",
+   "sklearn": "1.6.1",
+   "numpy": "2.1.3",
+   "scipy": "1.16.3",
+   "pandas": "2.3.3"
+  },
+  "inputs": {
+   "bundle": "/kaggle/input/datasets/nanonanite/anomalyvfm-repro-code",
+   "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+   "mvtec_tar": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/mvtec/mvtec_anomaly_detection.tar.xz",
+   "btad_zip": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2/btad/btad.zip",
+   "zmaps": "{'mvtec_ad': PosixPath('/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/mvtec_ad'), 'btad': PosixPath('/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/btad')}"
+  },
+  "hash_checks": {
+   "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/mvtec/mvtec_anomaly_detection.tar.xz": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+   "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2/btad/btad.zip": "461c9387e515bfed41ecaae07c50cf6b10def647b36c9e31d239ab2736b10d2a"
+  },
+  "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+  "mode": "full",
+  "subspacead_commit": "ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7",
+  "model": "facebook/dinov2-with-registers-giant",
+  "revision": "8d0d49f77fb8b5dd78842496ff14afe7dd4d85cb",
+  "boot_q": 0.2,
+  "deviations": "as T0 (fp16 + SDPA; per-class seeded references and rotations); kNN and null dropped"
+ },
+ "summary_image": {
+  "zero_shot_feature": "logit",
+  "datasets": {
+   "btad": {
+    "I-AUROC": {
+     "B_F3": {
+      "mean": 95.43581632653061,
+      "sd": 0.08145878333906677
+     },
+     "B_G1": {
+      "mean": 95.318153231095,
+      "sd": 0.08857656338147646
+     },
+     "F3": {
+      "mean": 96.7028426446072,
+      "sd": 0.23272154408845633
+     },
+     "G1": {
+      "mean": 96.53210457702247,
+      "sd": 0.20020630349650154
+     },
+     "G2": {
+      "mean": 97.05495934959349,
+      "sd": 0.3076608261327154
+     },
+     "G3": {
+      "mean": 96.70548492102998,
+      "sd": 0.22008574235242967
+     },
+     "R_boot": {
+      "mean": 95.6612447952468,
+      "sd": 0.13321457952221166
+     },
+     "R_pca": {
+      "mean": 97.35506593345815,
+      "sd": 0.5078729366811755
+     },
+     "Z": {
+      "mean": 93.6244655004859,
+      "sd": 0.0
+     }
+    },
+    "better_single": 97.35506593345815
+   },
+   "mvtec_ad": {
+    "I-AUROC": {
+     "B_F3": {
+      "mean": 98.28938714254967,
+      "sd": 0.08638123842863397
+     },
+     "B_G1": {
+      "mean": 98.0227432850814,
+      "sd": 0.07453853632226204
+     },
+     "F3": {
+      "mean": 97.78677925758272,
+      "sd": 0.2778184343117716
+     },
+     "G1": {
+      "mean": 97.69041574642146,
+      "sd": 0.2292696027820257
+     },
+     "G2": {
+      "mean": 97.72389539458155,
+      "sd": 0.2989377424234096
+     },
+     "G3": {
+      "mean": 97.79081639996195,
+      "sd": 0.24733662221256894
+     },
+     "R_boot": {
+      "mean": 97.96385878373233,
+      "sd": 0.24426518524775467
+     },
+     "R_pca": {
+      "mean": 95.66934637353935,
+      "sd": 0.9478010198006941
+     },
+     "Z": {
+      "mean": 96.44950036666826,
+      "sd": 0.0
+     }
+    },
+    "better_single": 96.44950036666826
+   }
+  },
+  "kill_rule_G1": {
+   "gains": {
+    "btad": -0.8229613564356839,
+    "mvtec_ad": 1.2409153797532042
+   },
+   "rule": "gain >= 1.0 on one dataset and >= -0.5 on all",
+   "pass": false
+  },
+  "secondary_gains": {
+   "F3": {
+    "btad": -0.6522232888509478,
+    "mvtec_ad": 1.3372788909144617
+   },
+   "G2": {
+    "btad": -0.30010658386466105,
+    "mvtec_ad": 1.274395027913286
+   },
+   "G3": {
+    "btad": -0.6495810124281718,
+    "mvtec_ad": 1.341316033293694
+   },
+   "R_boot": {
+    "btad": -1.693821138211348,
+    "mvtec_ad": 1.5143584170640736
+   },
+   "B_F3": {
+    "btad": -1.9192496069275364,
+    "mvtec_ad": 1.8398867758814106
+   },
+   "B_G1": {
+    "btad": -2.0369127023631535,
+    "mvtec_ad": 1.5732429184131433
+   }
+  },
+  "pixel": {
+   "btad/PB": {
+    "P-AUROC": 98.02693399850489,
+    "P-AP": 65.35661588513982,
+    "P-F1max": 65.1338974771271,
+    "AUPRO@30": 86.1399250929797,
+    "AUPRO@5": 65.90614914604481
+   },
+   "btad/PG": {
+    "P-AUROC": 97.8985552623775,
+    "P-AP": 56.88861865417952,
+    "P-F1max": 58.07378222424643,
+    "AUPRO@30": 87.69535564959192,
+    "AUPRO@5": 64.98211834572182
+   },
+   "btad/R_boot": {
+    "P-AUROC": 98.57890933996947,
+    "P-AP": 71.44600455943876,
+    "P-F1max": 69.82299228570353,
+    "AUPRO@30": 87.87100707578433,
+    "AUPRO@5": 68.50308639530266
+   },
+   "btad/R_pca": {
+    "P-AUROC": 98.62413854625645,
+    "P-AP": 71.9742015507408,
+    "P-F1max": 70.09069485547066,
+    "AUPRO@30": 90.58939365115111,
+    "AUPRO@5": 70.65413407331326
+   },
+   "btad/Z": {
+    "P-AUROC": 89.45854447812711,
+    "P-AP": 34.10322623307769,
+    "P-F1max": 39.60554767807401,
+    "AUPRO@30": 62.186575439020224,
+    "AUPRO@5": 41.26390320369201
+   },
+   "mvtec_ad/PB": {
+    "P-AUROC": 96.13961076440935,
+    "P-AP": 59.74018732883606,
+    "P-F1max": 57.19584400103063,
+    "AUPRO@30": 93.60840244649283,
+    "AUPRO@5": 80.65748491059773
+   },
+   "mvtec_ad/PG": {
+    "P-AUROC": 96.63807814596524,
+    "P-AP": 59.54850948872024,
+    "P-F1max": 56.68495232871522,
+    "AUPRO@30": 93.55430752843903,
+    "AUPRO@5": 79.7158170875446
+   },
+   "mvtec_ad/R_boot": {
+    "P-AUROC": 97.07769064558478,
+    "P-AP": 58.8406906819487,
+    "P-F1max": 59.74987127772564,
+    "AUPRO@30": 95.02327211138979,
+    "AUPRO@5": 84.11189902550613
+   },
+   "mvtec_ad/R_pca": {
+    "P-AUROC": 97.5852866303423,
+    "P-AP": 58.14112951470079,
+    "P-F1max": 60.38573855768028,
+    "AUPRO@30": 94.77529063629196,
+    "AUPRO@5": 82.61649665049859
+   },
+   "mvtec_ad/Z": {
+    "P-AUROC": 92.03877334845669,
+    "P-AP": 49.53826324331286,
+    "P-F1max": 49.008147920381674,
+    "AUPRO@30": 87.51901299555007,
+    "AUPRO@5": 68.95013285981057
+   }
+  }
+ },
+ "summary_pixel": {
+  "btad/PB": {
+   "P-AUROC": 98.02693399850489,
+   "P-AP": 65.35661588513982,
+   "P-F1max": 65.1338974771271,
+   "AUPRO@30": 86.1399250929797,
+   "AUPRO@5": 65.90614914604481
+  },
+  "btad/PG": {
+   "P-AUROC": 97.8985552623775,
+   "P-AP": 56.88861865417952,
+   "P-F1max": 58.07378222424643,
+   "AUPRO@30": 87.69535564959192,
+   "AUPRO@5": 64.98211834572182
+  },
+  "btad/R_boot": {
+   "P-AUROC": 98.57890933996947,
+   "P-AP": 71.44600455943876,
+   "P-F1max": 69.82299228570353,
+   "AUPRO@30": 87.87100707578433,
+   "AUPRO@5": 68.50308639530266
+  },
+  "btad/R_pca": {
+   "P-AUROC": 98.62413854625645,
+   "P-AP": 71.9742015507408,
+   "P-F1max": 70.09069485547066,
+   "AUPRO@30": 90.58939365115111,
+   "AUPRO@5": 70.65413407331326
+  },
+  "btad/Z": {
+   "P-AUROC": 89.45854447812711,
+   "P-AP": 34.10322623307769,
+   "P-F1max": 39.60554767807401,
+   "AUPRO@30": 62.186575439020224,
+   "AUPRO@5": 41.26390320369201
+  },
+  "mvtec_ad/PB": {
+   "P-AUROC": 96.13961076440935,
+   "P-AP": 59.74018732883606,
+   "P-F1max": 57.19584400103063,
+   "AUPRO@30": 93.60840244649283,
+   "AUPRO@5": 80.65748491059773
+  },
+  "mvtec_ad/PG": {
+   "P-AUROC": 96.63807814596524,
+   "P-AP": 59.54850948872024,
+   "P-F1max": 56.68495232871522,
+   "AUPRO@30": 93.55430752843903,
+   "AUPRO@5": 79.7158170875446
+  },
+  "mvtec_ad/R_boot": {
+   "P-AUROC": 97.07769064558478,
+   "P-AP": 58.8406906819487,
+   "P-F1max": 59.74987127772564,
+   "AUPRO@30": 95.02327211138979,
+   "AUPRO@5": 84.11189902550613
+  },
+  "mvtec_ad/R_pca": {
+   "P-AUROC": 97.5852866303423,
+   "P-AP": 58.14112951470079,
+   "P-F1max": 60.38573855768028,
+   "AUPRO@30": 94.77529063629196,
+   "AUPRO@5": 82.61649665049859
+  },
+  "mvtec_ad/Z": {
+   "P-AUROC": 92.03877334845669,
+   "P-AP": 49.53826324331286,
+   "P-F1max": 49.008147920381674,
+   "AUPRO@30": 87.51901299555007,
+   "AUPRO@5": 68.95013285981057
+  }
+ }
+}

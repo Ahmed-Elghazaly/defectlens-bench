@@ -1,0 +1,22 @@
+11:51:41 INFO [train visa 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w0/flow/visa/1-image-shot/logs/train-20261209T115141-50a3ca9f.log device=Tesla T4
+11:52:11 INFO [train visa 1shot] Loading encoder | elapsed=00:00:31 ETA=estimating
+11:52:23 INFO [train visa 1shot] Loading encoder completed | elapsed=00:00:43
+11:52:23 INFO [train visa 1shot s42/candle] Extracting features started | 0/34 views elapsed=00:00:01 ETA=estimating
+11:52:52 INFO [train visa 1shot s42/candle] Extracting features completed | 34/34 views elapsed=00:00:29
+11:52:53 INFO [train visa 1shot s42/candle] Training started | epoch=0/1000 elapsed=00:00:01 ETA(limit)=estimating
+11:53:24 INFO [train visa 1shot s42/candle] Training | epoch=44/1000 loss=0.58164 val=0.60806 best=0.60806 patience=0/10 checks best_epoch=42 elapsed=00:00:31 ETA(limit)=00:11:31 stop_if_unchanged=00:00:21
+11:53:54 INFO [train visa 1shot s42/candle] Training | epoch=83/1000 loss=0.50649 val=0.54495 best=0.54495 patience=0/10 checks best_epoch=81 elapsed=00:01:01 ETA(limit)=00:12:12 stop_if_unchanged=00:00:23
+11:54:24 INFO [train visa 1shot s42/candle] Training | epoch=119/1000 loss=0.47365 val=0.52248 best=0.52248 patience=0/10 checks best_epoch=117 elapsed=00:01:31 ETA(limit)=00:12:50 stop_if_unchanged=00:00:25
+11:54:54 INFO [train visa 1shot s42/candle] Training | epoch=152/1000 loss=0.45402 val=0.51389 best=0.51328 patience=2/10 checks best_epoch=144 elapsed=00:02:01 ETA(limit)=00:13:03 stop_if_unchanged=00:00:21
+11:55:24 INFO [train visa 1shot s42/candle] Training | epoch=185/1000 loss=0.44378 val=0.50952 best=0.50853 patience=6/10 checks best_epoch=165 elapsed=00:02:31 ETA(limit)=00:12:02 stop_if_unchanged=00:00:10
+11:55:54 INFO [train visa 1shot s42/candle] Training | epoch=219/1000 loss=0.43439 val=0.50423 best=0.503 patience=1/10 checks best_epoch=213 elapsed=00:03:01 ETA(limit)=00:11:31 stop_if_unchanged=00:00:22
+11:56:24 INFO [train visa 1shot s42/candle] Training | epoch=252/1000 loss=0.42962 val=0.50324 best=0.50126 patience=1/10 checks best_epoch=246 elapsed=00:03:31 ETA(limit)=00:11:19 stop_if_unchanged=00:00:23
+11:56:54 INFO [train visa 1shot s42/candle] Training | epoch=285/1000 loss=0.42578 val=0.4998 best=0.49966 patience=1/10 checks best_epoch=279 elapsed=00:04:01 ETA(limit)=00:10:44 stop_if_unchanged=00:00:22
+11:57:24 INFO [train visa 1shot s42/candle] Training | epoch=319/1000 loss=0.42266 val=0.50033 best=0.49862 patience=3/10 checks best_epoch=309 elapsed=00:04:31 ETA(limit)=00:10:13 stop_if_unchanged=00:00:19
+11:57:42 INFO [train visa 1shot s42/candle] Training completed | epoch=339/1000 loss=0.42037 val=0.50014 best=0.49862 patience=10/10 checks best_epoch=309 stop=early_stopping elapsed=00:04:50
+11:57:43 INFO [train visa 1shot s42/candle] Calibration started | 0/3 views elapsed=00:00:01 ETA=estimating
+11:58:14 INFO [train visa 1shot s42/candle] Calibration | 282/912 JVPs elapsed=00:00:31 ETA=00:01:03
+11:58:44 INFO [train visa 1shot s42/candle] Calibration | 578/912 JVPs elapsed=00:01:01 ETA=00:00:33
+11:59:14 INFO [train visa 1shot s42/candle] Calibration | 851/912 JVPs elapsed=00:01:31 ETA=00:00:07
+11:59:20 INFO [train visa 1shot s42/candle] Calibration completed | 912/912 JVPs t=0.7 elapsed=00:01:38
+11:59:21 INFO [train visa 1shot] run completed | seeds=[42] elapsed=00:07:40

@@ -1,0 +1,21 @@
+/tmp/v1p/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"done": "mvtec_ad/bottle", "photos": 83, "seconds": 116}
+{"done": "mvtec_ad/cable", "photos": 150, "seconds": 218}
+{"done": "mvtec_ad/capsule", "photos": 132, "seconds": 194}
+{"done": "mvtec_ad/carpet", "photos": 117, "seconds": 173}
+{"done": "mvtec_ad/grid", "photos": 78, "seconds": 118}
+{"done": "mvtec_ad/hazelnut", "photos": 110, "seconds": 164}
+{"done": "mvtec_ad/leather", "photos": 124, "seconds": 181}
+{"done": "mvtec_ad/metal_nut", "photos": 115, "seconds": 166}
+{"done": "mvtec_ad/pill", "photos": 167, "seconds": 235}
+{"done": "mvtec_ad/screw", "photos": 160, "seconds": 224}
+{"done": "mvtec_ad/tile", "photos": 117, "seconds": 171}
+{"done": "mvtec_ad/toothbrush", "photos": 42, "seconds": 74}
+{"done": "mvtec_ad/transistor", "photos": 100, "seconds": 151}
+{"done": "mvtec_ad/wood", "photos": 79, "seconds": 123}
+{"done": "mvtec_ad/zipper", "photos": 151, "seconds": 214}
+{"done": "btad/01", "photos": 70, "seconds": 108}
+{"done": "btad/02", "photos": 230, "seconds": 312}
+{"done": "btad/03", "photos": 441, "seconds": 584}
+{"result": {"photos": 2466, "classes": 18}}

@@ -1,0 +1,4 @@
+/tmp/v2/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"done": "visa/candle"}
+{"result": {"image_rows": 1, "pixel_rows": 0, "parity": [{"dataset": "visa", "class": "candle", "score_max_abs": 0.00024312734603881836, "map_mean_abs": 3.1337322070612572e-06, "map_max_abs": 0.000244140625, "i_auroc_ours": 98.545, "i_auroc_p7": 98.53500000000001}]}}

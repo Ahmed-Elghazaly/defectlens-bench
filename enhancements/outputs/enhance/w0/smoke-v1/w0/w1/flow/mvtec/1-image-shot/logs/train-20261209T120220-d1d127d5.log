@@ -1,0 +1,6 @@
+12:02:20 INFO [train mvtec 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w1/flow/mvtec/1-image-shot/logs/train-20261209T120220-d1d127d5.log device=Tesla T4
+12:02:43 ERROR [train mvtec 1shot] run failed | seeds=[42] error=refusing to mix a new seeded run with existing checkpoints in /kaggle/working/w0/w1/flow/mvtec/1-image-shot/checkpoints/seed=42 elapsed=00:00:23
+Traceback (most recent call last):
+  File "/tmp/w0/Flownomaly/src/flownomaly/workflow.py", line 137, in train_main_results
+    raise FileExistsError(
+FileExistsError: refusing to mix a new seeded run with existing checkpoints in /kaggle/working/w0/w1/flow/mvtec/1-image-shot/checkpoints/seed=42

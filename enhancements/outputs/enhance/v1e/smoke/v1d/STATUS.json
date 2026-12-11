@@ -1,0 +1,58 @@
+{
+ "ok": true,
+ "phase": "done",
+ "mode": "smoke",
+ "flag": "rawhead",
+ "started_utc": "2026-12-10T02:25:43Z",
+ "elapsed_s": 632,
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "classes": {
+  "mpdd": [
+   "bracket_black"
+  ],
+  "visa": [
+   "candle"
+  ],
+  "mvtec_ad": [
+   "bottle"
+  ],
+  "btad": [
+   "01"
+  ]
+ },
+ "v1_weights": "/kaggle/input/datasets/hamadacghcvg/defectlens-v1-weights/v1_trainable.pt",
+ "train": {
+  "result": {
+   "steps": 2,
+   "seconds": 75.0,
+   "last": {
+    "step": 1,
+    "loss": 0.10469700023531914,
+    "l_img": 0.10469700023531914,
+    "l_mask": 0.0,
+    "seconds": 32.36,
+    "w2_norm": 1.1308344602584839,
+    "img_w": [
+     0.00934446882456541,
+     0.00763940904289484
+    ],
+    "head_w": [
+     0.02042,
+     0.02493,
+     0.03173,
+     0.03056,
+     0.02057,
+     0.02691
+    ],
+    "peak_gb": 3.87
+   }
+  }
+ },
+ "weights_sha256": "9f1590eb2b3052860a45bb5436088058b4c55e53c1c4f57429629a46b2cb6345",
+ "four_datasets": {
+  "0": 95.27917571283832,
+  "1": 95.22074880762841,
+  "2": 95.38605741131306,
+  "4": 95.75387571593987
+ }
+}

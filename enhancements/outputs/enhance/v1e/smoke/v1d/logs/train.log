@@ -1,0 +1,14 @@
+
+*****************************************
+Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+*****************************************
+/tmp/v1d/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+/tmp/v1d/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"step": 0, "loss": 0.04079079069197178, "l_img": 0.04079079069197178, "l_mask": 0.0, "seconds": 42.08, "w2_norm": 1.1308344602584839, "img_w": [0.00934446882456541, 0.00763940904289484], "head_w": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "peak_gb": 3.87}
+{"step": 1, "loss": 0.10469700023531914, "l_img": 0.10469700023531914, "l_mask": 0.0, "seconds": 32.36, "w2_norm": 1.1308344602584839, "img_w": [0.00934446882456541, 0.00763940904289484], "head_w": [0.02042, 0.02493, 0.03173, 0.03056, 0.02057, 0.02691], "peak_gb": 3.87}
+/tmp/v1d/venv/lib/python3.10/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+{"result": {"steps": 2, "seconds": 74.8, "last": {"step": 1, "loss": 0.03856447897851467, "l_img": 0.03856447897851467, "l_mask": 0.0, "seconds": 32.36, "w2_norm": 1.1308344602584839, "img_w": [0.00934446882456541, 0.00763940904289484], "head_w": [0.02042, 0.02493, 0.03173, 0.03056, 0.02057, 0.02691], "peak_gb": 3.4}}}
+{"result": {"steps": 2, "seconds": 75.0, "last": {"step": 1, "loss": 0.10469700023531914, "l_img": 0.10469700023531914, "l_mask": 0.0, "seconds": 32.36, "w2_norm": 1.1308344602584839, "img_w": [0.00934446882456541, 0.00763940904289484], "head_w": [0.02042, 0.02493, 0.03173, 0.03056, 0.02057, 0.02691], "peak_gb": 3.87}}}

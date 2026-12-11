@@ -1,0 +1,38 @@
+14:15:05 INFO [train mvtec 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w1/flow/mvtec_ad/mvtec/1-image-shot/logs/train-20261209T141505-fa53fea6.log device=Tesla T4
+Using cache found in /tmp/w0/torch_home/hub/facebookresearch_dinov2_main
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/swiglu_ffn.py:51: UserWarning: xFormers is not available (SwiGLU)
+  warnings.warn("xFormers is not available (SwiGLU)")
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/attention.py:33: UserWarning: xFormers is not available (Attention)
+  warnings.warn("xFormers is not available (Attention)")
+/tmp/w0/torch_home/hub/facebookresearch_dinov2_main/dinov2/layers/block.py:40: UserWarning: xFormers is not available (Block)
+  warnings.warn("xFormers is not available (Block)")
+14:15:35 INFO [train mvtec 1shot] Loading encoder | elapsed=00:00:31 ETA=estimating
+14:15:46 INFO [train mvtec 1shot] Loading encoder completed | elapsed=00:00:42
+14:15:47 INFO [train mvtec 1shot s42/bottle] Extracting features started | 0/34 views elapsed=00:00:01 ETA=estimating
+14:16:14 INFO [train mvtec 1shot s42/bottle] Extracting features completed | 34/34 views elapsed=00:00:28
+14:16:15 INFO [train mvtec 1shot s42/bottle] Training started | epoch=0/1000 elapsed=00:00:01 ETA(limit)=estimating
+14:16:46 INFO [train mvtec 1shot s42/bottle] Training | epoch=46/1000 loss=0.52841 val=0.54076 best=0.54076 patience=0/10 checks best_epoch=45 elapsed=00:00:31 ETA(limit)=00:10:40 stop_if_unchanged=00:00:20
+14:17:16 INFO [train mvtec 1shot s42/bottle] Training | epoch=90/1000 loss=0.45284 val=0.47302 best=0.47302 patience=0/10 checks best_epoch=87 elapsed=00:01:01 ETA(limit)=00:10:44 stop_if_unchanged=00:00:20
+14:17:46 INFO [train mvtec 1shot s42/bottle] Training | epoch=131/1000 loss=0.42067 val=0.44302 best=0.44302 patience=0/10 checks best_epoch=129 elapsed=00:01:31 ETA(limit)=00:10:49 stop_if_unchanged=00:00:22
+14:18:16 INFO [train mvtec 1shot s42/bottle] Training | epoch=171/1000 loss=0.40103 val=0.42982 best=0.42982 patience=0/10 checks best_epoch=168 elapsed=00:02:01 ETA(limit)=00:10:14 stop_if_unchanged=00:00:21
+14:18:46 INFO [train mvtec 1shot s42/bottle] Training | epoch=212/1000 loss=0.38752 val=0.42184 best=0.42184 patience=0/10 checks best_epoch=210 elapsed=00:02:31 ETA(limit)=00:09:31 stop_if_unchanged=00:00:21
+14:19:16 INFO [train mvtec 1shot s42/bottle] Training | epoch=253/1000 loss=0.38481 val=0.41876 best=0.41786 patience=2/10 checks best_epoch=246 elapsed=00:03:01 ETA(limit)=00:09:17 stop_if_unchanged=00:00:18
+14:19:46 INFO [train mvtec 1shot s42/bottle] Training | epoch=293/1000 loss=0.37712 val=0.41696 best=0.41479 patience=6/10 checks best_epoch=273 elapsed=00:03:31 ETA(limit)=00:08:44 stop_if_unchanged=00:00:08
+14:20:16 INFO [train mvtec 1shot s42/bottle] Training | epoch=334/1000 loss=0.37145 val=0.41185 best=0.41185 patience=0/10 checks best_epoch=333 elapsed=00:04:01 ETA(limit)=00:08:13 stop_if_unchanged=00:00:22
+14:20:46 INFO [train mvtec 1shot s42/bottle] Training | epoch=375/1000 loss=0.36631 val=0.41009 best=0.40987 patience=1/10 checks best_epoch=369 elapsed=00:04:31 ETA(limit)=00:07:43 stop_if_unchanged=00:00:19
+14:21:16 INFO [train mvtec 1shot s42/bottle] Training | epoch=415/1000 loss=0.36608 val=0.40857 best=0.40858 patience=2/10 checks best_epoch=408 elapsed=00:05:01 ETA(limit)=00:07:14 stop_if_unchanged=00:00:18
+14:21:46 INFO [train mvtec 1shot s42/bottle] Training | epoch=456/1000 loss=0.36259 val=0.40773 best=0.40748 patience=3/10 checks best_epoch=444 elapsed=00:05:31 ETA(limit)=00:06:49 stop_if_unchanged=00:00:15
+14:22:16 INFO [train mvtec 1shot s42/bottle] Training | epoch=496/1000 loss=0.35856 val=0.40632 best=0.4062 patience=7/10 checks best_epoch=474 elapsed=00:06:01 ETA(limit)=00:06:15 stop_if_unchanged=00:00:07
+14:22:22 INFO [train mvtec 1shot s42/bottle] Training completed | epoch=504/1000 loss=0.35623 val=0.40638 best=0.4062 patience=10/10 checks best_epoch=474 stop=early_stopping elapsed=00:06:08
+14:22:23 INFO [train mvtec 1shot s42/bottle] Calibration started | 0/3 views elapsed=00:00:01 ETA=estimating
+14:22:54 INFO [train mvtec 1shot s42/bottle] Calibration | 308/912 JVPs elapsed=00:00:31 ETA=00:01:03
+14:23:24 INFO [train mvtec 1shot s42/bottle] Calibration | 644/912 JVPs elapsed=00:01:01 ETA=00:00:25
+14:23:49 INFO [train mvtec 1shot s42/bottle] Calibration completed | 912/912 JVPs t=0.75 elapsed=00:01:27
+14:23:49 INFO [train mvtec 1shot] run completed | seeds=[42] elapsed=00:08:45
+14:23:49 INFO [infer mvtec 1shot] run started | seeds=[42] log_file=/kaggle/working/w0/w1/flow/mvtec_ad/mvtec/1-image-shot/logs/infer-20261209T142349-6cfd0e8d.log device=Tesla T4
+Using cache found in /tmp/w0/torch_home/hub/facebookresearch_dinov2_main
+14:24:13 INFO [infer mvtec 1shot s42/bottle] Inference started | 0/83 images elapsed=00:00:01 ETA=estimating
+14:24:43 INFO [infer mvtec 1shot s42/bottle] Inference | 42/83 images elapsed=00:00:31 ETA=00:00:18
+14:25:06 INFO [infer mvtec 1shot s42/bottle] Inference completed | 83/83 images elapsed=00:00:54
+14:25:06 INFO [infer mvtec 1shot] run completed | seeds=[42] elapsed=00:01:17
+{"result": {"dataset": "mvtec_ad", "classes": {"bottle": 83}, "train_s": 525, "infer_s": 76}}

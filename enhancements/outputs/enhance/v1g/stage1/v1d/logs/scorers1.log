@@ -1,0 +1,21 @@
+/tmp/v1d/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"done": "mvtec_ad/bottle", "seconds": 359}
+{"done": "mvtec_ad/cable", "seconds": 597}
+{"done": "mvtec_ad/capsule", "seconds": 521}
+{"done": "mvtec_ad/carpet", "seconds": 499}
+{"done": "mvtec_ad/grid", "seconds": 365}
+{"done": "mvtec_ad/hazelnut", "seconds": 464}
+{"done": "mvtec_ad/leather", "seconds": 518}
+{"done": "mvtec_ad/metal_nut", "seconds": 474}
+{"done": "mvtec_ad/pill", "seconds": 630}
+{"done": "mvtec_ad/screw", "seconds": 601}
+{"done": "mvtec_ad/tile", "seconds": 500}
+{"done": "mvtec_ad/toothbrush", "seconds": 260}
+{"done": "mvtec_ad/transistor", "seconds": 439}
+{"done": "mvtec_ad/wood", "seconds": 380}
+{"done": "mvtec_ad/zipper", "seconds": 583}
+{"done": "btad/01", "seconds": 335}
+{"done": "btad/02", "seconds": 830}
+{"done": "btad/03", "seconds": 1399}
+{"result": {"classes": 18}}

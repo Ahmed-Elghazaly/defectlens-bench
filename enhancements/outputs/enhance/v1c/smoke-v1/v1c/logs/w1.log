@@ -1,0 +1,5 @@
+/tmp/v1c/venv/lib/python3.10/site-packages/torchvision/transforms/v2/_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+{"done": "mvtec_ad/bottle", "settings": 92, "seconds": 285}
+{"done": "btad/01", "settings": 92, "seconds": 270}
+{"result": {"image_rows": 184, "pixel_rows": 30, "classes": 2}}

@@ -1,0 +1,66 @@
+{
+ "ok": true,
+ "phase": "done",
+ "mode": "smoke",
+ "flow_commit": "683a54d09303598f82d39c617e094ad7131edd80",
+ "started_utc": "2026-12-09T14:01:26Z",
+ "elapsed_s": 2136,
+ "bundle_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "flow_torch": "2.12.0+cu130 13.0 True",
+ "classes": {
+  "mpdd": [
+   "bracket_black"
+  ],
+  "visa": [
+   "candle"
+  ],
+  "mvtec_ad": [
+   "bottle"
+  ],
+  "btad": [
+   "01"
+  ]
+ },
+ "results": {
+  "visa": {
+   "result": {
+    "dataset": "visa",
+    "classes": {
+     "candle": 200
+    },
+    "train_s": 386,
+    "infer_s": 118
+   }
+  },
+  "mvtec_ad": {
+   "result": {
+    "dataset": "mvtec_ad",
+    "classes": {
+     "bottle": 83
+    },
+    "train_s": 525,
+    "infer_s": 76
+   }
+  },
+  "mpdd": {
+   "result": {
+    "dataset": "mpdd",
+    "classes": {
+     "bracket_black": 79
+    },
+    "train_s": 428,
+    "infer_s": 67
+   }
+  },
+  "btad": {
+   "result": {
+    "dataset": "btad",
+    "classes": {
+     "01": 70
+    },
+    "train_s": 649,
+    "infer_s": 61
+   }
+  }
+ }
+}
