@@ -63,7 +63,8 @@ REMOVALS = [
     (f"{D2}/Copy of MRAD_v2_Week12_Gaps_and_Extensions_Report.pdf", "byte-identical copy (same SHA-256)",
      f"{M}/docs/reports/MRAD_v2_Week12_Gaps_and_Extensions_Report.pdf"),
     (f"{D2}/00_MRAD_v2_Week12_Sessions_and_Links-v2.docx", "earlier wording of the same link list; the kept "
-     "version also names the Hugging Face weights repository", f"{M}/docs/links/00_MRAD_v2_Week12_Sessions_and_Links.docx"),
+     "version also names the Hugging Face weights repository",
+     f"{M}/docs/links/00_MRAD_v2_Week12_Sessions_and_Links.docx"),
 ]
 
 
