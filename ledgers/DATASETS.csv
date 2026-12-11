@@ -1,0 +1,19 @@
+dataset,name,domain,categories,test_normal,test_anomalous,test_total,pixel_masks,licence,anomalyvfm,adaptclip,mrad,subspacead,enhancements,note
+mvtec,MVTec AD,industrial (10 objects + 5 textures),15,467,1258,1725,True,CC BY-NC-SA 4.0,0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP; FT+, CLIP+)",1/2/4-shot + batch 0-shot (industrial_6datasets),0-16 shots + transductive,
+visa,VisA,industrial (12 object categories),12,962,1200,2162,True,CC BY 4.0,0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP; FT+, CLIP+)",1/2/4-shot + batch 0-shot (industrial_6datasets),0-16 shots + transductive,
+btad,BTAD,"industrial (3 products: 01, 02, 03)",3,451,290,741,True,CC BY-SA,0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP; FT+, CLIP+)",1/2/4-shot + batch 0-shot (industrial_6datasets),0-16 shots + transductive,
+mpdd,MPDD,industrial (6 metal-part classes),6,176,282,458,True,CC BY-NC-SA 4.0,0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP; FT+, CLIP+)",1/2/4-shot + batch 0-shot (industrial_6datasets),0-16 shots + transductive,
+dtd_synthetic,DTD-Synthetic,industrial/texture (12 synthetic texture classes),12,357,947,1304,True,Unresolved upstream (research-only derivative of Oxford DTD),0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP; FT+, CLIP+)",1/2/4-shot + batch 0-shot (industrial_6datasets),,
+ksdd,KolektorSDD (KSDD; MRAD calls it SDD),industrial (electrical commutators),1,347,52,399,True,CC BY-NC-SA 4.0 (KolektorSDD upstream),0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP; FT+, CLIP+)",,,MRAD uses a non-paper split for it
+ksdd2,KSDD2,industrial (electrical commutators),1,894,110,1004,True,CC BY-NC-SA 4.0,0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP; FT+, CLIP+)",1/2/4-shot + batch 0-shot (industrial_6datasets); 1/2/4-shot + batch 0-shot (ksdd2_dagm),,SubspaceAD used two different copies (raw release; 512-px processed copy with the official split): numbers differ
+dagm,DAGM,industrial (10 synthetic grayscale textures),10,6996,1054,8050,True,Non-canonical competition license (mirrors often CC BY 4.0),0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP; FT+, CLIP+)",1/2/4-shot + batch 0-shot (ksdd2_dagm),,MRAD uses a non-paper split for it
+headct,HeadCT,"medical (brain CT, image-only)",1,100,100,200,False,Source-specific (verify upstream),0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP)",1/2/4-shot + batch 0-shot (medical_9datasets),,
+brainmri,BrainMRI,"medical (brain MRI, image-only)",1,98,155,253,False,Source-specific (verify upstream),0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP)",1/2/4-shot + batch 0-shot (medical_9datasets),,
+br35h,Br35H,"medical (brain MRI, image-only)",1,1500,1500,3000,False,Source-specific (verify upstream),0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP)",1/2/4-shot + batch 0-shot (medical_9datasets),,
+isic,ISIC,"medical (skin lesion, pixel-only)",1,0,379,379,True,CC0 / ISIC archive terms,0-shot,0-shot,"0-shot (TF, FT, CLIP)",batch 0-shot only (medical_9datasets),,
+cvc_colondb,CVC-ColonDB,"medical (colon polyp, pixel-only)",1,0,380,380,True,Source-specific academic,0-shot,0-shot,"0-shot (TF, FT, CLIP)",batch 0-shot only (medical_9datasets),,
+cvc_clinicdb,CVC-ClinicDB,"medical (colon polyp, pixel-only)",1,0,612,612,True,Source-specific academic,0-shot,0-shot,"0-shot (TF, FT, CLIP)",batch 0-shot only (medical_9datasets),,
+kvasir,Kvasir,"medical (colon polyp, pixel-only)",1,0,1000,1000,True,Research/educational (Kvasir-SEG),0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP)",batch 0-shot only (medical_9datasets),,
+endo,Endo,"medical (colon polyp, pixel-only)",1,0,200,200,True,Source-specific academic,0-shot,0/1/2/4-shot,"0-shot (TF, FT, CLIP)",batch 0-shot only (medical_9datasets),,
+liver_ct,Liver CT (BMAD),"medical (liver CT slices, image-only)",1,833,660,1493,False,BMAD source license (verify upstream),,,"0-shot (TF, FT, CLIP)",,,
+tn3k,TN3K (thyroid),"medical (thyroid ultrasound, pixel-only)",1,0,614,614,True,Source-specific academic,0-shot,0-shot,"0-shot (TF, FT, CLIP)",batch 0-shot only (medical_9datasets),,

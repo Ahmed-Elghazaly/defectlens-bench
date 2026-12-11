@@ -16,9 +16,9 @@ low-rank adapters and a light decoder, and trains them on synthetic defect pictu
 ## 2. What we ran
 | Setting | Datasets | Shots | Seeds | Run record |
 |---|---|---|---|---|
-| A. authors' released checkpoints (RADIO, DINOv2, CLIP, SigLIP2) | MVTec AD, VisA (+ RADIO on BTAD, MPDD, KSDD, DTD-Synthetic and 9 medical sets) | 0 | – (evaluation) | `ledgers/RUNS.csv`, `kaggle/` (sessions gpu1, gpu4-6) |
-| B.1 RADIO retrained with the released code's defaults | same 15 sets | 0 | seed 12, one run | `ledgers/RUNS.csv` (B2-gpu2-v1-code) |
-| B.2 RADIO retrained with the paper's stated settings | same 15 sets | 0 | seed 12, one run | `ledgers/RUNS.csv` (B2-gpu2-v1-paper) |
+| A. authors' released checkpoints (RADIO, DINOv2, CLIP, SigLIP2) | MVTec AD, VisA (+ RADIO on BTAD, MPDD, KSDD, DTD-Synthetic, 9 medical sets, then KSDD2 and DAGM) | 0 | – (evaluation) | `ledgers/RUNS.csv`, `kaggle/` (sessions gpu1, gpu4-6, gpu8) |
+| B.1 RADIO retrained with the released code's defaults | same 17 sets | 0 | seed 12, one run | `ledgers/RUNS.csv` (B2-gpu2-v1-code) |
+| B.2 RADIO retrained with the paper's stated settings | the first 15 sets (not KSDD2, DAGM) | 0 | seed 12, one run | `ledgers/RUNS.csv` (B2-gpu2-v1-paper) |
 
 All runs on Kaggle Tesla T4 (torch 2.10, Python 3.10). Every run: `ledgers/RUNS.csv`; every number: `ledgers/RESULTS.csv`.
 
@@ -65,7 +65,9 @@ shared evaluator will add columns later, not replace these.
 1. The paper trained on 10,000 synthetic images that are not among the released files; we use the released set
    (FLUX.1-krea-dev + DINOv3 filter), whose masks are reported to be partly misaligned (upstream issue #2).
 2. One training run per config (seed 12), like the authors; the seed-to-seed spread is not measured.
-3. KSDD2, DAGM and Real-IAD are not measured, so the paper's 9-dataset average cannot be formed.
+3. KSDD2 and DAGM were measured last (run P7-gpu8, released and code-config models): their numbers are in
+   `ledgers/RESULTS.csv` but not yet in `docs/REPORT.md`, whose section C.4 predates that run. Real-IAD is not
+   measured, so the paper's 9-dataset average cannot be formed.
 4. T4 GPUs and torch 2.10 instead of the authors' A100; evaluation is deterministic (a repeat gave byte-identical
    files), training is not bit-reproducible across GPUs.
 5. Licences: the official AnomalyVFM code has no licence (research evaluation only; never redistribute); RADIO is

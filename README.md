@@ -8,7 +8,7 @@ that re-scores every method on the same benchmarks (new columns, old numbers kep
 ## What is inside
 | Folder | Method | Kind | What was done | Who |
 |---|---|---|---|---|
-| [`methods/anomalyvfm`](methods/anomalyvfm/README.md) | AnomalyVFM (CVPR 2026) | zero-shot, trained on synthetic defects | released checkpoints reproduced exactly; retrained (code and paper settings); 15 test sets | Ahmed Tamer |
+| [`methods/anomalyvfm`](methods/anomalyvfm/README.md) | AnomalyVFM (CVPR 2026) | zero-shot, trained on synthetic defects | released checkpoints reproduced exactly; retrained (code and paper settings); 17 test sets | Ahmed Tamer |
 | [`methods/adaptclip`](methods/adaptclip/README.md) | AdaptCLIP | zero/few-shot, adapted CLIP | released checkpoints within 0.2 point of the paper; retrained; 17 test sets | Ahmed Tamer |
 | [`methods/mrad`](methods/mrad/README.md) | MRAD (ICLR 2026) | zero-shot, memory retrieval | 4 stages: reproduction (6 sets), 18-set benchmark with 14 metrics, improved FT+ / CLIP+, final tables | Ahmed Ayman, Ezz Khaled |
 | [`methods/subspacead`](methods/subspacead/README.md) | SubspaceAD (CVPR 2026) | training-free few-shot (PCA) | official numbers matched at 4-shot and 0-shot; 6 industrial + 9 medical sets + KSDD2/DAGM | Ezz Khaled, Ahmed Ayman |
@@ -24,7 +24,7 @@ folder map, how to run, differences and gaps, changes made at import.
 | `enhancements/` | enhancement code, Kaggle notebook sources, tests, run outputs, design and results log |
 | `docs/team/` | team-wide documents: the team benchmark sheet and the enhancements deck (both on Hugging Face), suggested-extension tables |
 | `docs/templates/` | the README template every method follows |
-| `ledgers/` | `SOURCES.csv` (every source: repos, Kaggle accounts, Drive, Hugging Face), `PROVENANCE.csv` (one row per file in git: source, commit, path, SHA-256), `ARTIFACTS.csv` (one row per big file on Hugging Face), `ADAPTATIONS.csv` (every change after import, with the reason), `REMOVED.csv` (every superseded file removed in the clean-up, with the reason and what replaces it) |
+| `ledgers/` | `SOURCES.csv` (every source: repos, Kaggle accounts, Drive, Hugging Face), `PROVENANCE.csv` (one row per file in git: source, commit, path, SHA-256), `ARTIFACTS.csv` (one row per big file on Hugging Face), `ADAPTATIONS.csv` (every change after import, with the reason), `REMOVED.csv` (every superseded file removed in the clean-up, with the reason and what replaces it), `NOTEBOOKS.csv` (all 90 Kaggle and Colab notebooks: account, link, what it ran, local copy), `DATASETS.csv` (the 18 test datasets: size, licence, which method evaluated each and how) |
 | `tools/` | import, provenance check, big-file fetch, reorganise; the one-off import and clean-up scripts are kept as records |
 | `tests/tools/` | tests of the tools |
 | `AGENTS.md`, `CLAUDE.md` | working rules (truth rules, layout, big files, permissions) |
