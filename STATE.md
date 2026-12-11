@@ -27,12 +27,12 @@ one private repo, standardized and checked. Decisions: DECISIONS.md 2026-12-11. 
 Every post-import change: ledgers/ADAPTATIONS.csv (all test / ignore / requirements fixes caused by the move).
 
 ## Next (in order)
-a. Papers: reference/paper of both originals (PDF + text + LaTeX, untracked there) -> methods/*/reference/paper (PDFs
-   to HF); AdaptCLIP outputs/viz1-v1 (untracked images) -> HF.
-b. Secret scan of everything in git (logs, notebooks) before the first push.
-c. GitHub: `gh repo create Ahmed-Elghazaly/defectlens-bench --private`, push (submodules included).
-d. HF: create private dataset NanoPhotonic/defectlens-bench-artifacts; upload staging (~2 GB; upload_large_folder);
-   mark ARTIFACTS.csv uploaded; verify one fetch from HF.
+a. DONE papers (PDFs on HF; text + LaTeX in git) and AdaptCLIP viz images.
+b. DONE secret scan (git + staging text files): 0 real hits (4 'AIza' matches are inside embedded PNG data).
+c. DONE GitHub: private Ahmed-Elghazaly/defectlens-bench, main pushed (50e0fc6 and later).
+d. RUNNING (2026-12-11 ~13:20 local): HF private dataset NanoPhotonic/defectlens-bench-artifacts created, staging
+   (~2 GB) uploading with upload_large_folder (resumable: re-run the same command). Then: mark ARTIFACTS.csv
+   'uploaded' after listing the repo's files and sizes; verify one fetch from HF (tools/fetch_artifacts.py).
 e. READMEs: root README (what, layout, how to run each suite, where big files are) + one README per method/enhancements
    from docs/templates/METHOD_README.md; docs index; notebooks index (ledgers/NOTEBOOKS.csv from the link documents);
    datasets matrix (datasets/DATASETS.csv from both teams' audits).
