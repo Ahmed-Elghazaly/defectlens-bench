@@ -14,3 +14,9 @@ enhancements/experiments/enhance/t0b_gated/README.md,2026-12-11,pointers to the 
 enhancements/experiments/enhance/v1_goodphoto/README.md,2026-12-11,pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged
 enhancements/experiments/enhance/v2_maps/README.md,2026-12-11,pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged
 enhancements/experiments/registry.yaml,2026-12-11,pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged
+enhancements/experiments/registry.yaml,2026-12-11,"unit values quoted: the imported registry was not valid YAML (an unquoted ': ' inside a unit value); entries unchanged"
+methods/anomalyvfm/README.md,2026-12-11,"created: standard front page (docs/templates/METHOD_README.md); numbers copied from the files it names"
+methods/adaptclip/README.md,2026-12-11,"created: standard front page (docs/templates/METHOD_README.md); numbers copied from the files it names"
+methods/mrad/README.md,2026-12-11,"created: standard front page (docs/templates/METHOD_README.md); numbers copied from the files it names"
+methods/subspacead/README.md,2026-12-11,"created: standard front page (docs/templates/METHOD_README.md); numbers copied from the files it names"
+enhancements/README.md,2026-12-11,"created: standard front page (docs/templates/METHOD_README.md); numbers copied from the files it names"

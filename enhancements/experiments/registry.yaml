@@ -1,6 +1,6 @@
 # Experiment registry: every run gets its entry before it runs.
 - id: EXP-T0-fusion
-  unit: (EN-T0)
+  unit: "EN-T0"
   hypothesis: adding AnomalyVFM's zero-shot evidence to SubspaceAD's 1-shot evidence (log-odds sum, weights fitted on the other dataset) raises image AUROC over the better of the two
   regime: R1 (one normal reference) plus a zero-shot model trained only on synthetic data (no target data)
   splits: {fit_fusion_weights: other dataset (MPDD <-> VisA), evaluate: MPDD test, VisA test}
@@ -13,7 +13,7 @@
   stop_rule: stop and inspect if the smoke run fails a hash or id check, or a class takes more than 15 minutes
   label: exploratory
 - id: EXP-V1-goodphoto
-  unit: (EN-V1)
+  unit: "EN-V1"
   hypothesis: a zero-initialised compare block between AnomalyVFM's encoder and decoder, trained on the synthetic defect photos with their clean twins as good photos, raises image AUROC with one real good photo above both AnomalyVFM (no photo) and SubspaceAD (one photo)
   regime: R1 (also R0/R2/R4 from the same weights); training uses synthetic data only, no target data
   splits: {train: AnomalyVFM code-config draws (6,400 synthetic photos) + 3,201 clean twins as references, evaluate: MPDD test, VisA test (same ids as P7-gpu8 and T0)}
@@ -26,7 +26,7 @@
   stop_rule: stop before evaluating V1 if the evaluation-pipeline parity gate fails (released checkpoint on one VisA class vs P7 scores and maps); stop training if the loss becomes NaN or a step takes more than 2x the measured baseline step
   label: exploratory
 - id: EXP-T0b-gated
-  unit: (EN-T0b)
+  unit: "EN-T0b"
   hypothesis: trusting the 1-shot evidence only as much as it agrees with the zero-shot evidence on the unlabelled test photos (agreement-gated rank fusion, designed after T0's MPDD failure) beats the better single model on datasets T0 never touched
   regime: transductive (Z-T track - all unlabelled test photos of a product are visible) plus 1 good photo; owner accepted this track on 2026-12-08
   splits: {fit: nothing is fitted on labels, evaluate: MVTec AD test (15 classes) and BTAD test (3 classes), same ids as P7-gpu8}
@@ -39,7 +39,7 @@
   stop_rule: stop and inspect if the smoke run fails a hash or id check, or a class takes more than 10 minutes
   label: exploratory (confirmation of rules designed on MPDD and VisA)
 - id: EXP-V2-maps
-  unit: (EN-V2)
+  unit: "EN-V2"
   hypothesis: AnomalyVFM's zero-shot maps get sharper (higher pixel AP) when its decoder also reads intermediate RADIO layers, or an RGB edge branch, or it trains on refined masks, or with a Dice term - each change alone, against a control trained with the same code
   regime: Z (zero-shot; training on synthetic data only)
   splits: {train: AnomalyVFM code-config draws (6,400 synthetic photos; twins only for the mask flag), evaluate: MPDD test, VisA test (P7 ids)}
@@ -52,7 +52,7 @@
   stop_rule: stop a run if its parity gate fails or the loss becomes NaN
   label: exploratory
 - id: EXP-V1b-confirm
-  unit: (EN-V1, held-out confirmation)
+  unit: "EN-V1, held-out confirmation"
   hypothesis: "V1's development result holds on datasets that no V1 design choice has seen - with one real good photo, V1 beats the better of AnomalyVFM (no photo) and SubspaceAD (the same photo) on MVTec AD and BTAD by the rule of EXP-V1-goodphoto"
   regime: "R1 (also R0, R2, R4 from the same weights); evaluation only - V1's weights from Kaggle run defectlens-v1-goodphoto v3 (commit fd8212d), nothing trained or tuned"
   splits:
@@ -67,7 +67,7 @@
   stop_rule: "stop before evaluating V1 if a SHA-256 pin, the V1 run identity, the reference check against T0b or the parity gate (released checkpoint on MVTec AD bottle and BTAD 01 vs P7 scores and maps) fails"
   label: "confirmatory for EXP-V1-goodphoto (held-out data); exploratory overall (one training seed)"
 - id: EXP-V1c-pack
-  unit: (EN-P3P7; ENHANCE.md §9 P3 + P7)
+  unit: "EN-P3P7; ENHANCE.md §9 P3 + P7"
   hypothesis: "Test-time changes that need no training raise V1's numbers - P3: 12 views of each good photo instead of 4 (rot12) and averaging the 768 px and 1024 px results (size2; pack = rot12 + 1024 px) raise V1's R-k image AUROC, and V1 keeps gaining with 8 and 16 good photos; P7: in the zero-shot transductive track, the k test photos V1 finds most normal can stand in for good photos (zt) and beat V1 at k=0"
   regime: "R-k (k = 1, 2, 4; also 8, 16) for P3; Z-T for P7 (no real good photo; the class's other test photos are used without labels); evaluation only - V1's weights from Kaggle run defectlens-v1-goodphoto v3 (commit fd8212d)"
   splits:
@@ -83,7 +83,7 @@
   stop_rule: "stop and investigate if base's rows differ from V1 run v3's rows (MPDD, VisA) by more than 0.05 I-AUROC anywhere, or a SHA-256 pin or the V1 run identity fails; smoke run (first class of each dataset) before the full run"
   label: "exploratory (choices made on test sets, owner decision 2026-12-09; MVTec AD 2's hidden-label server stays the final proof)"
 - id: EXP-V1p-probe
-  unit: (EN-PROBE; ENHANCE.md §9 P1 + P2, decided 2026-12-09)
+  unit: "EN-PROBE; ENHANCE.md §9 P1 + P2, decided 2026-12-09"
   hypothesis: "Evidence that V1 does not use yet can see the defects V1 misses: a position-aware residual (each test patch vs the good photo's patch at the same place after a global alignment) and mid-layer residuals separate MVTec AD transistor 'misplaced', MPDD bracket_brown and VisA pcb defects from good photos, where V1's match-anywhere evidence cannot (transistor misplaced 29.9 AUROC at k=1); the summary-token distance (whole-image comparison) is a second candidate. Training-free, on V1's weights"
   regime: "R-k (k = 1, 4); evaluation only - V1's weights from Kaggle run defectlens-v1-goodphoto v3 (commit fd8212d)"
   splits:
@@ -99,7 +99,7 @@
   stop_rule: "stop and investigate if V1's per-photo scores differ from the pack run's saved scores (largest |difference| > 1e-4), or a SHA-256 pin or the V1 run identity fails; smoke run (first class of each dataset) before the full run"
   label: "exploratory (choices made on test sets, owner decision 2026-12-09; MVTec AD 2's hidden-label server stays the final proof)"
 - id: EXP-V1d-rawhead
-  unit: (EN-W1; ENHANCE.md §10 W1; decided 2026-12-09)
+  unit: "EN-W1; ENHANCE.md §10 W1; decided 2026-12-09"
   hypothesis: "V1 loses points because its image score reads the good-photo comparison only as a per-photo robust z through two weights that cannot grow in 200 steps; an image head that reads the raw nearest-token residuals (final layer, RADIO blocks 12 and 18) at their own scale, with a learning rate that lets its weights reach O(1), learns from synthetic pairs alone what the probe found by hand (training-free V1 + 1 x mid12_any: MVTec AD 97.54 / 98.08, VisA 95.09 / 95.83 at k = 1 / 4) without any test set choosing the weight"
   regime: "R-k (k = 1, 2, 4) and Z (k = 0); retrain on Kaggle 2 x T4, then evaluation"
   splits:
@@ -114,7 +114,7 @@
   stop_rule: "stop and investigate if the k = 0 rows differ from V1 run v3's by more than 1.0 (the encoder is retrained, so exact parity is not expected), a loss is not finite, the head weights stay below 0.05 after 100 steps, or a SHA-256 pin fails; smoke run (2 training steps, first class of each dataset) before the full runs"
   label: "exploratory (one training seed; test sets used for reporting only - no weight is chosen on them)"
 - id: EXP-W0-flownomaly
-  unit: (EN-W0; ENHANCE.md §10 W0)
+  unit: "EN-W0; ENHANCE.md §10 W0"
   hypothesis: "Not a hypothesis test: the referee. Flownomaly's reported 1-shot image AUROC (MVTec AD 97.8, VisA 95.3) may differ under our data preparation, photos and metric (AnomalyVFM's own checkpoint differs by up to 2.4 points between its paper and our evaluator), so a claim against it needs its numbers on our protocol, with the same good photos as V1"
   regime: "R1 (1 shot); seeds 42, 43, 44"
   splits:
@@ -130,7 +130,7 @@
   run_note: "amended 2026-12-09 after the smoke run (bottle 100.0, candle 95.66 vs reported 99.9 / 95.3) and before any full run: the full run is one notebook per seed (defectlens-w0-flownomaly-s42 / s43 / s44, make_kernel.py full), because all three seeds take ~10.5 h on 2 x T4, near Kaggle's 12-h cutoff, with results saved per dataset only at the end; protocol, seeds and code unchanged"
   label: "measurement (baseline under our protocol)"
 - id: EXP-V1e-w1b
-  unit: (W1b; ENHANCE.md "W1 result, rawrel"; decided 2026-12-10)
+  unit: "W1b; ENHANCE.md 'W1 result, rawrel'; decided 2026-12-10"
   hypothesis: "W1 failed because its fast head took over V1's image decision during joint training (predictor alone at k = 0 fell to 85.51 vs 92.31). A head trained on top of V1's FROZEN run-v3 weights and detached logit keeps k = 0 exactly V1 and adds the raw-residual signal; the untuned sum of V1's logit and W1-rawhead's head (exploratory) gave four-dataset means 93.45 / 94.78 / 95.52 at k = 1 / 2 / 4 (V1 93.44 / 93.70 / 94.08)"
   regime: "R-k (k = 1, 2, 4) and Z (k = 0, = V1 by construction); head-only training on Kaggle 2 x T4 (owner decision: the project member's account), then evaluation"
   splits:
@@ -145,7 +145,7 @@
   stop_rule: "stop if k = 0 rows differ from V1 run v3 by more than 0.1 (frozen weights must reproduce V1), a loss is not finite, the head weights stay below 0.05 after 100 steps, or a SHA-256 pin fails; smoke run first"
   label: "exploratory (one head-training seed; test sets used for reporting only)"
 - id: EXP-V1f-cal
-  unit: (step 2 of the owner's 2026-12-10 order; ENHANCE "W1b result", A6/P8 in §8-9)
+  unit: "step 2 of the owner's 2026-12-10 order; ENHANCE 'W1b result', A6/P8 in §8-9"
   hypothesis: "V1 + a raw good-photo residual already beats V1 (probe; reproduced from W1b's saved scores: V1 + 1 x block12_top1 = MPDD 87.20 / 90.57, VisA 95.09 / 95.83, MVTec AD 97.54 / 98.08, BTAD 96.43 / 96.39 at k = 1 / 4), but one global weight hurts where the good photos do not show normal variation (MPDD bracket_white -6.3, bracket_black -4.8 at k = 1). Dividing the residual by how far the GOOD photos already differ from each other (leave-one-out, k >= 2) or from nuisance copies of themselves (small rotation, crop, lighting; any k) gives each class and draw its own weight from the good photos alone (no test photo, no label)"
   regime: "R-k (k = 1, 2, 4); evaluation only on Kaggle 2 x T4 (the project member's account): good-photo statistics; the fusion runs on the Mac from W1b's saved per-photo scores (V1 run v3 logit parts + raw residual features)"
   splits:
@@ -161,7 +161,7 @@
   stop_rule: "stop if a 'self' row's max residual exceeds 0.01 (the bank does not hold the photo it was built from), a SHA-256 pin fails, or a class has fewer than 4 normal training photos; smoke run (first class per dataset, draw 42) first"
   label: "exploratory (test sets used for reporting; the signal was picked after the probe)"
 - id: EXP-V1g-scorers
-  unit: (owner 2026-12-10: "run it before step 3"; ENHANCE "Step 2b")
+  unit: "owner 2026-12-10: 'run it before step 3'; ENHANCE 'Step 2b'"
   hypothesis: "Our few-shot score is the simplest one (nearest-match residual on V1's tokens). On DINO features, other training-free scorers beat nearest match clearly (reported: ANoCo graph energy +2.1 MVTec AD / +2.2 VisA over bipartite k-NN, its Table 2; LocalSubspaceAD +1.2 to +1.8 over one subspace; SubspaceAD's PCA residual with 30 rotations). Whether they also beat it on V1's defect-tuned tokens is unknown; one pass over the same features answers it for every scorer and layer"
   regime: "R-k (k = 1, 2, 4); evaluation only, no training; V1 run v3 weights frozen (SHA-256 pinned); Kaggle 2 x T4"
   splits:
@@ -179,7 +179,7 @@
   amended_3: "2026-12-10, after stage 1 (decision.json): no candidate replaces knn (winner lpca/b18/v4/top1 +0.00, CI [-0.31, 0.31]); stage 2 dropped because no candidate's interval reaches a meaningful gain; recorded in ENHANCE 'Step 2b result'"
   label: "exploratory (test sets used for development, owner rule 2026-12-09; lam chosen on MPDD + VisA)"
 - id: EXP-V1h-extra-scores
-  unit: (owner 2026-12-10 "do 1,2,3 now": items 1 and 2 of the ranked list)
+  unit: "owner 2026-12-10 'do 1,2,3 now': items 1 and 2 of the ranked list"
   hypothesis: "Two scores that see different things can add to V1 + the nearest-match add-on: (#2) LocalSubspaceAD on block 18, the best score ALONE in the bake-off; (#1) SubspaceAD on DINOv2-G (T0/T0b's R_pca), a different backbone whose per-photo fusion with AnomalyVFM beat both in T0/T0b"
   regime: "R-k; no GPU: saved per-photo scores only"
   splits:
@@ -194,7 +194,7 @@
   stop_rule: "stop if photo ids or draws do not match between the score files"
   label: "exploratory (the knn and lpca combinations were chosen after stage 1; test sets used for development, owner rule 2026-12-09)"
 - id: EXP-V1j-zt-addon
-  unit: (item 3: the transductive track)
+  unit: "item 3: the transductive track"
   hypothesis: "In the zero-shot transductive regime (no real good photo; the class's most normal-looking test photos by V1's own zero-shot score serve as good photos, the photo itself excluded; the pack run's zt), the nearest-match add-on raises V1's zt score as it does with real good photos (V1 zt k = 8 already: MVTec AD 96.75, VisA 94.70, MPDD 89.73, BTAD 93.79)"
   regime: "Z-T (transductive zero-shot); evaluation only on Kaggle 2 x T4 (the project member's account)"
   splits:
