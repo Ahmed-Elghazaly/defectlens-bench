@@ -166,13 +166,14 @@ def write_file(data: bytes, target: Path, executable: bool, meta: dict, transfor
 
 def import_repo(src: Path, dest: Path, source_id: str, source_url: str, commit: str = "HEAD",
                 exclude: list[str] | None = None, renames: dict[str, str] | None = None,
-                provenance: Path = PROVENANCE, artifacts: Path = ARTIFACTS, staging: Path = STAGING
-                ) -> tuple[list[dict], list[Entry]]:
-    """Copy the files tracked at commit into dest. Returns (provenance + artifact rows written, submodules skipped)."""
+                provenance: Path = PROVENANCE, artifacts: Path = ARTIFACTS, staging: Path = STAGING,
+                include: list[str] | None = None) -> tuple[list[dict], list[Entry]]:
+    """Copy the files tracked at commit into dest. include: if given, only paths matching one of these patterns
+    (same syntax as exclude). Returns (provenance + artifact rows written, submodules skipped)."""
     full = git(src, "rev-parse", commit).decode().strip()
     prov, arts, subs = [], [], []
     for e in entries(src, full):
-        if excluded(e.path, exclude or []):
+        if excluded(e.path, exclude or []) or (include is not None and not excluded(e.path, include)):
             continue
         if e.mode == "160000":
             subs.append(e)

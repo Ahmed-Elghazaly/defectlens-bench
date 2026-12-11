@@ -114,7 +114,8 @@ def main(clone: Path, commit: str, drive: Path) -> None:
         if sha(p) in have:
             print(f"skip (content already in the repo): {src_rel}")
             continue
-        got = ig.import_dir(p.parent, ig.ROOT, "comparison_folder", DRIVE_URL, only={p.name}, renames={p.name: dest_rel})
+        got = ig.import_dir(p.parent, ig.ROOT, "comparison_folder", DRIVE_URL, only={p.name},
+                            renames={p.name: dest_rel})
         have |= {r["sha256"] for r in got}
     print("loose Drive files done")
 

@@ -256,3 +256,10 @@ def test_big_notebook_without_outputs_stays_in_git_whole(tmp_path):
 
 def test_has_outputs():
     assert ig.has_outputs(_nb(True)) and not ig.has_outputs(_nb(False)) and ig.has_outputs(b"not json")
+
+
+def test_include_takes_only_matching_paths(source, tmp_path):
+    rows, subs = ig.import_repo(source, tmp_path / "dest", "s", "u", include=["sub/**", "AGENTS.md"],
+                                **_ledgers(tmp_path))
+    got = sorted(p.relative_to(tmp_path / "dest").as_posix() for p in (tmp_path / "dest").rglob("*") if p.is_file())
+    assert got == ["AGENTS.md", "sub/b c.txt"] and subs == []
