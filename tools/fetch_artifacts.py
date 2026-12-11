@@ -12,7 +12,7 @@ Why: git holds code and text results; maps, checkpoints, decks and executed note
 
 Usage:
   python tools/fetch_artifacts.py enhancements/outputs/enhance/v1c        # one folder (prefix match)
-  python tools/fetch_artifacts.py --all                                    # everything (~2 GB)
+  python tools/fetch_artifacts.py --all                                    # everything (~3.6 GB)
   python tools/fetch_artifacts.py --gitignore                              # only refresh the .gitignore block
 Authentication: the local Hugging Face login or the HF_TOKEN environment variable (never a token on the command line).
 """

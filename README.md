@@ -1,0 +1,65 @@
+# defectlens-bench
+
+One private repository for the team's zero-shot and few-shot industrial anomaly-detection work: four reproduced
+methods, our enhancements, their notebooks, results, papers and documents. Every file traces to where it came from;
+big files live in a private Hugging Face dataset; recorded numbers are never edited. Next step: one shared evaluator
+that re-scores every method on the same benchmarks (new columns, old numbers kept).
+
+## What is inside
+| Folder | Method | Kind | What was done | Who |
+|---|---|---|---|---|
+| [`methods/anomalyvfm`](methods/anomalyvfm/README.md) | AnomalyVFM (CVPR 2026) | zero-shot, trained on synthetic defects | released checkpoints reproduced exactly; retrained (code and paper settings); 15 test sets | Ahmed Tamer |
+| [`methods/adaptclip`](methods/adaptclip/README.md) | AdaptCLIP | zero/few-shot, adapted CLIP | released checkpoints within 0.2 point of the paper; retrained; 17 test sets | Ahmed Tamer |
+| [`methods/mrad`](methods/mrad/README.md) | MRAD (ICLR 2026) | zero-shot, memory retrieval | 4 stages: reproduction (6 sets), 18-set benchmark with 14 metrics, improved FT+ / CLIP+, final tables | Ahmed Ayman, Ezz Khaled |
+| [`methods/subspacead`](methods/subspacead/README.md) | SubspaceAD (CVPR 2026) | training-free few-shot (PCA) | official numbers matched at 4-shot and 0-shot; 6 industrial + 9 medical sets + KSDD2/DAGM | Ezz Khaled, Ahmed Ayman |
+| [`enhancements`](enhancements/README.md) | our changes on AnomalyVFM | few-shot and transductive | 14 pre-registered experiments; promoted: good-photo add-on, transductive references | Ahmed Tamer |
+
+Each folder's README has the same seven sections: what it does, what ran, headline numbers (with their source file),
+folder map, how to run, differences and gaps, changes made at import.
+
+## Layout
+| Path | What is in it |
+|---|---|
+| `methods/<name>/` | one method, laid out as its original repository (so its own paths and tests work); `docs/history/` keeps that repository's own README, plans and logs |
+| `enhancements/` | enhancement code, Kaggle notebook sources, tests, run outputs, design and results log |
+| `docs/team/` | team-wide documents: the team benchmark sheet and the enhancements deck (both on Hugging Face), suggested-extension tables |
+| `docs/templates/` | the README template every method follows |
+| `ledgers/` | `SOURCES.csv` (every source: repos, Kaggle accounts, Drive, Hugging Face), `PROVENANCE.csv` (one row per file in git: source, commit, path, SHA-256), `ARTIFACTS.csv` (one row per big file on Hugging Face), `ADAPTATIONS.csv` (every change after import, with the reason), `REMOVED.csv` (every superseded file removed in the clean-up, with the reason and what replaces it) |
+| `tools/` | import, provenance check, big-file fetch, reorganise; the one-off import and clean-up scripts are kept as records |
+| `tests/tools/` | tests of the tools |
+| `AGENTS.md`, `CLAUDE.md` | working rules (truth rules, layout, big files, permissions) |
+| `STATE.md`, `DECISIONS.md` | where the work stands; decisions with their reasons |
+
+## Big files
+Weights, arrays, archives, office files, PDFs, large images and executed notebooks (over 2 MB because of their outputs)
+are in the private Hugging Face dataset `NanoPhotonic/defectlens-bench-artifacts` at the same path as in this repo;
+git keeps a code-only copy of each such notebook (`*.stripped.ipynb`). Fetch them (needs read access and
+`huggingface_hub`), checked by SHA-256 on arrival:
+
+```bash
+python3 tools/fetch_artifacts.py methods/mrad/results/3_improvements/checkpoints
+```
+
+`python3 tools/fetch_artifacts.py --all` fetches everything (about 3.6 GB).
+
+## How to run each part
+Each method keeps its own pinned environment ([uv](https://docs.astral.sh/uv/)); run inside its folder:
+
+| Part | Command | Expected |
+|---|---|---|
+| AnomalyVFM | `MACOSX_DEPLOYMENT_TARGET=13.0 uv run --locked --python-platform aarch64-apple-darwin pytest -q` (Linux: `uv run --locked pytest -q`) | 278 passed, 1 skipped (network) |
+| AdaptCLIP | `uv run --locked pytest -q` | 269 passed |
+| MRAD | `uv run --no-project --python 3.12 --with-requirements requirements_v2.txt python -B -m pytest tests_v2 -q -p no:cacheprovider` | 34 passed, 1 skipped |
+| SubspaceAD | notebooks only (run on Kaggle) | – |
+| enhancements | see `enhancements/README.md` §5 | 287 passed, 3 skipped (score files fetched) |
+| tools (repo root) | `uv run --no-project --python 3.12 --with pytest pytest tests -q` | 75 passed |
+| provenance (repo root) | `python3 tools/check_provenance.py` | `provenance OK` |
+
+Clone with the pinned upstream code: `git clone --recurse-submodules <this repo>` (or `git submodule update --init`).
+GPU work runs on Kaggle and Colab; each method's README links its notebooks.
+
+## Rules in one paragraph
+Numbers come only from results files here, and recorded numbers are never edited (a re-score adds columns). Imported
+files stay byte-identical unless the change is logged in `ledgers/ADAPTATIONS.csv` (`tools/check_provenance.py`
+enforces it). Big files go to Hugging Face, never to git. The repository and the Hugging Face store are private;
+anything that costs money, publishes, or invites people is the owner's decision. Details: `AGENTS.md`.
