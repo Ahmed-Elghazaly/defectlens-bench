@@ -36,9 +36,12 @@ def test_submodule_is_the_pinned_commit(name):
 
 
 def test_gitmodules_urls_match_the_pins():
-    text = (REPO / ".gitmodules").read_text()
+    # defectlens-bench: one .gitmodules at the top of the combined repo; paths there carry this folder's prefix
+    top = Path(git("rev-parse", "--show-toplevel", cwd=REPO).strip())
+    text = (top / ".gitmodules").read_text()
+    prefix = REPO.relative_to(top).as_posix() + "/"
     for tree in TREES.values():
-        assert f"path = third_party/{tree.name}\n\turl = {tree.url}" in text
+        assert f"path = {prefix}third_party/{tree.name}\n\turl = {tree.url}" in text
 
 
 @pytest.mark.parametrize("name,count", [("AnomalyVFM", 289), ("RADIO", 95), ("dinov2", 203)])
