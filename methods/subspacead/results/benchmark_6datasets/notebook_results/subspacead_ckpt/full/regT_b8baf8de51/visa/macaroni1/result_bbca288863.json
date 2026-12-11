@@ -1,0 +1,42 @@
+{
+ "dataset": "visa",
+ "category": "macaroni1",
+ "regime": "T",
+ "n_test": 200,
+ "n_anomalous": 100,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 907,
+   "img_auroc": 0.95,
+   "img_ap": 0.9437247356859338,
+   "img_f1_max_oracle": 0.892156862745098,
+   "img_tpr_at_fpr1": 0.41,
+   "img_tpr_at_fpr5": 0.68,
+   "pix_auroc": 0.9988207716691802,
+   "pix_ap": 0.2941137674991766,
+   "pix_f1_max_oracle": 0.3567821324418522,
+   "aupro_30": 0.9880569509282267,
+   "aupro_5": 0.9436155155658063
+  }
+ ],
+ "seconds": 0.7,
+ "maps_crc": "f3ef66c6",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

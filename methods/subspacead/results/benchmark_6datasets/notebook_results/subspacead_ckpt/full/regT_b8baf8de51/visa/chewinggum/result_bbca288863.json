@@ -1,0 +1,42 @@
+{
+ "dataset": "visa",
+ "category": "chewinggum",
+ "regime": "T",
+ "n_test": 150,
+ "n_anomalous": 100,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1029,
+   "img_auroc": 0.9754,
+   "img_ap": 0.984091154889119,
+   "img_f1_max_oracle": 0.966183574879227,
+   "img_tpr_at_fpr1": 0.39,
+   "img_tpr_at_fpr5": 0.82,
+   "pix_auroc": 0.9954662098888145,
+   "pix_ap": 0.5261804264216207,
+   "pix_f1_max_oracle": 0.6024321928736039,
+   "aupro_30": 0.977197944831461,
+   "aupro_5": 0.8864860348083916
+  }
+ ],
+ "seconds": 0.7,
+ "maps_crc": "f0e06237",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

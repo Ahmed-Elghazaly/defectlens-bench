@@ -1,0 +1,42 @@
+{
+ "dataset": "dtd",
+ "category": "Matted_069",
+ "regime": "T",
+ "n_test": 99,
+ "n_anomalous": 79,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1157,
+   "img_auroc": 0.9759493670886075,
+   "img_ap": 0.993849006689152,
+   "img_f1_max_oracle": 0.968944099378882,
+   "img_tpr_at_fpr1": 0.8354430379746836,
+   "img_tpr_at_fpr5": 0.8860759493670886,
+   "pix_auroc": 0.991904323773527,
+   "pix_ap": 0.8016169349238205,
+   "pix_f1_max_oracle": 0.7431055357503195,
+   "aupro_30": 0.8814446678945986,
+   "aupro_5": 0.8115565473659677
+  }
+ ],
+ "seconds": 0.2,
+ "maps_crc": "34147166",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

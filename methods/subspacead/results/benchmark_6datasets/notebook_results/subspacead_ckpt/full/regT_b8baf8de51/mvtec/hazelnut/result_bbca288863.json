@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "hazelnut",
+ "regime": "T",
+ "n_test": 110,
+ "n_anomalous": 70,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1085,
+   "img_auroc": 0.9764285714285714,
+   "img_ap": 0.9854783016380271,
+   "img_f1_max_oracle": 0.958904109589041,
+   "img_tpr_at_fpr1": 0.6857142857142857,
+   "img_tpr_at_fpr5": 0.8142857142857143,
+   "pix_auroc": 0.9920751522637181,
+   "pix_ap": 0.7342581790231616,
+   "pix_f1_max_oracle": 0.7086943730873866,
+   "aupro_30": 0.944353148875855,
+   "aupro_5": 0.7420897293343912
+  }
+ ],
+ "seconds": 0.4,
+ "maps_crc": "e2bf6784",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

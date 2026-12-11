@@ -1,0 +1,42 @@
+{
+ "dataset": "dtd",
+ "category": "Blotchy_099",
+ "regime": "T",
+ "n_test": 100,
+ "n_anomalous": 80,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1161,
+   "img_auroc": 0.995625,
+   "img_ap": 0.9988774667407729,
+   "img_f1_max_oracle": 0.9937888198757764,
+   "img_tpr_at_fpr1": 0.9125,
+   "img_tpr_at_fpr5": 1.0,
+   "pix_auroc": 0.9966284655443451,
+   "pix_ap": 0.8200043271059142,
+   "pix_f1_max_oracle": 0.7807236476175535,
+   "aupro_30": 0.9582774817169564,
+   "aupro_5": 0.840488102761642
+  }
+ ],
+ "seconds": 0.2,
+ "maps_crc": "9e504526",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "tile",
+ "regime": "T",
+ "n_test": 117,
+ "n_anomalous": 84,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1140,
+   "img_auroc": 0.9898989898989898,
+   "img_ap": 0.9955856762448001,
+   "img_f1_max_oracle": 0.9824561403508771,
+   "img_tpr_at_fpr1": 0.7261904761904762,
+   "img_tpr_at_fpr5": 0.9642857142857143,
+   "pix_auroc": 0.9748705801666119,
+   "pix_ap": 0.6919698225928745,
+   "pix_f1_max_oracle": 0.7109528148209503,
+   "aupro_30": 0.9454645167157976,
+   "aupro_5": 0.7181303860486404
+  }
+ ],
+ "seconds": 0.5,
+ "maps_crc": "4ec66f5b",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

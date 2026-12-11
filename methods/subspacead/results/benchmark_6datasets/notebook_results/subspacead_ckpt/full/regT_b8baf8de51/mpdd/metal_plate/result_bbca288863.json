@@ -1,0 +1,42 @@
+{
+ "dataset": "mpdd",
+ "category": "metal_plate",
+ "regime": "T",
+ "n_test": 97,
+ "n_anomalous": 71,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1055,
+   "img_auroc": 0.7567713976164681,
+   "img_ap": 0.8837607796075879,
+   "img_f1_max_oracle": 0.8930817610062893,
+   "img_tpr_at_fpr1": 0.2112676056338028,
+   "img_tpr_at_fpr5": 0.22535211267605634,
+   "pix_auroc": 0.9478748720025889,
+   "pix_ap": 0.6181630898886078,
+   "pix_f1_max_oracle": 0.6542639840907167,
+   "aupro_30": 0.8793293193248768,
+   "aupro_5": 0.5108844269520524
+  }
+ ],
+ "seconds": 0.5,
+ "maps_crc": "8e991ffa",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

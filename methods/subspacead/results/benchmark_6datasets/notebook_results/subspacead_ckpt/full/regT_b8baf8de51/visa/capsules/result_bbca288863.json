@@ -1,0 +1,42 @@
+{
+ "dataset": "visa",
+ "category": "capsules",
+ "regime": "T",
+ "n_test": 160,
+ "n_anomalous": 100,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 993,
+   "img_auroc": 0.9538333333333334,
+   "img_ap": 0.9708760996200946,
+   "img_f1_max_oracle": 0.9371980676328503,
+   "img_tpr_at_fpr1": 0.38,
+   "img_tpr_at_fpr5": 0.76,
+   "pix_auroc": 0.9916565376112468,
+   "pix_ap": 0.4926520921569827,
+   "pix_f1_max_oracle": 0.5268908997780434,
+   "aupro_30": 0.9851910425210372,
+   "aupro_5": 0.9359463430173707
+  }
+ ],
+ "seconds": 0.7,
+ "maps_crc": "a1d88a62",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "dataset": "endo",
+ "category": "endo",
+ "regime": "T",
+ "n_test": 200,
+ "n_anomalous": 200,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1262,
+   "img_auroc": NaN,
+   "img_ap": NaN,
+   "img_f1_max_oracle": NaN,
+   "img_tpr_at_fpr1": NaN,
+   "img_tpr_at_fpr5": NaN,
+   "img_aupr": NaN,
+   "pix_auroc": 0.7742078125664982,
+   "pix_ap": 0.2822965830202926,
+   "pix_f1_max_oracle": 0.4051710416133207,
+   "pix_aupr": 0.28229616555114956,
+   "pix_pr_area_adeval": 0.28229210326121523,
+   "aupro_30": 0.4071101937091828,
+   "aupro_5": 0.06341426578537493,
+   "pro30_mrad": 0.4050969272870923
+  }
+ ],
+ "seconds": 1.6,
+ "maps_crc": "d79c5d1a",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "fe04f6c396"
+ },
+ "eval_cfg": {
+  "metrics": "v2",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

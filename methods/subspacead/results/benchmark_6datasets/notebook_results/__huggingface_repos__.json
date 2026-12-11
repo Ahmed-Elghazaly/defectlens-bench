@@ -1,0 +1,1 @@
+{"repos": [{"repoId": "facebook/dinov2-with-registers-giant", "repoType": "model", "commitHash": "8d0d49f77fb8b5dd78842496ff14afe7dd4d85cb", "filePaths": ["config.json", "model.safetensors"]}]}

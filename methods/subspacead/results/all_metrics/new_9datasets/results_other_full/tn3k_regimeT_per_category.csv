@@ -1,0 +1,2 @@
+shot,category,img_auroc,img_ap,img_f1_max_oracle,img_tpr_at_fpr1,img_tpr_at_fpr5,img_aupr,pix_auroc,pix_ap,pix_f1_max_oracle,pix_aupr,pix_pr_area_adeval,aupro_30,aupro_5,pro30_mrad
+0,tn3k,,,,,,,75.13,29.15,37.56,29.15,29.15,41.48,10.98,34.4

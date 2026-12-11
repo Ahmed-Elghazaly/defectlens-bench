@@ -1,0 +1,42 @@
+{
+ "dataset": "visa",
+ "category": "pipe_fryum",
+ "regime": "T",
+ "n_test": 150,
+ "n_anomalous": 100,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 960,
+   "img_auroc": 0.9421999999999999,
+   "img_ap": 0.9723313261904157,
+   "img_f1_max_oracle": 0.9245283018867924,
+   "img_tpr_at_fpr1": 0.63,
+   "img_tpr_at_fpr5": 0.7,
+   "pix_auroc": 0.9864086208244042,
+   "pix_ap": 0.4043816950160669,
+   "pix_f1_max_oracle": 0.4892487657620829,
+   "aupro_30": 0.9869618479846911,
+   "aupro_5": 0.9224540111072901
+  }
+ ],
+ "seconds": 0.7,
+ "maps_crc": "1d298b3c",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

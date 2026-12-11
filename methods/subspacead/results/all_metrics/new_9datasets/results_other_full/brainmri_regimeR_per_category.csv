@@ -1,0 +1,4 @@
+shot,category,img_auroc,img_ap,img_f1_max_oracle,img_tpr_at_fpr1,img_tpr_at_fpr5,img_aupr,pix_auroc,pix_ap,pix_f1_max_oracle,pix_aupr,pix_pr_area_adeval,aupro_30,aupro_5,pro30_mrad
+1,brainmri,78.21,81.13,85.52,2.32,10.19,80.71,,,,,,,,
+2,brainmri,78.87,80.95,86.44,2.19,10.71,80.52,,,,,,,,
+4,brainmri,78.83,81.46,86.89,2.71,11.23,81.16,,,,,,,,

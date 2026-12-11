@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "metal_nut",
+ "regime": "T",
+ "n_test": 115,
+ "n_anomalous": 93,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1091,
+   "img_auroc": 0.9467253176930596,
+   "img_ap": 0.9876590048021558,
+   "img_f1_max_oracle": 0.9489795918367347,
+   "img_tpr_at_fpr1": 0.7956989247311828,
+   "img_tpr_at_fpr5": 0.8602150537634409,
+   "pix_auroc": 0.8050489429952351,
+   "pix_ap": 0.3492681339149275,
+   "pix_f1_max_oracle": 0.36698091398228927,
+   "aupro_30": 0.8563820984430167,
+   "aupro_5": 0.7164605594116676
+  }
+ ],
+ "seconds": 0.6,
+ "maps_crc": "0749e79a",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

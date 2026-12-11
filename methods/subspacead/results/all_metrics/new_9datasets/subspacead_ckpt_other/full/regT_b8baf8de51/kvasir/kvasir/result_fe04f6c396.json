@@ -1,0 +1,46 @@
+{
+ "dataset": "kvasir",
+ "category": "kvasir",
+ "regime": "T",
+ "n_test": 1000,
+ "n_anomalous": 1000,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1262,
+   "img_auroc": NaN,
+   "img_ap": NaN,
+   "img_f1_max_oracle": NaN,
+   "img_tpr_at_fpr1": NaN,
+   "img_tpr_at_fpr5": NaN,
+   "img_aupr": NaN,
+   "pix_auroc": 0.7440512882321335,
+   "pix_ap": 0.2730255694153771,
+   "pix_f1_max_oracle": 0.40473488228059384,
+   "pix_aupr": 0.2730254780487227,
+   "pix_pr_area_adeval": 0.2729902511128695,
+   "aupro_30": 0.37866727119580335,
+   "aupro_5": 0.05405933697525886,
+   "pro30_mrad": 0.3083591490047829
+  }
+ ],
+ "seconds": 9.2,
+ "maps_crc": "9e771b9b",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "fe04f6c396"
+ },
+ "eval_cfg": {
+  "metrics": "v2",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

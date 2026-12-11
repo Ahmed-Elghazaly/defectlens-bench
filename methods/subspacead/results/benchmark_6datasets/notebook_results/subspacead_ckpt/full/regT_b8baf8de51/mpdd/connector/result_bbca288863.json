@@ -1,0 +1,42 @@
+{
+ "dataset": "mpdd",
+ "category": "connector",
+ "regime": "T",
+ "n_test": 44,
+ "n_anomalous": 14,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1002,
+   "img_auroc": 0.6571428571428571,
+   "img_ap": 0.5608668875475598,
+   "img_f1_max_oracle": 0.5714285714285714,
+   "img_tpr_at_fpr1": 0.14285714285714285,
+   "img_tpr_at_fpr5": 0.21428571428571427,
+   "pix_auroc": 0.9654984731984346,
+   "pix_ap": 0.1817946911053402,
+   "pix_f1_max_oracle": 0.25035348434569327,
+   "aupro_30": 0.8882664716460644,
+   "aupro_5": 0.5238507275301724
+  }
+ ],
+ "seconds": 0.1,
+ "maps_crc": "513f3a7e",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

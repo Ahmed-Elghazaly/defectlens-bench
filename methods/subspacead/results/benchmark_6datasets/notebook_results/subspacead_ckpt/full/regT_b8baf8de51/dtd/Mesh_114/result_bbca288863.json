@@ -1,0 +1,42 @@
+{
+ "dataset": "dtd",
+ "category": "Mesh_114",
+ "regime": "T",
+ "n_test": 116,
+ "n_anomalous": 80,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1026,
+   "img_auroc": 0.9781249999999999,
+   "img_ap": 0.9906618152630571,
+   "img_f1_max_oracle": 0.9411764705882354,
+   "img_tpr_at_fpr1": 0.8625,
+   "img_tpr_at_fpr5": 0.9,
+   "pix_auroc": 0.9868858372878669,
+   "pix_ap": 0.7494311973854811,
+   "pix_f1_max_oracle": 0.733289011302118,
+   "aupro_30": 0.9615478623001691,
+   "aupro_5": 0.9099654826200134
+  }
+ ],
+ "seconds": 0.3,
+ "maps_crc": "098051e6",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

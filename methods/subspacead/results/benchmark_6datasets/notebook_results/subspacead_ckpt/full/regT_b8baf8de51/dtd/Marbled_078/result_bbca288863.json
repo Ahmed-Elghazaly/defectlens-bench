@@ -1,0 +1,42 @@
+{
+ "dataset": "dtd",
+ "category": "Marbled_078",
+ "regime": "T",
+ "n_test": 100,
+ "n_anomalous": 80,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1195,
+   "img_auroc": 0.99,
+   "img_ap": 0.9974979170450795,
+   "img_f1_max_oracle": 0.975609756097561,
+   "img_tpr_at_fpr1": 0.9,
+   "img_tpr_at_fpr5": 0.9375,
+   "pix_auroc": 0.9965524837038098,
+   "pix_ap": 0.8113200210847287,
+   "pix_f1_max_oracle": 0.7751356855777877,
+   "aupro_30": 0.989633650563107,
+   "aupro_5": 0.9472827491463551
+  }
+ ],
+ "seconds": 0.2,
+ "maps_crc": "d6fab08e",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

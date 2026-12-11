@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "wood",
+ "regime": "T",
+ "n_test": 79,
+ "n_anomalous": 60,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1151,
+   "img_auroc": 0.9833333333333334,
+   "img_ap": 0.9942566240562275,
+   "img_f1_max_oracle": 0.9836065573770492,
+   "img_tpr_at_fpr1": 0.75,
+   "img_tpr_at_fpr5": 0.75,
+   "pix_auroc": 0.9753893711710117,
+   "pix_ap": 0.6850692559342793,
+   "pix_f1_max_oracle": 0.6725531411324434,
+   "aupro_30": 0.9722746951971009,
+   "aupro_5": 0.8678747329877926
+  }
+ ],
+ "seconds": 0.4,
+ "maps_crc": "e4a2fc0d",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

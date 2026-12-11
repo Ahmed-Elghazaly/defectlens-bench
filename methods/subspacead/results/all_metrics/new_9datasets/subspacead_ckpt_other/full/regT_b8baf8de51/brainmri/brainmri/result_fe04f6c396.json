@@ -1,0 +1,46 @@
+{
+ "dataset": "brainmri",
+ "category": "brainmri",
+ "regime": "T",
+ "n_test": 243,
+ "n_anomalous": 155,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1222,
+   "img_auroc": 0.7574780058651026,
+   "img_ap": 0.8000048142399481,
+   "img_f1_max_oracle": 0.8342857142857143,
+   "img_aupr": 0.795331181449647,
+   "img_tpr_at_fpr1": 0.0,
+   "img_tpr_at_fpr5": 0.15483870967741936,
+   "pix_auroc": NaN,
+   "pix_ap": NaN,
+   "pix_f1_max_oracle": NaN,
+   "pix_aupr": NaN,
+   "pix_pr_area_adeval": NaN,
+   "aupro_30": NaN,
+   "aupro_5": NaN,
+   "pro30_mrad": NaN
+  }
+ ],
+ "seconds": 0.0,
+ "maps_crc": "9636b5c4",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "fe04f6c396"
+ },
+ "eval_cfg": {
+  "metrics": "v2",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

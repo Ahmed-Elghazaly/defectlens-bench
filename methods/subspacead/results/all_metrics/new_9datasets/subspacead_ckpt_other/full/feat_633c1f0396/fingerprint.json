@@ -1,0 +1,6 @@
+{
+ "backbone": "e2605eee87",
+ "n_aug": 30,
+ "no_aug": [],
+ "aug": "pil-rotate-nearest-black-U(0,345)"
+}

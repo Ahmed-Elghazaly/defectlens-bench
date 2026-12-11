@@ -1,0 +1,42 @@
+{
+ "dataset": "dtd",
+ "category": "Woven_127",
+ "regime": "T",
+ "n_test": 160,
+ "n_anomalous": 80,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1037,
+   "img_auroc": 0.9721874999999999,
+   "img_ap": 0.9841382382477055,
+   "img_f1_max_oracle": 0.9620253164556962,
+   "img_tpr_at_fpr1": 0.8125,
+   "img_tpr_at_fpr5": 0.9625,
+   "pix_auroc": 0.948236796212594,
+   "pix_ap": 0.621984185674444,
+   "pix_f1_max_oracle": 0.6515261083422913,
+   "aupro_30": 0.9546203935492485,
+   "aupro_5": 0.9164603081056297
+  }
+ ],
+ "seconds": 0.3,
+ "maps_crc": "f1f41a0e",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

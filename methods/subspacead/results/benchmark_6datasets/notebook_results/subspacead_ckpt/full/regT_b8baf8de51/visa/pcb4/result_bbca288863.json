@@ -1,0 +1,42 @@
+{
+ "dataset": "visa",
+ "category": "pcb4",
+ "regime": "T",
+ "n_test": 201,
+ "n_anomalous": 100,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1010,
+   "img_auroc": 0.9751485148514851,
+   "img_ap": 0.9711294483693047,
+   "img_f1_max_oracle": 0.9405940594059405,
+   "img_tpr_at_fpr1": 0.56,
+   "img_tpr_at_fpr5": 0.87,
+   "pix_auroc": 0.9600499838295821,
+   "pix_ap": 0.2694456621500544,
+   "pix_f1_max_oracle": 0.3155369756378838,
+   "aupro_30": 0.850036295850774,
+   "aupro_5": 0.519509862558733
+  }
+ ],
+ "seconds": 0.8,
+ "maps_crc": "ddde2ec2",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

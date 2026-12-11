@@ -1,0 +1,4 @@
+shot,category,img_auroc,img_ap,img_f1_max_oracle,img_tpr_at_fpr1,img_tpr_at_fpr5,img_aupr,pix_auroc,pix_ap,pix_f1_max_oracle,pix_aupr,pix_pr_area_adeval,aupro_30,aupro_5,pro30_mrad
+1,headct,56.71,55.01,71.52,0.0,1.4,54.37,,,,,,,,
+2,headct,56.47,53.66,72.08,0.0,0.2,53.07,,,,,,,,
+4,headct,59.19,55.72,72.69,0.0,0.2,55.13,,,,,,,,

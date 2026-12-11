@@ -1,0 +1,19 @@
+{
+ "feat": "633c1f0396",
+ "tau": 0.99,
+ "shots": [
+  1,
+  2,
+  4
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "sampling": "perm(RandomState(1000+seed))[:k]",
+ "pool": 10,
+ "ext": []
+}

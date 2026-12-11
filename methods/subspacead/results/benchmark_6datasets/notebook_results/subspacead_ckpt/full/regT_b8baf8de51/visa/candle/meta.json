@@ -1,0 +1,23 @@
+{
+ "regime": "T",
+ "id": "b8baf8de51",
+ "test_sig": "2b69be6628",
+ "train_sig": "af9783a5c4",
+ "cfgs": [
+  [
+   0,
+   0
+  ]
+ ],
+ "ranks": [
+  880
+ ],
+ "shape": [
+  200,
+  1,
+  48,
+  48
+ ],
+ "maps_crc": "cbe6f1df",
+ "created": "2026-12-02 18:58:24"
+}

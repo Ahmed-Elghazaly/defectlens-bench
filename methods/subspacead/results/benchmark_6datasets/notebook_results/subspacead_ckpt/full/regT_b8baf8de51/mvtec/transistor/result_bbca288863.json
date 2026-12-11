@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "transistor",
+ "regime": "T",
+ "n_test": 100,
+ "n_anomalous": 40,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1067,
+   "img_auroc": 0.9391666666666666,
+   "img_ap": 0.9012434630397835,
+   "img_f1_max_oracle": 0.8636363636363635,
+   "img_tpr_at_fpr1": 0.25,
+   "img_tpr_at_fpr5": 0.7,
+   "pix_auroc": 0.8772543060894253,
+   "pix_ap": 0.33771602045052723,
+   "pix_f1_max_oracle": 0.36055291854967836,
+   "aupro_30": 0.6835657258047453,
+   "aupro_5": 0.5076528266253819
+  }
+ ],
+ "seconds": 0.4,
+ "maps_crc": "a886e2a3",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

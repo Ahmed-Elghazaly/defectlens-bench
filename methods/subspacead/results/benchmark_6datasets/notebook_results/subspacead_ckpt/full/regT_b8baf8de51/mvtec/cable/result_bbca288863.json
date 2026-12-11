@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "cable",
+ "regime": "T",
+ "n_test": 150,
+ "n_anomalous": 92,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1164,
+   "img_auroc": 0.9046101949025487,
+   "img_ap": 0.9387820026800142,
+   "img_f1_max_oracle": 0.87,
+   "img_tpr_at_fpr1": 0.22826086956521738,
+   "img_tpr_at_fpr5": 0.6086956521739131,
+   "pix_auroc": 0.9075158631113102,
+   "pix_ap": 0.321780195602563,
+   "pix_f1_max_oracle": 0.38171140939597314,
+   "aupro_30": 0.8378434224342082,
+   "aupro_5": 0.5645433262305607
+  }
+ ],
+ "seconds": 0.6,
+ "maps_crc": "502240b9",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

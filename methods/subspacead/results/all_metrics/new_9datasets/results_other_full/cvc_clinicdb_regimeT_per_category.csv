@@ -1,0 +1,2 @@
+shot,category,img_auroc,img_ap,img_f1_max_oracle,img_tpr_at_fpr1,img_tpr_at_fpr5,img_aupr,pix_auroc,pix_ap,pix_f1_max_oracle,pix_aupr,pix_pr_area_adeval,aupro_30,aupro_5,pro30_mrad
+0,cvc_clinicdb,,,,,,,82.02,26.75,36.71,26.75,26.75,53.27,11.91,45.31

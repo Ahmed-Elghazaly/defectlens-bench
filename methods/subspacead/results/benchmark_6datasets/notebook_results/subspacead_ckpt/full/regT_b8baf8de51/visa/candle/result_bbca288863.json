@@ -1,0 +1,42 @@
+{
+ "dataset": "visa",
+ "category": "candle",
+ "regime": "T",
+ "n_test": 200,
+ "n_anomalous": 100,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 880,
+   "img_auroc": 0.9290999999999999,
+   "img_ap": 0.9316967624278703,
+   "img_f1_max_oracle": 0.8640776699029127,
+   "img_tpr_at_fpr1": 0.46,
+   "img_tpr_at_fpr5": 0.64,
+   "pix_auroc": 0.996193136353309,
+   "pix_ap": 0.35665892284670647,
+   "pix_f1_max_oracle": 0.4650050411498511,
+   "aupro_30": 0.9797856131049565,
+   "aupro_5": 0.8904425556310583
+  }
+ ],
+ "seconds": 0.7,
+ "maps_crc": "cbe6f1df",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

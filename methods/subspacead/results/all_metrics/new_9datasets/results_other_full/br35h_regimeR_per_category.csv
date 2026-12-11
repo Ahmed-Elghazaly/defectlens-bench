@@ -1,0 +1,4 @@
+shot,category,img_auroc,img_ap,img_f1_max_oracle,img_tpr_at_fpr1,img_tpr_at_fpr5,img_aupr,pix_auroc,pix_ap,pix_f1_max_oracle,pix_aupr,pix_pr_area_adeval,aupro_30,aupro_5,pro30_mrad
+1,br35h,70.29,63.11,74.86,0.73,7.43,63.06,,,,,,,,
+2,br35h,73.11,64.4,76.76,0.56,8.07,64.35,,,,,,,,
+4,br35h,76.11,65.94,79.08,0.16,6.27,65.89,,,,,,,,

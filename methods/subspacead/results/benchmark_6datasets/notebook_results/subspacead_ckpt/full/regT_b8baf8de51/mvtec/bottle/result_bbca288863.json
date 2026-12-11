@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "bottle",
+ "regime": "T",
+ "n_test": 83,
+ "n_anomalous": 63,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 998,
+   "img_auroc": 1.0,
+   "img_ap": 0.9999999999999998,
+   "img_f1_max_oracle": 1.0,
+   "img_tpr_at_fpr1": 1.0,
+   "img_tpr_at_fpr5": 1.0,
+   "pix_auroc": 0.977577953834482,
+   "pix_ap": 0.7241605938847299,
+   "pix_f1_max_oracle": 0.6885062568690589,
+   "aupro_30": 0.9523625818213202,
+   "aupro_5": 0.7795591779657409
+  }
+ ],
+ "seconds": 0.3,
+ "maps_crc": "eac969dc",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

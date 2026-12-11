@@ -1,0 +1,6 @@
+,img_auroc,img_auroc,img_ap,img_ap,img_f1_max_oracle,img_f1_max_oracle,img_tpr_at_fpr1,img_tpr_at_fpr1,img_tpr_at_fpr5,img_tpr_at_fpr5,img_aupr,img_aupr,pix_auroc,pix_auroc,pix_ap,pix_ap,pix_f1_max_oracle,pix_f1_max_oracle,pix_aupr,pix_aupr,pix_pr_area_adeval,pix_pr_area_adeval,aupro_30,aupro_30,aupro_5,aupro_5,pro30_mrad,pro30_mrad
+,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std,mean,std
+shot,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1,78.21,5.49,81.13,4.76,85.52,2.75,2.32,3.11,10.19,7.38,80.71,4.95,,,,,,,,,,,,,,,,
+2,78.87,4.11,80.95,3.77,86.44,2.32,2.19,2.76,10.71,3.94,80.52,3.95,,,,,,,,,,,,,,,,
+4,78.83,3.65,81.46,2.62,86.89,1.78,2.71,2.06,11.23,2.64,81.16,2.73,,,,,,,,,,,,,,,,

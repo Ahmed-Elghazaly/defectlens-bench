@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "screw",
+ "regime": "T",
+ "n_test": 160,
+ "n_anomalous": 119,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 985,
+   "img_auroc": 0.882147981143677,
+   "img_ap": 0.9506022898694249,
+   "img_f1_max_oracle": 0.9142857142857143,
+   "img_tpr_at_fpr1": 0.23529411764705882,
+   "img_tpr_at_fpr5": 0.5462184873949579,
+   "pix_auroc": 0.9914934155975504,
+   "pix_ap": 0.3573514161065693,
+   "pix_f1_max_oracle": 0.4559591607896368,
+   "aupro_30": 0.9673532005364931,
+   "aupro_5": 0.8689334146614064
+  }
+ ],
+ "seconds": 0.6,
+ "maps_crc": "c799dbe1",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

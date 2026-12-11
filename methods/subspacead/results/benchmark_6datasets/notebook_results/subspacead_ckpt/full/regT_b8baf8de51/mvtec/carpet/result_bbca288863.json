@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "carpet",
+ "regime": "T",
+ "n_test": 117,
+ "n_anomalous": 89,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1013,
+   "img_auroc": 0.9875601926163724,
+   "img_ap": 0.996025726030777,
+   "img_f1_max_oracle": 0.978021978021978,
+   "img_tpr_at_fpr1": 0.8651685393258427,
+   "img_tpr_at_fpr5": 0.8876404494382022,
+   "pix_auroc": 0.9934249268068521,
+   "pix_ap": 0.6412535718567673,
+   "pix_f1_max_oracle": 0.6844436717663421,
+   "aupro_30": 0.9862566740012413,
+   "aupro_5": 0.9223386708975284
+  }
+ ],
+ "seconds": 0.5,
+ "maps_crc": "fb6b251e",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

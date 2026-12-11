@@ -1,0 +1,4 @@
+shot,category,img_auroc,img_ap,img_f1_max_oracle,img_tpr_at_fpr1,img_tpr_at_fpr5,img_aupr,pix_auroc,pix_ap,pix_f1_max_oracle,pix_aupr,pix_pr_area_adeval,aupro_30,aupro_5,pro30_mrad
+1,ksdd2,93.66,67.43,73.56,18.55,76.18,67.07,99.26,50.76,56.32,50.76,50.76,97.97,90.58,97.82
+2,ksdd2,93.46,68.17,73.13,21.09,74.36,67.84,99.32,52.18,56.93,52.18,52.18,97.91,90.05,97.85
+4,ksdd2,93.69,68.75,73.4,24.91,74.55,68.4,99.38,52.62,57.29,52.62,52.62,98.06,90.52,97.82

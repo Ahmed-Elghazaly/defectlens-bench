@@ -1,0 +1,42 @@
+{
+ "dataset": "mvtec",
+ "category": "grid",
+ "regime": "T",
+ "n_test": 78,
+ "n_anomalous": 57,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1038,
+   "img_auroc": 1.0,
+   "img_ap": 1.0000000000000002,
+   "img_f1_max_oracle": 1.0,
+   "img_tpr_at_fpr1": 1.0,
+   "img_tpr_at_fpr5": 1.0,
+   "pix_auroc": 0.9951279553376436,
+   "pix_ap": 0.5329485434136642,
+   "pix_f1_max_oracle": 0.539112028137996,
+   "aupro_30": 0.9844448459774268,
+   "aupro_5": 0.9076164311754878
+  }
+ ],
+ "seconds": 0.3,
+ "maps_crc": "4b347232",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

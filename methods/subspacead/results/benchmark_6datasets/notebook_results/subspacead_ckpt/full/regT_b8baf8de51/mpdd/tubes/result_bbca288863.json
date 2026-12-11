@@ -1,0 +1,42 @@
+{
+ "dataset": "mpdd",
+ "category": "tubes",
+ "regime": "T",
+ "n_test": 101,
+ "n_anomalous": 69,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 990,
+   "img_auroc": 0.9669384057971014,
+   "img_ap": 0.9858276574361596,
+   "img_f1_max_oracle": 0.9361702127659574,
+   "img_tpr_at_fpr1": 0.8115942028985508,
+   "img_tpr_at_fpr5": 0.855072463768116,
+   "pix_auroc": 0.9899427192617226,
+   "pix_ap": 0.631292649717055,
+   "pix_f1_max_oracle": 0.6118205510052123,
+   "aupro_30": 0.966065258413348,
+   "aupro_5": 0.843875874708854
+  }
+ ],
+ "seconds": 0.4,
+ "maps_crc": "902596aa",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "dataset": "dtd",
+ "category": "Stratified_154",
+ "regime": "T",
+ "n_test": 100,
+ "n_anomalous": 80,
+ "runs": [
+  {
+   "regime": "T",
+   "shot": 0,
+   "seed": 0,
+   "pca_rank": 1039,
+   "img_auroc": 0.9587500000000001,
+   "img_ap": 0.9880511821809893,
+   "img_f1_max_oracle": 0.9753086419753086,
+   "img_tpr_at_fpr1": 0.625,
+   "img_tpr_at_fpr5": 0.65,
+   "pix_auroc": 0.9928009281983528,
+   "pix_ap": 0.6303236666041219,
+   "pix_f1_max_oracle": 0.6166801231266085,
+   "aupro_30": 0.9867988427060348,
+   "aupro_5": 0.9292400406943307
+  }
+ ],
+ "seconds": 0.2,
+ "maps_crc": "3e1d811b",
+ "ids": {
+  "regime": "T",
+  "regime_id": "b8baf8de51",
+  "eval": "bbca288863"
+ },
+ "eval_cfg": {
+  "metrics": "v1",
+  "top": 1.0,
+  "bk": 3,
+  "bs": 4.0,
+  "ev": 256,
+  "pix": true,
+  "pro": true,
+  "pix_seeds": "all"
+ }
+}

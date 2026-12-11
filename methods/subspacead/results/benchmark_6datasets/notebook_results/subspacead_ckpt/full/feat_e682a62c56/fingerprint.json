@@ -1,0 +1,8 @@
+{
+ "backbone": "e2605eee87",
+ "n_aug": 30,
+ "no_aug": [
+  "transistor"
+ ],
+ "aug": "pil-rotate-nearest-black-U(0,345)"
+}
