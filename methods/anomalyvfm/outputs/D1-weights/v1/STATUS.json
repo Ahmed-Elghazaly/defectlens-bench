@@ -1,0 +1,122 @@
+{
+ "ok": false,
+ "phase": "compare",
+ "steps": {
+  "bundle": {
+   "start_s": 0
+  },
+  "venv": {
+   "start_s": 83
+  },
+  "downloads": {
+   "start_s": 222
+  },
+  "compare": {
+   "start_s": 347
+  }
+ },
+ "notes": [],
+ "elapsed_s": 362,
+ "repo_commit": "06c3e8ee8d91c2231781975455404c6dabaf43c4",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed"
+ },
+ "environment": {
+  "python": "3.10.22",
+  "torch": "2.10.0+cu128",
+  "torch_wheel": [
+   "Tag: cp310-cp310-manylinux_2_28_x86_64",
+   "Build: 3"
+  ],
+  "cuda_build": "12.8",
+  "arch_flags": "sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120",
+  "cv2": "4.11.0"
+ },
+ "downloads": {
+  "hf_radio": {
+   "key": "hf_radio",
+   "file": "hf/anomalyvfm_radio/model.safetensors",
+   "bytes": 1421491228,
+   "sha256": "50a219ba436ed656ad3c0405f9e81df8ad00b2e715c98be66d7e2edb62a83a37",
+   "kept": false,
+   "seconds": 10.3,
+   "source": "https://huggingface.co/MaticFuc/anomalyvfm_radio/resolve/17654e763c8fae5ae1c44e2ec421a427783d6196/model.safetensors"
+  },
+  "hf_dinov2": {
+   "key": "hf_dinov2",
+   "file": "hf/anomalyvfm_dinov2/model.safetensors",
+   "bytes": 1359454756,
+   "sha256": "8055083c1883a2753b858bf8656138ddc7016b5e3430ebfdb8b977a550fae53f",
+   "kept": false,
+   "seconds": 12.1,
+   "source": "https://huggingface.co/MaticFuc/anomalyvfm_dinov2/resolve/c7698cefc6415ca43c93c3e924e02f6863c57e73/model.safetensors"
+  },
+  "hf_clip": {
+   "key": "hf_clip",
+   "file": "hf/anomalyvfm_clip/model.safetensors",
+   "bytes": 1356004404,
+   "sha256": "fb275a935a95a8a9a4f7f570499ce3293227b8c26816cc883b47e66b9a8a3e75",
+   "kept": false,
+   "seconds": 11.5,
+   "source": "https://huggingface.co/MaticFuc/anomalyvfm_clip/resolve/557839ccb972b5d4fc7982ef6d9e129b1d1e6913/model.safetensors"
+  },
+  "hf_siglip2": {
+   "key": "hf_siglip2",
+   "file": "hf/anomalyvfm_siglip2/model.safetensors",
+   "bytes": 1891817428,
+   "sha256": "c2bec4960057acde36ab40616c037c314654a052e0d4ee4ea1334a8a3317cce3",
+   "kept": false,
+   "seconds": 14.1,
+   "source": "https://huggingface.co/MaticFuc/anomalyvfm_siglip2/resolve/60e2eb33c5cc3b635a9c7f4778b068809a32451a/model.safetensors"
+  },
+  "radio_base": {
+   "key": "radio_base",
+   "file": "torch_home/hub/checkpoints/radio-v2.5-l_half.pth.tar",
+   "bytes": 1104806006,
+   "sha256": "50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1",
+   "kept": false,
+   "seconds": 12.0,
+   "source": "https://huggingface.co/nvidia/RADIO/resolve/10f0448935988a74dd59b4969ac520dbcd7db293/radio-v2.5-l_half.pth.tar"
+  },
+  "drive_radio": {
+   "key": "drive_radio",
+   "file": "drive/anomalyvfm_radio.pkl",
+   "bytes": 1421633217,
+   "sha256": "d4f735e2a92b8aca6e53b0559073092ed7d50b57baf97b2d0de63e70f17ecf9a",
+   "kept": false,
+   "seconds": 12.5,
+   "source": "drive:1jkQH_SlrD4arflLk8jXPjG-ErbZ7kEfm"
+  },
+  "drive_dinov2": {
+   "key": "drive_dinov2",
+   "file": "drive/anomalyvfm_dinov2.pkl",
+   "bytes": 1359562843,
+   "sha256": "1bb95013f8a77c3fe5f75f2a89808d86dcc0ae76a4953ab9a368a8f5a0980d34",
+   "kept": false,
+   "seconds": 15.5,
+   "source": "drive:1KDd2iGY_IZ_CxNLKCLKxQ8LdpwtH_dFH"
+  },
+  "drive_clip": {
+   "key": "drive_clip",
+   "file": "drive/anomalyvfm_clip.pkl",
+   "bytes": 1356156781,
+   "sha256": "e7bee6233524cef5acc07aabba45e6084882c9b96086be68fd4455a1f1671cc4",
+   "kept": false,
+   "seconds": 11.6,
+   "source": "drive:12tv3BktV6eKYqMV90pA9qNPA-Toe70mG"
+  },
+  "drive_siglip2": {
+   "key": "drive_siglip2",
+   "file": "drive/anomalyvfm_siglip2.pkl",
+   "bytes": 1891992621,
+   "sha256": "401e0de541a2befd4ad21dcb450106d35bca59ab798d2a66f49fefa79693dfef",
+   "kept": false,
+   "seconds": 25.1,
+   "source": "drive:10LcEZ0wnJpk-sSFdxazQs9wHXegg0eep"
+  }
+ },
+ "compare": {},
+ "error": "RuntimeError: exit 1: /tmp/vfm/venv/bin/python -m anomalyvfm_repro.weights_check compare /kaggle/working/weights/drive/anomalyvfm_radio.pkl /kaggle/working/weights/hf/anomalyvfm_radio/model.safetensors /kaggle/working/checks/compare_radio.json\n--- /kaggle/working/logs/compare_radio.log (tail) ---\nTraceback (most recent call last):\n  File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/tmp/vfm/bundle/repo/src/anomalyvfm_repro/weights_check.py\", line 91, in <module>\n    main()\n  File \"/tmp/vfm/bundle/repo/src/anomalyvfm_repro/weights_check.py\", line 86, in main\n    out.write_text(json.dumps(result, indent=1) + \"\\n\")\n  File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/pathlib.py\", line 1154, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n  File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/pathlib.py\", line 1119, in open\n    return self._accessor.open(self, mode, buffering, encoding, errors,\nFileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/checks/compare_radio.json'\n",
+ "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 128, in <module>\n    r = run([py, \"-m\", \"anomalyvfm_repro.weights_check\", \"compare\", OUT / assets.BY_KEY[f\"drive_{bb}\"].dest,\n             OUT / assets.BY_KEY[f\"hf_{bb}\"].dest, CHECKS / f\"compare_{bb}.json\"], LOGS / f\"compare_{bb}.log\", env)\n  File \"/kaggle/src/script.py\", line 57, in run\n    raise RuntimeError(f\"exit {code}: {' '.join(map(str, cmd))}\\n--- {log} (tail) ---\\n\" + text[-4000:])\nRuntimeError: exit 1: /tmp/vfm/venv/bin/python -m anomalyvfm_repro.weights_check compare /kaggle/working/weights/drive/anomalyvfm_radio.pkl /kaggle/working/weights/hf/anomalyvfm_radio/model.safetensors /kaggle/working/checks/compare_radio.json\n--- /kaggle/working/logs/compare_radio.log (tail) ---\nTraceback (most recent call last):\n  File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"/tmp/vfm/bundle/repo/src/anomalyvfm_repro/weights_check.py\", line 91, in <module>\n    main()\n  File \"/tmp/vfm/bundle/repo/src/anomalyvfm_repro/weights_check.py\", line 86, in main\n    out.write_text(json.dumps(result, indent=1) + \"\\n\")\n  File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/pathlib.py\", line 1154, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n  File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/pathlib.py\", line 1119, in open\n    return self._accessor.open(self, mode, buffering, encoding, errors,\nFileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/checks/compare_radio.json'\n\n"
+}

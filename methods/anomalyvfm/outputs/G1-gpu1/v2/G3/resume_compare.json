@@ -1,0 +1,18 @@
+{
+ "identical": false,
+ "n": 532,
+ "n_different": 188,
+ "max_abs_diff": 2.384185791015625e-07,
+ "different_examples": [
+  "model_state_dict.net.model.blocks.0.attn.qkv.lora_A_q",
+  "model_state_dict.net.model.blocks.0.attn.qkv.lora_B_q",
+  "model_state_dict.net.model.blocks.0.attn.qkv.lora_A_v",
+  "model_state_dict.net.model.blocks.0.attn.qkv.lora_B_v",
+  "model_state_dict.net.model.blocks.0.attn.qkv.mag_q",
+  "model_state_dict.net.model.blocks.0.attn.qkv.mag_v",
+  "model_state_dict.net.model.blocks.0.attn.proj.lora_A",
+  "model_state_dict.net.model.blocks.0.attn.proj.lora_B",
+  "model_state_dict.net.model.blocks.0.attn.proj.magnitude",
+  "model_state_dict.net.model.blocks.1.attn.qkv.lora_A_q"
+ ]
+}

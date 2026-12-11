@@ -1,0 +1,490 @@
+{
+ "device": "Tesla T4",
+ "torch": "2.10.0+cu128",
+ "total_seconds": 3770.934051516004,
+ "categories": [
+  {
+   "dataset": "mvtec_ad",
+   "category": "bottle",
+   "n_images": 83,
+   "seconds": 16.69354298899998,
+   "peak_mem_bytes": 3846649856
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "cable",
+   "n_images": 150,
+   "seconds": 25.66608609800005,
+   "peak_mem_bytes": 3851876864
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "capsule",
+   "n_images": 132,
+   "seconds": 23.878681912000047,
+   "peak_mem_bytes": 3850549760
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "carpet",
+   "n_images": 117,
+   "seconds": 22.464160099999845,
+   "peak_mem_bytes": 3849442816
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "grid",
+   "n_images": 78,
+   "seconds": 15.28420609900013,
+   "peak_mem_bytes": 3845584896
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "hazelnut",
+   "n_images": 110,
+   "seconds": 22.27290408099998,
+   "peak_mem_bytes": 3848222720
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "leather",
+   "n_images": 124,
+   "seconds": 26.379300080999656,
+   "peak_mem_bytes": 3849958912
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "metal_nut",
+   "n_images": 115,
+   "seconds": 21.15714815399997,
+   "peak_mem_bytes": 3849295360
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "pill",
+   "n_images": 167,
+   "seconds": 30.123156952000045,
+   "peak_mem_bytes": 3853789696
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "screw",
+   "n_images": 160,
+   "seconds": 29.586517688000185,
+   "peak_mem_bytes": 3853531648
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "tile",
+   "n_images": 117,
+   "seconds": 22.547989325000344,
+   "peak_mem_bytes": 3849442816
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "toothbrush",
+   "n_images": 42,
+   "seconds": 10.386108787000012,
+   "peak_mem_bytes": 3842930688
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "transistor",
+   "n_images": 100,
+   "seconds": 21.524897215999772,
+   "peak_mem_bytes": 3848222720
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "wood",
+   "n_images": 79,
+   "seconds": 17.807185822000065,
+   "peak_mem_bytes": 3846649856
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "zipper",
+   "n_images": 151,
+   "seconds": 26.972515757999645,
+   "peak_mem_bytes": 3851950592
+  },
+  {
+   "dataset": "visa",
+   "category": "candle",
+   "n_images": 200,
+   "seconds": 35.89905299600014,
+   "peak_mem_bytes": 3856579072
+  },
+  {
+   "dataset": "visa",
+   "category": "capsules",
+   "n_images": 160,
+   "seconds": 28.476520248999805,
+   "peak_mem_bytes": 3853531648
+  },
+  {
+   "dataset": "visa",
+   "category": "cashew",
+   "n_images": 150,
+   "seconds": 27.132310426000004,
+   "peak_mem_bytes": 3851876864
+  },
+  {
+   "dataset": "visa",
+   "category": "chewinggum",
+   "n_images": 150,
+   "seconds": 27.356047502000365,
+   "peak_mem_bytes": 3851876864
+  },
+  {
+   "dataset": "visa",
+   "category": "fryum",
+   "n_images": 150,
+   "seconds": 26.618941864000135,
+   "peak_mem_bytes": 3851876864
+  },
+  {
+   "dataset": "visa",
+   "category": "macaroni1",
+   "n_images": 200,
+   "seconds": 35.55215258599992,
+   "peak_mem_bytes": 3856579072
+  },
+  {
+   "dataset": "visa",
+   "category": "macaroni2",
+   "n_images": 200,
+   "seconds": 34.45895312399989,
+   "peak_mem_bytes": 3856579072
+  },
+  {
+   "dataset": "visa",
+   "category": "pcb1",
+   "n_images": 200,
+   "seconds": 35.851748341000075,
+   "peak_mem_bytes": 3856579072
+  },
+  {
+   "dataset": "visa",
+   "category": "pcb2",
+   "n_images": 200,
+   "seconds": 34.75262112600012,
+   "peak_mem_bytes": 3856579072
+  },
+  {
+   "dataset": "visa",
+   "category": "pcb3",
+   "n_images": 201,
+   "seconds": 35.4930391339999,
+   "peak_mem_bytes": 3856615936
+  },
+  {
+   "dataset": "visa",
+   "category": "pcb4",
+   "n_images": 201,
+   "seconds": 35.15394698800037,
+   "peak_mem_bytes": 3856615936
+  },
+  {
+   "dataset": "visa",
+   "category": "pipe_fryum",
+   "n_images": 150,
+   "seconds": 27.480758481000066,
+   "peak_mem_bytes": 3851876864
+  },
+  {
+   "dataset": "btad",
+   "category": "01",
+   "n_images": 70,
+   "seconds": 13.905849219000174,
+   "peak_mem_bytes": 3846453248
+  },
+  {
+   "dataset": "btad",
+   "category": "02",
+   "n_images": 230,
+   "seconds": 39.040729609999744,
+   "peak_mem_bytes": 3858364928
+  },
+  {
+   "dataset": "btad",
+   "category": "03",
+   "n_images": 441,
+   "seconds": 71.77031538500023,
+   "peak_mem_bytes": 3873923584
+  },
+  {
+   "dataset": "mpdd",
+   "category": "bracket_black",
+   "n_images": 79,
+   "seconds": 15.035712282000077,
+   "peak_mem_bytes": 3846453248
+  },
+  {
+   "dataset": "mpdd",
+   "category": "bracket_brown",
+   "n_images": 77,
+   "seconds": 15.298377923000317,
+   "peak_mem_bytes": 3846453248
+  },
+  {
+   "dataset": "mpdd",
+   "category": "bracket_white",
+   "n_images": 60,
+   "seconds": 12.650911894999808,
+   "peak_mem_bytes": 3844880384
+  },
+  {
+   "dataset": "mpdd",
+   "category": "connector",
+   "n_images": 44,
+   "seconds": 9.34912728900008,
+   "peak_mem_bytes": 3843667968
+  },
+  {
+   "dataset": "mpdd",
+   "category": "metal_plate",
+   "n_images": 97,
+   "seconds": 17.883495248000145,
+   "peak_mem_bytes": 3847632896
+  },
+  {
+   "dataset": "mpdd",
+   "category": "tubes",
+   "n_images": 101,
+   "seconds": 18.798111576999872,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "ksdd",
+   "category": "electrical commutators",
+   "n_images": 399,
+   "seconds": 65.7569838139998,
+   "peak_mem_bytes": 3870827008
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_001",
+   "n_images": 100,
+   "seconds": 17.44696136399989,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_127",
+   "n_images": 160,
+   "seconds": 27.46083444299984,
+   "peak_mem_bytes": 3853203968
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_104",
+   "n_images": 100,
+   "seconds": 16.94344611699944,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Stratified_154",
+   "n_images": 100,
+   "seconds": 16.84906566400059,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Blotchy_099",
+   "n_images": 100,
+   "seconds": 17.301605938000648,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_068",
+   "n_images": 130,
+   "seconds": 22.25382663399978,
+   "peak_mem_bytes": 3851835904
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_125",
+   "n_images": 99,
+   "seconds": 16.719246552000186,
+   "peak_mem_bytes": 3847854080
+  },
+  {
+   "dataset": "dtd",
+   "category": "Marbled_078",
+   "n_images": 100,
+   "seconds": 16.86382687599962,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Perforated_037",
+   "n_images": 100,
+   "seconds": 17.240795299000638,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Mesh_114",
+   "n_images": 116,
+   "seconds": 20.21149587799937,
+   "peak_mem_bytes": 3849958912
+  },
+  {
+   "dataset": "dtd",
+   "category": "Fibrous_183",
+   "n_images": 100,
+   "seconds": 17.115521559000626,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Matted_069",
+   "n_images": 99,
+   "seconds": 16.80480037899997,
+   "peak_mem_bytes": 3847854080
+  },
+  {
+   "dataset": "headct",
+   "category": "head_ct",
+   "n_images": 200,
+   "seconds": 33.48332684500019,
+   "peak_mem_bytes": 3857168896
+  },
+  {
+   "dataset": "brainmri",
+   "category": "brain",
+   "n_images": 253,
+   "seconds": 41.066754933000084,
+   "peak_mem_bytes": 3860433408
+  },
+  {
+   "dataset": "br35h",
+   "category": "brain",
+   "n_images": 3000,
+   "seconds": 481.445410282,
+   "peak_mem_bytes": 4063499264
+  },
+  {
+   "dataset": "isic",
+   "category": "skin",
+   "n_images": 379,
+   "seconds": 64.93255817000045,
+   "peak_mem_bytes": 3869351424
+  },
+  {
+   "dataset": "cvc_clinicdb",
+   "category": "polyp",
+   "n_images": 612,
+   "seconds": 99.62787790400034,
+   "peak_mem_bytes": 3887122432
+  },
+  {
+   "dataset": "cvc_colondb",
+   "category": "polyp",
+   "n_images": 380,
+   "seconds": 63.38163568000073,
+   "peak_mem_bytes": 3869425152
+  },
+  {
+   "dataset": "kvasir",
+   "category": "polyp",
+   "n_images": 1000,
+   "seconds": 163.15123638299974,
+   "peak_mem_bytes": 3915076608
+  },
+  {
+   "dataset": "endo",
+   "category": "polyp",
+   "n_images": 200,
+   "seconds": 33.46528317999946,
+   "peak_mem_bytes": 3857168896
+  },
+  {
+   "dataset": "thyro",
+   "category": "tn3k",
+   "n_images": 614,
+   "seconds": 100.44216038200011,
+   "peak_mem_bytes": 3887269888
+  },
+  {
+   "dataset": "ksdd2",
+   "category": "metal_plates",
+   "n_images": 1004,
+   "seconds": 161.92380219700044,
+   "peak_mem_bytes": 3915371520
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class1",
+   "n_images": 575,
+   "seconds": 93.3004038729996,
+   "peak_mem_bytes": 3883804672
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class2",
+   "n_images": 575,
+   "seconds": 93.84731094000017,
+   "peak_mem_bytes": 3883804672
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class3",
+   "n_images": 575,
+   "seconds": 93.74147997199998,
+   "peak_mem_bytes": 3883804672
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class4",
+   "n_images": 575,
+   "seconds": 93.46955874300056,
+   "peak_mem_bytes": 3883804672
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class5",
+   "n_images": 575,
+   "seconds": 93.55493933300022,
+   "peak_mem_bytes": 3883804672
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class6",
+   "n_images": 575,
+   "seconds": 93.83874720600033,
+   "peak_mem_bytes": 3883804672
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class7",
+   "n_images": 1150,
+   "seconds": 186.38897320999968,
+   "peak_mem_bytes": 3925733888
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class8",
+   "n_images": 1150,
+   "seconds": 186.6376177480006,
+   "peak_mem_bytes": 3925733888
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class9",
+   "n_images": 1150,
+   "seconds": 186.48288221300027,
+   "peak_mem_bytes": 3925733888
+  },
+  {
+   "dataset": "dagm",
+   "category": "Class10",
+   "n_images": 1150,
+   "seconds": 187.0805574979995,
+   "peak_mem_bytes": 3925733888
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "polyp": {
+   "bytes": 139418230,
+   "file": "polyp.npz",
+   "n": 1000,
+   "sha256": "30e001261fee0ac95e7e7c4c7949b07bb00924062a5da9a5f3c1394ed48c86b7"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "kvasir",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": false,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

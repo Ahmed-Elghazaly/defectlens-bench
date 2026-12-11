@@ -1,0 +1,62 @@
+{
+ "ok": true,
+ "phase": "done",
+ "steps": {
+  "bundle": {
+   "start_s": 0
+  },
+  "venv": {
+   "start_s": 68
+  },
+  "weights": {
+   "start_s": 140
+  },
+  "replay": {
+   "start_s": 168
+  },
+  "pull": {
+   "start_s": 205
+  },
+  "manifest": {
+   "start_s": 449
+  },
+  "done": {
+   "start_s": 450
+  }
+ },
+ "notes": [],
+ "elapsed_s": 450,
+ "repo_commit": "7cd9f682f29355cc81ba7d07f2e10cd88d429b9a",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed"
+ },
+ "weights_input": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights",
+ "replay": {
+  "code": {
+   "sha256": "fcf08793761854805416b8b6865ba02c6d104d5162ad0ccac1e726de9c0f5bad",
+   "identical_to_mac": true,
+   "seconds": 24.1
+  },
+  "paper": {
+   "sha256": "109ae2ed952a8d9374650535c483445777b16bfcf5103042d3ad0e3b14b1891c",
+   "identical_to_mac": true,
+   "seconds": 12.9
+  }
+ },
+ "pull": {
+  "requested": 9601,
+  "fetched": 9601,
+  "kept": 0,
+  "bytes": 10664383730,
+  "seconds": 244.0152468,
+  "resolves": 1,
+  "mb_per_s": 43.7,
+  "files_per_s": 39.35
+ },
+ "counts": {
+  "train/ok": 3199,
+  "train/bad": 3201,
+  "ground_truth/bad": 3201
+ }
+}

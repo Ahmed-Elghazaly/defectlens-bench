@@ -1,0 +1,30 @@
+{
+ "cvc_clinicdb": {
+  "classes": {
+   "polyp": {
+    "loader_files": 612,
+    "on_disk": 612,
+    "normal": 306,
+    "anomalous": 306
+   }
+  },
+  "normal": 306,
+  "anomalous": 306,
+  "ok": true,
+  "problems": []
+ },
+ "kvasir": {
+  "classes": {
+   "polyp": {
+    "loader_files": 1000,
+    "on_disk": 1000,
+    "normal": 500,
+    "anomalous": 500
+   }
+  },
+  "normal": 500,
+  "anomalous": 500,
+  "ok": true,
+  "problems": []
+ }
+}

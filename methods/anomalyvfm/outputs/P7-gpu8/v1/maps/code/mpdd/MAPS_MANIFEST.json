@@ -1,0 +1,51 @@
+{
+ "classes": {
+  "bracket_black": {
+   "bytes": 11015173,
+   "file": "bracket_black.npz",
+   "n": 79,
+   "sha256": "b3e353461be62aa66876c180359d3e5846a4c6287253127c518fdb99ed17dad0"
+  },
+  "bracket_brown": {
+   "bytes": 10740651,
+   "file": "bracket_brown.npz",
+   "n": 77,
+   "sha256": "eb9201ef427841072a8653556c23eccaee0c201206fd30bf787a092a4f314e87"
+  },
+  "bracket_white": {
+   "bytes": 8368410,
+   "file": "bracket_white.npz",
+   "n": 60,
+   "sha256": "c3b7c853e34593f8180eac6caaceaed69d6b0f923acd10a7f66b404bef150c57"
+  },
+  "connector": {
+   "bytes": 6135754,
+   "file": "connector.npz",
+   "n": 44,
+   "sha256": "b50016ac1f5d10adfbcc01d28c2ae769e505e70947be088c946ba30d0b3323d1"
+  },
+  "metal_plate": {
+   "bytes": 13524291,
+   "file": "metal_plate.npz",
+   "n": 97,
+   "sha256": "77f1b11c771a526f5b885197635a2cd3971846042342153f88fc9e896e40d44e"
+  },
+  "tubes": {
+   "bytes": 14079115,
+   "file": "tubes.npz",
+   "n": 101,
+   "sha256": "b40134436b88a5c6c115d1c0075cfcc280b24fa8fc879ba385c05f95851488ce"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "mpdd",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

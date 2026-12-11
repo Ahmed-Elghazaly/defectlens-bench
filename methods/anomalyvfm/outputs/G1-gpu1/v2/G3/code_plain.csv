@@ -1,0 +1,9 @@
+step,accumulation_index,path
+0,0,/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth/train/ok/22785.png
+0,0,/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth/train/ok/16064.png
+0,0,/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth/train/ok/27110.png
+0,0,/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth/train/ok/16664.png
+0,0,/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth/train/bad/18985.png
+0,0,/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth/train/bad/06957.png
+0,0,/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth/train/bad/02726.png
+0,0,/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth/train/ok/23765.png

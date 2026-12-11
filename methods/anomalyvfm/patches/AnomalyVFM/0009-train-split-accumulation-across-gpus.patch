@@ -1,0 +1,316 @@
+REPRO patch 0009 (DECISIONS 2026-11-30 two-GPU accumulation split): one training run on several GPUs, same maths.
+What: new repro_split.py; train.py gains --split-accumulation (ranks started by anomalyvfm_repro.splitrun, one GPU
+each) and --rng-log (per micro-batch CUDA generator offsets and losses).
+Why: on a T4 one step (4 micro-batches of 8 at 768², fp32, gradient checkpointing) takes 76-80 s, so the paper
+config's 500 steps need ~11 h, too close to Kaggle's 12 h limit (K§4.2). The official step already adds 4
+independent micro-batch gradients (GroupNorm only, no batch statistics), so 2 GPUs can compute 2 each.
+Neutral: with no new flag nothing changes (one extra `rank == 0` test that is always true; tests/test_patches.py,
+tests/test_patch_0005_train.py). With --split-accumulation every micro-batch holds the same images and gets the same
+CUDA random numbers as in a one-GPU run (the generator offset is set where a one-GPU run stands, and checked), and
+the gradients are added in the one-GPU order with the same float32 adds, then identical optimizer steps (checked
+on every rank every step). On CPU the split run is bit-identical to the one-GPU run
+(tests/test_patch_0009_split.py); on a GPU it is gated against two one-GPU runs (registry B1-split-gate), because
+the GPU's backward is not bit-reproducible run to run. --rng-log only records.
+
+diff --git a/repro_split.py b/repro_split.py
+new file mode 100644
+index 0000000..edd8db1
+--- /dev/null
++++ b/repro_split.py
+@@ -0,0 +1,207 @@
++"""REPRO patch 0009: run one training step's accumulation micro-batches on several GPUs, exactly as on one GPU.
++
++Each step of the official loop runs `accumulation_steps` (A = 4) micro-batches of 8 images one after another, adds
++their gradients and takes one optimizer step. With --split-accumulation, W ranks (one process per GPU, started by
++anomalyvfm_repro.splitrun, W dividing A) share every step: rank r computes micro-batches [r*A/W, (r+1)*A/W).
++- Data: every rank iterates the same DataLoader (same seed, so the same order and worker seeds) and skips the
++  micro-batches it does not own, so each micro-batch holds exactly the images it holds in a one-GPU run.
++- Random numbers: on CUDA every random op advances the generator's Philox offset by an amount fixed by the shapes
++  (PyTorch CUDAGeneratorImpl); D, the advance of one micro-batch, is measured on rank 0's first micro-batch and
++  checked on every micro-batch. Before micro-batch a of step s a rank sets the offset to base + (A*s + a)*D, which
++  is where a one-GPU run stands, so dropout and RADIO's position-embedding draws are the same. A micro-batch may
++  not touch the CPU generator at all (checked), because that cannot be repositioned.
++- Gradients: rank 0 accumulates its micro-batches as one GPU would; the other ranks keep each micro-batch's own
++  gradient. All ranks gather them and add them in the one-GPU order ((g0 + g1) + g2) + g3, the same float32 adds
++  autograd's accumulation makes, then take identical optimizer steps; the parameters are checked equal on every
++  rank after every step. Communication is gloo over CPU tensors: copies only, no arithmetic in transit.
++The run then equals a one-GPU run up to the GPU's own run-to-run noise (G3: a resumed run differed by up to 2.4e-7;
++cause not identified), which the GPU gate measures with two one-GPU runs. Without CUDA (tests) the same code runs
++with gloo on CPU, where it is bit-identical to the one-process run.
++"""
++
++import csv
++import hashlib
++import os
++
++import torch
++import torch.distributed as dist
++
++LAUNCH_ENV = ("RANK", "WORLD_SIZE", "MASTER_ADDR", "MASTER_PORT")
++
++
++def ordered_sum(parts):
++    """Add gradient contributions in order, as autograd accumulates into .grad (first one copied, then +=)."""
++    total = None
++    for t in parts:
++        if t is not None:
++            total = t.clone() if total is None else total.add_(t)
++    return total
++
++
++def _cuda_offset():
++    return torch.cuda.default_generators[torch.cuda.current_device()].get_offset()
++
++
++class SplitAccumulation:
++    """Rank r of W computes micro-batches [r*A/W, (r+1)*A/W) of every step; see the module docstring."""
++
++    @classmethod
++    def start(cls, args):
++        """Check the arguments and the launch, then join the group. Called before torch_seed, so any random
++        numbers the group set-up might draw are reset by the official seeding."""
++        missing = [k for k in LAUNCH_ENV if k not in os.environ]
++        if missing:
++            raise RuntimeError(f"--split-accumulation needs the launcher's environment ({', '.join(missing)} "
++                               "missing): start it with python -m anomalyvfm_repro.splitrun")
++        for flag, used in (("--resume", args.resume), ("--micro-batch-size", args.micro_batch_size),
++                           ("--evaluate (pass --no-evaluate)", args.evaluate)):
++            if used:
++                raise ValueError(f"--split-accumulation does not support {flag}")
++        if torch.cuda.is_available() and torch.cuda.device_count() != 1:
++            raise RuntimeError("each rank must see exactly one GPU (CUDA_VISIBLE_DEVICES=<its GPU>), so that "
++                               "inside a rank the run is a one-GPU run on cuda:0")
++        dist.init_process_group("gloo")
++        return cls(dist.get_rank(), dist.get_world_size())
++
++    def __init__(self, rank, world):
++        if world < 2:
++            raise ValueError("--split-accumulation needs at least 2 ranks")
++        self.rank, self.world = rank, world
++        self.cuda = torch.cuda.is_available()
++        self.delta = None  # CUDA Philox offset advance of one micro-batch (measured on rank 0's first one)
++        self.stash = []  # ranks > 0: the gradient of each of this step's micro-batches, in order
++        self.last = None  # losses of the step's last micro-batch (shown in the progress bar, as one GPU shows)
++
++    def bind(self, optimizer, accumulation_steps):
++        """Remember the trainable parameters; check that every rank starts from the same state."""
++        if accumulation_steps % self.world:
++            raise ValueError(f"--accumulation-steps {accumulation_steps} must be divisible by the {self.world} ranks")
++        self.A, self.per_rank = accumulation_steps, accumulation_steps // self.world
++        self.params = [p for g in optimizer.param_groups for p in g["params"] if p.requires_grad]
++        if any(p.dtype != torch.float32 for p in self.params):
++            raise RuntimeError("--split-accumulation expects float32 trainable parameters")
++        self.base = _cuda_offset() if self.cuda else 0
++        self._same_everywhere("the start", self._fingerprint(start=True))
++
++    def owns(self, a):
++        return a // self.per_rank == self.rank
++
++    def before(self, step, a):
++        """Put the CUDA generator where a one-GPU run stands before micro-batch a of this step."""
++        self._cpu_state = torch.get_rng_state()
++        if self.cuda:
++            if self.delta is None and self.rank:  # wait for rank 0 to measure D on micro-batch 0 of step 0
++                self.delta = self._broadcast(0)
++            if self.delta is not None:
++                torch.cuda.default_generators[torch.cuda.current_device()].set_offset(
++                    self.base + (self.A * step + a) * self.delta)
++            self._offset = _cuda_offset()
++
++    def after(self, step, a, loss, l_img, l_mask):
++        """Check the random-number use of the micro-batch just computed; ranks > 0 set its gradient aside."""
++        if not torch.equal(torch.get_rng_state(), self._cpu_state):
++            raise RuntimeError("a micro-batch drew from the CPU random generator: the split cannot repeat that")
++        if self.cuda:
++            used = _cuda_offset() - self._offset
++            if self.delta is None:  # rank 0, micro-batch 0 of step 0
++                self.delta = used
++                self._broadcast(used)
++            elif used != self.delta:
++                raise RuntimeError(f"step {step} micro-batch {a} advanced the CUDA generator by {used}, "
++                                   f"not {self.delta}: the one-GPU positions are unknown")
++        if self.rank:
++            self.stash.append(self._take())
++        if a == self.A - 1:
++            self.last = [float(loss), float(l_img), float(l_mask)]
++
++    def combine(self):
++        """Give every rank the one-GPU gradient sum in .grad; return the last micro-batch's losses as tensors."""
++        mine = [self._take()] if self.rank == 0 else self.stash  # rank 0: its running sum, as one GPU has it
++        if self.rank and len(mine) != self.per_rank:
++            raise RuntimeError(f"rank {self.rank} computed {len(mine)} micro-batches, not {self.per_rank}")
++        mine = mine + [[None] * len(self.params)] * (self.per_rank - len(mine))
++        flats, present = zip(*(self._flatten(g) for g in mine))
++        payload, mask = torch.stack(flats), torch.stack(present)
++        got_payload = [torch.empty_like(payload) for _ in range(self.world)]
++        got_mask = [torch.empty_like(mask) for _ in range(self.world)]
++        dist.all_gather(got_payload, payload)
++        dist.all_gather(got_mask, mask)
++        last = [None] * self.world
++        dist.all_gather_object(last, self.last)
++        order = [(0, 0)] + [(r, s) for r in range(1, self.world) for s in range(self.per_rank)]
++        start = 0
++        for i, p in enumerate(self.params):
++            stop = start + p.numel()
++            parts = [got_payload[r][s, start:stop].view_as(p).to(p.device) if got_mask[r][s, i] else None
++                     for r, s in order]
++            p.grad = ordered_sum(parts)
++            start = stop
++        self.stash = []
++        return [torch.tensor(v) for v in last[self.world - 1]]
++
++    def end_step(self, step):
++        """After the optimizer step: every rank at the one-GPU generator position; parameters equal everywhere."""
++        if self.cuda and self.delta is not None:
++            torch.cuda.default_generators[torch.cuda.current_device()].set_offset(
++                self.base + self.A * (step + 1) * self.delta)
++        self._same_everywhere(f"step {step}", self._fingerprint())
++
++    def finish(self):
++        dist.destroy_process_group()
++
++    def _take(self):
++        """This rank's .grad of every trainable parameter (None stays None), copied to the CPU; .grad reset."""
++        grads = [None if p.grad is None else p.grad.detach().to("cpu", copy=True) for p in self.params]
++        for p in self.params:
++            p.grad = None
++        return grads
++
++    def _flatten(self, grads):
++        flat = torch.cat([torch.zeros(p.numel(), dtype=p.dtype) if g is None else g.reshape(-1)
++                          for p, g in zip(self.params, grads)])
++        return flat, torch.tensor([g is not None for g in grads], dtype=torch.uint8)
++
++    def _fingerprint(self, start=False):
++        h = hashlib.sha256()
++        for p in self.params:
++            h.update(p.detach().cpu().contiguous().numpy().tobytes())
++        if start:  # the random state too: the same seed must have left every rank at the same place
++            h.update(torch.get_rng_state().numpy().tobytes())
++            h.update(str(self.base).encode())
++        return h.hexdigest()
++
++    def _same_everywhere(self, when, value):
++        values = [None] * self.world
++        dist.all_gather_object(values, value)
++        if len(set(values)) != 1:
++            raise RuntimeError(f"the ranks differ at {when}: the split run is not one run")
++
++    def _broadcast(self, value):
++        t = torch.tensor([value], dtype=torch.int64)
++        dist.broadcast(t, src=0)
++        return int(t)
++
++
++class RngLog:
++    """One CSV row per computed micro-batch: rank, step, accumulation index, CUDA generator offset before and after
++    (empty without CUDA) and the micro-batch's losses in full precision. A split run's rows must match a one-GPU
++    run's: same offsets exactly, losses up to the GPU's run-to-run noise."""
++
++    HEADER = ["rank", "step", "accumulation_index", "offset_before", "offset_after", "loss", "img_loss", "mask_loss"]
++
++    def __init__(self, path, rank=0):
++        self.rank = rank
++        new = not os.path.exists(path) or os.path.getsize(path) == 0
++        self._f = open(path, "a", newline="")
++        self._w = csv.writer(self._f)
++        if new:
++            self._w.writerow(self.HEADER)
++
++    def before(self):
++        self._before = _cuda_offset() if torch.cuda.is_available() else ""
++
++    def after(self, step, a, loss, l_img, l_mask):
++        after = _cuda_offset() if torch.cuda.is_available() else ""
++        self._w.writerow([self.rank, step, a, self._before, after, repr(float(loss)), repr(float(l_img)),
++                          repr(float(l_mask))])
++        self._f.flush()
+diff --git a/train.py b/train.py
+index 1c112f4..76ebff0 100644
+--- a/train.py
++++ b/train.py
+@@ -18,6 +18,7 @@ from utils import (OPTIMIZERS, SCHEDULERS, get_optimizer, get_scheduler,
+                    torch_seed)
+ from repro_train import (ServedLog, enable_grad_checkpointing, read_file_list, resume,  # REPRO 0005
+                          save_checkpoint, split_batch)
++from repro_split import RngLog, SplitAccumulation  # REPRO 0009
+ 
+ warnings.filterwarnings("ignore", message="invalid value encountered in divide")
+ 
+@@ -82,6 +83,9 @@ def get_args():
+     parser.add_argument("--served-log", default=None)
+     parser.add_argument("--checkpoint-every", default=0, type=int)
+     parser.add_argument("--resume", default=None)
++    # REPRO 0009: off by default; see repro_split.py
++    parser.add_argument("--split-accumulation", action="store_true", default=False)
++    parser.add_argument("--rng-log", default=None)
+ 
+     parser.add_argument(
+         "--evaluate", action=argparse.BooleanOptionalAction, default=True
+@@ -141,6 +145,7 @@ def InfiniteDataloader(loader):
+ 
+ 
+ def main(args):
++    split = SplitAccumulation.start(args) if args.split_accumulation else None  # REPRO 0009: before the seed
+     torch_seed(args.seed)
+     model = FeatureExtractor(args.model, args.image_size).model
+ 
+@@ -222,7 +227,11 @@ def main(args):
+     if args.resume:
+         start_step = resume(args.resume, model, decoder, predictor, optimizer, scheduler, infinite_loader,
+                             accumulation_steps, args.served_log)
+-    served = ServedLog(args.served_log) if args.served_log else None
++    if split:  # REPRO 0009
++        split.bind(optimizer, accumulation_steps)
++    rank = split.rank if split else 0
++    rng_log = RngLog(f"{args.rng_log}.rank{rank}" if split else args.rng_log, rank) if args.rng_log else None
++    served = ServedLog(args.served_log) if args.served_log and rank == 0 else None  # REPRO 0009: rank 0 only
+     tqdm_obj = tqdm(range(start_step, args.train_steps))
+     test_num = args.test_steps
+     for it in tqdm_obj:
+@@ -231,6 +240,12 @@ def main(args):
+         for acc_i, loaded in zip(inner_loop, infinite_loader):
+             if served:  # REPRO 0005
+                 served.write(it, acc_i, loaded["path"])
++            if split and not split.owns(acc_i):  # REPRO 0009: another rank computes this micro-batch
++                continue
++            if split:
++                split.before(it, acc_i)
++            if rng_log:
++                rng_log.before()
+             chunks = split_batch(loaded, args.micro_batch_size)  # REPRO 0005: [loaded] unless split
+             for sample in chunks:
+                 image = sample["image"].cuda()
+@@ -264,11 +279,20 @@ def main(args):
+                 loss = l_img + l_mask
+                 loss /= accumulation_steps * len(chunks)  # REPRO 0005: same mean over the 8 samples
+                 loss.backward()
++            if rng_log:  # REPRO 0009
++                rng_log.after(it, acc_i, loss, l_img, l_mask)
++            if split:
++                split.after(it, acc_i, loss, l_img, l_mask)
++        if split:  # REPRO 0009: the one-GPU gradient sum on every rank (and the last micro-batch's losses)
++            loss, l_img, l_mask = split.combine()
+ 
+         optimizer.step()
+         optimizer.zero_grad()
+         scheduler.step()
+-        if args.checkpoint_every and (it + 1) % args.checkpoint_every == 0 and it + 1 < args.train_steps:
++        if split:  # REPRO 0009: one-GPU generator position; parameters checked equal on every rank
++            split.end_step(it)
++        if args.checkpoint_every and (it + 1) % args.checkpoint_every == 0 and it + 1 < args.train_steps \
++                and rank == 0:  # REPRO 0009: rank 0 writes the (identical) state
+             os.makedirs(args.out_path, exist_ok=True)  # REPRO 0005: resumable checkpoint
+             if served:
+                 served.flush()
+@@ -344,6 +368,10 @@ def main(args):
+ 
+     if served:  # REPRO 0005
+         served.flush()
++    if split:  # REPRO 0009: one copy of the identical result, written by rank 0
++        split.finish()
++        if rank:
++            return
+     os.makedirs(args.out_path, exist_ok=True)
+     torch.save(
+         {

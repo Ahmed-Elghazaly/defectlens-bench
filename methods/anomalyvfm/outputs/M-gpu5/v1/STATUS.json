@@ -1,0 +1,124 @@
+{
+ "ok": true,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 242
+  },
+  "prepare": {
+   "start_s": 623
+  },
+  "evaluate": {
+   "start_s": 678
+  },
+  "done": {
+   "start_s": 2600
+  }
+ },
+ "notes": [],
+ "elapsed_s": 2600,
+ "repo_commit": "f41fe1947693598f41de97ba020a0016a848c5c9",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "probe": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "driver": [
+   "580.178.04",
+   "580.178.04"
+  ]
+ },
+ "inputs": {
+  "weights": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights",
+  "session2": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu2",
+  "medical": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-medical/medical",
+  "medical_verified": true
+ },
+ "headct_layout": {
+  "good": 100,
+  "hemorrhage": 100
+ },
+ "data_check": {
+  "headct": {
+   "ok": true,
+   "normal": 100,
+   "anomalous": 100,
+   "problems": []
+  },
+  "brainmri": {
+   "ok": true,
+   "normal": 98,
+   "anomalous": 155,
+   "problems": []
+  },
+  "br35h": {
+   "ok": true,
+   "normal": 1500,
+   "anomalous": 1500,
+   "problems": []
+  },
+  "isic": {
+   "ok": true,
+   "normal": 190,
+   "anomalous": 189,
+   "problems": []
+  },
+  "cvc_clinicdb": {
+   "ok": true,
+   "normal": 31,
+   "anomalous": 31,
+   "problems": []
+  },
+  "cvc_colondb": {
+   "ok": true,
+   "normal": 190,
+   "anomalous": 190,
+   "problems": []
+  },
+  "kvasir": {
+   "ok": true,
+   "normal": 50,
+   "anomalous": 50,
+   "problems": []
+  },
+  "endo": {
+   "ok": true,
+   "normal": 100,
+   "anomalous": 100,
+   "problems": []
+  },
+  "thyro": {
+   "ok": true,
+   "normal": 307,
+   "anomalous": 307,
+   "problems": []
+  }
+ },
+ "evaluated_datasets": [
+  "headct",
+  "brainmri",
+  "br35h",
+  "isic",
+  "cvc_clinicdb",
+  "cvc_colondb",
+  "kvasir",
+  "endo",
+  "thyro"
+ ],
+ "M_done": {
+  "code": "ok",
+  "released": "ok",
+  "paper": "ok"
+ },
+ "eval_errors": {}
+}

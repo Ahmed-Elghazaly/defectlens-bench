@@ -1,0 +1,51 @@
+REPRO patch 0007 (S4, DECISIONS 2026-11-29 S1): test.py loads a Hugging Face `model.safetensors` directly.
+What: if --model-path ends in .safetensors, repro_test.load_hf_safetensors splits its tensors by the first name
+part (model. / decoder. / predictor.) into the three state dicts test.py already loads; anything else stops.
+Why: Step A evaluates the HF checkpoints through test.py's fp16 path (not hf_model.py's bf16, which a T4 lacks).
+The HF file holds the same three parts (K§3.1: 532 tensors, 510 model.net.*, 20 decoder.*, 2 predictor.*).
+Neutral: the .pkl path is unchanged (the official torch.load line moves under an else). The three
+load_state_dict calls stay strict, so any name or shape mismatch between the HF layout and test.py's model stops
+the run with PyTorch's own error (to be checked on the real file in D1, on CPU).
+
+diff --git a/repro_test.py b/repro_test.py
+index 4a7c6d7..7e5efd2 100644
+--- a/repro_test.py
++++ b/repro_test.py
+@@ -61,3 +61,19 @@ class Timing:
+         }
+         with open(path, "w") as f:
+             json.dump(info, f, indent=1)
++
++
++def load_hf_safetensors(path):
++    """REPRO patch 0007: a HF `model.safetensors` (keys model.* / decoder.* / predictor.*) as test.py's three state dicts."""
++    from safetensors.torch import load_file
++
++    parts = {"model": {}, "decoder": {}, "predictor": {}}
++    for key, tensor in load_file(path).items():
++        head, _, rest = key.partition(".")
++        if head not in parts or not rest:
++            raise ValueError(f"{path}: unexpected tensor name {key!r} (expected model.*, decoder.* or predictor.*)")
++        parts[head][rest] = tensor
++    empty = [k for k, v in parts.items() if not v]
++    if empty:
++        raise ValueError(f"{path}: no tensors for {empty}")
++    return {f"{k}_state_dict": v for k, v in parts.items()}
+diff --git a/test.py b/test.py
+index 2eb1be4..a01eca9 100644
+--- a/test.py
++++ b/test.py
+@@ -422,7 +422,12 @@ def main(args):
+     else:
+         predictor = SimplePredictor(feat_dim)
+ 
+-    state_dicts = torch.load(f"{args.model_path}")
++    if str(args.model_path).endswith(".safetensors"):  # REPRO 0007: the HF release; strict loads below
++        from repro_test import load_hf_safetensors
++
++        state_dicts = load_hf_safetensors(args.model_path)
++    else:
++        state_dicts = torch.load(f"{args.model_path}")
+     model.load_state_dict(state_dicts["model_state_dict"])
+     decoder.load_state_dict(state_dicts["decoder_state_dict"])
+     predictor.load_state_dict(state_dicts["predictor_state_dict"])

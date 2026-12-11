@@ -1,0 +1,32 @@
+{
+ "argv": [
+  "--model",
+  "radio",
+  "--image-size",
+  "768",
+  "--seed",
+  "12",
+  "--no-evaluate",
+  "--train-steps",
+  "4",
+  "--file-list",
+  "/tmp/vfm/training_list.txt",
+  "--peft-type",
+  "lora",
+  "--num-up-layers",
+  "2",
+  "--no-l1-clip",
+  "--grad-checkpoint",
+  "-d",
+  "/tmp/vfm/paper_synth",
+  "-o",
+  "/tmp/vfm/g3/paper",
+  "--served-log",
+  "/kaggle/working/G3/paper.csv"
+ ],
+ "status": "ok",
+ "seconds": 324.4,
+ "peak_mem_bytes": 10066544640,
+ "peak_reserved_bytes": 11943280640,
+ "gpu": "Tesla T4"
+}

@@ -1,0 +1,1 @@
+{"source": "anomalyvfm_dinov2.pkl", "out": "anomalyvfm_dinov2_reconciled.pkl", "dropped": 48, "all_dropped_equal_pretrained": true, "kept": 560}

@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":97.413896639,"data":"\n"}
+,{"stream_name":"stdout","time":97.413941412,"data":"===== [      0 s] environment =====\n"}
+,{"stream_name":"stdout","time":292.321919369,"data":"\n"}
+,{"stream_name":"stdout","time":292.321971341,"data":"===== [    195 s] inputs =====\n"}
+,{"stream_name":"stdout","time":499.409088757,"data":"\n"}
+,{"stream_name":"stdout","time":499.409133405,"data":"===== [    402 s] prepare =====\n"}
+,{"stream_name":"stdout","time":499.436046562,"data":"\n"}
+,{"stream_name":"stdout","time":499.436070529,"data":"===== [    402 s] gate =====\n"}
+,{"stream_name":"stdout","time":1076.342092409,"data":"\n"}
+,{"stream_name":"stdout","time":1076.342151014,"data":"===== [    979 s] train =====\n"}
+,{"stream_name":"stdout","time":32013.608103309,"data":"\n"}
+,{"stream_name":"stdout","time":32013.612504174,"data":"===== [  31916 s] evaluate =====\n"}
+,{"stream_name":"stdout","time":32814.177749135,"data":"\n"}
+,{"stream_name":"stdout","time":32814.177796931,"data":"===== [  32717 s] done =====\n"}
+,{"stream_name":"stdout","time":32814.178103875,"data":"{\"ok\": false, \"phase\": \"done\", \"error\": null, \"elapsed_s\": 32717, \"train_errors\": {}}\n"}
+,{"stream_name":"stderr","time":32817.397252958,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":32817.397298047,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":32817.77302765,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":32817.773057648,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":32819.943147256,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":32821.170263036,"data":"[NbConvertApp] Writing 355829 bytes to __results__.html\n"}
+]

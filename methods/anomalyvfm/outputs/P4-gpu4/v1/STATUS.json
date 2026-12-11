@@ -1,0 +1,85 @@
+{
+ "ok": true,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 311
+  },
+  "prepare": {
+   "start_s": 434
+  },
+  "evaluate": {
+   "start_s": 540
+  },
+  "done": {
+   "start_s": 1600
+  }
+ },
+ "notes": [],
+ "elapsed_s": 1600,
+ "repo_commit": "1be4f7fed9f9b39290ec57a030bd52348efc1a6b",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "probe": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "driver": [
+   "580.178.04",
+   "580.178.04"
+  ]
+ },
+ "inputs": {
+  "weights": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights",
+  "session2": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu2",
+  "data2": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2",
+  "archives_verified": true
+ },
+ "data_check": {
+  "btad": {
+   "ok": true,
+   "normal": 451,
+   "anomalous": 290,
+   "problems": []
+  },
+  "mpdd": {
+   "ok": true,
+   "normal": 176,
+   "anomalous": 282,
+   "problems": []
+  },
+  "ksdd": {
+   "ok": true,
+   "normal": 347,
+   "anomalous": 52,
+   "problems": []
+  },
+  "dtd": {
+   "ok": true,
+   "normal": 357,
+   "anomalous": 947,
+   "problems": []
+  }
+ },
+ "evaluated_datasets": [
+  "btad",
+  "mpdd",
+  "ksdd",
+  "dtd"
+ ],
+ "P4_done": {
+  "released": "ok",
+  "code": "ok",
+  "paper": "ok"
+ },
+ "eval_errors": {}
+}

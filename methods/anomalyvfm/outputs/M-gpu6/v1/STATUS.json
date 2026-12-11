@@ -1,0 +1,126 @@
+{
+ "ok": true,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 195
+  },
+  "prepare": {
+   "start_s": 316
+  },
+  "evaluate": {
+   "start_s": 347
+  },
+  "done": {
+   "start_s": 934
+  }
+ },
+ "notes": [],
+ "elapsed_s": 934,
+ "repo_commit": "04e0c87fe5479d5ebd22e976014a9358103b925f",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "probe": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "driver": [
+   "580.178.04",
+   "580.178.04"
+  ]
+ },
+ "inputs": {
+  "weights": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights",
+  "session2": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu2",
+  "polyp": "/kaggle/input/datasets/nanonanite/anomalyvfm-repro-polyp/DataSet.zip.raw",
+  "polyp_verified": true,
+  "medical": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-medical/medical"
+ },
+ "polyp_counts": {
+  "CVC-ClinicDB": {
+   "images": 612,
+   "masks": 612,
+   "paired": true
+  },
+  "CVC-ColonDB": {
+   "images": 380,
+   "masks": 380,
+   "paired": true
+  },
+  "Kvasir": {
+   "images": 1000,
+   "masks": 1000,
+   "paired": true
+  },
+  "CVC-300": {
+   "images": 60,
+   "masks": 60,
+   "paired": true
+  }
+ },
+ "pranet_in_figshare": {
+  "TestDataset/CVC-ClinicDB/images": {
+   "files": 62,
+   "same_name": 62,
+   "same_size_crc32": 62
+  },
+  "TestDataset/CVC-ClinicDB/masks": {
+   "files": 62,
+   "same_name": 62,
+   "same_size_crc32": 0
+  },
+  "TestDataset/Kvasir/images": {
+   "files": 100,
+   "same_name": 100,
+   "same_size_crc32": 100
+  },
+  "TestDataset/Kvasir/masks": {
+   "files": 100,
+   "same_name": 100,
+   "same_size_crc32": 0
+  },
+  "TestDataset/CVC-ColonDB/images": {
+   "files": 380,
+   "same_name": 380,
+   "same_size_crc32": 380
+  },
+  "TestDataset/CVC-ColonDB/masks": {
+   "files": 380,
+   "same_name": 380,
+   "same_size_crc32": 0
+  }
+ },
+ "data_check": {
+  "cvc_clinicdb": {
+   "ok": true,
+   "normal": 306,
+   "anomalous": 306,
+   "problems": []
+  },
+  "kvasir": {
+   "ok": true,
+   "normal": 500,
+   "anomalous": 500,
+   "problems": []
+  }
+ },
+ "evaluated_datasets": [
+  "cvc_clinicdb",
+  "kvasir"
+ ],
+ "M_done": {
+  "code": "ok",
+  "released": "ok",
+  "paper": "ok"
+ },
+ "eval_errors": {}
+}

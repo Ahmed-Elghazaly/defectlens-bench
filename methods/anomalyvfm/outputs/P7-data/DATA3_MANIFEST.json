@@ -1,0 +1,163 @@
+{
+ "kind": "adaptclip-repro-data3",
+ "repo_commit": "c24bda761483b80c6e9fecf173f59f35482915a8",
+ "files": {
+  "ksdd2": {
+   "url": "https://data.vicos.si/datasets/KSDD/KolektorSDD2.zip",
+   "file": "KolektorSDD2.zip",
+   "bytes": 853126555,
+   "sha256": "edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8",
+   "attempts": 1,
+   "seconds": 9.8
+  },
+  "ksdd2_meta": {
+   "file": "ksdd2/meta.json",
+   "sha256": "92f343151831abc66abb605d359a3ebfba530b65213bd7e0c4e2d9de08e7651d",
+   "root_inside_archive": "."
+  },
+  "dagm": {
+   "kaggle_dataset": "mhskjelvareid/dagm-2007-competition-dataset-optical-inspection",
+   "root": "/kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload",
+   "files": 18232,
+   "bytes": 2947293559,
+   "list_sha256": "9a449dac775cb63a2974be2211cad940e4578b805929dd777fc67e0e91a47ea7",
+   "copies": {
+    "/kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload": {
+     "files": 18232,
+     "bytes": 2947293559,
+     "list_sha256": "9a449dac775cb63a2974be2211cad940e4578b805929dd777fc67e0e91a47ea7"
+    },
+    "/kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/dagm_kaggleupload/DAGM_KaggleUpload": {
+     "files": 18232,
+     "bytes": 2947293559,
+     "list_sha256": "9a449dac775cb63a2974be2211cad940e4578b805929dd777fc67e0e91a47ea7"
+    }
+   }
+  },
+  "dagm_labels": {
+   "Class1": {
+    "Train": [
+     496,
+     79
+    ],
+    "Test": [
+     504,
+     71
+    ]
+   },
+   "Class2": {
+    "Train": [
+     509,
+     66
+    ],
+    "Test": [
+     491,
+     84
+    ]
+   },
+   "Class3": {
+    "Train": [
+     509,
+     66
+    ],
+    "Test": [
+     491,
+     84
+    ]
+   },
+   "Class4": {
+    "Train": [
+     493,
+     82
+    ],
+    "Test": [
+     507,
+     68
+    ]
+   },
+   "Class5": {
+    "Train": [
+     505,
+     70
+    ],
+    "Test": [
+     495,
+     80
+    ]
+   },
+   "Class6": {
+    "Train": [
+     492,
+     83
+    ],
+    "Test": [
+     508,
+     67
+    ]
+   },
+   "Class7": {
+    "Train": [
+     1000,
+     150
+    ],
+    "Test": [
+     1000,
+     150
+    ]
+   },
+   "Class8": {
+    "Train": [
+     1000,
+     150
+    ],
+    "Test": [
+     1000,
+     150
+    ]
+   },
+   "Class9": {
+    "Train": [
+     1000,
+     150
+    ],
+    "Test": [
+     1000,
+     150
+    ]
+   },
+   "Class10": {
+    "Train": [
+     1000,
+     150
+    ],
+    "Test": [
+     1000,
+     150
+    ]
+   }
+  },
+  "dagm_meta": {
+   "file": "dagm/meta.json",
+   "sha256": "bfc255800a16f878a8a732f516ae2599987712d017ba35f3d72cfd3682c07a11"
+  }
+ },
+ "counts": {
+  "ksdd2": {
+   "classes": 1,
+   "train_normal": 2085,
+   "test_normal": 894,
+   "test_anomaly": 110,
+   "train_anomaly": 0
+  },
+  "dagm": {
+   "classes": 10,
+   "train_normal": 7004,
+   "test_normal": 6996,
+   "test_anomaly": 1054,
+   "train_anomaly": 0
+  }
+ },
+ "python": "3.13.18",
+ "finished_utc": "2026-12-06T23:49:57Z",
+ "seconds": 79
+}

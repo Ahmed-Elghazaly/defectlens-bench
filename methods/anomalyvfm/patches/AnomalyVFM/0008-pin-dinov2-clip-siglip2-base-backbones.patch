@@ -1,0 +1,63 @@
+REPRO patch 0008 (DECISIONS 2026-11-29 base-backbone pins): the DINOv2, CLIP and SigLIP2 base backbones are pinned.
+What: models/dinov2.py calls torch.hub.load(<ANOMALYVFM_DINOV2_DIR>, "dinov2_vitl14_reg", source="local") and
+stops with an instruction if the variable is unset; models/clip.py and models/siglip2.py pass the pinned Hugging
+Face revisions (ce19dc91 and cc24074f) to AutoModel.from_pretrained.
+Why: the official code fetches facebookresearch/dinov2 main and the HF repos' main at run time (K§4.1), which can
+change under us. Step A evaluates the released DINOv2 / CLIP / SigLIP2 checkpoints with test.py.
+Neutral: same hub entry point and the same from_pretrained calls; the HF pins equal today's main (unchanged since
+2022 / 2025), and test.py's strict load_state_dict then overwrites every backbone tensor with the checkpoint's.
+
+diff --git a/models/clip.py b/models/clip.py
+index ee5c9c6..9d60906 100644
+--- a/models/clip.py
++++ b/models/clip.py
+@@ -10,7 +10,8 @@ class CLIP(nn.Module):
+     def __init__(self, height):
+         super().__init__()
+         self.net = AutoModel.from_pretrained(
+-            "openai/clip-vit-large-patch14-336"
++            "openai/clip-vit-large-patch14-336",
++            revision="ce19dc912ca5cd21c8a653c79e251e808ccabcd1",  # REPRO 0008: pinned (K§3.1)
+         ).vision_model
+         self.feature_dim = 1024
+         self.patch_size = 14
+diff --git a/models/dinov2.py b/models/dinov2.py
+index eddffdf..252e46c 100644
+--- a/models/dinov2.py
++++ b/models/dinov2.py
+@@ -1,3 +1,5 @@
++import os
++
+ import torch
+ import torch.nn as nn
+ import torchvision.transforms.v2 as T
+@@ -9,7 +11,14 @@ class DINOv2(nn.Module):
+ 
+     def __init__(self, height):
+         super().__init__()
+-        self.net = torch.hub.load("facebookresearch/dinov2", "dinov2_vitl14_reg")
++        # REPRO 0008: the pinned DINOv2 clone (K§3.1) instead of unpinned GitHub main; no silent fallback
++        dinov2_dir = os.environ.get("ANOMALYVFM_DINOV2_DIR")
++        if not dinov2_dir or not os.path.isfile(os.path.join(dinov2_dir, "hubconf.py")):
++            raise RuntimeError(
++                "Set ANOMALYVFM_DINOV2_DIR to the pinned facebookresearch/dinov2 tree (third_party/dinov2); "
++                "its weights must already be in $TORCH_HOME/hub/checkpoints"
++            )
++        self.net = torch.hub.load(dinov2_dir, "dinov2_vitl14_reg", source="local")
+         self.feature_dim = 1024
+         self.patch_size = 14
+         self.H = height
+diff --git a/models/siglip2.py b/models/siglip2.py
+index e398c4b..23d9a6d 100644
+--- a/models/siglip2.py
++++ b/models/siglip2.py
+@@ -11,7 +11,8 @@ class SigLIP2(nn.Module):
+     def __init__(self, height):
+         super().__init__()
+         self.net = AutoModel.from_pretrained(
+-            "google/siglip2-so400m-patch16-naflex"
++            "google/siglip2-so400m-patch16-naflex",
++            revision="cc24074f717b612951c2dead130904ab9b65a81e",  # REPRO 0008: pinned (K§3.1)
+         ).vision_model
+         self.feature_dim = 1152
+         self.patch_size = 16

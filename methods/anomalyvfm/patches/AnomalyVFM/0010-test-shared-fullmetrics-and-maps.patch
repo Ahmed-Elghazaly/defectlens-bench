@@ -1,0 +1,166 @@
+REPRO patch 0010 (Phase 7, owner 2026-12-07): test.py can also score every category with the shared 10-metric
+evaluator (anomalyvfm_repro.fullmetrics, byte-identical to AdaptCLIP-Repro's) and save 256x256 float16 maps.
+What: new repro_full.py (FullMetricsLog); test.py gains --full-metrics <csv> and --maps-dir <dir>, passed through
+test() (full_metrics_path, maps_dir) and test_category() (full_metrics callback, called after the loop with the
+final scores, labels, 96x96 pooled maps and masks). Levels follow test.py's only_img_level_ds/only_pixel_level_ds.
+Why: one evaluator for both models (I-AUROC, I-AP, I-F1max, P-AUROC, P-AP, P-F1max, AUPRO@30/@5, TPR@1/5% FPR)
+and maps from which later metrics can be computed on a CPU.
+Neutral: only additions plus one widened condition (paths are also collected when --full-metrics is given); with
+neither flag every new branch is skipped, and with them the code only reads values after they are computed.
+tests/test_patch_0010_fullmetrics.py runs official and patched test.py on CPU and finds byte-identical results.csv.
+
+diff --git a/repro_full.py b/repro_full.py
+new file mode 100644
+index 0000000..013b0b0
+--- /dev/null
++++ b/repro_full.py
+@@ -0,0 +1,57 @@
++"""REPRO patch 0010: the shared 10-metric evaluator (anomalyvfm_repro.fullmetrics, byte-identical to
++AdaptCLIP-Repro's) and the 256x256 float16 maps, fed from test.py's own per-category tensors. Off unless
++--full-metrics is given.
++
++Input per category: the image scores and labels, and the (N, 96, 96) maps after test.py's nearest resize and 5x5
++mean filter with the masks at the same size, i.e. exactly what its metrics read. Levels follow test.py's
++only_img_level_ds / only_pixel_level_ds lists (AnomalyVFM K§3.4): the pixel-only loaders' image labels alternate
++0, 1, 0, ... and mean nothing, so the maps file stores "mask has an anomalous pixel" as the label there instead.
++Output: one CSV row per category (fractions, every digit) and an "Average" row per dataset (plain class mean, as
++test.py's dataset value); with --maps-dir, <maps-dir>/<dataset>/<category>.npz + MAPS_MANIFEST.json.
++"""
++
++import csv
++from pathlib import Path
++
++
++class FullMetricsLog:
++    def __init__(self, path, maps_dir=None):
++        from anomalyvfm_repro import fullmetrics  # our package (PYTHONPATH), imported only when asked
++
++        self.fm = fullmetrics
++        self.names = list(fullmetrics.METRICS)
++        self._f = open(path, "w", newline="")
++        self._w = csv.writer(self._f)
++        self._w.writerow(["dataset", "category"] + self.names)
++        self.maps_dir = Path(maps_dir) if maps_dir else None
++        self.writers = {}
++        self.results = {}  # dataset -> category -> metrics
++
++    def add(self, dataset, category, paths, labels, scores, maps, masks, image, pixel):
++        if not (len(paths) == len(labels) == len(scores) == maps.shape[0] == masks.shape[0]):
++            raise ValueError("paths, labels, scores, maps and masks must have one entry per image")
++        labels, scores = labels.detach().cpu().numpy(), scores.detach().cpu().numpy()  # CUDA tensors in test.py
++        acc = self.fm.ClassAccumulator(maps.device, image=image, pixel=pixel)
++        acc.add(scores=scores if image else None, labels=labels if image else None,
++                maps=maps if pixel else None, masks=masks if pixel else None)
++        res = acc.compute()
++        self.results.setdefault(dataset, {})[category] = res
++        self._row(dataset, category, res)
++        if self.maps_dir is not None:
++            if dataset not in self.writers:
++                self.writers[dataset] = self.fm.MapWriter(self.maps_dir / dataset, {
++                    "dataset": dataset, "engine": "AnomalyVFM test.py + REPRO 0010",
++                    "native_map_size": int(maps.shape[-1]), "levels": {"image": image, "pixel": pixel}})
++            stored = labels if image else (masks.flatten(1).amax(1) > 0.5).cpu().numpy()
++            w = self.writers[dataset]
++            w.add(category, list(paths), scores, stored, maps, masks)
++            w.close_class(category)
++
++    def _row(self, dataset, category, res):
++        self._w.writerow([dataset, category] + [repr(float(res.get(m, float("nan")))) for m in self.names])
++        self._f.flush()
++
++    def close(self):
++        for dataset, per_class in self.results.items():
++            self._row(dataset, "Average", self.fm.dataset_mean(per_class))
++        self._f.close()
+diff --git a/test.py b/test.py
+index a01eca9..5371c4b 100644
+--- a/test.py
++++ b/test.py
+@@ -26,6 +26,7 @@ import json
+ 
+ from models.model import BACKBONES, FeatureExtractor
+ from repro_test import ImageScoreLog, Timing  # REPRO 0006
++from repro_full import FullMetricsLog  # REPRO 0010
+ 
+ 
+ class RETURN_VALUES(Enum):
+@@ -111,6 +112,9 @@ def get_args():
+     # REPRO 0006: extra outputs, off by default (see repro_test.py)
+     parser.add_argument("--image-scores", default=None, help="CSV path for per-image scores")
+     parser.add_argument("--timing-json", default=None, help="JSON path for per-category time and memory")
++    # REPRO 0010: shared 10-metric evaluator and 256x256 maps, off by default (see repro_full.py)
++    parser.add_argument("--full-metrics", default=None, help="CSV path for the shared 10 metrics per category")
++    parser.add_argument("--maps-dir", default=None, help="folder for 256x256 float16 maps (needs --full-metrics)")
+ 
+     args = parser.parse_args()
+     return args
+@@ -169,6 +173,7 @@ def test_category(
+     batch_size=16,
+     fast=True,
+     image_scores=None,
++    full_metrics=None,
+ ):
+     loader = DataLoader(ds, batch_size, num_workers=4)
+     all_paths = []  # REPRO 0006: only used when image_scores is given
+@@ -195,7 +200,7 @@ def test_category(
+             mask_gt = sample["mask"].cuda()
+             score_gt = sample["is_anom"].cuda()
+             paths = sample["path"]
+-            if image_scores is not None:  # REPRO 0006
++            if image_scores is not None or full_metrics is not None:  # REPRO 0006, 0010
+                 all_paths.extend(paths)
+ 
+             batch_sz = image.size(0)
+@@ -234,6 +239,8 @@ def test_category(
+ 
+             ptr += batch_sz
+             pbar.update(batch_sz)
++    if full_metrics is not None:  # REPRO 0010: reads the final scores, maps and masks; changes nothing
++        full_metrics(all_paths, gts_scores, pred_scores, preds, gts)
+     score_min = min(pred_scores).item()
+     score_max = max(pred_scores).item()
+     anomap_min = preds.min().item()
+@@ -308,10 +315,13 @@ def test(
+     fast=True,
+     logging=True,
+     image_scores_path=None,
++    full_metrics_path=None,
++    maps_dir=None,
+     timing_path=None,
+ ):
+     score_log = ImageScoreLog(image_scores_path) if image_scores_path else None  # REPRO 0006
+     timing = Timing() if timing_path else None
++    full_log = FullMetricsLog(full_metrics_path, maps_dir) if full_metrics_path else None  # REPRO 0010
+     metric_names = list([str(r) for r in RETURN_VALUES])
+     img_metric_names = list([str(r) for r in RETURN_VALUES.image_metrics()])
+     pix_metric_names = list([str(r) for r in RETURN_VALUES.pixel_metrics()])
+@@ -353,6 +363,11 @@ def test(
+                 feat_size=feat_size,
+                 batch_size=batch_size,
+                 fast=fast,
++                full_metrics=(  # REPRO 0010: each benchmark's levels, from test.py's own two lists
++                    (lambda p, y, s, m, g, d=d, cls=cls: full_log.add(
++                        d, cls, p, y, s, m, g, image=d not in only_pixel_level_ds, pixel=d not in only_img_level_ds))
++                    if full_log else None
++                ),
+                 image_scores=(  # REPRO 0006
+                     (lambda p, y, s, d=d, cls=cls: score_log.write(d, cls, p, y, s)) if score_log else None
+                 ),
+@@ -398,6 +413,8 @@ def test(
+     avg_df.update(avg_stats)
+     if logging:
+         log_results(avg_df, out_path, file="results_dataset.csv")
++    if full_log:  # REPRO 0010
++        full_log.close()
+     if score_log:  # REPRO 0006
+         score_log.close()
+     if timing:
+@@ -460,6 +477,8 @@ def main(args):
+         kernel=args.mean_kernel_size,
+         image_scores_path=args.image_scores,  # REPRO 0006
+         timing_path=args.timing_json,
++        full_metrics_path=args.full_metrics,  # REPRO 0010
++        maps_dir=args.maps_dir,
+     )
+ 
+ 

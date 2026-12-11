@@ -1,0 +1,2903 @@
+dataset,category,path,label,score
+btad,01,/01/test/ko/0000.bmp,1,0.361328125
+btad,01,/01/test/ko/0001.bmp,1,0.43408203125
+btad,01,/01/test/ko/0002.bmp,1,0.32666015625
+btad,01,/01/test/ko/0003.bmp,1,0.34765625
+btad,01,/01/test/ko/0004.bmp,1,0.327880859375
+btad,01,/01/test/ko/0005.bmp,1,0.468017578125
+btad,01,/01/test/ko/0006.bmp,1,0.375244140625
+btad,01,/01/test/ko/0007.bmp,1,0.305908203125
+btad,01,/01/test/ko/0008.bmp,1,0.331787109375
+btad,01,/01/test/ko/0009.bmp,1,0.2939453125
+btad,01,/01/test/ko/0010.bmp,1,0.371826171875
+btad,01,/01/test/ko/0011.bmp,1,0.281494140625
+btad,01,/01/test/ko/0012.bmp,1,0.3486328125
+btad,01,/01/test/ko/0013.bmp,1,0.3173828125
+btad,01,/01/test/ko/0014.bmp,1,0.3779296875
+btad,01,/01/test/ko/0015.bmp,1,0.413330078125
+btad,01,/01/test/ko/0016.bmp,1,0.343994140625
+btad,01,/01/test/ko/0017.bmp,1,0.31982421875
+btad,01,/01/test/ko/0018.bmp,1,0.301025390625
+btad,01,/01/test/ko/0019.bmp,1,0.302490234375
+btad,01,/01/test/ko/0020.bmp,1,0.31787109375
+btad,01,/01/test/ko/0021.bmp,1,0.282470703125
+btad,01,/01/test/ko/0022.bmp,1,0.4892578125
+btad,01,/01/test/ko/0023.bmp,1,0.297607421875
+btad,01,/01/test/ko/0024.bmp,1,0.369384765625
+btad,01,/01/test/ko/0025.bmp,1,0.319091796875
+btad,01,/01/test/ko/0026.bmp,1,0.305908203125
+btad,01,/01/test/ko/0028.bmp,1,0.431884765625
+btad,01,/01/test/ko/0029.bmp,1,0.35986328125
+btad,01,/01/test/ko/0030.bmp,1,0.29443359375
+btad,01,/01/test/ko/0031.bmp,1,0.270751953125
+btad,01,/01/test/ko/0032.bmp,1,0.4287109375
+btad,01,/01/test/ko/0033.bmp,1,0.277587890625
+btad,01,/01/test/ko/0034.bmp,1,0.270751953125
+btad,01,/01/test/ko/0035.bmp,1,0.472412109375
+btad,01,/01/test/ko/0036.bmp,1,0.3271484375
+btad,01,/01/test/ko/0037.bmp,1,0.348876953125
+btad,01,/01/test/ko/0038.bmp,1,0.278076171875
+btad,01,/01/test/ko/0039.bmp,1,0.40087890625
+btad,01,/01/test/ko/0040.bmp,1,0.318603515625
+btad,01,/01/test/ko/0041.bmp,1,0.394287109375
+btad,01,/01/test/ko/0042.bmp,1,0.28466796875
+btad,01,/01/test/ko/0043.bmp,1,0.39013671875
+btad,01,/01/test/ko/0044.bmp,1,0.3154296875
+btad,01,/01/test/ko/0045.bmp,1,0.281982421875
+btad,01,/01/test/ko/0046.bmp,1,0.281494140625
+btad,01,/01/test/ko/0047.bmp,1,0.418212890625
+btad,01,/01/test/ko/0048.bmp,1,0.356201171875
+btad,01,/01/test/ko/0049.bmp,1,0.36474609375
+btad,01,/01/test/ok/0000.bmp,0,0.265380859375
+btad,01,/01/test/ok/0001.bmp,0,0.27392578125
+btad,01,/01/test/ok/0002.bmp,0,0.264892578125
+btad,01,/01/test/ok/0003.bmp,0,0.272216796875
+btad,01,/01/test/ok/0004.bmp,0,0.272705078125
+btad,01,/01/test/ok/0005.bmp,0,0.275634765625
+btad,01,/01/test/ok/0006.bmp,0,0.270751953125
+btad,01,/01/test/ok/0007.bmp,0,0.279052734375
+btad,01,/01/test/ok/0008.bmp,0,0.2802734375
+btad,01,/01/test/ok/0009.bmp,0,0.26513671875
+btad,01,/01/test/ok/0010.bmp,0,0.2734375
+btad,01,/01/test/ok/0011.bmp,0,0.2763671875
+btad,01,/01/test/ok/0012.bmp,0,0.266357421875
+btad,01,/01/test/ok/0013.bmp,0,0.2763671875
+btad,01,/01/test/ok/0014.bmp,0,0.2685546875
+btad,01,/01/test/ok/0015.bmp,0,0.26953125
+btad,01,/01/test/ok/0016.bmp,0,0.275146484375
+btad,01,/01/test/ok/0017.bmp,0,0.2685546875
+btad,01,/01/test/ok/0018.bmp,0,0.272705078125
+btad,01,/01/test/ok/0019.bmp,0,0.262451171875
+btad,01,/01/test/ok/0020.bmp,0,0.276611328125
+btad,02,/02/test/ko/0000.png,1,0.498046875
+btad,02,/02/test/ko/0001.png,1,0.62646484375
+btad,02,/02/test/ko/0002.png,1,0.5634765625
+btad,02,/02/test/ko/0003.png,1,0.449462890625
+btad,02,/02/test/ko/0004.png,1,0.458740234375
+btad,02,/02/test/ko/0005.png,1,0.458984375
+btad,02,/02/test/ko/0006.png,1,0.432373046875
+btad,02,/02/test/ko/0007.png,1,0.53955078125
+btad,02,/02/test/ko/0008.png,1,0.43017578125
+btad,02,/02/test/ko/0009.png,1,0.71142578125
+btad,02,/02/test/ko/0010.png,1,0.47021484375
+btad,02,/02/test/ko/0011.png,1,0.406982421875
+btad,02,/02/test/ko/0012.png,1,0.42724609375
+btad,02,/02/test/ko/0013.png,1,0.486328125
+btad,02,/02/test/ko/0014.png,1,0.410888671875
+btad,02,/02/test/ko/0015.png,1,0.43212890625
+btad,02,/02/test/ko/0016.png,1,0.4306640625
+btad,02,/02/test/ko/0017.png,1,0.59716796875
+btad,02,/02/test/ko/0018.png,1,0.634765625
+btad,02,/02/test/ko/0019.png,1,0.60400390625
+btad,02,/02/test/ko/0020.png,1,0.6240234375
+btad,02,/02/test/ko/0021.png,1,0.4443359375
+btad,02,/02/test/ko/0022.png,1,0.4921875
+btad,02,/02/test/ko/0023.png,1,0.50634765625
+btad,02,/02/test/ko/0024.png,1,0.4912109375
+btad,02,/02/test/ko/0025.png,1,0.6103515625
+btad,02,/02/test/ko/0026.png,1,0.54150390625
+btad,02,/02/test/ko/0027.png,1,0.3740234375
+btad,02,/02/test/ko/0028.png,1,0.444580078125
+btad,02,/02/test/ko/0029.png,1,0.6337890625
+btad,02,/02/test/ko/0030.png,1,0.60791015625
+btad,02,/02/test/ko/0031.png,1,0.50537109375
+btad,02,/02/test/ko/0032.png,1,0.480224609375
+btad,02,/02/test/ko/0033.png,1,0.370361328125
+btad,02,/02/test/ko/0034.png,1,0.6005859375
+btad,02,/02/test/ko/0035.png,1,0.626953125
+btad,02,/02/test/ko/0036.png,1,0.595703125
+btad,02,/02/test/ko/0037.png,1,0.58154296875
+btad,02,/02/test/ko/0038.png,1,0.61669921875
+btad,02,/02/test/ko/0039.png,1,0.57373046875
+btad,02,/02/test/ko/0040.png,1,0.5927734375
+btad,02,/02/test/ko/0041.png,1,0.65380859375
+btad,02,/02/test/ko/0042.png,1,0.36767578125
+btad,02,/02/test/ko/0043.png,1,0.640625
+btad,02,/02/test/ko/0044.png,1,0.67724609375
+btad,02,/02/test/ko/0045.png,1,0.51025390625
+btad,02,/02/test/ko/0046.png,1,0.476806640625
+btad,02,/02/test/ko/0047.png,1,0.525390625
+btad,02,/02/test/ko/0048.png,1,0.4423828125
+btad,02,/02/test/ko/0049.png,1,0.4892578125
+btad,02,/02/test/ko/0050.png,1,0.466796875
+btad,02,/02/test/ko/0051.png,1,0.64453125
+btad,02,/02/test/ko/0052.png,1,0.6337890625
+btad,02,/02/test/ko/0053.png,1,0.56494140625
+btad,02,/02/test/ko/0054.png,1,0.443115234375
+btad,02,/02/test/ko/0055.png,1,0.6708984375
+btad,02,/02/test/ko/0056.png,1,0.62646484375
+btad,02,/02/test/ko/0057.png,1,0.5439453125
+btad,02,/02/test/ko/0058.png,1,0.552734375
+btad,02,/02/test/ko/0059.png,1,0.65869140625
+btad,02,/02/test/ko/0060.png,1,0.6064453125
+btad,02,/02/test/ko/0061.png,1,0.5166015625
+btad,02,/02/test/ko/0062.png,1,0.488525390625
+btad,02,/02/test/ko/0063.png,1,0.482421875
+btad,02,/02/test/ko/0064.png,1,0.487060546875
+btad,02,/02/test/ko/0065.png,1,0.56640625
+btad,02,/02/test/ko/0066.png,1,0.54443359375
+btad,02,/02/test/ko/0067.png,1,0.48876953125
+btad,02,/02/test/ko/0068.png,1,0.546875
+btad,02,/02/test/ko/0069.png,1,0.5927734375
+btad,02,/02/test/ko/0070.png,1,0.413330078125
+btad,02,/02/test/ko/0071.png,1,0.439208984375
+btad,02,/02/test/ko/0072.png,1,0.445556640625
+btad,02,/02/test/ko/0073.png,1,0.408203125
+btad,02,/02/test/ko/0074.png,1,0.46630859375
+btad,02,/02/test/ko/0075.png,1,0.5009765625
+btad,02,/02/test/ko/0076.png,1,0.64453125
+btad,02,/02/test/ko/0077.png,1,0.5751953125
+btad,02,/02/test/ko/0078.png,1,0.59228515625
+btad,02,/02/test/ko/0079.png,1,0.59765625
+btad,02,/02/test/ko/0080.png,1,0.385009765625
+btad,02,/02/test/ko/0081.png,1,0.377685546875
+btad,02,/02/test/ko/0082.png,1,0.32275390625
+btad,02,/02/test/ko/0083.png,1,0.345458984375
+btad,02,/02/test/ko/0084.png,1,0.32275390625
+btad,02,/02/test/ko/0085.png,1,0.339111328125
+btad,02,/02/test/ko/0086.png,1,0.343505859375
+btad,02,/02/test/ko/0087.png,1,0.33935546875
+btad,02,/02/test/ko/0088.png,1,0.35107421875
+btad,02,/02/test/ko/0089.png,1,0.33935546875
+btad,02,/02/test/ko/0090.png,1,0.32373046875
+btad,02,/02/test/ko/0091.png,1,0.36767578125
+btad,02,/02/test/ko/0092.png,1,0.349853515625
+btad,02,/02/test/ko/0093.png,1,0.3662109375
+btad,02,/02/test/ko/0094.png,1,0.491455078125
+btad,02,/02/test/ko/0095.png,1,0.33251953125
+btad,02,/02/test/ko/0096.png,1,0.3544921875
+btad,02,/02/test/ko/0097.png,1,0.326171875
+btad,02,/02/test/ko/0098.png,1,0.3876953125
+btad,02,/02/test/ko/0099.png,1,0.35498046875
+btad,02,/02/test/ko/0100.png,1,0.40234375
+btad,02,/02/test/ko/0101.png,1,0.351318359375
+btad,02,/02/test/ko/0102.png,1,0.325927734375
+btad,02,/02/test/ko/0103.png,1,0.338623046875
+btad,02,/02/test/ko/0104.png,1,0.3427734375
+btad,02,/02/test/ko/0105.png,1,0.31689453125
+btad,02,/02/test/ko/0106.png,1,0.364013671875
+btad,02,/02/test/ko/0107.png,1,0.369384765625
+btad,02,/02/test/ko/0108.png,1,0.336669921875
+btad,02,/02/test/ko/0109.png,1,0.346435546875
+btad,02,/02/test/ko/0110.png,1,0.42138671875
+btad,02,/02/test/ko/0111.png,1,0.337158203125
+btad,02,/02/test/ko/0112.png,1,0.334716796875
+btad,02,/02/test/ko/0113.png,1,0.35693359375
+btad,02,/02/test/ko/0114.png,1,0.33984375
+btad,02,/02/test/ko/0115.png,1,0.35546875
+btad,02,/02/test/ko/0116.png,1,0.33447265625
+btad,02,/02/test/ko/0117.png,1,0.34716796875
+btad,02,/02/test/ko/0118.png,1,0.3251953125
+btad,02,/02/test/ko/0119.png,1,0.344970703125
+btad,02,/02/test/ko/0120.png,1,0.337646484375
+btad,02,/02/test/ko/0121.png,1,0.34521484375
+btad,02,/02/test/ko/0122.png,1,0.32666015625
+btad,02,/02/test/ko/0123.png,1,0.340087890625
+btad,02,/02/test/ko/0124.png,1,0.368408203125
+btad,02,/02/test/ko/0125.png,1,0.32958984375
+btad,02,/02/test/ko/0126.png,1,0.328125
+btad,02,/02/test/ko/0127.png,1,0.32861328125
+btad,02,/02/test/ko/0128.png,1,0.333984375
+btad,02,/02/test/ko/0129.png,1,0.34033203125
+btad,02,/02/test/ko/0130.png,1,0.33154296875
+btad,02,/02/test/ko/0131.png,1,0.32568359375
+btad,02,/02/test/ko/0132.png,1,0.33544921875
+btad,02,/02/test/ko/0133.png,1,0.340576171875
+btad,02,/02/test/ko/0134.png,1,0.351318359375
+btad,02,/02/test/ko/0135.png,1,0.38427734375
+btad,02,/02/test/ko/0136.png,1,0.35009765625
+btad,02,/02/test/ko/0137.png,1,0.341796875
+btad,02,/02/test/ko/0138.png,1,0.35400390625
+btad,02,/02/test/ko/0139.png,1,0.34912109375
+btad,02,/02/test/ko/0140.png,1,0.33251953125
+btad,02,/02/test/ko/0141.png,1,0.33544921875
+btad,02,/02/test/ko/0142.png,1,0.329345703125
+btad,02,/02/test/ko/0143.png,1,0.3544921875
+btad,02,/02/test/ko/0144.png,1,0.32861328125
+btad,02,/02/test/ko/0145.png,1,0.338134765625
+btad,02,/02/test/ko/0146.png,1,0.33056640625
+btad,02,/02/test/ko/0147.png,1,0.34130859375
+btad,02,/02/test/ko/0148.png,1,0.34619140625
+btad,02,/02/test/ko/0149.png,1,0.34326171875
+btad,02,/02/test/ko/0150.png,1,0.33837890625
+btad,02,/02/test/ko/0151.png,1,0.333984375
+btad,02,/02/test/ko/0152.png,1,0.343994140625
+btad,02,/02/test/ko/0153.png,1,0.34912109375
+btad,02,/02/test/ko/0154.png,1,0.32958984375
+btad,02,/02/test/ko/0155.png,1,0.348388671875
+btad,02,/02/test/ko/0156.png,1,0.335205078125
+btad,02,/02/test/ko/0157.png,1,0.332275390625
+btad,02,/02/test/ko/0158.png,1,0.351806640625
+btad,02,/02/test/ko/0159.png,1,0.356201171875
+btad,02,/02/test/ko/0160.png,1,0.326171875
+btad,02,/02/test/ko/0161.png,1,0.322998046875
+btad,02,/02/test/ko/0162.png,1,0.353515625
+btad,02,/02/test/ko/0163.png,1,0.346435546875
+btad,02,/02/test/ko/0164.png,1,0.33154296875
+btad,02,/02/test/ko/0165.png,1,0.338623046875
+btad,02,/02/test/ko/0166.png,1,0.32861328125
+btad,02,/02/test/ko/0167.png,1,0.370361328125
+btad,02,/02/test/ko/0168.png,1,0.3447265625
+btad,02,/02/test/ko/0169.png,1,0.339599609375
+btad,02,/02/test/ko/0170.png,1,0.3896484375
+btad,02,/02/test/ko/0171.png,1,0.344482421875
+btad,02,/02/test/ko/0172.png,1,0.326171875
+btad,02,/02/test/ko/0173.png,1,0.340576171875
+btad,02,/02/test/ko/0174.png,1,0.369384765625
+btad,02,/02/test/ko/0175.png,1,0.330078125
+btad,02,/02/test/ko/0176.png,1,0.334228515625
+btad,02,/02/test/ko/0177.png,1,0.339599609375
+btad,02,/02/test/ko/0178.png,1,0.343994140625
+btad,02,/02/test/ko/0179.png,1,0.342529296875
+btad,02,/02/test/ko/0180.png,1,0.33154296875
+btad,02,/02/test/ko/0181.png,1,0.334716796875
+btad,02,/02/test/ko/0182.png,1,0.338623046875
+btad,02,/02/test/ko/0183.png,1,0.35498046875
+btad,02,/02/test/ko/0184.png,1,0.33056640625
+btad,02,/02/test/ko/0185.png,1,0.359130859375
+btad,02,/02/test/ko/0186.png,1,0.350341796875
+btad,02,/02/test/ko/0187.png,1,0.349365234375
+btad,02,/02/test/ko/0188.png,1,0.50341796875
+btad,02,/02/test/ko/0189.png,1,0.488525390625
+btad,02,/02/test/ko/0190.png,1,0.5673828125
+btad,02,/02/test/ko/0191.png,1,0.67919921875
+btad,02,/02/test/ko/0192.png,1,0.425537109375
+btad,02,/02/test/ko/0193.png,1,0.424560546875
+btad,02,/02/test/ko/0194.png,1,0.465576171875
+btad,02,/02/test/ko/0195.png,1,0.401123046875
+btad,02,/02/test/ko/0196.png,1,0.448486328125
+btad,02,/02/test/ko/0197.png,1,0.4970703125
+btad,02,/02/test/ko/0198.png,1,0.6220703125
+btad,02,/02/test/ko/0199.png,1,0.4833984375
+btad,02,/02/test/ok/0000.png,0,0.335205078125
+btad,02,/02/test/ok/0001.png,0,0.321044921875
+btad,02,/02/test/ok/0002.png,0,0.324462890625
+btad,02,/02/test/ok/0003.png,0,0.340576171875
+btad,02,/02/test/ok/0004.png,0,0.33984375
+btad,02,/02/test/ok/0005.png,0,0.312744140625
+btad,02,/02/test/ok/0006.png,0,0.333984375
+btad,02,/02/test/ok/0007.png,0,0.330322265625
+btad,02,/02/test/ok/0008.png,0,0.349609375
+btad,02,/02/test/ok/0009.png,0,0.341796875
+btad,02,/02/test/ok/0010.png,0,0.338134765625
+btad,02,/02/test/ok/0011.png,0,0.343017578125
+btad,02,/02/test/ok/0012.png,0,0.326416015625
+btad,02,/02/test/ok/0013.png,0,0.33447265625
+btad,02,/02/test/ok/0014.png,0,0.338134765625
+btad,02,/02/test/ok/0015.png,0,0.322021484375
+btad,02,/02/test/ok/0016.png,0,0.3251953125
+btad,02,/02/test/ok/0017.png,0,0.343017578125
+btad,02,/02/test/ok/0018.png,0,0.34228515625
+btad,02,/02/test/ok/0019.png,0,0.33447265625
+btad,02,/02/test/ok/0020.png,0,0.336669921875
+btad,02,/02/test/ok/0021.png,0,0.31787109375
+btad,02,/02/test/ok/0022.png,0,0.31689453125
+btad,02,/02/test/ok/0023.png,0,0.33447265625
+btad,02,/02/test/ok/0024.png,0,0.340576171875
+btad,02,/02/test/ok/0025.png,0,0.307373046875
+btad,02,/02/test/ok/0026.png,0,0.330810546875
+btad,02,/02/test/ok/0027.png,0,0.331787109375
+btad,02,/02/test/ok/0028.png,0,0.33154296875
+btad,02,/02/test/ok/0029.png,0,0.3369140625
+btad,03,/03/test/ko/0000.bmp,1,0.4560546875
+btad,03,/03/test/ko/0001.bmp,1,0.51123046875
+btad,03,/03/test/ko/0002.bmp,1,0.51123046875
+btad,03,/03/test/ko/0003.bmp,1,0.51904296875
+btad,03,/03/test/ko/0004.bmp,1,0.456298828125
+btad,03,/03/test/ko/0005.bmp,1,0.46875
+btad,03,/03/test/ko/0006.bmp,1,0.51025390625
+btad,03,/03/test/ko/0007.bmp,1,0.466552734375
+btad,03,/03/test/ko/0008.bmp,1,0.60791015625
+btad,03,/03/test/ko/0009.bmp,1,0.427734375
+btad,03,/03/test/ko/0010.bmp,1,0.437255859375
+btad,03,/03/test/ko/0011.bmp,1,0.478271484375
+btad,03,/03/test/ko/0012.bmp,1,0.436767578125
+btad,03,/03/test/ko/0013.bmp,1,0.55078125
+btad,03,/03/test/ko/0014.bmp,1,0.4658203125
+btad,03,/03/test/ko/0015.bmp,1,0.4072265625
+btad,03,/03/test/ko/0016.bmp,1,0.430908203125
+btad,03,/03/test/ko/0017.bmp,1,0.57861328125
+btad,03,/03/test/ko/0018.bmp,1,0.48291015625
+btad,03,/03/test/ko/0019.bmp,1,0.58349609375
+btad,03,/03/test/ko/0020.bmp,1,0.51416015625
+btad,03,/03/test/ko/0021.bmp,1,0.3916015625
+btad,03,/03/test/ko/0022.bmp,1,0.6201171875
+btad,03,/03/test/ko/0023.bmp,1,0.442138671875
+btad,03,/03/test/ko/0024.bmp,1,0.5361328125
+btad,03,/03/test/ko/0025.bmp,1,0.5576171875
+btad,03,/03/test/ko/0026.bmp,1,0.56982421875
+btad,03,/03/test/ko/0027.bmp,1,0.5126953125
+btad,03,/03/test/ko/0028.bmp,1,0.380615234375
+btad,03,/03/test/ko/0029.bmp,1,0.3857421875
+btad,03,/03/test/ko/0030.bmp,1,0.42041015625
+btad,03,/03/test/ko/0031.bmp,1,0.390625
+btad,03,/03/test/ko/0032.bmp,1,0.4150390625
+btad,03,/03/test/ko/0033.bmp,1,0.3828125
+btad,03,/03/test/ko/0034.bmp,1,0.394287109375
+btad,03,/03/test/ko/0035.bmp,1,0.4296875
+btad,03,/03/test/ko/0036.bmp,1,0.402587890625
+btad,03,/03/test/ko/0037.bmp,1,0.3974609375
+btad,03,/03/test/ko/0038.bmp,1,0.560546875
+btad,03,/03/test/ko/0039.bmp,1,0.5537109375
+btad,03,/03/test/ko/0040.bmp,1,0.51220703125
+btad,03,/03/test/ok/0000.bmp,0,0.32568359375
+btad,03,/03/test/ok/0001.bmp,0,0.32177734375
+btad,03,/03/test/ok/0002.bmp,0,0.393798828125
+btad,03,/03/test/ok/0003.bmp,0,0.343994140625
+btad,03,/03/test/ok/0004.bmp,0,0.3193359375
+btad,03,/03/test/ok/0005.bmp,0,0.364013671875
+btad,03,/03/test/ok/0006.bmp,0,0.396728515625
+btad,03,/03/test/ok/0007.bmp,0,0.403076171875
+btad,03,/03/test/ok/0008.bmp,0,0.4052734375
+btad,03,/03/test/ok/0009.bmp,0,0.354248046875
+btad,03,/03/test/ok/0010.bmp,0,0.372802734375
+btad,03,/03/test/ok/0011.bmp,0,0.326171875
+btad,03,/03/test/ok/0012.bmp,0,0.34033203125
+btad,03,/03/test/ok/0013.bmp,0,0.349609375
+btad,03,/03/test/ok/0014.bmp,0,0.4013671875
+btad,03,/03/test/ok/0015.bmp,0,0.346435546875
+btad,03,/03/test/ok/0016.bmp,0,0.35791015625
+btad,03,/03/test/ok/0017.bmp,0,0.353271484375
+btad,03,/03/test/ok/0018.bmp,0,0.343994140625
+btad,03,/03/test/ok/0019.bmp,0,0.312255859375
+btad,03,/03/test/ok/0020.bmp,0,0.361083984375
+btad,03,/03/test/ok/0021.bmp,0,0.323974609375
+btad,03,/03/test/ok/0022.bmp,0,0.367919921875
+btad,03,/03/test/ok/0023.bmp,0,0.341552734375
+btad,03,/03/test/ok/0024.bmp,0,0.332763671875
+btad,03,/03/test/ok/0025.bmp,0,0.317138671875
+btad,03,/03/test/ok/0026.bmp,0,0.371826171875
+btad,03,/03/test/ok/0027.bmp,0,0.359619140625
+btad,03,/03/test/ok/0028.bmp,0,0.3408203125
+btad,03,/03/test/ok/0029.bmp,0,0.362548828125
+btad,03,/03/test/ok/0030.bmp,0,0.32470703125
+btad,03,/03/test/ok/0031.bmp,0,0.3642578125
+btad,03,/03/test/ok/0032.bmp,0,0.40771484375
+btad,03,/03/test/ok/0033.bmp,0,0.356689453125
+btad,03,/03/test/ok/0034.bmp,0,0.383544921875
+btad,03,/03/test/ok/0035.bmp,0,0.35546875
+btad,03,/03/test/ok/0036.bmp,0,0.397216796875
+btad,03,/03/test/ok/0037.bmp,0,0.375
+btad,03,/03/test/ok/0038.bmp,0,0.349609375
+btad,03,/03/test/ok/0039.bmp,0,0.337646484375
+btad,03,/03/test/ok/0040.bmp,0,0.332275390625
+btad,03,/03/test/ok/0041.bmp,0,0.348388671875
+btad,03,/03/test/ok/0042.bmp,0,0.384521484375
+btad,03,/03/test/ok/0043.bmp,0,0.357666015625
+btad,03,/03/test/ok/0044.bmp,0,0.357421875
+btad,03,/03/test/ok/0045.bmp,0,0.3427734375
+btad,03,/03/test/ok/0046.bmp,0,0.319091796875
+btad,03,/03/test/ok/0047.bmp,0,0.355224609375
+btad,03,/03/test/ok/0048.bmp,0,0.340576171875
+btad,03,/03/test/ok/0049.bmp,0,0.33447265625
+btad,03,/03/test/ok/0050.bmp,0,0.345947265625
+btad,03,/03/test/ok/0051.bmp,0,0.350341796875
+btad,03,/03/test/ok/0052.bmp,0,0.339111328125
+btad,03,/03/test/ok/0053.bmp,0,0.320068359375
+btad,03,/03/test/ok/0054.bmp,0,0.377685546875
+btad,03,/03/test/ok/0055.bmp,0,0.37109375
+btad,03,/03/test/ok/0056.bmp,0,0.3408203125
+btad,03,/03/test/ok/0057.bmp,0,0.34521484375
+btad,03,/03/test/ok/0058.bmp,0,0.3974609375
+btad,03,/03/test/ok/0059.bmp,0,0.364501953125
+btad,03,/03/test/ok/0060.bmp,0,0.3818359375
+btad,03,/03/test/ok/0061.bmp,0,0.363037109375
+btad,03,/03/test/ok/0062.bmp,0,0.345458984375
+btad,03,/03/test/ok/0063.bmp,0,0.349853515625
+btad,03,/03/test/ok/0064.bmp,0,0.343505859375
+btad,03,/03/test/ok/0065.bmp,0,0.374755859375
+btad,03,/03/test/ok/0066.bmp,0,0.348388671875
+btad,03,/03/test/ok/0067.bmp,0,0.353515625
+btad,03,/03/test/ok/0068.bmp,0,0.37158203125
+btad,03,/03/test/ok/0069.bmp,0,0.37255859375
+btad,03,/03/test/ok/0070.bmp,0,0.365478515625
+btad,03,/03/test/ok/0071.bmp,0,0.336669921875
+btad,03,/03/test/ok/0072.bmp,0,0.34228515625
+btad,03,/03/test/ok/0073.bmp,0,0.389404296875
+btad,03,/03/test/ok/0074.bmp,0,0.3388671875
+btad,03,/03/test/ok/0075.bmp,0,0.38037109375
+btad,03,/03/test/ok/0076.bmp,0,0.354736328125
+btad,03,/03/test/ok/0077.bmp,0,0.354736328125
+btad,03,/03/test/ok/0078.bmp,0,0.35791015625
+btad,03,/03/test/ok/0079.bmp,0,0.396484375
+btad,03,/03/test/ok/0080.bmp,0,0.349853515625
+btad,03,/03/test/ok/0081.bmp,0,0.36279296875
+btad,03,/03/test/ok/0082.bmp,0,0.351318359375
+btad,03,/03/test/ok/0083.bmp,0,0.342529296875
+btad,03,/03/test/ok/0084.bmp,0,0.32470703125
+btad,03,/03/test/ok/0085.bmp,0,0.35791015625
+btad,03,/03/test/ok/0086.bmp,0,0.342041015625
+btad,03,/03/test/ok/0087.bmp,0,0.369140625
+btad,03,/03/test/ok/0088.bmp,0,0.36474609375
+btad,03,/03/test/ok/0089.bmp,0,0.3408203125
+btad,03,/03/test/ok/0090.bmp,0,0.339111328125
+btad,03,/03/test/ok/0091.bmp,0,0.350830078125
+btad,03,/03/test/ok/0092.bmp,0,0.361328125
+btad,03,/03/test/ok/0093.bmp,0,0.340087890625
+btad,03,/03/test/ok/0094.bmp,0,0.341796875
+btad,03,/03/test/ok/0095.bmp,0,0.322265625
+btad,03,/03/test/ok/0096.bmp,0,0.352783203125
+btad,03,/03/test/ok/0097.bmp,0,0.409912109375
+btad,03,/03/test/ok/0098.bmp,0,0.34765625
+btad,03,/03/test/ok/0099.bmp,0,0.365234375
+btad,03,/03/test/ok/0100.bmp,0,0.35986328125
+btad,03,/03/test/ok/0101.bmp,0,0.37548828125
+btad,03,/03/test/ok/0102.bmp,0,0.343017578125
+btad,03,/03/test/ok/0103.bmp,0,0.34130859375
+btad,03,/03/test/ok/0104.bmp,0,0.351318359375
+btad,03,/03/test/ok/0105.bmp,0,0.36865234375
+btad,03,/03/test/ok/0106.bmp,0,0.36083984375
+btad,03,/03/test/ok/0107.bmp,0,0.37060546875
+btad,03,/03/test/ok/0108.bmp,0,0.35498046875
+btad,03,/03/test/ok/0109.bmp,0,0.360595703125
+btad,03,/03/test/ok/0110.bmp,0,0.343994140625
+btad,03,/03/test/ok/0111.bmp,0,0.368408203125
+btad,03,/03/test/ok/0112.bmp,0,0.32861328125
+btad,03,/03/test/ok/0113.bmp,0,0.38818359375
+btad,03,/03/test/ok/0114.bmp,0,0.36474609375
+btad,03,/03/test/ok/0115.bmp,0,0.33642578125
+btad,03,/03/test/ok/0116.bmp,0,0.35107421875
+btad,03,/03/test/ok/0117.bmp,0,0.357421875
+btad,03,/03/test/ok/0118.bmp,0,0.34326171875
+btad,03,/03/test/ok/0119.bmp,0,0.34765625
+btad,03,/03/test/ok/0120.bmp,0,0.35986328125
+btad,03,/03/test/ok/0121.bmp,0,0.342529296875
+btad,03,/03/test/ok/0122.bmp,0,0.36669921875
+btad,03,/03/test/ok/0123.bmp,0,0.353271484375
+btad,03,/03/test/ok/0124.bmp,0,0.354736328125
+btad,03,/03/test/ok/0125.bmp,0,0.35498046875
+btad,03,/03/test/ok/0126.bmp,0,0.3564453125
+btad,03,/03/test/ok/0127.bmp,0,0.350830078125
+btad,03,/03/test/ok/0128.bmp,0,0.357421875
+btad,03,/03/test/ok/0129.bmp,0,0.3408203125
+btad,03,/03/test/ok/0130.bmp,0,0.340576171875
+btad,03,/03/test/ok/0131.bmp,0,0.358154296875
+btad,03,/03/test/ok/0132.bmp,0,0.365478515625
+btad,03,/03/test/ok/0133.bmp,0,0.374755859375
+btad,03,/03/test/ok/0134.bmp,0,0.351318359375
+btad,03,/03/test/ok/0135.bmp,0,0.3486328125
+btad,03,/03/test/ok/0136.bmp,0,0.3408203125
+btad,03,/03/test/ok/0137.bmp,0,0.336669921875
+btad,03,/03/test/ok/0138.bmp,0,0.33447265625
+btad,03,/03/test/ok/0139.bmp,0,0.339599609375
+btad,03,/03/test/ok/0140.bmp,0,0.35888671875
+btad,03,/03/test/ok/0141.bmp,0,0.3134765625
+btad,03,/03/test/ok/0142.bmp,0,0.3583984375
+btad,03,/03/test/ok/0143.bmp,0,0.3759765625
+btad,03,/03/test/ok/0144.bmp,0,0.36279296875
+btad,03,/03/test/ok/0145.bmp,0,0.36083984375
+btad,03,/03/test/ok/0146.bmp,0,0.343505859375
+btad,03,/03/test/ok/0147.bmp,0,0.353759765625
+btad,03,/03/test/ok/0148.bmp,0,0.338623046875
+btad,03,/03/test/ok/0149.bmp,0,0.3525390625
+btad,03,/03/test/ok/0150.bmp,0,0.3603515625
+btad,03,/03/test/ok/0151.bmp,0,0.392333984375
+btad,03,/03/test/ok/0152.bmp,0,0.335693359375
+btad,03,/03/test/ok/0153.bmp,0,0.345947265625
+btad,03,/03/test/ok/0154.bmp,0,0.34375
+btad,03,/03/test/ok/0155.bmp,0,0.395751953125
+btad,03,/03/test/ok/0156.bmp,0,0.337646484375
+btad,03,/03/test/ok/0157.bmp,0,0.352783203125
+btad,03,/03/test/ok/0158.bmp,0,0.370849609375
+btad,03,/03/test/ok/0159.bmp,0,0.354248046875
+btad,03,/03/test/ok/0160.bmp,0,0.364013671875
+btad,03,/03/test/ok/0161.bmp,0,0.346435546875
+btad,03,/03/test/ok/0162.bmp,0,0.341552734375
+btad,03,/03/test/ok/0163.bmp,0,0.375
+btad,03,/03/test/ok/0164.bmp,0,0.329833984375
+btad,03,/03/test/ok/0165.bmp,0,0.345458984375
+btad,03,/03/test/ok/0166.bmp,0,0.3486328125
+btad,03,/03/test/ok/0167.bmp,0,0.34228515625
+btad,03,/03/test/ok/0168.bmp,0,0.350341796875
+btad,03,/03/test/ok/0169.bmp,0,0.390625
+btad,03,/03/test/ok/0170.bmp,0,0.351318359375
+btad,03,/03/test/ok/0171.bmp,0,0.35009765625
+btad,03,/03/test/ok/0172.bmp,0,0.35009765625
+btad,03,/03/test/ok/0173.bmp,0,0.333984375
+btad,03,/03/test/ok/0174.bmp,0,0.3115234375
+btad,03,/03/test/ok/0175.bmp,0,0.363037109375
+btad,03,/03/test/ok/0176.bmp,0,0.3505859375
+btad,03,/03/test/ok/0177.bmp,0,0.3662109375
+btad,03,/03/test/ok/0178.bmp,0,0.350830078125
+btad,03,/03/test/ok/0179.bmp,0,0.36669921875
+btad,03,/03/test/ok/0180.bmp,0,0.3427734375
+btad,03,/03/test/ok/0181.bmp,0,0.313232421875
+btad,03,/03/test/ok/0182.bmp,0,0.35302734375
+btad,03,/03/test/ok/0183.bmp,0,0.35107421875
+btad,03,/03/test/ok/0184.bmp,0,0.393310546875
+btad,03,/03/test/ok/0185.bmp,0,0.340087890625
+btad,03,/03/test/ok/0186.bmp,0,0.33154296875
+btad,03,/03/test/ok/0187.bmp,0,0.345947265625
+btad,03,/03/test/ok/0188.bmp,0,0.3642578125
+btad,03,/03/test/ok/0189.bmp,0,0.348876953125
+btad,03,/03/test/ok/0190.bmp,0,0.3681640625
+btad,03,/03/test/ok/0191.bmp,0,0.344482421875
+btad,03,/03/test/ok/0192.bmp,0,0.369140625
+btad,03,/03/test/ok/0193.bmp,0,0.351806640625
+btad,03,/03/test/ok/0194.bmp,0,0.35693359375
+btad,03,/03/test/ok/0195.bmp,0,0.35205078125
+btad,03,/03/test/ok/0196.bmp,0,0.325439453125
+btad,03,/03/test/ok/0197.bmp,0,0.349853515625
+btad,03,/03/test/ok/0198.bmp,0,0.339599609375
+btad,03,/03/test/ok/0199.bmp,0,0.342529296875
+btad,03,/03/test/ok/0200.bmp,0,0.3173828125
+btad,03,/03/test/ok/0201.bmp,0,0.34716796875
+btad,03,/03/test/ok/0202.bmp,0,0.342529296875
+btad,03,/03/test/ok/0203.bmp,0,0.357177734375
+btad,03,/03/test/ok/0204.bmp,0,0.3212890625
+btad,03,/03/test/ok/0205.bmp,0,0.385009765625
+btad,03,/03/test/ok/0206.bmp,0,0.339111328125
+btad,03,/03/test/ok/0207.bmp,0,0.3427734375
+btad,03,/03/test/ok/0208.bmp,0,0.3603515625
+btad,03,/03/test/ok/0209.bmp,0,0.33056640625
+btad,03,/03/test/ok/0210.bmp,0,0.33837890625
+btad,03,/03/test/ok/0211.bmp,0,0.361572265625
+btad,03,/03/test/ok/0212.bmp,0,0.353759765625
+btad,03,/03/test/ok/0213.bmp,0,0.33251953125
+btad,03,/03/test/ok/0214.bmp,0,0.337158203125
+btad,03,/03/test/ok/0215.bmp,0,0.347412109375
+btad,03,/03/test/ok/0216.bmp,0,0.3564453125
+btad,03,/03/test/ok/0217.bmp,0,0.379150390625
+btad,03,/03/test/ok/0218.bmp,0,0.36083984375
+btad,03,/03/test/ok/0219.bmp,0,0.36328125
+btad,03,/03/test/ok/0220.bmp,0,0.36328125
+btad,03,/03/test/ok/0221.bmp,0,0.338134765625
+btad,03,/03/test/ok/0222.bmp,0,0.344970703125
+btad,03,/03/test/ok/0223.bmp,0,0.35986328125
+btad,03,/03/test/ok/0224.bmp,0,0.343994140625
+btad,03,/03/test/ok/0225.bmp,0,0.375244140625
+btad,03,/03/test/ok/0226.bmp,0,0.35986328125
+btad,03,/03/test/ok/0227.bmp,0,0.345703125
+btad,03,/03/test/ok/0228.bmp,0,0.3583984375
+btad,03,/03/test/ok/0229.bmp,0,0.3603515625
+btad,03,/03/test/ok/0230.bmp,0,0.368408203125
+btad,03,/03/test/ok/0231.bmp,0,0.337158203125
+btad,03,/03/test/ok/0232.bmp,0,0.403564453125
+btad,03,/03/test/ok/0233.bmp,0,0.369384765625
+btad,03,/03/test/ok/0234.bmp,0,0.328857421875
+btad,03,/03/test/ok/0235.bmp,0,0.346435546875
+btad,03,/03/test/ok/0236.bmp,0,0.38623046875
+btad,03,/03/test/ok/0237.bmp,0,0.33837890625
+btad,03,/03/test/ok/0238.bmp,0,0.3486328125
+btad,03,/03/test/ok/0239.bmp,0,0.325439453125
+btad,03,/03/test/ok/0240.bmp,0,0.327392578125
+btad,03,/03/test/ok/0241.bmp,0,0.361083984375
+btad,03,/03/test/ok/0242.bmp,0,0.343994140625
+btad,03,/03/test/ok/0243.bmp,0,0.413818359375
+btad,03,/03/test/ok/0244.bmp,0,0.392578125
+btad,03,/03/test/ok/0245.bmp,0,0.343994140625
+btad,03,/03/test/ok/0246.bmp,0,0.346435546875
+btad,03,/03/test/ok/0247.bmp,0,0.343017578125
+btad,03,/03/test/ok/0248.bmp,0,0.33056640625
+btad,03,/03/test/ok/0249.bmp,0,0.33349609375
+btad,03,/03/test/ok/0250.bmp,0,0.323486328125
+btad,03,/03/test/ok/0251.bmp,0,0.388427734375
+btad,03,/03/test/ok/0252.bmp,0,0.344482421875
+btad,03,/03/test/ok/0253.bmp,0,0.359375
+btad,03,/03/test/ok/0254.bmp,0,0.353515625
+btad,03,/03/test/ok/0255.bmp,0,0.325439453125
+btad,03,/03/test/ok/0256.bmp,0,0.33154296875
+btad,03,/03/test/ok/0257.bmp,0,0.354736328125
+btad,03,/03/test/ok/0258.bmp,0,0.369140625
+btad,03,/03/test/ok/0259.bmp,0,0.35693359375
+btad,03,/03/test/ok/0260.bmp,0,0.36474609375
+btad,03,/03/test/ok/0261.bmp,0,0.4150390625
+btad,03,/03/test/ok/0262.bmp,0,0.355712890625
+btad,03,/03/test/ok/0263.bmp,0,0.363037109375
+btad,03,/03/test/ok/0264.bmp,0,0.37353515625
+btad,03,/03/test/ok/0265.bmp,0,0.35595703125
+btad,03,/03/test/ok/0266.bmp,0,0.32861328125
+btad,03,/03/test/ok/0267.bmp,0,0.33544921875
+btad,03,/03/test/ok/0268.bmp,0,0.337646484375
+btad,03,/03/test/ok/0269.bmp,0,0.32666015625
+btad,03,/03/test/ok/0270.bmp,0,0.345947265625
+btad,03,/03/test/ok/0271.bmp,0,0.328369140625
+btad,03,/03/test/ok/0272.bmp,0,0.326904296875
+btad,03,/03/test/ok/0273.bmp,0,0.34765625
+btad,03,/03/test/ok/0274.bmp,0,0.385009765625
+btad,03,/03/test/ok/0275.bmp,0,0.394287109375
+btad,03,/03/test/ok/0276.bmp,0,0.343017578125
+btad,03,/03/test/ok/0277.bmp,0,0.339599609375
+btad,03,/03/test/ok/0278.bmp,0,0.352294921875
+btad,03,/03/test/ok/0279.bmp,0,0.36474609375
+btad,03,/03/test/ok/0280.bmp,0,0.36328125
+btad,03,/03/test/ok/0281.bmp,0,0.342529296875
+btad,03,/03/test/ok/0282.bmp,0,0.361083984375
+btad,03,/03/test/ok/0283.bmp,0,0.390380859375
+btad,03,/03/test/ok/0284.bmp,0,0.3349609375
+btad,03,/03/test/ok/0285.bmp,0,0.348876953125
+btad,03,/03/test/ok/0286.bmp,0,0.360107421875
+btad,03,/03/test/ok/0287.bmp,0,0.344970703125
+btad,03,/03/test/ok/0288.bmp,0,0.358154296875
+btad,03,/03/test/ok/0289.bmp,0,0.353759765625
+btad,03,/03/test/ok/0290.bmp,0,0.34716796875
+btad,03,/03/test/ok/0291.bmp,0,0.353515625
+btad,03,/03/test/ok/0292.bmp,0,0.349609375
+btad,03,/03/test/ok/0293.bmp,0,0.34326171875
+btad,03,/03/test/ok/0294.bmp,0,0.361083984375
+btad,03,/03/test/ok/0295.bmp,0,0.35791015625
+btad,03,/03/test/ok/0296.bmp,0,0.337158203125
+btad,03,/03/test/ok/0297.bmp,0,0.35595703125
+btad,03,/03/test/ok/0298.bmp,0,0.372802734375
+btad,03,/03/test/ok/0299.bmp,0,0.34228515625
+btad,03,/03/test/ok/0300.bmp,0,0.346435546875
+btad,03,/03/test/ok/0301.bmp,0,0.358154296875
+btad,03,/03/test/ok/0302.bmp,0,0.33154296875
+btad,03,/03/test/ok/0303.bmp,0,0.384521484375
+btad,03,/03/test/ok/0304.bmp,0,0.343505859375
+btad,03,/03/test/ok/0305.bmp,0,0.349609375
+btad,03,/03/test/ok/0306.bmp,0,0.363525390625
+btad,03,/03/test/ok/0307.bmp,0,0.33544921875
+btad,03,/03/test/ok/0308.bmp,0,0.349853515625
+btad,03,/03/test/ok/0309.bmp,0,0.36474609375
+btad,03,/03/test/ok/0310.bmp,0,0.39453125
+btad,03,/03/test/ok/0311.bmp,0,0.380126953125
+btad,03,/03/test/ok/0312.bmp,0,0.349365234375
+btad,03,/03/test/ok/0313.bmp,0,0.357666015625
+btad,03,/03/test/ok/0314.bmp,0,0.3701171875
+btad,03,/03/test/ok/0315.bmp,0,0.364990234375
+btad,03,/03/test/ok/0316.bmp,0,0.356689453125
+btad,03,/03/test/ok/0317.bmp,0,0.369140625
+btad,03,/03/test/ok/0318.bmp,0,0.347412109375
+btad,03,/03/test/ok/0319.bmp,0,0.338623046875
+btad,03,/03/test/ok/0320.bmp,0,0.326904296875
+btad,03,/03/test/ok/0321.bmp,0,0.358154296875
+btad,03,/03/test/ok/0322.bmp,0,0.3359375
+btad,03,/03/test/ok/0323.bmp,0,0.361572265625
+btad,03,/03/test/ok/0324.bmp,0,0.358642578125
+btad,03,/03/test/ok/0325.bmp,0,0.34033203125
+btad,03,/03/test/ok/0326.bmp,0,0.352294921875
+btad,03,/03/test/ok/0327.bmp,0,0.375
+btad,03,/03/test/ok/0328.bmp,0,0.35009765625
+btad,03,/03/test/ok/0329.bmp,0,0.330810546875
+btad,03,/03/test/ok/0330.bmp,0,0.348876953125
+btad,03,/03/test/ok/0331.bmp,0,0.420654296875
+btad,03,/03/test/ok/0332.bmp,0,0.34814453125
+btad,03,/03/test/ok/0333.bmp,0,0.359130859375
+btad,03,/03/test/ok/0334.bmp,0,0.33154296875
+btad,03,/03/test/ok/0335.bmp,0,0.34716796875
+btad,03,/03/test/ok/0336.bmp,0,0.346435546875
+btad,03,/03/test/ok/0337.bmp,0,0.35400390625
+btad,03,/03/test/ok/0338.bmp,0,0.346435546875
+btad,03,/03/test/ok/0339.bmp,0,0.38623046875
+btad,03,/03/test/ok/0340.bmp,0,0.348388671875
+btad,03,/03/test/ok/0341.bmp,0,0.383544921875
+btad,03,/03/test/ok/0342.bmp,0,0.356689453125
+btad,03,/03/test/ok/0343.bmp,0,0.347412109375
+btad,03,/03/test/ok/0344.bmp,0,0.344482421875
+btad,03,/03/test/ok/0345.bmp,0,0.34765625
+btad,03,/03/test/ok/0346.bmp,0,0.339599609375
+btad,03,/03/test/ok/0347.bmp,0,0.3564453125
+btad,03,/03/test/ok/0348.bmp,0,0.369384765625
+btad,03,/03/test/ok/0349.bmp,0,0.364013671875
+btad,03,/03/test/ok/0350.bmp,0,0.388671875
+btad,03,/03/test/ok/0351.bmp,0,0.35009765625
+btad,03,/03/test/ok/0352.bmp,0,0.347900390625
+btad,03,/03/test/ok/0353.bmp,0,0.38623046875
+btad,03,/03/test/ok/0354.bmp,0,0.369384765625
+btad,03,/03/test/ok/0355.bmp,0,0.373046875
+btad,03,/03/test/ok/0356.bmp,0,0.377197265625
+btad,03,/03/test/ok/0357.bmp,0,0.366943359375
+btad,03,/03/test/ok/0358.bmp,0,0.37060546875
+btad,03,/03/test/ok/0359.bmp,0,0.358642578125
+btad,03,/03/test/ok/0360.bmp,0,0.368896484375
+btad,03,/03/test/ok/0361.bmp,0,0.3720703125
+btad,03,/03/test/ok/0362.bmp,0,0.349365234375
+btad,03,/03/test/ok/0363.bmp,0,0.38720703125
+btad,03,/03/test/ok/0364.bmp,0,0.354248046875
+btad,03,/03/test/ok/0365.bmp,0,0.362548828125
+btad,03,/03/test/ok/0366.bmp,0,0.33984375
+btad,03,/03/test/ok/0367.bmp,0,0.339111328125
+btad,03,/03/test/ok/0368.bmp,0,0.35595703125
+btad,03,/03/test/ok/0369.bmp,0,0.42529296875
+btad,03,/03/test/ok/0370.bmp,0,0.346923828125
+btad,03,/03/test/ok/0371.bmp,0,0.380859375
+btad,03,/03/test/ok/0372.bmp,0,0.350341796875
+btad,03,/03/test/ok/0373.bmp,0,0.3564453125
+btad,03,/03/test/ok/0374.bmp,0,0.3466796875
+btad,03,/03/test/ok/0375.bmp,0,0.365966796875
+btad,03,/03/test/ok/0376.bmp,0,0.361572265625
+btad,03,/03/test/ok/0377.bmp,0,0.336669921875
+btad,03,/03/test/ok/0378.bmp,0,0.40478515625
+btad,03,/03/test/ok/0379.bmp,0,0.348876953125
+btad,03,/03/test/ok/0380.bmp,0,0.368408203125
+btad,03,/03/test/ok/0381.bmp,0,0.33984375
+btad,03,/03/test/ok/0382.bmp,0,0.34912109375
+btad,03,/03/test/ok/0383.bmp,0,0.39404296875
+btad,03,/03/test/ok/0384.bmp,0,0.360595703125
+btad,03,/03/test/ok/0385.bmp,0,0.390869140625
+btad,03,/03/test/ok/0386.bmp,0,0.353759765625
+btad,03,/03/test/ok/0387.bmp,0,0.373291015625
+btad,03,/03/test/ok/0388.bmp,0,0.338134765625
+btad,03,/03/test/ok/0389.bmp,0,0.357666015625
+btad,03,/03/test/ok/0390.bmp,0,0.35986328125
+btad,03,/03/test/ok/0391.bmp,0,0.353515625
+btad,03,/03/test/ok/0392.bmp,0,0.346923828125
+btad,03,/03/test/ok/0393.bmp,0,0.392333984375
+btad,03,/03/test/ok/0394.bmp,0,0.354248046875
+btad,03,/03/test/ok/0395.bmp,0,0.402099609375
+btad,03,/03/test/ok/0396.bmp,0,0.358642578125
+btad,03,/03/test/ok/0397.bmp,0,0.381103515625
+btad,03,/03/test/ok/0398.bmp,0,0.363525390625
+btad,03,/03/test/ok/0399.bmp,0,0.413818359375
+mpdd,bracket_black,/bracket_black/test/good/000.png,0,0.42041015625
+mpdd,bracket_black,/bracket_black/test/good/001.png,0,0.42822265625
+mpdd,bracket_black,/bracket_black/test/good/002.png,0,0.398193359375
+mpdd,bracket_black,/bracket_black/test/good/003.png,0,0.411376953125
+mpdd,bracket_black,/bracket_black/test/good/004.png,0,0.37939453125
+mpdd,bracket_black,/bracket_black/test/good/005.png,0,0.390869140625
+mpdd,bracket_black,/bracket_black/test/good/006.png,0,0.4130859375
+mpdd,bracket_black,/bracket_black/test/good/007.png,0,0.41064453125
+mpdd,bracket_black,/bracket_black/test/good/008.png,0,0.40234375
+mpdd,bracket_black,/bracket_black/test/good/009.png,0,0.398193359375
+mpdd,bracket_black,/bracket_black/test/good/010.png,0,0.425537109375
+mpdd,bracket_black,/bracket_black/test/good/011.png,0,0.51513671875
+mpdd,bracket_black,/bracket_black/test/good/012.png,0,0.4130859375
+mpdd,bracket_black,/bracket_black/test/good/013.png,0,0.4033203125
+mpdd,bracket_black,/bracket_black/test/good/014.png,0,0.382568359375
+mpdd,bracket_black,/bracket_black/test/good/015.png,0,0.405029296875
+mpdd,bracket_black,/bracket_black/test/good/016.png,0,0.391357421875
+mpdd,bracket_black,/bracket_black/test/good/017.png,0,0.40283203125
+mpdd,bracket_black,/bracket_black/test/good/018.png,0,0.400634765625
+mpdd,bracket_black,/bracket_black/test/good/019.png,0,0.4130859375
+mpdd,bracket_black,/bracket_black/test/good/020.png,0,0.39306640625
+mpdd,bracket_black,/bracket_black/test/good/021.png,0,0.41796875
+mpdd,bracket_black,/bracket_black/test/good/022.png,0,0.404541015625
+mpdd,bracket_black,/bracket_black/test/good/023.png,0,0.490966796875
+mpdd,bracket_black,/bracket_black/test/good/024.png,0,0.41064453125
+mpdd,bracket_black,/bracket_black/test/good/025.png,0,0.4072265625
+mpdd,bracket_black,/bracket_black/test/good/026.png,0,0.410400390625
+mpdd,bracket_black,/bracket_black/test/good/027.png,0,0.410888671875
+mpdd,bracket_black,/bracket_black/test/good/028.png,0,0.401611328125
+mpdd,bracket_black,/bracket_black/test/good/029.png,0,0.420654296875
+mpdd,bracket_black,/bracket_black/test/good/030.png,0,0.41552734375
+mpdd,bracket_black,/bracket_black/test/good/031.png,0,0.417724609375
+mpdd,bracket_black,/bracket_black/test/hole/000.png,1,0.459228515625
+mpdd,bracket_black,/bracket_black/test/hole/001.png,1,0.467041015625
+mpdd,bracket_black,/bracket_black/test/hole/002.png,1,0.4521484375
+mpdd,bracket_black,/bracket_black/test/hole/003.png,1,0.426025390625
+mpdd,bracket_black,/bracket_black/test/hole/004.png,1,0.420654296875
+mpdd,bracket_black,/bracket_black/test/hole/005.png,1,0.432373046875
+mpdd,bracket_black,/bracket_black/test/hole/006.png,1,0.451416015625
+mpdd,bracket_black,/bracket_black/test/hole/007.png,1,0.46142578125
+mpdd,bracket_black,/bracket_black/test/hole/008.png,1,0.486328125
+mpdd,bracket_black,/bracket_black/test/hole/009.png,1,0.464599609375
+mpdd,bracket_black,/bracket_black/test/hole/010.png,1,0.465087890625
+mpdd,bracket_black,/bracket_black/test/hole/011.png,1,0.529296875
+mpdd,bracket_black,/bracket_black/test/scratches/000.png,1,0.42333984375
+mpdd,bracket_black,/bracket_black/test/scratches/001.png,1,0.50390625
+mpdd,bracket_black,/bracket_black/test/scratches/002.png,1,0.55029296875
+mpdd,bracket_black,/bracket_black/test/scratches/003.png,1,0.6552734375
+mpdd,bracket_black,/bracket_black/test/scratches/004.png,1,0.58447265625
+mpdd,bracket_black,/bracket_black/test/scratches/005.png,1,0.5263671875
+mpdd,bracket_black,/bracket_black/test/scratches/006.png,1,0.48046875
+mpdd,bracket_black,/bracket_black/test/scratches/007.png,1,0.54833984375
+mpdd,bracket_black,/bracket_black/test/scratches/008.png,1,0.432373046875
+mpdd,bracket_black,/bracket_black/test/scratches/009.png,1,0.4248046875
+mpdd,bracket_black,/bracket_black/test/scratches/010.png,1,0.5244140625
+mpdd,bracket_black,/bracket_black/test/scratches/011.png,1,0.5283203125
+mpdd,bracket_black,/bracket_black/test/scratches/012.png,1,0.490478515625
+mpdd,bracket_black,/bracket_black/test/scratches/013.png,1,0.46337890625
+mpdd,bracket_black,/bracket_black/test/scratches/014.png,1,0.42333984375
+mpdd,bracket_black,/bracket_black/test/scratches/015.png,1,0.433349609375
+mpdd,bracket_black,/bracket_black/test/scratches/016.png,1,0.50048828125
+mpdd,bracket_black,/bracket_black/test/scratches/017.png,1,0.58251953125
+mpdd,bracket_black,/bracket_black/test/scratches/018.png,1,0.65966796875
+mpdd,bracket_black,/bracket_black/test/scratches/019.png,1,0.60205078125
+mpdd,bracket_black,/bracket_black/test/scratches/020.png,1,0.49462890625
+mpdd,bracket_black,/bracket_black/test/scratches/021.png,1,0.4677734375
+mpdd,bracket_black,/bracket_black/test/scratches/022.png,1,0.415283203125
+mpdd,bracket_black,/bracket_black/test/scratches/023.png,1,0.40966796875
+mpdd,bracket_black,/bracket_black/test/scratches/024.png,1,0.394775390625
+mpdd,bracket_black,/bracket_black/test/scratches/025.png,1,0.3896484375
+mpdd,bracket_black,/bracket_black/test/scratches/026.png,1,0.415283203125
+mpdd,bracket_black,/bracket_black/test/scratches/027.png,1,0.415771484375
+mpdd,bracket_black,/bracket_black/test/scratches/028.png,1,0.417724609375
+mpdd,bracket_black,/bracket_black/test/scratches/029.png,1,0.416259765625
+mpdd,bracket_black,/bracket_black/test/scratches/030.png,1,0.4267578125
+mpdd,bracket_black,/bracket_black/test/scratches/031.png,1,0.433837890625
+mpdd,bracket_black,/bracket_black/test/scratches/032.png,1,0.419189453125
+mpdd,bracket_black,/bracket_black/test/scratches/033.png,1,0.431396484375
+mpdd,bracket_black,/bracket_black/test/scratches/034.png,1,0.42333984375
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/000.png,1,0.45458984375
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/001.png,1,0.4541015625
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/002.png,1,0.44482421875
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/003.png,1,0.465576171875
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/004.png,1,0.467529296875
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/005.png,1,0.447509765625
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/006.png,1,0.42626953125
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/007.png,1,0.441650390625
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/008.png,1,0.4482421875
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/009.png,1,0.458251953125
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/010.png,1,0.44970703125
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/011.png,1,0.44091796875
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/012.png,1,0.430908203125
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/013.png,1,0.43408203125
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/014.png,1,0.433837890625
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/015.png,1,0.429931640625
+mpdd,bracket_brown,/bracket_brown/test/bend_and_parts_mismatch/016.png,1,0.43994140625
+mpdd,bracket_brown,/bracket_brown/test/good/000.png,0,0.447021484375
+mpdd,bracket_brown,/bracket_brown/test/good/001.png,0,0.45068359375
+mpdd,bracket_brown,/bracket_brown/test/good/002.png,0,0.43603515625
+mpdd,bracket_brown,/bracket_brown/test/good/003.png,0,0.444580078125
+mpdd,bracket_brown,/bracket_brown/test/good/004.png,0,0.435546875
+mpdd,bracket_brown,/bracket_brown/test/good/005.png,0,0.441650390625
+mpdd,bracket_brown,/bracket_brown/test/good/006.png,0,0.44775390625
+mpdd,bracket_brown,/bracket_brown/test/good/007.png,0,0.431884765625
+mpdd,bracket_brown,/bracket_brown/test/good/008.png,0,0.41943359375
+mpdd,bracket_brown,/bracket_brown/test/good/009.png,0,0.446044921875
+mpdd,bracket_brown,/bracket_brown/test/good/010.png,0,0.438720703125
+mpdd,bracket_brown,/bracket_brown/test/good/011.png,0,0.440673828125
+mpdd,bracket_brown,/bracket_brown/test/good/012.png,0,0.4150390625
+mpdd,bracket_brown,/bracket_brown/test/good/013.png,0,0.4326171875
+mpdd,bracket_brown,/bracket_brown/test/good/014.png,0,0.471435546875
+mpdd,bracket_brown,/bracket_brown/test/good/015.png,0,0.45751953125
+mpdd,bracket_brown,/bracket_brown/test/good/016.png,0,0.447509765625
+mpdd,bracket_brown,/bracket_brown/test/good/017.png,0,0.43603515625
+mpdd,bracket_brown,/bracket_brown/test/good/018.png,0,0.424072265625
+mpdd,bracket_brown,/bracket_brown/test/good/019.png,0,0.42919921875
+mpdd,bracket_brown,/bracket_brown/test/good/020.png,0,0.45263671875
+mpdd,bracket_brown,/bracket_brown/test/good/021.png,0,0.44384765625
+mpdd,bracket_brown,/bracket_brown/test/good/022.png,0,0.451904296875
+mpdd,bracket_brown,/bracket_brown/test/good/023.png,0,0.442138671875
+mpdd,bracket_brown,/bracket_brown/test/good/024.png,0,0.42431640625
+mpdd,bracket_brown,/bracket_brown/test/good/025.png,0,0.443603515625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/000.png,1,0.428955078125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/001.png,1,0.443115234375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/002.png,1,0.450927734375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/003.png,1,0.43603515625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/004.png,1,0.43505859375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/005.png,1,0.455078125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/006.png,1,0.45751953125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/007.png,1,0.42578125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/008.png,1,0.453857421875
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/009.png,1,0.446533203125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/010.png,1,0.424072265625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/011.png,1,0.413818359375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/012.png,1,0.437744140625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/013.png,1,0.454345703125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/014.png,1,0.43603515625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/015.png,1,0.433837890625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/016.png,1,0.436767578125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/017.png,1,0.427001953125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/018.png,1,0.43115234375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/019.png,1,0.43408203125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/020.png,1,0.4375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/021.png,1,0.412841796875
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/022.png,1,0.427978515625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/023.png,1,0.436767578125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/024.png,1,0.43603515625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/025.png,1,0.42626953125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/026.png,1,0.45849609375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/027.png,1,0.443115234375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/028.png,1,0.422607421875
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/029.png,1,0.44091796875
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/030.png,1,0.4521484375
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/031.png,1,0.42041015625
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/032.png,1,0.46533203125
+mpdd,bracket_brown,/bracket_brown/test/parts_mismatch/033.png,1,0.4541015625
+mpdd,bracket_white,/bracket_white/test/defective_painting/000.png,1,0.4580078125
+mpdd,bracket_white,/bracket_white/test/defective_painting/001.png,1,0.47216796875
+mpdd,bracket_white,/bracket_white/test/defective_painting/002.png,1,0.45703125
+mpdd,bracket_white,/bracket_white/test/defective_painting/003.png,1,0.4404296875
+mpdd,bracket_white,/bracket_white/test/defective_painting/004.png,1,0.432373046875
+mpdd,bracket_white,/bracket_white/test/defective_painting/005.png,1,0.424560546875
+mpdd,bracket_white,/bracket_white/test/defective_painting/006.png,1,0.430908203125
+mpdd,bracket_white,/bracket_white/test/defective_painting/007.png,1,0.439453125
+mpdd,bracket_white,/bracket_white/test/defective_painting/008.png,1,0.4609375
+mpdd,bracket_white,/bracket_white/test/defective_painting/009.png,1,0.482666015625
+mpdd,bracket_white,/bracket_white/test/defective_painting/010.png,1,0.4482421875
+mpdd,bracket_white,/bracket_white/test/defective_painting/011.png,1,0.467529296875
+mpdd,bracket_white,/bracket_white/test/defective_painting/012.png,1,0.4384765625
+mpdd,bracket_white,/bracket_white/test/good/000.png,0,0.41015625
+mpdd,bracket_white,/bracket_white/test/good/001.png,0,0.418212890625
+mpdd,bracket_white,/bracket_white/test/good/002.png,0,0.431396484375
+mpdd,bracket_white,/bracket_white/test/good/003.png,0,0.434814453125
+mpdd,bracket_white,/bracket_white/test/good/004.png,0,0.45068359375
+mpdd,bracket_white,/bracket_white/test/good/005.png,0,0.43359375
+mpdd,bracket_white,/bracket_white/test/good/006.png,0,0.439697265625
+mpdd,bracket_white,/bracket_white/test/good/007.png,0,0.41748046875
+mpdd,bracket_white,/bracket_white/test/good/008.png,0,0.471435546875
+mpdd,bracket_white,/bracket_white/test/good/009.png,0,0.44482421875
+mpdd,bracket_white,/bracket_white/test/good/010.png,0,0.4208984375
+mpdd,bracket_white,/bracket_white/test/good/011.png,0,0.4541015625
+mpdd,bracket_white,/bracket_white/test/good/012.png,0,0.3984375
+mpdd,bracket_white,/bracket_white/test/good/013.png,0,0.47314453125
+mpdd,bracket_white,/bracket_white/test/good/014.png,0,0.4169921875
+mpdd,bracket_white,/bracket_white/test/good/015.png,0,0.446044921875
+mpdd,bracket_white,/bracket_white/test/good/016.png,0,0.401611328125
+mpdd,bracket_white,/bracket_white/test/good/017.png,0,0.41943359375
+mpdd,bracket_white,/bracket_white/test/good/018.png,0,0.42041015625
+mpdd,bracket_white,/bracket_white/test/good/019.png,0,0.41455078125
+mpdd,bracket_white,/bracket_white/test/good/020.png,0,0.465576171875
+mpdd,bracket_white,/bracket_white/test/good/021.png,0,0.408447265625
+mpdd,bracket_white,/bracket_white/test/good/022.png,0,0.459716796875
+mpdd,bracket_white,/bracket_white/test/good/023.png,0,0.44580078125
+mpdd,bracket_white,/bracket_white/test/good/024.png,0,0.402587890625
+mpdd,bracket_white,/bracket_white/test/good/025.png,0,0.465087890625
+mpdd,bracket_white,/bracket_white/test/good/026.png,0,0.43212890625
+mpdd,bracket_white,/bracket_white/test/good/027.png,0,0.437744140625
+mpdd,bracket_white,/bracket_white/test/good/028.png,0,0.412841796875
+mpdd,bracket_white,/bracket_white/test/good/029.png,0,0.435791015625
+mpdd,bracket_white,/bracket_white/test/scratches/000.png,1,0.5693359375
+mpdd,bracket_white,/bracket_white/test/scratches/001.png,1,0.64453125
+mpdd,bracket_white,/bracket_white/test/scratches/002.png,1,0.6064453125
+mpdd,bracket_white,/bracket_white/test/scratches/003.png,1,0.479736328125
+mpdd,bracket_white,/bracket_white/test/scratches/004.png,1,0.477783203125
+mpdd,bracket_white,/bracket_white/test/scratches/005.png,1,0.459716796875
+mpdd,bracket_white,/bracket_white/test/scratches/006.png,1,0.5732421875
+mpdd,bracket_white,/bracket_white/test/scratches/007.png,1,0.626953125
+mpdd,bracket_white,/bracket_white/test/scratches/008.png,1,0.62890625
+mpdd,bracket_white,/bracket_white/test/scratches/009.png,1,0.63916015625
+mpdd,bracket_white,/bracket_white/test/scratches/010.png,1,0.607421875
+mpdd,bracket_white,/bracket_white/test/scratches/011.png,1,0.51953125
+mpdd,bracket_white,/bracket_white/test/scratches/012.png,1,0.490234375
+mpdd,bracket_white,/bracket_white/test/scratches/013.png,1,0.475341796875
+mpdd,bracket_white,/bracket_white/test/scratches/014.png,1,0.61669921875
+mpdd,bracket_white,/bracket_white/test/scratches/015.png,1,0.6376953125
+mpdd,bracket_white,/bracket_white/test/scratches/016.png,1,0.5791015625
+mpdd,connector,/connector/test/good/000.png,0,0.42626953125
+mpdd,connector,/connector/test/good/001.png,0,0.42041015625
+mpdd,connector,/connector/test/good/002.png,0,0.43359375
+mpdd,connector,/connector/test/good/003.png,0,0.419677734375
+mpdd,connector,/connector/test/good/004.png,0,0.444580078125
+mpdd,connector,/connector/test/good/005.png,0,0.424072265625
+mpdd,connector,/connector/test/good/006.png,0,0.447021484375
+mpdd,connector,/connector/test/good/007.png,0,0.4296875
+mpdd,connector,/connector/test/good/008.png,0,0.42333984375
+mpdd,connector,/connector/test/good/009.png,0,0.423583984375
+mpdd,connector,/connector/test/good/010.png,0,0.4423828125
+mpdd,connector,/connector/test/good/011.png,0,0.43701171875
+mpdd,connector,/connector/test/good/012.png,0,0.4296875
+mpdd,connector,/connector/test/good/013.png,0,0.439453125
+mpdd,connector,/connector/test/good/014.png,0,0.43212890625
+mpdd,connector,/connector/test/good/015.png,0,0.423828125
+mpdd,connector,/connector/test/good/016.png,0,0.425537109375
+mpdd,connector,/connector/test/good/017.png,0,0.42626953125
+mpdd,connector,/connector/test/good/018.png,0,0.433349609375
+mpdd,connector,/connector/test/good/019.png,0,0.43408203125
+mpdd,connector,/connector/test/good/020.png,0,0.4287109375
+mpdd,connector,/connector/test/good/021.png,0,0.4462890625
+mpdd,connector,/connector/test/good/022.png,0,0.416748046875
+mpdd,connector,/connector/test/good/023.png,0,0.41552734375
+mpdd,connector,/connector/test/good/024.png,0,0.427734375
+mpdd,connector,/connector/test/good/025.png,0,0.417236328125
+mpdd,connector,/connector/test/good/026.png,0,0.425048828125
+mpdd,connector,/connector/test/good/027.png,0,0.420166015625
+mpdd,connector,/connector/test/good/028.png,0,0.439697265625
+mpdd,connector,/connector/test/good/029.png,0,0.448974609375
+mpdd,connector,/connector/test/parts_mismatch/000.png,1,0.458740234375
+mpdd,connector,/connector/test/parts_mismatch/001.png,1,0.452880859375
+mpdd,connector,/connector/test/parts_mismatch/002.png,1,0.462158203125
+mpdd,connector,/connector/test/parts_mismatch/003.png,1,0.4541015625
+mpdd,connector,/connector/test/parts_mismatch/004.png,1,0.45361328125
+mpdd,connector,/connector/test/parts_mismatch/005.png,1,0.443115234375
+mpdd,connector,/connector/test/parts_mismatch/006.png,1,0.44140625
+mpdd,connector,/connector/test/parts_mismatch/007.png,1,0.443115234375
+mpdd,connector,/connector/test/parts_mismatch/008.png,1,0.450439453125
+mpdd,connector,/connector/test/parts_mismatch/009.png,1,0.44970703125
+mpdd,connector,/connector/test/parts_mismatch/010.png,1,0.462158203125
+mpdd,connector,/connector/test/parts_mismatch/011.png,1,0.4638671875
+mpdd,connector,/connector/test/parts_mismatch/012.png,1,0.469482421875
+mpdd,connector,/connector/test/parts_mismatch/013.png,1,0.5439453125
+mpdd,metal_plate,/metal_plate/test/good/000.png,0,0.5234375
+mpdd,metal_plate,/metal_plate/test/good/001.png,0,0.490478515625
+mpdd,metal_plate,/metal_plate/test/good/002.png,0,0.53271484375
+mpdd,metal_plate,/metal_plate/test/good/003.png,0,0.5087890625
+mpdd,metal_plate,/metal_plate/test/good/004.png,0,0.525390625
+mpdd,metal_plate,/metal_plate/test/good/005.png,0,0.4853515625
+mpdd,metal_plate,/metal_plate/test/good/006.png,0,0.5341796875
+mpdd,metal_plate,/metal_plate/test/good/007.png,0,0.52197265625
+mpdd,metal_plate,/metal_plate/test/good/008.png,0,0.50048828125
+mpdd,metal_plate,/metal_plate/test/good/009.png,0,0.501953125
+mpdd,metal_plate,/metal_plate/test/good/010.png,0,0.4736328125
+mpdd,metal_plate,/metal_plate/test/good/011.png,0,0.474609375
+mpdd,metal_plate,/metal_plate/test/good/012.png,0,0.51171875
+mpdd,metal_plate,/metal_plate/test/good/013.png,0,0.46337890625
+mpdd,metal_plate,/metal_plate/test/good/014.png,0,0.49267578125
+mpdd,metal_plate,/metal_plate/test/good/015.png,0,0.541015625
+mpdd,metal_plate,/metal_plate/test/good/016.png,0,0.55029296875
+mpdd,metal_plate,/metal_plate/test/good/017.png,0,0.53173828125
+mpdd,metal_plate,/metal_plate/test/good/018.png,0,0.5302734375
+mpdd,metal_plate,/metal_plate/test/good/019.png,0,0.55126953125
+mpdd,metal_plate,/metal_plate/test/good/020.png,0,0.51513671875
+mpdd,metal_plate,/metal_plate/test/good/021.png,0,0.53076171875
+mpdd,metal_plate,/metal_plate/test/good/022.png,0,0.54052734375
+mpdd,metal_plate,/metal_plate/test/good/023.png,0,0.515625
+mpdd,metal_plate,/metal_plate/test/good/024.png,0,0.51123046875
+mpdd,metal_plate,/metal_plate/test/good/025.png,0,0.50732421875
+mpdd,metal_plate,/metal_plate/test/major_rust/000.png,1,0.53466796875
+mpdd,metal_plate,/metal_plate/test/major_rust/001.png,1,0.521484375
+mpdd,metal_plate,/metal_plate/test/major_rust/002.png,1,0.587890625
+mpdd,metal_plate,/metal_plate/test/major_rust/003.png,1,0.54150390625
+mpdd,metal_plate,/metal_plate/test/major_rust/004.png,1,0.541015625
+mpdd,metal_plate,/metal_plate/test/major_rust/005.png,1,0.51025390625
+mpdd,metal_plate,/metal_plate/test/major_rust/006.png,1,0.5615234375
+mpdd,metal_plate,/metal_plate/test/major_rust/007.png,1,0.57177734375
+mpdd,metal_plate,/metal_plate/test/major_rust/008.png,1,0.54541015625
+mpdd,metal_plate,/metal_plate/test/major_rust/009.png,1,0.5419921875
+mpdd,metal_plate,/metal_plate/test/major_rust/010.png,1,0.5166015625
+mpdd,metal_plate,/metal_plate/test/major_rust/011.png,1,0.51953125
+mpdd,metal_plate,/metal_plate/test/major_rust/012.png,1,0.5595703125
+mpdd,metal_plate,/metal_plate/test/major_rust/013.png,1,0.54736328125
+mpdd,metal_plate,/metal_plate/test/scratches/000.png,1,0.587890625
+mpdd,metal_plate,/metal_plate/test/scratches/001.png,1,0.58154296875
+mpdd,metal_plate,/metal_plate/test/scratches/002.png,1,0.57958984375
+mpdd,metal_plate,/metal_plate/test/scratches/003.png,1,0.58056640625
+mpdd,metal_plate,/metal_plate/test/scratches/004.png,1,0.6416015625
+mpdd,metal_plate,/metal_plate/test/scratches/005.png,1,0.66748046875
+mpdd,metal_plate,/metal_plate/test/scratches/006.png,1,0.69287109375
+mpdd,metal_plate,/metal_plate/test/scratches/007.png,1,0.71728515625
+mpdd,metal_plate,/metal_plate/test/scratches/008.png,1,0.6474609375
+mpdd,metal_plate,/metal_plate/test/scratches/009.png,1,0.7041015625
+mpdd,metal_plate,/metal_plate/test/scratches/010.png,1,0.701171875
+mpdd,metal_plate,/metal_plate/test/scratches/011.png,1,0.6953125
+mpdd,metal_plate,/metal_plate/test/scratches/012.png,1,0.7060546875
+mpdd,metal_plate,/metal_plate/test/scratches/013.png,1,0.70361328125
+mpdd,metal_plate,/metal_plate/test/scratches/014.png,1,0.67236328125
+mpdd,metal_plate,/metal_plate/test/scratches/015.png,1,0.6513671875
+mpdd,metal_plate,/metal_plate/test/scratches/016.png,1,0.6298828125
+mpdd,metal_plate,/metal_plate/test/scratches/017.png,1,0.65673828125
+mpdd,metal_plate,/metal_plate/test/scratches/018.png,1,0.68115234375
+mpdd,metal_plate,/metal_plate/test/scratches/019.png,1,0.681640625
+mpdd,metal_plate,/metal_plate/test/scratches/020.png,1,0.65234375
+mpdd,metal_plate,/metal_plate/test/scratches/021.png,1,0.6455078125
+mpdd,metal_plate,/metal_plate/test/scratches/022.png,1,0.6865234375
+mpdd,metal_plate,/metal_plate/test/scratches/023.png,1,0.69384765625
+mpdd,metal_plate,/metal_plate/test/scratches/024.png,1,0.65771484375
+mpdd,metal_plate,/metal_plate/test/scratches/025.png,1,0.62353515625
+mpdd,metal_plate,/metal_plate/test/scratches/026.png,1,0.6171875
+mpdd,metal_plate,/metal_plate/test/scratches/027.png,1,0.6220703125
+mpdd,metal_plate,/metal_plate/test/scratches/028.png,1,0.6318359375
+mpdd,metal_plate,/metal_plate/test/scratches/029.png,1,0.63330078125
+mpdd,metal_plate,/metal_plate/test/scratches/030.png,1,0.6279296875
+mpdd,metal_plate,/metal_plate/test/scratches/031.png,1,0.56787109375
+mpdd,metal_plate,/metal_plate/test/scratches/032.png,1,0.60888671875
+mpdd,metal_plate,/metal_plate/test/scratches/033.png,1,0.5791015625
+mpdd,metal_plate,/metal_plate/test/total_rust/000.png,1,0.53173828125
+mpdd,metal_plate,/metal_plate/test/total_rust/001.png,1,0.54931640625
+mpdd,metal_plate,/metal_plate/test/total_rust/002.png,1,0.52978515625
+mpdd,metal_plate,/metal_plate/test/total_rust/003.png,1,0.5400390625
+mpdd,metal_plate,/metal_plate/test/total_rust/004.png,1,0.54833984375
+mpdd,metal_plate,/metal_plate/test/total_rust/005.png,1,0.54736328125
+mpdd,metal_plate,/metal_plate/test/total_rust/006.png,1,0.55859375
+mpdd,metal_plate,/metal_plate/test/total_rust/007.png,1,0.57080078125
+mpdd,metal_plate,/metal_plate/test/total_rust/008.png,1,0.5810546875
+mpdd,metal_plate,/metal_plate/test/total_rust/009.png,1,0.57568359375
+mpdd,metal_plate,/metal_plate/test/total_rust/010.png,1,0.60595703125
+mpdd,metal_plate,/metal_plate/test/total_rust/011.png,1,0.57568359375
+mpdd,metal_plate,/metal_plate/test/total_rust/012.png,1,0.54541015625
+mpdd,metal_plate,/metal_plate/test/total_rust/013.png,1,0.56298828125
+mpdd,metal_plate,/metal_plate/test/total_rust/014.png,1,0.55810546875
+mpdd,metal_plate,/metal_plate/test/total_rust/015.png,1,0.498291015625
+mpdd,metal_plate,/metal_plate/test/total_rust/016.png,1,0.5400390625
+mpdd,metal_plate,/metal_plate/test/total_rust/017.png,1,0.53662109375
+mpdd,metal_plate,/metal_plate/test/total_rust/018.png,1,0.5283203125
+mpdd,metal_plate,/metal_plate/test/total_rust/019.png,1,0.5458984375
+mpdd,metal_plate,/metal_plate/test/total_rust/020.png,1,0.5478515625
+mpdd,metal_plate,/metal_plate/test/total_rust/021.png,1,0.556640625
+mpdd,metal_plate,/metal_plate/test/total_rust/022.png,1,0.55322265625
+mpdd,tubes,/tubes/test/anomalous/000.png,1,0.45654296875
+mpdd,tubes,/tubes/test/anomalous/001.png,1,0.49072265625
+mpdd,tubes,/tubes/test/anomalous/002.png,1,0.5556640625
+mpdd,tubes,/tubes/test/anomalous/003.png,1,0.5556640625
+mpdd,tubes,/tubes/test/anomalous/004.png,1,0.52685546875
+mpdd,tubes,/tubes/test/anomalous/005.png,1,0.5224609375
+mpdd,tubes,/tubes/test/anomalous/006.png,1,0.513671875
+mpdd,tubes,/tubes/test/anomalous/007.png,1,0.5283203125
+mpdd,tubes,/tubes/test/anomalous/008.png,1,0.4921875
+mpdd,tubes,/tubes/test/anomalous/009.png,1,0.5146484375
+mpdd,tubes,/tubes/test/anomalous/010.png,1,0.5107421875
+mpdd,tubes,/tubes/test/anomalous/011.png,1,0.58984375
+mpdd,tubes,/tubes/test/anomalous/012.png,1,0.58544921875
+mpdd,tubes,/tubes/test/anomalous/013.png,1,0.41455078125
+mpdd,tubes,/tubes/test/anomalous/014.png,1,0.434814453125
+mpdd,tubes,/tubes/test/anomalous/015.png,1,0.42236328125
+mpdd,tubes,/tubes/test/anomalous/016.png,1,0.40625
+mpdd,tubes,/tubes/test/anomalous/017.png,1,0.4560546875
+mpdd,tubes,/tubes/test/anomalous/018.png,1,0.435791015625
+mpdd,tubes,/tubes/test/anomalous/019.png,1,0.478515625
+mpdd,tubes,/tubes/test/anomalous/020.png,1,0.41748046875
+mpdd,tubes,/tubes/test/anomalous/021.png,1,0.47802734375
+mpdd,tubes,/tubes/test/anomalous/022.png,1,0.427490234375
+mpdd,tubes,/tubes/test/anomalous/023.png,1,0.423828125
+mpdd,tubes,/tubes/test/anomalous/024.png,1,0.55810546875
+mpdd,tubes,/tubes/test/anomalous/025.png,1,0.60595703125
+mpdd,tubes,/tubes/test/anomalous/026.png,1,0.5673828125
+mpdd,tubes,/tubes/test/anomalous/027.png,1,0.59814453125
+mpdd,tubes,/tubes/test/anomalous/028.png,1,0.583984375
+mpdd,tubes,/tubes/test/anomalous/029.png,1,0.55517578125
+mpdd,tubes,/tubes/test/anomalous/030.png,1,0.48388671875
+mpdd,tubes,/tubes/test/anomalous/031.png,1,0.433837890625
+mpdd,tubes,/tubes/test/anomalous/032.png,1,0.453857421875
+mpdd,tubes,/tubes/test/anomalous/033.png,1,0.556640625
+mpdd,tubes,/tubes/test/anomalous/034.png,1,0.52197265625
+mpdd,tubes,/tubes/test/anomalous/035.png,1,0.5068359375
+mpdd,tubes,/tubes/test/anomalous/036.png,1,0.515625
+mpdd,tubes,/tubes/test/anomalous/037.png,1,0.5458984375
+mpdd,tubes,/tubes/test/anomalous/038.png,1,0.56103515625
+mpdd,tubes,/tubes/test/anomalous/039.png,1,0.57763671875
+mpdd,tubes,/tubes/test/anomalous/040.png,1,0.4921875
+mpdd,tubes,/tubes/test/anomalous/041.png,1,0.447998046875
+mpdd,tubes,/tubes/test/anomalous/042.png,1,0.515625
+mpdd,tubes,/tubes/test/anomalous/043.png,1,0.440185546875
+mpdd,tubes,/tubes/test/anomalous/044.png,1,0.420654296875
+mpdd,tubes,/tubes/test/anomalous/045.png,1,0.412109375
+mpdd,tubes,/tubes/test/anomalous/046.png,1,0.409912109375
+mpdd,tubes,/tubes/test/anomalous/047.png,1,0.437744140625
+mpdd,tubes,/tubes/test/anomalous/048.png,1,0.445556640625
+mpdd,tubes,/tubes/test/anomalous/049.png,1,0.4697265625
+mpdd,tubes,/tubes/test/anomalous/050.png,1,0.4384765625
+mpdd,tubes,/tubes/test/anomalous/051.png,1,0.427490234375
+mpdd,tubes,/tubes/test/anomalous/052.png,1,0.4287109375
+mpdd,tubes,/tubes/test/anomalous/053.png,1,0.463623046875
+mpdd,tubes,/tubes/test/anomalous/054.png,1,0.5234375
+mpdd,tubes,/tubes/test/anomalous/055.png,1,0.54345703125
+mpdd,tubes,/tubes/test/anomalous/056.png,1,0.470703125
+mpdd,tubes,/tubes/test/anomalous/057.png,1,0.453125
+mpdd,tubes,/tubes/test/anomalous/058.png,1,0.418701171875
+mpdd,tubes,/tubes/test/anomalous/059.png,1,0.435546875
+mpdd,tubes,/tubes/test/anomalous/060.png,1,0.42236328125
+mpdd,tubes,/tubes/test/anomalous/061.png,1,0.439208984375
+mpdd,tubes,/tubes/test/anomalous/062.png,1,0.529296875
+mpdd,tubes,/tubes/test/anomalous/063.png,1,0.57421875
+mpdd,tubes,/tubes/test/anomalous/064.png,1,0.56982421875
+mpdd,tubes,/tubes/test/anomalous/065.png,1,0.5654296875
+mpdd,tubes,/tubes/test/anomalous/066.png,1,0.533203125
+mpdd,tubes,/tubes/test/anomalous/067.png,1,0.5556640625
+mpdd,tubes,/tubes/test/anomalous/068.png,1,0.55712890625
+mpdd,tubes,/tubes/test/good/000.png,0,0.3642578125
+mpdd,tubes,/tubes/test/good/001.png,0,0.366943359375
+mpdd,tubes,/tubes/test/good/002.png,0,0.376953125
+mpdd,tubes,/tubes/test/good/003.png,0,0.3701171875
+mpdd,tubes,/tubes/test/good/004.png,0,0.366455078125
+mpdd,tubes,/tubes/test/good/005.png,0,0.360107421875
+mpdd,tubes,/tubes/test/good/006.png,0,0.369384765625
+mpdd,tubes,/tubes/test/good/007.png,0,0.3662109375
+mpdd,tubes,/tubes/test/good/008.png,0,0.372802734375
+mpdd,tubes,/tubes/test/good/009.png,0,0.36083984375
+mpdd,tubes,/tubes/test/good/010.png,0,0.36669921875
+mpdd,tubes,/tubes/test/good/011.png,0,0.3642578125
+mpdd,tubes,/tubes/test/good/012.png,0,0.366455078125
+mpdd,tubes,/tubes/test/good/013.png,0,0.3759765625
+mpdd,tubes,/tubes/test/good/014.png,0,0.3681640625
+mpdd,tubes,/tubes/test/good/015.png,0,0.391357421875
+mpdd,tubes,/tubes/test/good/016.png,0,0.38232421875
+mpdd,tubes,/tubes/test/good/017.png,0,0.378173828125
+mpdd,tubes,/tubes/test/good/018.png,0,0.37646484375
+mpdd,tubes,/tubes/test/good/019.png,0,0.36767578125
+mpdd,tubes,/tubes/test/good/020.png,0,0.36572265625
+mpdd,tubes,/tubes/test/good/021.png,0,0.3779296875
+mpdd,tubes,/tubes/test/good/022.png,0,0.37548828125
+mpdd,tubes,/tubes/test/good/023.png,0,0.376708984375
+mpdd,tubes,/tubes/test/good/024.png,0,0.36767578125
+mpdd,tubes,/tubes/test/good/025.png,0,0.36962890625
+mpdd,tubes,/tubes/test/good/026.png,0,0.36962890625
+mpdd,tubes,/tubes/test/good/027.png,0,0.369384765625
+mpdd,tubes,/tubes/test/good/028.png,0,0.385498046875
+mpdd,tubes,/tubes/test/good/029.png,0,0.37353515625
+mpdd,tubes,/tubes/test/good/030.png,0,0.374267578125
+mpdd,tubes,/tubes/test/good/031.png,0,0.368408203125
+ksdd,electrical commutators,/kos01/Part0.jpg,0,0.3896484375
+ksdd,electrical commutators,/kos01/Part1.jpg,0,0.578125
+ksdd,electrical commutators,/kos01/Part2.jpg,0,0.341796875
+ksdd,electrical commutators,/kos01/Part3.jpg,0,0.351318359375
+ksdd,electrical commutators,/kos01/Part4.jpg,0,0.51611328125
+ksdd,electrical commutators,/kos01/Part5.jpg,0,0.638671875
+ksdd,electrical commutators,/kos01/Part6.jpg,0,0.46044921875
+ksdd,electrical commutators,/kos01/Part7.jpg,0,0.46826171875
+ksdd,electrical commutators,/kos02/Part0.jpg,0,0.50830078125
+ksdd,electrical commutators,/kos02/Part1.jpg,0,0.48046875
+ksdd,electrical commutators,/kos02/Part2.jpg,0,0.46142578125
+ksdd,electrical commutators,/kos02/Part3.jpg,0,0.358154296875
+ksdd,electrical commutators,/kos02/Part4.jpg,0,0.450927734375
+ksdd,electrical commutators,/kos02/Part5.jpg,0,0.48779296875
+ksdd,electrical commutators,/kos02/Part6.jpg,1,0.52880859375
+ksdd,electrical commutators,/kos02/Part7.jpg,0,0.5078125
+ksdd,electrical commutators,/kos03/Part0.jpg,0,0.49365234375
+ksdd,electrical commutators,/kos03/Part1.jpg,0,0.444580078125
+ksdd,electrical commutators,/kos03/Part2.jpg,1,0.53076171875
+ksdd,electrical commutators,/kos03/Part3.jpg,0,0.342041015625
+ksdd,electrical commutators,/kos03/Part4.jpg,0,0.392333984375
+ksdd,electrical commutators,/kos03/Part5.jpg,0,0.35546875
+ksdd,electrical commutators,/kos03/Part6.jpg,0,0.407958984375
+ksdd,electrical commutators,/kos03/Part7.jpg,0,0.4462890625
+ksdd,electrical commutators,/kos04/Part0.jpg,0,0.57421875
+ksdd,electrical commutators,/kos04/Part1.jpg,0,0.55078125
+ksdd,electrical commutators,/kos04/Part2.jpg,0,0.487060546875
+ksdd,electrical commutators,/kos04/Part3.jpg,1,0.53125
+ksdd,electrical commutators,/kos04/Part4.jpg,0,0.48291015625
+ksdd,electrical commutators,/kos04/Part5.jpg,0,0.4990234375
+ksdd,electrical commutators,/kos04/Part6.jpg,0,0.52197265625
+ksdd,electrical commutators,/kos04/Part7.jpg,0,0.5556640625
+ksdd,electrical commutators,/kos05/Part0.jpg,0,0.473876953125
+ksdd,electrical commutators,/kos05/Part1.jpg,0,0.51708984375
+ksdd,electrical commutators,/kos05/Part2.jpg,0,0.4912109375
+ksdd,electrical commutators,/kos05/Part3.jpg,0,0.47900390625
+ksdd,electrical commutators,/kos05/Part4.jpg,0,0.50439453125
+ksdd,electrical commutators,/kos05/Part5.jpg,1,0.701171875
+ksdd,electrical commutators,/kos05/Part6.jpg,0,0.4521484375
+ksdd,electrical commutators,/kos05/Part7.jpg,0,0.478759765625
+ksdd,electrical commutators,/kos06/Part0.jpg,0,0.45068359375
+ksdd,electrical commutators,/kos06/Part1.jpg,0,0.43505859375
+ksdd,electrical commutators,/kos06/Part2.jpg,0,0.455322265625
+ksdd,electrical commutators,/kos06/Part3.jpg,0,0.54150390625
+ksdd,electrical commutators,/kos06/Part4.jpg,0,0.389404296875
+ksdd,electrical commutators,/kos06/Part5.jpg,0,0.48681640625
+ksdd,electrical commutators,/kos06/Part6.jpg,0,0.61474609375
+ksdd,electrical commutators,/kos06/Part7.jpg,1,0.66845703125
+ksdd,electrical commutators,/kos07/Part0.jpg,0,0.4755859375
+ksdd,electrical commutators,/kos07/Part1.jpg,1,0.646484375
+ksdd,electrical commutators,/kos07/Part2.jpg,0,0.49267578125
+ksdd,electrical commutators,/kos07/Part3.jpg,0,0.342529296875
+ksdd,electrical commutators,/kos07/Part4.jpg,0,0.35400390625
+ksdd,electrical commutators,/kos07/Part5.jpg,0,0.365234375
+ksdd,electrical commutators,/kos07/Part6.jpg,0,0.43798828125
+ksdd,electrical commutators,/kos07/Part7.jpg,0,0.4501953125
+ksdd,electrical commutators,/kos08/Part0.jpg,0,0.486572265625
+ksdd,electrical commutators,/kos08/Part1.jpg,0,0.5390625
+ksdd,electrical commutators,/kos08/Part2.jpg,1,0.56396484375
+ksdd,electrical commutators,/kos08/Part3.jpg,0,0.498291015625
+ksdd,electrical commutators,/kos08/Part4.jpg,0,0.332275390625
+ksdd,electrical commutators,/kos08/Part5.jpg,0,0.333740234375
+ksdd,electrical commutators,/kos08/Part6.jpg,0,0.45068359375
+ksdd,electrical commutators,/kos08/Part7.jpg,0,0.501953125
+ksdd,electrical commutators,/kos09/Part0.jpg,0,0.350830078125
+ksdd,electrical commutators,/kos09/Part1.jpg,0,0.391845703125
+ksdd,electrical commutators,/kos09/Part2.jpg,0,0.5830078125
+ksdd,electrical commutators,/kos09/Part3.jpg,0,0.54345703125
+ksdd,electrical commutators,/kos09/Part4.jpg,0,0.53759765625
+ksdd,electrical commutators,/kos09/Part5.jpg,0,0.5263671875
+ksdd,electrical commutators,/kos09/Part6.jpg,0,0.67578125
+ksdd,electrical commutators,/kos09/Part7.jpg,0,0.392822265625
+ksdd,electrical commutators,/kos10/Part0.jpg,0,0.4638671875
+ksdd,electrical commutators,/kos10/Part1.jpg,0,0.5595703125
+ksdd,electrical commutators,/kos10/Part2.jpg,0,0.60888671875
+ksdd,electrical commutators,/kos10/Part3.jpg,1,0.69580078125
+ksdd,electrical commutators,/kos10/Part4.jpg,0,0.489013671875
+ksdd,electrical commutators,/kos10/Part5.jpg,0,0.458251953125
+ksdd,electrical commutators,/kos10/Part6.jpg,0,0.59716796875
+ksdd,electrical commutators,/kos10/Part7.jpg,0,0.56298828125
+ksdd,electrical commutators,/kos11/Part0.jpg,0,0.46728515625
+ksdd,electrical commutators,/kos11/Part1.jpg,0,0.49169921875
+ksdd,electrical commutators,/kos11/Part2.jpg,0,0.463623046875
+ksdd,electrical commutators,/kos11/Part3.jpg,0,0.33544921875
+ksdd,electrical commutators,/kos11/Part4.jpg,1,0.625
+ksdd,electrical commutators,/kos11/Part5.jpg,0,0.4921875
+ksdd,electrical commutators,/kos11/Part6.jpg,0,0.5302734375
+ksdd,electrical commutators,/kos11/Part7.jpg,0,0.468994140625
+ksdd,electrical commutators,/kos12/Part0.jpg,0,0.456787109375
+ksdd,electrical commutators,/kos12/Part1.jpg,0,0.5263671875
+ksdd,electrical commutators,/kos12/Part2.jpg,0,0.5576171875
+ksdd,electrical commutators,/kos12/Part3.jpg,0,0.541015625
+ksdd,electrical commutators,/kos12/Part4.jpg,0,0.52783203125
+ksdd,electrical commutators,/kos12/Part5.jpg,1,0.55078125
+ksdd,electrical commutators,/kos12/Part6.jpg,0,0.34619140625
+ksdd,electrical commutators,/kos12/Part7.jpg,0,0.347412109375
+ksdd,electrical commutators,/kos13/Part0.jpg,0,0.440185546875
+ksdd,electrical commutators,/kos13/Part1.jpg,0,0.337646484375
+ksdd,electrical commutators,/kos13/Part2.jpg,0,0.3837890625
+ksdd,electrical commutators,/kos13/Part3.jpg,1,0.62548828125
+ksdd,electrical commutators,/kos13/Part4.jpg,0,0.46826171875
+ksdd,electrical commutators,/kos13/Part5.jpg,0,0.560546875
+ksdd,electrical commutators,/kos13/Part6.jpg,0,0.56396484375
+ksdd,electrical commutators,/kos13/Part7.jpg,0,0.52490234375
+ksdd,electrical commutators,/kos14/Part0.jpg,0,0.6201171875
+ksdd,electrical commutators,/kos14/Part1.jpg,0,0.58935546875
+ksdd,electrical commutators,/kos14/Part2.jpg,0,0.642578125
+ksdd,electrical commutators,/kos14/Part3.jpg,0,0.47607421875
+ksdd,electrical commutators,/kos14/Part4.jpg,0,0.515625
+ksdd,electrical commutators,/kos14/Part5.jpg,0,0.52978515625
+ksdd,electrical commutators,/kos14/Part6.jpg,0,0.49462890625
+ksdd,electrical commutators,/kos14/Part7.jpg,1,0.74072265625
+ksdd,electrical commutators,/kos15/Part0.jpg,0,0.525390625
+ksdd,electrical commutators,/kos15/Part1.jpg,0,0.521484375
+ksdd,electrical commutators,/kos15/Part2.jpg,0,0.455810546875
+ksdd,electrical commutators,/kos15/Part3.jpg,1,0.68505859375
+ksdd,electrical commutators,/kos15/Part4.jpg,0,0.5107421875
+ksdd,electrical commutators,/kos15/Part5.jpg,0,0.428466796875
+ksdd,electrical commutators,/kos15/Part6.jpg,0,0.54345703125
+ksdd,electrical commutators,/kos15/Part7.jpg,0,0.51904296875
+ksdd,electrical commutators,/kos16/Part0.jpg,0,0.47900390625
+ksdd,electrical commutators,/kos16/Part1.jpg,0,0.5166015625
+ksdd,electrical commutators,/kos16/Part2.jpg,0,0.51025390625
+ksdd,electrical commutators,/kos16/Part3.jpg,0,0.5703125
+ksdd,electrical commutators,/kos16/Part4.jpg,0,0.499267578125
+ksdd,electrical commutators,/kos16/Part5.jpg,1,0.666015625
+ksdd,electrical commutators,/kos16/Part6.jpg,0,0.432373046875
+ksdd,electrical commutators,/kos16/Part7.jpg,0,0.466552734375
+ksdd,electrical commutators,/kos17/Part0.jpg,0,0.50048828125
+ksdd,electrical commutators,/kos17/Part1.jpg,0,0.5205078125
+ksdd,electrical commutators,/kos17/Part2.jpg,0,0.52294921875
+ksdd,electrical commutators,/kos17/Part3.jpg,0,0.5048828125
+ksdd,electrical commutators,/kos17/Part4.jpg,0,0.51806640625
+ksdd,electrical commutators,/kos17/Part5.jpg,1,0.66796875
+ksdd,electrical commutators,/kos17/Part6.jpg,0,0.333984375
+ksdd,electrical commutators,/kos17/Part7.jpg,0,0.378173828125
+ksdd,electrical commutators,/kos18/Part0.jpg,0,0.431884765625
+ksdd,electrical commutators,/kos18/Part1.jpg,0,0.465576171875
+ksdd,electrical commutators,/kos18/Part2.jpg,0,0.464111328125
+ksdd,electrical commutators,/kos18/Part3.jpg,1,0.62109375
+ksdd,electrical commutators,/kos18/Part4.jpg,0,0.4833984375
+ksdd,electrical commutators,/kos18/Part5.jpg,0,0.326171875
+ksdd,electrical commutators,/kos18/Part6.jpg,0,0.3193359375
+ksdd,electrical commutators,/kos18/Part7.jpg,0,0.3828125
+ksdd,electrical commutators,/kos19/Part0.jpg,0,0.325439453125
+ksdd,electrical commutators,/kos19/Part1.jpg,0,0.326171875
+ksdd,electrical commutators,/kos19/Part2.jpg,0,0.50390625
+ksdd,electrical commutators,/kos19/Part3.jpg,0,0.47802734375
+ksdd,electrical commutators,/kos19/Part4.jpg,0,0.492431640625
+ksdd,electrical commutators,/kos19/Part5.jpg,1,0.66064453125
+ksdd,electrical commutators,/kos19/Part6.jpg,0,0.46533203125
+ksdd,electrical commutators,/kos19/Part7.jpg,0,0.373291015625
+ksdd,electrical commutators,/kos20/Part0.jpg,0,0.556640625
+ksdd,electrical commutators,/kos20/Part1.jpg,0,0.483642578125
+ksdd,electrical commutators,/kos20/Part2.jpg,0,0.359130859375
+ksdd,electrical commutators,/kos20/Part3.jpg,0,0.352294921875
+ksdd,electrical commutators,/kos20/Part4.jpg,1,0.68701171875
+ksdd,electrical commutators,/kos20/Part5.jpg,0,0.5205078125
+ksdd,electrical commutators,/kos20/Part6.jpg,0,0.57275390625
+ksdd,electrical commutators,/kos20/Part7.jpg,0,0.5126953125
+ksdd,electrical commutators,/kos21/Part0.jpg,0,0.541015625
+ksdd,electrical commutators,/kos21/Part1.jpg,0,0.5185546875
+ksdd,electrical commutators,/kos21/Part2.jpg,0,0.44140625
+ksdd,electrical commutators,/kos21/Part3.jpg,0,0.441162109375
+ksdd,electrical commutators,/kos21/Part4.jpg,0,0.38720703125
+ksdd,electrical commutators,/kos21/Part5.jpg,1,0.646484375
+ksdd,electrical commutators,/kos21/Part6.jpg,0,0.4619140625
+ksdd,electrical commutators,/kos22/Part0.jpg,0,0.46337890625
+ksdd,electrical commutators,/kos22/Part1.jpg,0,0.52197265625
+ksdd,electrical commutators,/kos22/Part2.jpg,0,0.491943359375
+ksdd,electrical commutators,/kos22/Part3.jpg,0,0.496337890625
+ksdd,electrical commutators,/kos22/Part4.jpg,0,0.47509765625
+ksdd,electrical commutators,/kos22/Part5.jpg,0,0.350341796875
+ksdd,electrical commutators,/kos22/Part6.jpg,1,0.6318359375
+ksdd,electrical commutators,/kos22/Part7.jpg,0,0.435791015625
+ksdd,electrical commutators,/kos23/Part0.jpg,0,0.4287109375
+ksdd,electrical commutators,/kos23/Part1.jpg,0,0.62060546875
+ksdd,electrical commutators,/kos23/Part2.jpg,0,0.37158203125
+ksdd,electrical commutators,/kos23/Part3.jpg,0,0.373291015625
+ksdd,electrical commutators,/kos23/Part4.jpg,0,0.496826171875
+ksdd,electrical commutators,/kos23/Part5.jpg,0,0.53857421875
+ksdd,electrical commutators,/kos23/Part6.jpg,1,0.69287109375
+ksdd,electrical commutators,/kos23/Part7.jpg,0,0.490234375
+ksdd,electrical commutators,/kos24/Part0.jpg,0,0.458740234375
+ksdd,electrical commutators,/kos24/Part1.jpg,1,0.521484375
+ksdd,electrical commutators,/kos24/Part2.jpg,0,0.52099609375
+ksdd,electrical commutators,/kos24/Part3.jpg,0,0.33935546875
+ksdd,electrical commutators,/kos24/Part4.jpg,0,0.496337890625
+ksdd,electrical commutators,/kos24/Part5.jpg,0,0.4716796875
+ksdd,electrical commutators,/kos24/Part6.jpg,0,0.4404296875
+ksdd,electrical commutators,/kos24/Part7.jpg,0,0.454345703125
+ksdd,electrical commutators,/kos25/Part0.jpg,0,0.4541015625
+ksdd,electrical commutators,/kos25/Part1.jpg,0,0.482666015625
+ksdd,electrical commutators,/kos25/Part2.jpg,0,0.39990234375
+ksdd,electrical commutators,/kos25/Part3.jpg,0,0.454833984375
+ksdd,electrical commutators,/kos25/Part4.jpg,1,0.6728515625
+ksdd,electrical commutators,/kos25/Part5.jpg,0,0.389404296875
+ksdd,electrical commutators,/kos25/Part6.jpg,0,0.469970703125
+ksdd,electrical commutators,/kos25/Part7.jpg,0,0.431884765625
+ksdd,electrical commutators,/kos26/Part0.jpg,0,0.3896484375
+ksdd,electrical commutators,/kos26/Part1.jpg,0,0.578125
+ksdd,electrical commutators,/kos26/Part2.jpg,0,0.341796875
+ksdd,electrical commutators,/kos26/Part3.jpg,0,0.351318359375
+ksdd,electrical commutators,/kos26/Part4.jpg,0,0.51611328125
+ksdd,electrical commutators,/kos26/Part5.jpg,1,0.638671875
+ksdd,electrical commutators,/kos26/Part6.jpg,0,0.46044921875
+ksdd,electrical commutators,/kos26/Part7.jpg,0,0.46826171875
+ksdd,electrical commutators,/kos27/Part0.jpg,1,0.68603515625
+ksdd,electrical commutators,/kos27/Part1.jpg,0,0.364013671875
+ksdd,electrical commutators,/kos27/Part2.jpg,0,0.3544921875
+ksdd,electrical commutators,/kos27/Part3.jpg,0,0.34814453125
+ksdd,electrical commutators,/kos27/Part4.jpg,0,0.33740234375
+ksdd,electrical commutators,/kos27/Part5.jpg,0,0.354248046875
+ksdd,electrical commutators,/kos27/Part6.jpg,0,0.33203125
+ksdd,electrical commutators,/kos27/Part7.jpg,0,0.35009765625
+ksdd,electrical commutators,/kos28/Part0.jpg,0,0.3681640625
+ksdd,electrical commutators,/kos28/Part1.jpg,0,0.34765625
+ksdd,electrical commutators,/kos28/Part2.jpg,0,0.48779296875
+ksdd,electrical commutators,/kos28/Part3.jpg,1,0.68310546875
+ksdd,electrical commutators,/kos28/Part4.jpg,0,0.498779296875
+ksdd,electrical commutators,/kos28/Part5.jpg,0,0.499267578125
+ksdd,electrical commutators,/kos28/Part6.jpg,0,0.482666015625
+ksdd,electrical commutators,/kos28/Part7.jpg,0,0.487548828125
+ksdd,electrical commutators,/kos29/Part0.jpg,1,0.69677734375
+ksdd,electrical commutators,/kos29/Part1.jpg,0,0.409423828125
+ksdd,electrical commutators,/kos29/Part2.jpg,0,0.34423828125
+ksdd,electrical commutators,/kos29/Part3.jpg,0,0.33984375
+ksdd,electrical commutators,/kos29/Part4.jpg,0,0.3544921875
+ksdd,electrical commutators,/kos29/Part5.jpg,0,0.3564453125
+ksdd,electrical commutators,/kos29/Part6.jpg,0,0.340087890625
+ksdd,electrical commutators,/kos29/Part7.jpg,0,0.417236328125
+ksdd,electrical commutators,/kos30/Part0.jpg,1,0.66748046875
+ksdd,electrical commutators,/kos30/Part1.jpg,0,0.36474609375
+ksdd,electrical commutators,/kos30/Part2.jpg,0,0.4072265625
+ksdd,electrical commutators,/kos30/Part3.jpg,0,0.334228515625
+ksdd,electrical commutators,/kos30/Part4.jpg,0,0.333984375
+ksdd,electrical commutators,/kos30/Part5.jpg,0,0.350341796875
+ksdd,electrical commutators,/kos30/Part6.jpg,0,0.327880859375
+ksdd,electrical commutators,/kos30/Part7.jpg,0,0.439208984375
+ksdd,electrical commutators,/kos31/Part0.jpg,0,0.34326171875
+ksdd,electrical commutators,/kos31/Part1.jpg,1,0.58544921875
+ksdd,electrical commutators,/kos31/Part2.jpg,0,0.335205078125
+ksdd,electrical commutators,/kos31/Part3.jpg,0,0.34814453125
+ksdd,electrical commutators,/kos31/Part4.jpg,0,0.357177734375
+ksdd,electrical commutators,/kos31/Part5.jpg,0,0.356689453125
+ksdd,electrical commutators,/kos31/Part6.jpg,0,0.33251953125
+ksdd,electrical commutators,/kos31/Part7.jpg,0,0.360107421875
+ksdd,electrical commutators,/kos32/Part0.jpg,0,0.340087890625
+ksdd,electrical commutators,/kos32/Part1.jpg,0,0.363525390625
+ksdd,electrical commutators,/kos32/Part2.jpg,1,0.5517578125
+ksdd,electrical commutators,/kos32/Part3.jpg,0,0.332763671875
+ksdd,electrical commutators,/kos32/Part4.jpg,0,0.4306640625
+ksdd,electrical commutators,/kos32/Part5.jpg,0,0.380859375
+ksdd,electrical commutators,/kos32/Part6.jpg,0,0.34814453125
+ksdd,electrical commutators,/kos32/Part7.jpg,0,0.341552734375
+ksdd,electrical commutators,/kos33/Part0.jpg,0,0.358154296875
+ksdd,electrical commutators,/kos33/Part1.jpg,0,0.350341796875
+ksdd,electrical commutators,/kos33/Part2.jpg,0,0.3916015625
+ksdd,electrical commutators,/kos33/Part3.jpg,0,0.417236328125
+ksdd,electrical commutators,/kos33/Part4.jpg,0,0.3740234375
+ksdd,electrical commutators,/kos33/Part5.jpg,0,0.351806640625
+ksdd,electrical commutators,/kos33/Part6.jpg,1,0.56494140625
+ksdd,electrical commutators,/kos33/Part7.jpg,0,0.353759765625
+ksdd,electrical commutators,/kos34/Part0.jpg,1,0.68603515625
+ksdd,electrical commutators,/kos34/Part1.jpg,0,0.364013671875
+ksdd,electrical commutators,/kos34/Part2.jpg,0,0.3544921875
+ksdd,electrical commutators,/kos34/Part3.jpg,0,0.34814453125
+ksdd,electrical commutators,/kos34/Part4.jpg,0,0.33740234375
+ksdd,electrical commutators,/kos34/Part5.jpg,0,0.354248046875
+ksdd,electrical commutators,/kos34/Part6.jpg,0,0.33203125
+ksdd,electrical commutators,/kos34/Part7.jpg,0,0.35009765625
+ksdd,electrical commutators,/kos35/Part0.jpg,0,0.34423828125
+ksdd,electrical commutators,/kos35/Part1.jpg,0,0.382080078125
+ksdd,electrical commutators,/kos35/Part2.jpg,0,0.33154296875
+ksdd,electrical commutators,/kos35/Part3.jpg,0,0.340087890625
+ksdd,electrical commutators,/kos35/Part4.jpg,0,0.3359375
+ksdd,electrical commutators,/kos35/Part5.jpg,1,0.5625
+ksdd,electrical commutators,/kos35/Part6.jpg,0,0.3330078125
+ksdd,electrical commutators,/kos35/Part7.jpg,0,0.340087890625
+ksdd,electrical commutators,/kos36/Part0.jpg,0,0.32275390625
+ksdd,electrical commutators,/kos36/Part1.jpg,0,0.380615234375
+ksdd,electrical commutators,/kos36/Part2.jpg,0,0.3193359375
+ksdd,electrical commutators,/kos36/Part3.jpg,1,0.677734375
+ksdd,electrical commutators,/kos36/Part4.jpg,0,0.317138671875
+ksdd,electrical commutators,/kos36/Part5.jpg,0,0.31982421875
+ksdd,electrical commutators,/kos36/Part6.jpg,0,0.52734375
+ksdd,electrical commutators,/kos36/Part7.jpg,0,0.380615234375
+ksdd,electrical commutators,/kos37/Part0.jpg,1,0.6748046875
+ksdd,electrical commutators,/kos37/Part1.jpg,0,0.311279296875
+ksdd,electrical commutators,/kos37/Part2.jpg,0,0.369140625
+ksdd,electrical commutators,/kos37/Part3.jpg,0,0.33349609375
+ksdd,electrical commutators,/kos37/Part4.jpg,0,0.32763671875
+ksdd,electrical commutators,/kos37/Part5.jpg,0,0.341552734375
+ksdd,electrical commutators,/kos37/Part6.jpg,0,0.33447265625
+ksdd,electrical commutators,/kos37/Part7.jpg,0,0.3291015625
+ksdd,electrical commutators,/kos38/Part0.jpg,1,0.5498046875
+ksdd,electrical commutators,/kos38/Part1.jpg,1,0.50048828125
+ksdd,electrical commutators,/kos38/Part2.jpg,0,0.344970703125
+ksdd,electrical commutators,/kos38/Part3.jpg,0,0.373291015625
+ksdd,electrical commutators,/kos38/Part4.jpg,0,0.3466796875
+ksdd,electrical commutators,/kos38/Part5.jpg,0,0.32470703125
+ksdd,electrical commutators,/kos38/Part6.jpg,0,0.365234375
+ksdd,electrical commutators,/kos38/Part7.jpg,0,0.337646484375
+ksdd,electrical commutators,/kos39/Part0.jpg,0,0.348876953125
+ksdd,electrical commutators,/kos39/Part1.jpg,0,0.3642578125
+ksdd,electrical commutators,/kos39/Part2.jpg,0,0.346435546875
+ksdd,electrical commutators,/kos39/Part3.jpg,0,0.326416015625
+ksdd,electrical commutators,/kos39/Part4.jpg,0,0.352294921875
+ksdd,electrical commutators,/kos39/Part5.jpg,0,0.34228515625
+ksdd,electrical commutators,/kos39/Part6.jpg,1,0.5654296875
+ksdd,electrical commutators,/kos39/Part7.jpg,1,0.484375
+ksdd,electrical commutators,/kos40/Part0.jpg,0,0.5068359375
+ksdd,electrical commutators,/kos40/Part1.jpg,0,0.357421875
+ksdd,electrical commutators,/kos40/Part2.jpg,0,0.36279296875
+ksdd,electrical commutators,/kos40/Part3.jpg,0,0.34130859375
+ksdd,electrical commutators,/kos40/Part4.jpg,0,0.325927734375
+ksdd,electrical commutators,/kos40/Part5.jpg,1,0.64208984375
+ksdd,electrical commutators,/kos40/Part6.jpg,0,0.32763671875
+ksdd,electrical commutators,/kos40/Part7.jpg,0,0.34130859375
+ksdd,electrical commutators,/kos41/Part0.jpg,0,0.355224609375
+ksdd,electrical commutators,/kos41/Part1.jpg,0,0.343505859375
+ksdd,electrical commutators,/kos41/Part2.jpg,0,0.326904296875
+ksdd,electrical commutators,/kos41/Part3.jpg,0,0.31884765625
+ksdd,electrical commutators,/kos41/Part4.jpg,0,0.341552734375
+ksdd,electrical commutators,/kos41/Part5.jpg,0,0.34033203125
+ksdd,electrical commutators,/kos41/Part6.jpg,0,0.33447265625
+ksdd,electrical commutators,/kos41/Part7.jpg,1,0.67724609375
+ksdd,electrical commutators,/kos42/Part0.jpg,0,0.355224609375
+ksdd,electrical commutators,/kos42/Part1.jpg,0,0.310546875
+ksdd,electrical commutators,/kos42/Part2.jpg,0,0.40869140625
+ksdd,electrical commutators,/kos42/Part3.jpg,1,0.703125
+ksdd,electrical commutators,/kos42/Part4.jpg,0,0.50048828125
+ksdd,electrical commutators,/kos42/Part5.jpg,0,0.36376953125
+ksdd,electrical commutators,/kos42/Part6.jpg,0,0.336181640625
+ksdd,electrical commutators,/kos42/Part7.jpg,0,0.450439453125
+ksdd,electrical commutators,/kos43/Part0.jpg,0,0.343017578125
+ksdd,electrical commutators,/kos43/Part1.jpg,1,0.6943359375
+ksdd,electrical commutators,/kos43/Part2.jpg,0,0.317138671875
+ksdd,electrical commutators,/kos43/Part3.jpg,0,0.33837890625
+ksdd,electrical commutators,/kos43/Part4.jpg,0,0.328857421875
+ksdd,electrical commutators,/kos43/Part5.jpg,0,0.338134765625
+ksdd,electrical commutators,/kos43/Part6.jpg,0,0.36669921875
+ksdd,electrical commutators,/kos43/Part7.jpg,0,0.328857421875
+ksdd,electrical commutators,/kos44/Part0.jpg,0,0.38232421875
+ksdd,electrical commutators,/kos44/Part1.jpg,0,0.53515625
+ksdd,electrical commutators,/kos44/Part2.jpg,0,0.378173828125
+ksdd,electrical commutators,/kos44/Part3.jpg,0,0.343017578125
+ksdd,electrical commutators,/kos44/Part4.jpg,0,0.35400390625
+ksdd,electrical commutators,/kos44/Part5.jpg,0,0.3291015625
+ksdd,electrical commutators,/kos44/Part6.jpg,1,0.6591796875
+ksdd,electrical commutators,/kos44/Part7.jpg,0,0.35400390625
+ksdd,electrical commutators,/kos45/Part0.jpg,0,0.53076171875
+ksdd,electrical commutators,/kos45/Part1.jpg,0,0.331298828125
+ksdd,electrical commutators,/kos45/Part2.jpg,0,0.32666015625
+ksdd,electrical commutators,/kos45/Part3.jpg,1,0.6650390625
+ksdd,electrical commutators,/kos45/Part4.jpg,0,0.325439453125
+ksdd,electrical commutators,/kos45/Part5.jpg,0,0.326416015625
+ksdd,electrical commutators,/kos45/Part6.jpg,0,0.39404296875
+ksdd,electrical commutators,/kos45/Part7.jpg,0,0.440185546875
+ksdd,electrical commutators,/kos46/Part0.jpg,0,0.6015625
+ksdd,electrical commutators,/kos46/Part1.jpg,0,0.447021484375
+ksdd,electrical commutators,/kos46/Part2.jpg,0,0.62158203125
+ksdd,electrical commutators,/kos46/Part3.jpg,0,0.52685546875
+ksdd,electrical commutators,/kos46/Part4.jpg,0,0.66357421875
+ksdd,electrical commutators,/kos46/Part5.jpg,0,0.52490234375
+ksdd,electrical commutators,/kos46/Part6.jpg,0,0.61865234375
+ksdd,electrical commutators,/kos46/Part7.jpg,1,0.65673828125
+ksdd,electrical commutators,/kos47/Part0.jpg,0,0.3134765625
+ksdd,electrical commutators,/kos47/Part1.jpg,0,0.331298828125
+ksdd,electrical commutators,/kos47/Part2.jpg,1,0.701171875
+ksdd,electrical commutators,/kos47/Part3.jpg,0,0.38720703125
+ksdd,electrical commutators,/kos47/Part4.jpg,0,0.326904296875
+ksdd,electrical commutators,/kos47/Part5.jpg,0,0.342041015625
+ksdd,electrical commutators,/kos47/Part6.jpg,0,0.319580078125
+ksdd,electrical commutators,/kos47/Part7.jpg,0,0.329345703125
+ksdd,electrical commutators,/kos48/Part0.jpg,0,0.3427734375
+ksdd,electrical commutators,/kos48/Part1.jpg,0,0.365478515625
+ksdd,electrical commutators,/kos48/Part2.jpg,0,0.3798828125
+ksdd,electrical commutators,/kos48/Part3.jpg,0,0.3486328125
+ksdd,electrical commutators,/kos48/Part4.jpg,0,0.552734375
+ksdd,electrical commutators,/kos48/Part5.jpg,1,0.615234375
+ksdd,electrical commutators,/kos48/Part6.jpg,0,0.39111328125
+ksdd,electrical commutators,/kos48/Part7.jpg,0,0.34423828125
+ksdd,electrical commutators,/kos49/Part0.jpg,0,0.364013671875
+ksdd,electrical commutators,/kos49/Part1.jpg,0,0.35498046875
+ksdd,electrical commutators,/kos49/Part2.jpg,1,0.623046875
+ksdd,electrical commutators,/kos49/Part3.jpg,0,0.368896484375
+ksdd,electrical commutators,/kos49/Part4.jpg,0,0.378662109375
+ksdd,electrical commutators,/kos49/Part5.jpg,0,0.35009765625
+ksdd,electrical commutators,/kos49/Part6.jpg,0,0.35205078125
+ksdd,electrical commutators,/kos49/Part7.jpg,0,0.52783203125
+ksdd,electrical commutators,/kos50/Part0.jpg,0,0.358642578125
+ksdd,electrical commutators,/kos50/Part1.jpg,0,0.412841796875
+ksdd,electrical commutators,/kos50/Part2.jpg,0,0.408935546875
+ksdd,electrical commutators,/kos50/Part3.jpg,0,0.378173828125
+ksdd,electrical commutators,/kos50/Part4.jpg,1,0.53955078125
+ksdd,electrical commutators,/kos50/Part5.jpg,0,0.334716796875
+ksdd,electrical commutators,/kos50/Part6.jpg,0,0.33642578125
+ksdd,electrical commutators,/kos50/Part7.jpg,0,0.36279296875
+dtd,Woven_001,/Woven_001/test/bad/000.png,1,0.525390625
+dtd,Woven_001,/Woven_001/test/bad/001.png,1,0.6064453125
+dtd,Woven_001,/Woven_001/test/bad/002.png,1,0.6591796875
+dtd,Woven_001,/Woven_001/test/bad/003.png,1,0.68359375
+dtd,Woven_001,/Woven_001/test/bad/004.png,1,0.61279296875
+dtd,Woven_001,/Woven_001/test/bad/005.png,1,0.67529296875
+dtd,Woven_001,/Woven_001/test/bad/006.png,1,0.69384765625
+dtd,Woven_001,/Woven_001/test/bad/007.png,1,0.6103515625
+dtd,Woven_001,/Woven_001/test/bad/008.png,1,0.68603515625
+dtd,Woven_001,/Woven_001/test/bad/009.png,1,0.7021484375
+dtd,Woven_001,/Woven_001/test/bad/010.png,1,0.6396484375
+dtd,Woven_001,/Woven_001/test/bad/011.png,1,0.63525390625
+dtd,Woven_001,/Woven_001/test/bad/012.png,1,0.63037109375
+dtd,Woven_001,/Woven_001/test/bad/013.png,1,0.58935546875
+dtd,Woven_001,/Woven_001/test/bad/014.png,1,0.5927734375
+dtd,Woven_001,/Woven_001/test/bad/015.png,1,0.63916015625
+dtd,Woven_001,/Woven_001/test/bad/016.png,1,0.61865234375
+dtd,Woven_001,/Woven_001/test/bad/017.png,1,0.58447265625
+dtd,Woven_001,/Woven_001/test/bad/018.png,1,0.60888671875
+dtd,Woven_001,/Woven_001/test/bad/019.png,1,0.51318359375
+dtd,Woven_001,/Woven_001/test/bad/020.png,1,0.68798828125
+dtd,Woven_001,/Woven_001/test/bad/021.png,1,0.66650390625
+dtd,Woven_001,/Woven_001/test/bad/022.png,1,0.65185546875
+dtd,Woven_001,/Woven_001/test/bad/023.png,1,0.66064453125
+dtd,Woven_001,/Woven_001/test/bad/024.png,1,0.57421875
+dtd,Woven_001,/Woven_001/test/bad/025.png,1,0.60986328125
+dtd,Woven_001,/Woven_001/test/bad/026.png,1,0.57666015625
+dtd,Woven_001,/Woven_001/test/bad/027.png,1,0.65185546875
+dtd,Woven_001,/Woven_001/test/bad/028.png,1,0.52783203125
+dtd,Woven_001,/Woven_001/test/bad/029.png,1,0.6181640625
+dtd,Woven_001,/Woven_001/test/bad/030.png,1,0.6376953125
+dtd,Woven_001,/Woven_001/test/bad/031.png,1,0.5615234375
+dtd,Woven_001,/Woven_001/test/bad/032.png,1,0.66064453125
+dtd,Woven_001,/Woven_001/test/bad/033.png,1,0.54638671875
+dtd,Woven_001,/Woven_001/test/bad/034.png,1,0.595703125
+dtd,Woven_001,/Woven_001/test/bad/035.png,1,0.646484375
+dtd,Woven_001,/Woven_001/test/bad/036.png,1,0.58203125
+dtd,Woven_001,/Woven_001/test/bad/037.png,1,0.5751953125
+dtd,Woven_001,/Woven_001/test/bad/038.png,1,0.67529296875
+dtd,Woven_001,/Woven_001/test/bad/039.png,1,0.7109375
+dtd,Woven_001,/Woven_001/test/bad/040.png,1,0.685546875
+dtd,Woven_001,/Woven_001/test/bad/041.png,1,0.63525390625
+dtd,Woven_001,/Woven_001/test/bad/042.png,1,0.51025390625
+dtd,Woven_001,/Woven_001/test/bad/043.png,1,0.67626953125
+dtd,Woven_001,/Woven_001/test/bad/044.png,1,0.70556640625
+dtd,Woven_001,/Woven_001/test/bad/045.png,1,0.7216796875
+dtd,Woven_001,/Woven_001/test/bad/046.png,1,0.6689453125
+dtd,Woven_001,/Woven_001/test/bad/047.png,1,0.66796875
+dtd,Woven_001,/Woven_001/test/bad/048.png,1,0.626953125
+dtd,Woven_001,/Woven_001/test/bad/049.png,1,0.62841796875
+dtd,Woven_001,/Woven_001/test/bad/050.png,1,0.673828125
+dtd,Woven_001,/Woven_001/test/bad/051.png,1,0.62353515625
+dtd,Woven_001,/Woven_001/test/bad/052.png,1,0.60498046875
+dtd,Woven_001,/Woven_001/test/bad/053.png,1,0.6259765625
+dtd,Woven_001,/Woven_001/test/bad/054.png,1,0.64306640625
+dtd,Woven_001,/Woven_001/test/bad/055.png,1,0.6611328125
+dtd,Woven_001,/Woven_001/test/bad/056.png,1,0.62109375
+dtd,Woven_001,/Woven_001/test/bad/057.png,1,0.65625
+dtd,Woven_001,/Woven_001/test/bad/058.png,1,0.67138671875
+dtd,Woven_001,/Woven_001/test/bad/059.png,1,0.642578125
+dtd,Woven_001,/Woven_001/test/bad/060.png,1,0.626953125
+dtd,Woven_001,/Woven_001/test/bad/061.png,1,0.50341796875
+dtd,Woven_001,/Woven_001/test/bad/062.png,1,0.662109375
+dtd,Woven_001,/Woven_001/test/bad/063.png,1,0.5771484375
+dtd,Woven_001,/Woven_001/test/bad/064.png,1,0.587890625
+dtd,Woven_001,/Woven_001/test/bad/065.png,1,0.474853515625
+dtd,Woven_001,/Woven_001/test/bad/066.png,1,0.6064453125
+dtd,Woven_001,/Woven_001/test/bad/067.png,1,0.52783203125
+dtd,Woven_001,/Woven_001/test/bad/068.png,1,0.455810546875
+dtd,Woven_001,/Woven_001/test/bad/069.png,1,0.4296875
+dtd,Woven_001,/Woven_001/test/good/000.png,0,0.2445068359375
+dtd,Woven_001,/Woven_001/test/good/001.png,0,0.255615234375
+dtd,Woven_001,/Woven_001/test/good/002.png,0,0.2509765625
+dtd,Woven_001,/Woven_001/test/good/003.png,0,0.262451171875
+dtd,Woven_001,/Woven_001/test/good/004.png,0,0.2379150390625
+dtd,Woven_001,/Woven_001/test/good/005.png,0,0.276611328125
+dtd,Woven_001,/Woven_001/test/good/006.png,0,0.2548828125
+dtd,Woven_001,/Woven_001/test/good/007.png,0,0.2646484375
+dtd,Woven_001,/Woven_001/test/good/008.png,0,0.280029296875
+dtd,Woven_001,/Woven_001/test/good/009.png,0,0.257568359375
+dtd,Woven_001,/Woven_001/test/good/010.png,0,0.248046875
+dtd,Woven_001,/Woven_001/test/good/011.png,0,0.268310546875
+dtd,Woven_001,/Woven_001/test/good/012.png,0,0.26171875
+dtd,Woven_001,/Woven_001/test/good/013.png,0,0.265380859375
+dtd,Woven_001,/Woven_001/test/good/014.png,0,0.281005859375
+dtd,Woven_001,/Woven_001/test/good/015.png,0,0.266357421875
+dtd,Woven_001,/Woven_001/test/good/016.png,0,0.251708984375
+dtd,Woven_001,/Woven_001/test/good/017.png,0,0.2548828125
+dtd,Woven_001,/Woven_001/test/good/018.png,0,0.26708984375
+dtd,Woven_001,/Woven_001/test/good/019.png,0,0.263427734375
+dtd,Woven_001,/Woven_001/test/good/020.png,0,0.261474609375
+dtd,Woven_001,/Woven_001/test/good/021.png,0,0.258056640625
+dtd,Woven_001,/Woven_001/test/good/022.png,0,0.268310546875
+dtd,Woven_001,/Woven_001/test/good/023.png,0,0.255859375
+dtd,Woven_001,/Woven_001/test/good/024.png,0,0.250244140625
+dtd,Woven_001,/Woven_001/test/good/025.png,0,0.28271484375
+dtd,Woven_001,/Woven_001/test/good/026.png,0,0.265380859375
+dtd,Woven_001,/Woven_001/test/good/027.png,0,0.25244140625
+dtd,Woven_001,/Woven_001/test/good/028.png,0,0.278076171875
+dtd,Woven_001,/Woven_001/test/good/029.png,0,0.259765625
+dtd,Woven_127,/Woven_127/test/bad/000.png,1,0.60400390625
+dtd,Woven_127,/Woven_127/test/bad/001.png,1,0.5849609375
+dtd,Woven_127,/Woven_127/test/bad/002.png,1,0.52783203125
+dtd,Woven_127,/Woven_127/test/bad/003.png,1,0.482177734375
+dtd,Woven_127,/Woven_127/test/bad/004.png,1,0.45068359375
+dtd,Woven_127,/Woven_127/test/bad/005.png,1,0.611328125
+dtd,Woven_127,/Woven_127/test/bad/006.png,1,0.6337890625
+dtd,Woven_127,/Woven_127/test/bad/007.png,1,0.5712890625
+dtd,Woven_127,/Woven_127/test/bad/008.png,1,0.6435546875
+dtd,Woven_127,/Woven_127/test/bad/009.png,1,0.62353515625
+dtd,Woven_127,/Woven_127/test/bad/010.png,1,0.59912109375
+dtd,Woven_127,/Woven_127/test/bad/011.png,1,0.59130859375
+dtd,Woven_127,/Woven_127/test/bad/012.png,1,0.615234375
+dtd,Woven_127,/Woven_127/test/bad/013.png,1,0.51171875
+dtd,Woven_127,/Woven_127/test/bad/014.png,1,0.49560546875
+dtd,Woven_127,/Woven_127/test/bad/015.png,1,0.61669921875
+dtd,Woven_127,/Woven_127/test/bad/016.png,1,0.50537109375
+dtd,Woven_127,/Woven_127/test/bad/017.png,1,0.59033203125
+dtd,Woven_127,/Woven_127/test/bad/018.png,1,0.65771484375
+dtd,Woven_127,/Woven_127/test/bad/019.png,1,0.63427734375
+dtd,Woven_127,/Woven_127/test/bad/020.png,1,0.677734375
+dtd,Woven_127,/Woven_127/test/bad/021.png,1,0.6455078125
+dtd,Woven_127,/Woven_127/test/bad/022.png,1,0.65966796875
+dtd,Woven_127,/Woven_127/test/bad/023.png,1,0.6171875
+dtd,Woven_127,/Woven_127/test/bad/024.png,1,0.677734375
+dtd,Woven_127,/Woven_127/test/bad/025.png,1,0.544921875
+dtd,Woven_127,/Woven_127/test/bad/026.png,1,0.53466796875
+dtd,Woven_127,/Woven_127/test/bad/027.png,1,0.697265625
+dtd,Woven_127,/Woven_127/test/bad/028.png,1,0.69287109375
+dtd,Woven_127,/Woven_127/test/bad/029.png,1,0.7060546875
+dtd,Woven_127,/Woven_127/test/bad/030.png,1,0.62939453125
+dtd,Woven_127,/Woven_127/test/bad/031.png,1,0.6220703125
+dtd,Woven_127,/Woven_127/test/bad/032.png,1,0.59033203125
+dtd,Woven_127,/Woven_127/test/bad/033.png,1,0.6748046875
+dtd,Woven_127,/Woven_127/test/bad/034.png,1,0.6337890625
+dtd,Woven_127,/Woven_127/test/bad/035.png,1,0.6689453125
+dtd,Woven_127,/Woven_127/test/bad/036.png,1,0.62451171875
+dtd,Woven_127,/Woven_127/test/bad/037.png,1,0.6357421875
+dtd,Woven_127,/Woven_127/test/bad/038.png,1,0.56982421875
+dtd,Woven_127,/Woven_127/test/bad/039.png,1,0.64697265625
+dtd,Woven_127,/Woven_127/test/bad/040.png,1,0.54736328125
+dtd,Woven_127,/Woven_127/test/bad/041.png,1,0.64453125
+dtd,Woven_127,/Woven_127/test/bad/042.png,1,0.53466796875
+dtd,Woven_127,/Woven_127/test/bad/043.png,1,0.5048828125
+dtd,Woven_127,/Woven_127/test/bad/044.png,1,0.6640625
+dtd,Woven_127,/Woven_127/test/bad/045.png,1,0.54736328125
+dtd,Woven_127,/Woven_127/test/bad/046.png,1,0.498046875
+dtd,Woven_127,/Woven_127/test/bad/047.png,1,0.5302734375
+dtd,Woven_127,/Woven_127/test/bad/048.png,1,0.5498046875
+dtd,Woven_127,/Woven_127/test/bad/049.png,1,0.6962890625
+dtd,Woven_127,/Woven_127/test/bad/050.png,1,0.56103515625
+dtd,Woven_127,/Woven_127/test/bad/051.png,1,0.472412109375
+dtd,Woven_127,/Woven_127/test/bad/052.png,1,0.634765625
+dtd,Woven_127,/Woven_127/test/bad/053.png,1,0.56982421875
+dtd,Woven_127,/Woven_127/test/bad/054.png,1,0.53955078125
+dtd,Woven_127,/Woven_127/test/bad/055.png,1,0.5107421875
+dtd,Woven_127,/Woven_127/test/bad/056.png,1,0.63720703125
+dtd,Woven_127,/Woven_127/test/bad/057.png,1,0.59716796875
+dtd,Woven_127,/Woven_127/test/bad/058.png,1,0.6435546875
+dtd,Woven_127,/Woven_127/test/bad/059.png,1,0.6318359375
+dtd,Woven_127,/Woven_127/test/bad/060.png,1,0.5869140625
+dtd,Woven_127,/Woven_127/test/bad/061.png,1,0.63427734375
+dtd,Woven_127,/Woven_127/test/bad/062.png,1,0.6357421875
+dtd,Woven_127,/Woven_127/test/bad/063.png,1,0.623046875
+dtd,Woven_127,/Woven_127/test/bad/064.png,1,0.62158203125
+dtd,Woven_127,/Woven_127/test/bad/065.png,1,0.63525390625
+dtd,Woven_127,/Woven_127/test/bad/066.png,1,0.59033203125
+dtd,Woven_127,/Woven_127/test/bad/067.png,1,0.32275390625
+dtd,Woven_127,/Woven_127/test/bad/068.png,1,0.307373046875
+dtd,Woven_127,/Woven_127/test/bad/069.png,1,0.6240234375
+dtd,Woven_127,/Woven_127/test/bad/070.png,1,0.611328125
+dtd,Woven_127,/Woven_127/test/bad/071.png,1,0.66259765625
+dtd,Woven_127,/Woven_127/test/bad/072.png,1,0.62646484375
+dtd,Woven_127,/Woven_127/test/bad/073.png,1,0.67529296875
+dtd,Woven_127,/Woven_127/test/bad/074.png,1,0.63818359375
+dtd,Woven_127,/Woven_127/test/bad/075.png,1,0.63330078125
+dtd,Woven_127,/Woven_127/test/bad/076.png,1,0.63720703125
+dtd,Woven_127,/Woven_127/test/bad/077.png,1,0.55078125
+dtd,Woven_127,/Woven_127/test/bad/078.png,1,0.60009765625
+dtd,Woven_127,/Woven_127/test/bad/079.png,1,0.63134765625
+dtd,Woven_127,/Woven_127/test/good/000.png,0,0.3173828125
+dtd,Woven_127,/Woven_127/test/good/001.png,0,0.32861328125
+dtd,Woven_127,/Woven_127/test/good/002.png,0,0.308837890625
+dtd,Woven_127,/Woven_127/test/good/003.png,0,0.303466796875
+dtd,Woven_127,/Woven_127/test/good/004.png,0,0.33544921875
+dtd,Woven_127,/Woven_127/test/good/005.png,0,0.326904296875
+dtd,Woven_127,/Woven_127/test/good/006.png,0,0.323486328125
+dtd,Woven_127,/Woven_127/test/good/007.png,0,0.3251953125
+dtd,Woven_127,/Woven_127/test/good/008.png,0,0.31591796875
+dtd,Woven_127,/Woven_127/test/good/009.png,0,0.344970703125
+dtd,Woven_127,/Woven_127/test/good/010.png,0,0.321044921875
+dtd,Woven_127,/Woven_127/test/good/011.png,0,0.310546875
+dtd,Woven_127,/Woven_127/test/good/012.png,0,0.327392578125
+dtd,Woven_127,/Woven_127/test/good/013.png,0,0.323486328125
+dtd,Woven_127,/Woven_127/test/good/014.png,0,0.323486328125
+dtd,Woven_127,/Woven_127/test/good/015.png,0,0.293212890625
+dtd,Woven_127,/Woven_127/test/good/016.png,0,0.30859375
+dtd,Woven_127,/Woven_127/test/good/017.png,0,0.316162109375
+dtd,Woven_127,/Woven_127/test/good/018.png,0,0.3212890625
+dtd,Woven_127,/Woven_127/test/good/019.png,0,0.307861328125
+dtd,Woven_127,/Woven_127/test/good/020.png,0,0.304443359375
+dtd,Woven_127,/Woven_127/test/good/021.png,0,0.317138671875
+dtd,Woven_127,/Woven_127/test/good/022.png,0,0.321044921875
+dtd,Woven_127,/Woven_127/test/good/023.png,0,0.32666015625
+dtd,Woven_127,/Woven_127/test/good/024.png,0,0.30712890625
+dtd,Woven_127,/Woven_127/test/good/025.png,0,0.31591796875
+dtd,Woven_127,/Woven_127/test/good/026.png,0,0.293212890625
+dtd,Woven_127,/Woven_127/test/good/027.png,0,0.3212890625
+dtd,Woven_127,/Woven_127/test/good/028.png,0,0.325439453125
+dtd,Woven_127,/Woven_127/test/good/029.png,0,0.299560546875
+dtd,Woven_127,/Woven_127/test/good/030.png,0,0.320556640625
+dtd,Woven_127,/Woven_127/test/good/031.png,0,0.302978515625
+dtd,Woven_127,/Woven_127/test/good/032.png,0,0.3330078125
+dtd,Woven_127,/Woven_127/test/good/033.png,0,0.320556640625
+dtd,Woven_127,/Woven_127/test/good/034.png,0,0.324462890625
+dtd,Woven_127,/Woven_127/test/good/035.png,0,0.3154296875
+dtd,Woven_127,/Woven_127/test/good/036.png,0,0.32763671875
+dtd,Woven_127,/Woven_127/test/good/037.png,0,0.324951171875
+dtd,Woven_127,/Woven_127/test/good/038.png,0,0.319580078125
+dtd,Woven_127,/Woven_127/test/good/039.png,0,0.32275390625
+dtd,Woven_127,/Woven_127/test/good/040.png,0,0.327880859375
+dtd,Woven_127,/Woven_127/test/good/041.png,0,0.3154296875
+dtd,Woven_127,/Woven_127/test/good/042.png,0,0.320068359375
+dtd,Woven_127,/Woven_127/test/good/043.png,0,0.3125
+dtd,Woven_127,/Woven_127/test/good/044.png,0,0.3134765625
+dtd,Woven_127,/Woven_127/test/good/045.png,0,0.310546875
+dtd,Woven_127,/Woven_127/test/good/046.png,0,0.3271484375
+dtd,Woven_127,/Woven_127/test/good/047.png,0,0.3193359375
+dtd,Woven_127,/Woven_127/test/good/048.png,0,0.305419921875
+dtd,Woven_127,/Woven_127/test/good/049.png,0,0.30908203125
+dtd,Woven_127,/Woven_127/test/good/050.png,0,0.3232421875
+dtd,Woven_127,/Woven_127/test/good/051.png,0,0.313232421875
+dtd,Woven_127,/Woven_127/test/good/052.png,0,0.310302734375
+dtd,Woven_127,/Woven_127/test/good/053.png,0,0.31640625
+dtd,Woven_127,/Woven_127/test/good/054.png,0,0.312255859375
+dtd,Woven_127,/Woven_127/test/good/055.png,0,0.296142578125
+dtd,Woven_127,/Woven_127/test/good/056.png,0,0.325439453125
+dtd,Woven_127,/Woven_127/test/good/057.png,0,0.290771484375
+dtd,Woven_127,/Woven_127/test/good/058.png,0,0.320556640625
+dtd,Woven_127,/Woven_127/test/good/059.png,0,0.3203125
+dtd,Woven_127,/Woven_127/test/good/060.png,0,0.303466796875
+dtd,Woven_127,/Woven_127/test/good/061.png,0,0.301513671875
+dtd,Woven_127,/Woven_127/test/good/062.png,0,0.322509765625
+dtd,Woven_127,/Woven_127/test/good/063.png,0,0.308837890625
+dtd,Woven_127,/Woven_127/test/good/064.png,0,0.302734375
+dtd,Woven_127,/Woven_127/test/good/065.png,0,0.31396484375
+dtd,Woven_127,/Woven_127/test/good/066.png,0,0.310546875
+dtd,Woven_127,/Woven_127/test/good/067.png,0,0.323486328125
+dtd,Woven_127,/Woven_127/test/good/068.png,0,0.3203125
+dtd,Woven_127,/Woven_127/test/good/069.png,0,0.332275390625
+dtd,Woven_127,/Woven_127/test/good/070.png,0,0.32275390625
+dtd,Woven_127,/Woven_127/test/good/071.png,0,0.30517578125
+dtd,Woven_127,/Woven_127/test/good/072.png,0,0.321533203125
+dtd,Woven_127,/Woven_127/test/good/073.png,0,0.3173828125
+dtd,Woven_127,/Woven_127/test/good/074.png,0,0.31689453125
+dtd,Woven_127,/Woven_127/test/good/075.png,0,0.316162109375
+dtd,Woven_127,/Woven_127/test/good/076.png,0,0.30322265625
+dtd,Woven_127,/Woven_127/test/good/077.png,0,0.32177734375
+dtd,Woven_127,/Woven_127/test/good/078.png,0,0.32421875
+dtd,Woven_127,/Woven_127/test/good/079.png,0,0.299072265625
+dtd,Woven_104,/Woven_104/test/bad/000.png,1,0.71875
+dtd,Woven_104,/Woven_104/test/bad/001.png,1,0.57763671875
+dtd,Woven_104,/Woven_104/test/bad/002.png,1,0.6318359375
+dtd,Woven_104,/Woven_104/test/bad/003.png,1,0.60107421875
+dtd,Woven_104,/Woven_104/test/bad/004.png,1,0.6630859375
+dtd,Woven_104,/Woven_104/test/bad/005.png,1,0.66015625
+dtd,Woven_104,/Woven_104/test/bad/006.png,1,0.6533203125
+dtd,Woven_104,/Woven_104/test/bad/007.png,1,0.58984375
+dtd,Woven_104,/Woven_104/test/bad/008.png,1,0.564453125
+dtd,Woven_104,/Woven_104/test/bad/009.png,1,0.69580078125
+dtd,Woven_104,/Woven_104/test/bad/010.png,1,0.716796875
+dtd,Woven_104,/Woven_104/test/bad/011.png,1,0.607421875
+dtd,Woven_104,/Woven_104/test/bad/012.png,1,0.671875
+dtd,Woven_104,/Woven_104/test/bad/013.png,1,0.6591796875
+dtd,Woven_104,/Woven_104/test/bad/014.png,1,0.6416015625
+dtd,Woven_104,/Woven_104/test/bad/015.png,1,0.6826171875
+dtd,Woven_104,/Woven_104/test/bad/016.png,1,0.6953125
+dtd,Woven_104,/Woven_104/test/bad/017.png,1,0.66796875
+dtd,Woven_104,/Woven_104/test/bad/018.png,1,0.69580078125
+dtd,Woven_104,/Woven_104/test/bad/019.png,1,0.66015625
+dtd,Woven_104,/Woven_104/test/bad/020.png,1,0.62939453125
+dtd,Woven_104,/Woven_104/test/bad/021.png,1,0.66455078125
+dtd,Woven_104,/Woven_104/test/bad/022.png,1,0.66064453125
+dtd,Woven_104,/Woven_104/test/bad/023.png,1,0.6962890625
+dtd,Woven_104,/Woven_104/test/bad/024.png,1,0.701171875
+dtd,Woven_104,/Woven_104/test/bad/025.png,1,0.73046875
+dtd,Woven_104,/Woven_104/test/bad/026.png,1,0.703125
+dtd,Woven_104,/Woven_104/test/bad/027.png,1,0.7275390625
+dtd,Woven_104,/Woven_104/test/bad/028.png,1,0.7001953125
+dtd,Woven_104,/Woven_104/test/bad/029.png,1,0.68798828125
+dtd,Woven_104,/Woven_104/test/bad/030.png,1,0.7314453125
+dtd,Woven_104,/Woven_104/test/bad/031.png,1,0.71240234375
+dtd,Woven_104,/Woven_104/test/bad/032.png,1,0.611328125
+dtd,Woven_104,/Woven_104/test/bad/033.png,1,0.7333984375
+dtd,Woven_104,/Woven_104/test/bad/034.png,1,0.70556640625
+dtd,Woven_104,/Woven_104/test/bad/035.png,1,0.70751953125
+dtd,Woven_104,/Woven_104/test/bad/036.png,1,0.7490234375
+dtd,Woven_104,/Woven_104/test/bad/037.png,1,0.63916015625
+dtd,Woven_104,/Woven_104/test/bad/038.png,1,0.57861328125
+dtd,Woven_104,/Woven_104/test/bad/039.png,1,0.6513671875
+dtd,Woven_104,/Woven_104/test/bad/040.png,1,0.69921875
+dtd,Woven_104,/Woven_104/test/bad/041.png,1,0.58056640625
+dtd,Woven_104,/Woven_104/test/bad/042.png,1,0.6337890625
+dtd,Woven_104,/Woven_104/test/bad/043.png,1,0.666015625
+dtd,Woven_104,/Woven_104/test/bad/044.png,1,0.67431640625
+dtd,Woven_104,/Woven_104/test/bad/045.png,1,0.66162109375
+dtd,Woven_104,/Woven_104/test/bad/046.png,1,0.5009765625
+dtd,Woven_104,/Woven_104/test/bad/047.png,1,0.66552734375
+dtd,Woven_104,/Woven_104/test/bad/048.png,1,0.71533203125
+dtd,Woven_104,/Woven_104/test/bad/049.png,1,0.625
+dtd,Woven_104,/Woven_104/test/bad/050.png,1,0.56689453125
+dtd,Woven_104,/Woven_104/test/bad/051.png,1,0.69091796875
+dtd,Woven_104,/Woven_104/test/bad/052.png,1,0.701171875
+dtd,Woven_104,/Woven_104/test/bad/053.png,1,0.685546875
+dtd,Woven_104,/Woven_104/test/bad/054.png,1,0.6416015625
+dtd,Woven_104,/Woven_104/test/bad/055.png,1,0.7216796875
+dtd,Woven_104,/Woven_104/test/bad/056.png,1,0.72216796875
+dtd,Woven_104,/Woven_104/test/bad/057.png,1,0.6669921875
+dtd,Woven_104,/Woven_104/test/bad/058.png,1,0.72021484375
+dtd,Woven_104,/Woven_104/test/bad/059.png,1,0.73046875
+dtd,Woven_104,/Woven_104/test/bad/060.png,1,0.689453125
+dtd,Woven_104,/Woven_104/test/bad/061.png,1,0.6337890625
+dtd,Woven_104,/Woven_104/test/bad/062.png,1,0.64013671875
+dtd,Woven_104,/Woven_104/test/bad/063.png,1,0.64501953125
+dtd,Woven_104,/Woven_104/test/bad/064.png,1,0.47802734375
+dtd,Woven_104,/Woven_104/test/bad/065.png,1,0.58984375
+dtd,Woven_104,/Woven_104/test/bad/066.png,1,0.62646484375
+dtd,Woven_104,/Woven_104/test/bad/067.png,1,0.63623046875
+dtd,Woven_104,/Woven_104/test/bad/068.png,1,0.498779296875
+dtd,Woven_104,/Woven_104/test/bad/069.png,1,0.477783203125
+dtd,Woven_104,/Woven_104/test/bad/070.png,1,0.7060546875
+dtd,Woven_104,/Woven_104/test/bad/071.png,1,0.71875
+dtd,Woven_104,/Woven_104/test/bad/072.png,1,0.64892578125
+dtd,Woven_104,/Woven_104/test/bad/073.png,1,0.64306640625
+dtd,Woven_104,/Woven_104/test/bad/074.png,1,0.6611328125
+dtd,Woven_104,/Woven_104/test/bad/075.png,1,0.67431640625
+dtd,Woven_104,/Woven_104/test/bad/076.png,1,0.71630859375
+dtd,Woven_104,/Woven_104/test/bad/077.png,1,0.65478515625
+dtd,Woven_104,/Woven_104/test/bad/078.png,1,0.7109375
+dtd,Woven_104,/Woven_104/test/bad/079.png,1,0.599609375
+dtd,Woven_104,/Woven_104/test/good/000.png,0,0.3095703125
+dtd,Woven_104,/Woven_104/test/good/001.png,0,0.317138671875
+dtd,Woven_104,/Woven_104/test/good/002.png,0,0.311279296875
+dtd,Woven_104,/Woven_104/test/good/003.png,0,0.305908203125
+dtd,Woven_104,/Woven_104/test/good/004.png,0,0.301513671875
+dtd,Woven_104,/Woven_104/test/good/005.png,0,0.307861328125
+dtd,Woven_104,/Woven_104/test/good/006.png,0,0.30810546875
+dtd,Woven_104,/Woven_104/test/good/007.png,0,0.32177734375
+dtd,Woven_104,/Woven_104/test/good/008.png,0,0.34423828125
+dtd,Woven_104,/Woven_104/test/good/009.png,0,0.29541015625
+dtd,Woven_104,/Woven_104/test/good/010.png,0,0.332275390625
+dtd,Woven_104,/Woven_104/test/good/011.png,0,0.311279296875
+dtd,Woven_104,/Woven_104/test/good/012.png,0,0.326171875
+dtd,Woven_104,/Woven_104/test/good/013.png,0,0.318359375
+dtd,Woven_104,/Woven_104/test/good/014.png,0,0.314208984375
+dtd,Woven_104,/Woven_104/test/good/015.png,0,0.323486328125
+dtd,Woven_104,/Woven_104/test/good/016.png,0,0.30810546875
+dtd,Woven_104,/Woven_104/test/good/017.png,0,0.322021484375
+dtd,Woven_104,/Woven_104/test/good/018.png,0,0.327880859375
+dtd,Woven_104,/Woven_104/test/good/019.png,0,0.3154296875
+dtd,Stratified_154,/Stratified_154/test/bad/000.png,1,0.4638671875
+dtd,Stratified_154,/Stratified_154/test/bad/001.png,1,0.44677734375
+dtd,Stratified_154,/Stratified_154/test/bad/002.png,1,0.46240234375
+dtd,Stratified_154,/Stratified_154/test/bad/003.png,1,0.4453125
+dtd,Stratified_154,/Stratified_154/test/bad/004.png,1,0.451171875
+dtd,Stratified_154,/Stratified_154/test/bad/005.png,1,0.46435546875
+dtd,Stratified_154,/Stratified_154/test/bad/006.png,1,0.436767578125
+dtd,Stratified_154,/Stratified_154/test/bad/007.png,1,0.4814453125
+dtd,Stratified_154,/Stratified_154/test/bad/008.png,1,0.685546875
+dtd,Stratified_154,/Stratified_154/test/bad/009.png,1,0.65771484375
+dtd,Stratified_154,/Stratified_154/test/bad/010.png,1,0.61181640625
+dtd,Stratified_154,/Stratified_154/test/bad/011.png,1,0.66943359375
+dtd,Stratified_154,/Stratified_154/test/bad/012.png,1,0.63037109375
+dtd,Stratified_154,/Stratified_154/test/bad/013.png,1,0.6162109375
+dtd,Stratified_154,/Stratified_154/test/bad/014.png,1,0.61767578125
+dtd,Stratified_154,/Stratified_154/test/bad/015.png,1,0.57958984375
+dtd,Stratified_154,/Stratified_154/test/bad/016.png,1,0.6162109375
+dtd,Stratified_154,/Stratified_154/test/bad/017.png,1,0.640625
+dtd,Stratified_154,/Stratified_154/test/bad/018.png,1,0.6083984375
+dtd,Stratified_154,/Stratified_154/test/bad/019.png,1,0.689453125
+dtd,Stratified_154,/Stratified_154/test/bad/020.png,1,0.5439453125
+dtd,Stratified_154,/Stratified_154/test/bad/021.png,1,0.59423828125
+dtd,Stratified_154,/Stratified_154/test/bad/022.png,1,0.677734375
+dtd,Stratified_154,/Stratified_154/test/bad/023.png,1,0.58251953125
+dtd,Stratified_154,/Stratified_154/test/bad/024.png,1,0.64990234375
+dtd,Stratified_154,/Stratified_154/test/bad/025.png,1,0.55908203125
+dtd,Stratified_154,/Stratified_154/test/bad/026.png,1,0.607421875
+dtd,Stratified_154,/Stratified_154/test/bad/027.png,1,0.607421875
+dtd,Stratified_154,/Stratified_154/test/bad/028.png,1,0.6318359375
+dtd,Stratified_154,/Stratified_154/test/bad/029.png,1,0.712890625
+dtd,Stratified_154,/Stratified_154/test/bad/030.png,1,0.70068359375
+dtd,Stratified_154,/Stratified_154/test/bad/031.png,1,0.74609375
+dtd,Stratified_154,/Stratified_154/test/bad/032.png,1,0.6904296875
+dtd,Stratified_154,/Stratified_154/test/bad/033.png,1,0.70654296875
+dtd,Stratified_154,/Stratified_154/test/bad/034.png,1,0.7216796875
+dtd,Stratified_154,/Stratified_154/test/bad/035.png,1,0.63525390625
+dtd,Stratified_154,/Stratified_154/test/bad/036.png,1,0.59375
+dtd,Stratified_154,/Stratified_154/test/bad/037.png,1,0.61376953125
+dtd,Stratified_154,/Stratified_154/test/bad/038.png,1,0.6298828125
+dtd,Stratified_154,/Stratified_154/test/bad/039.png,1,0.449462890625
+dtd,Stratified_154,/Stratified_154/test/bad/040.png,1,0.6806640625
+dtd,Stratified_154,/Stratified_154/test/bad/041.png,1,0.54296875
+dtd,Stratified_154,/Stratified_154/test/bad/042.png,1,0.6884765625
+dtd,Stratified_154,/Stratified_154/test/bad/043.png,1,0.52490234375
+dtd,Stratified_154,/Stratified_154/test/bad/044.png,1,0.67431640625
+dtd,Stratified_154,/Stratified_154/test/bad/045.png,1,0.564453125
+dtd,Stratified_154,/Stratified_154/test/bad/046.png,1,0.658203125
+dtd,Stratified_154,/Stratified_154/test/bad/047.png,1,0.6181640625
+dtd,Stratified_154,/Stratified_154/test/bad/048.png,1,0.68896484375
+dtd,Stratified_154,/Stratified_154/test/bad/049.png,1,0.6611328125
+dtd,Stratified_154,/Stratified_154/test/bad/050.png,1,0.51904296875
+dtd,Stratified_154,/Stratified_154/test/bad/051.png,1,0.58203125
+dtd,Stratified_154,/Stratified_154/test/bad/052.png,1,0.58740234375
+dtd,Stratified_154,/Stratified_154/test/bad/053.png,1,0.73095703125
+dtd,Stratified_154,/Stratified_154/test/bad/054.png,1,0.6220703125
+dtd,Stratified_154,/Stratified_154/test/bad/055.png,1,0.65771484375
+dtd,Stratified_154,/Stratified_154/test/bad/056.png,1,0.59521484375
+dtd,Stratified_154,/Stratified_154/test/bad/057.png,1,0.650390625
+dtd,Stratified_154,/Stratified_154/test/bad/058.png,1,0.74951171875
+dtd,Stratified_154,/Stratified_154/test/bad/059.png,1,0.623046875
+dtd,Stratified_154,/Stratified_154/test/bad/060.png,1,0.6533203125
+dtd,Stratified_154,/Stratified_154/test/bad/061.png,1,0.6943359375
+dtd,Stratified_154,/Stratified_154/test/bad/062.png,1,0.53173828125
+dtd,Stratified_154,/Stratified_154/test/bad/063.png,1,0.775390625
+dtd,Stratified_154,/Stratified_154/test/bad/064.png,1,0.640625
+dtd,Stratified_154,/Stratified_154/test/bad/065.png,1,0.59716796875
+dtd,Stratified_154,/Stratified_154/test/bad/066.png,1,0.47802734375
+dtd,Stratified_154,/Stratified_154/test/bad/067.png,1,0.5380859375
+dtd,Stratified_154,/Stratified_154/test/bad/068.png,1,0.5224609375
+dtd,Stratified_154,/Stratified_154/test/bad/069.png,1,0.46044921875
+dtd,Stratified_154,/Stratified_154/test/bad/070.png,1,0.45166015625
+dtd,Stratified_154,/Stratified_154/test/bad/071.png,1,0.423583984375
+dtd,Stratified_154,/Stratified_154/test/bad/072.png,1,0.419677734375
+dtd,Stratified_154,/Stratified_154/test/bad/073.png,1,0.7275390625
+dtd,Stratified_154,/Stratified_154/test/bad/074.png,1,0.7626953125
+dtd,Stratified_154,/Stratified_154/test/bad/075.png,1,0.57177734375
+dtd,Stratified_154,/Stratified_154/test/bad/076.png,1,0.5498046875
+dtd,Stratified_154,/Stratified_154/test/bad/077.png,1,0.63232421875
+dtd,Stratified_154,/Stratified_154/test/bad/078.png,1,0.5771484375
+dtd,Stratified_154,/Stratified_154/test/bad/079.png,1,0.68603515625
+dtd,Stratified_154,/Stratified_154/test/good/000.png,0,0.303955078125
+dtd,Stratified_154,/Stratified_154/test/good/001.png,0,0.31689453125
+dtd,Stratified_154,/Stratified_154/test/good/002.png,0,0.302978515625
+dtd,Stratified_154,/Stratified_154/test/good/003.png,0,0.30859375
+dtd,Stratified_154,/Stratified_154/test/good/004.png,0,0.314453125
+dtd,Stratified_154,/Stratified_154/test/good/005.png,0,0.33447265625
+dtd,Stratified_154,/Stratified_154/test/good/006.png,0,0.332275390625
+dtd,Stratified_154,/Stratified_154/test/good/007.png,0,0.3291015625
+dtd,Stratified_154,/Stratified_154/test/good/008.png,0,0.32275390625
+dtd,Stratified_154,/Stratified_154/test/good/009.png,0,0.327880859375
+dtd,Stratified_154,/Stratified_154/test/good/010.png,0,0.3125
+dtd,Stratified_154,/Stratified_154/test/good/011.png,0,0.324462890625
+dtd,Stratified_154,/Stratified_154/test/good/012.png,0,0.32421875
+dtd,Stratified_154,/Stratified_154/test/good/013.png,0,0.314453125
+dtd,Stratified_154,/Stratified_154/test/good/014.png,0,0.326416015625
+dtd,Stratified_154,/Stratified_154/test/good/015.png,0,0.326904296875
+dtd,Stratified_154,/Stratified_154/test/good/016.png,0,0.319580078125
+dtd,Stratified_154,/Stratified_154/test/good/017.png,0,0.325927734375
+dtd,Stratified_154,/Stratified_154/test/good/018.png,0,0.333251953125
+dtd,Stratified_154,/Stratified_154/test/good/019.png,0,0.328857421875
+dtd,Blotchy_099,/Blotchy_099/test/bad/000.png,1,0.65234375
+dtd,Blotchy_099,/Blotchy_099/test/bad/001.png,1,0.66650390625
+dtd,Blotchy_099,/Blotchy_099/test/bad/002.png,1,0.5244140625
+dtd,Blotchy_099,/Blotchy_099/test/bad/003.png,1,0.71533203125
+dtd,Blotchy_099,/Blotchy_099/test/bad/004.png,1,0.6884765625
+dtd,Blotchy_099,/Blotchy_099/test/bad/005.png,1,0.70947265625
+dtd,Blotchy_099,/Blotchy_099/test/bad/006.png,1,0.767578125
+dtd,Blotchy_099,/Blotchy_099/test/bad/007.png,1,0.58740234375
+dtd,Blotchy_099,/Blotchy_099/test/bad/008.png,1,0.666015625
+dtd,Blotchy_099,/Blotchy_099/test/bad/009.png,1,0.68408203125
+dtd,Blotchy_099,/Blotchy_099/test/bad/010.png,1,0.6962890625
+dtd,Blotchy_099,/Blotchy_099/test/bad/011.png,1,0.51904296875
+dtd,Blotchy_099,/Blotchy_099/test/bad/012.png,1,0.49267578125
+dtd,Blotchy_099,/Blotchy_099/test/bad/013.png,1,0.52587890625
+dtd,Blotchy_099,/Blotchy_099/test/bad/014.png,1,0.57373046875
+dtd,Blotchy_099,/Blotchy_099/test/bad/015.png,1,0.5712890625
+dtd,Blotchy_099,/Blotchy_099/test/bad/016.png,1,0.68603515625
+dtd,Blotchy_099,/Blotchy_099/test/bad/017.png,1,0.74658203125
+dtd,Blotchy_099,/Blotchy_099/test/bad/018.png,1,0.63720703125
+dtd,Blotchy_099,/Blotchy_099/test/bad/019.png,1,0.72607421875
+dtd,Blotchy_099,/Blotchy_099/test/bad/020.png,1,0.689453125
+dtd,Blotchy_099,/Blotchy_099/test/bad/021.png,1,0.7451171875
+dtd,Blotchy_099,/Blotchy_099/test/bad/022.png,1,0.60302734375
+dtd,Blotchy_099,/Blotchy_099/test/bad/023.png,1,0.6591796875
+dtd,Blotchy_099,/Blotchy_099/test/bad/024.png,1,0.765625
+dtd,Blotchy_099,/Blotchy_099/test/bad/025.png,1,0.54345703125
+dtd,Blotchy_099,/Blotchy_099/test/bad/026.png,1,0.556640625
+dtd,Blotchy_099,/Blotchy_099/test/bad/027.png,1,0.54736328125
+dtd,Blotchy_099,/Blotchy_099/test/bad/028.png,1,0.70947265625
+dtd,Blotchy_099,/Blotchy_099/test/bad/029.png,1,0.6650390625
+dtd,Blotchy_099,/Blotchy_099/test/bad/030.png,1,0.7646484375
+dtd,Blotchy_099,/Blotchy_099/test/bad/031.png,1,0.720703125
+dtd,Blotchy_099,/Blotchy_099/test/bad/032.png,1,0.689453125
+dtd,Blotchy_099,/Blotchy_099/test/bad/033.png,1,0.6279296875
+dtd,Blotchy_099,/Blotchy_099/test/bad/034.png,1,0.58837890625
+dtd,Blotchy_099,/Blotchy_099/test/bad/035.png,1,0.55712890625
+dtd,Blotchy_099,/Blotchy_099/test/bad/036.png,1,0.6904296875
+dtd,Blotchy_099,/Blotchy_099/test/bad/037.png,1,0.77587890625
+dtd,Blotchy_099,/Blotchy_099/test/bad/038.png,1,0.70166015625
+dtd,Blotchy_099,/Blotchy_099/test/bad/039.png,1,0.7236328125
+dtd,Blotchy_099,/Blotchy_099/test/bad/040.png,1,0.71923828125
+dtd,Blotchy_099,/Blotchy_099/test/bad/041.png,1,0.466064453125
+dtd,Blotchy_099,/Blotchy_099/test/bad/042.png,1,0.5595703125
+dtd,Blotchy_099,/Blotchy_099/test/bad/043.png,1,0.6025390625
+dtd,Blotchy_099,/Blotchy_099/test/bad/044.png,1,0.56103515625
+dtd,Blotchy_099,/Blotchy_099/test/bad/045.png,1,0.63623046875
+dtd,Blotchy_099,/Blotchy_099/test/bad/046.png,1,0.6015625
+dtd,Blotchy_099,/Blotchy_099/test/bad/047.png,1,0.603515625
+dtd,Blotchy_099,/Blotchy_099/test/bad/048.png,1,0.609375
+dtd,Blotchy_099,/Blotchy_099/test/bad/049.png,1,0.71142578125
+dtd,Blotchy_099,/Blotchy_099/test/bad/050.png,1,0.61767578125
+dtd,Blotchy_099,/Blotchy_099/test/bad/051.png,1,0.5078125
+dtd,Blotchy_099,/Blotchy_099/test/bad/052.png,1,0.493896484375
+dtd,Blotchy_099,/Blotchy_099/test/bad/053.png,1,0.5859375
+dtd,Blotchy_099,/Blotchy_099/test/bad/054.png,1,0.6201171875
+dtd,Blotchy_099,/Blotchy_099/test/bad/055.png,1,0.6640625
+dtd,Blotchy_099,/Blotchy_099/test/bad/056.png,1,0.66357421875
+dtd,Blotchy_099,/Blotchy_099/test/bad/057.png,1,0.6669921875
+dtd,Blotchy_099,/Blotchy_099/test/bad/058.png,1,0.6044921875
+dtd,Blotchy_099,/Blotchy_099/test/bad/059.png,1,0.546875
+dtd,Blotchy_099,/Blotchy_099/test/bad/060.png,1,0.60546875
+dtd,Blotchy_099,/Blotchy_099/test/bad/061.png,1,0.63330078125
+dtd,Blotchy_099,/Blotchy_099/test/bad/062.png,1,0.66943359375
+dtd,Blotchy_099,/Blotchy_099/test/bad/063.png,1,0.491455078125
+dtd,Blotchy_099,/Blotchy_099/test/bad/064.png,1,0.5322265625
+dtd,Blotchy_099,/Blotchy_099/test/bad/065.png,1,0.53271484375
+dtd,Blotchy_099,/Blotchy_099/test/bad/066.png,1,0.5224609375
+dtd,Blotchy_099,/Blotchy_099/test/bad/067.png,1,0.51513671875
+dtd,Blotchy_099,/Blotchy_099/test/bad/068.png,1,0.52294921875
+dtd,Blotchy_099,/Blotchy_099/test/bad/069.png,1,0.572265625
+dtd,Blotchy_099,/Blotchy_099/test/bad/070.png,1,0.62060546875
+dtd,Blotchy_099,/Blotchy_099/test/bad/071.png,1,0.6953125
+dtd,Blotchy_099,/Blotchy_099/test/bad/072.png,1,0.7568359375
+dtd,Blotchy_099,/Blotchy_099/test/bad/073.png,1,0.73291015625
+dtd,Blotchy_099,/Blotchy_099/test/bad/074.png,1,0.67431640625
+dtd,Blotchy_099,/Blotchy_099/test/bad/075.png,1,0.751953125
+dtd,Blotchy_099,/Blotchy_099/test/bad/076.png,1,0.71484375
+dtd,Blotchy_099,/Blotchy_099/test/bad/077.png,1,0.67626953125
+dtd,Blotchy_099,/Blotchy_099/test/bad/078.png,1,0.69189453125
+dtd,Blotchy_099,/Blotchy_099/test/bad/079.png,1,0.64501953125
+dtd,Blotchy_099,/Blotchy_099/test/good/000.png,0,0.406005859375
+dtd,Blotchy_099,/Blotchy_099/test/good/001.png,0,0.4169921875
+dtd,Blotchy_099,/Blotchy_099/test/good/002.png,0,0.418701171875
+dtd,Blotchy_099,/Blotchy_099/test/good/003.png,0,0.406494140625
+dtd,Blotchy_099,/Blotchy_099/test/good/004.png,0,0.499267578125
+dtd,Blotchy_099,/Blotchy_099/test/good/005.png,0,0.4150390625
+dtd,Blotchy_099,/Blotchy_099/test/good/006.png,0,0.42236328125
+dtd,Blotchy_099,/Blotchy_099/test/good/007.png,0,0.426513671875
+dtd,Blotchy_099,/Blotchy_099/test/good/008.png,0,0.406982421875
+dtd,Blotchy_099,/Blotchy_099/test/good/009.png,0,0.422607421875
+dtd,Blotchy_099,/Blotchy_099/test/good/010.png,0,0.41845703125
+dtd,Blotchy_099,/Blotchy_099/test/good/011.png,0,0.432861328125
+dtd,Blotchy_099,/Blotchy_099/test/good/012.png,0,0.453857421875
+dtd,Blotchy_099,/Blotchy_099/test/good/013.png,0,0.406005859375
+dtd,Blotchy_099,/Blotchy_099/test/good/014.png,0,0.43603515625
+dtd,Blotchy_099,/Blotchy_099/test/good/015.png,0,0.4033203125
+dtd,Blotchy_099,/Blotchy_099/test/good/016.png,0,0.436767578125
+dtd,Blotchy_099,/Blotchy_099/test/good/017.png,0,0.448486328125
+dtd,Blotchy_099,/Blotchy_099/test/good/018.png,0,0.424560546875
+dtd,Blotchy_099,/Blotchy_099/test/good/019.png,0,0.4189453125
+dtd,Woven_068,/Woven_068/test/bad/000.png,1,0.56787109375
+dtd,Woven_068,/Woven_068/test/bad/001.png,1,0.517578125
+dtd,Woven_068,/Woven_068/test/bad/002.png,1,0.63134765625
+dtd,Woven_068,/Woven_068/test/bad/003.png,1,0.62255859375
+dtd,Woven_068,/Woven_068/test/bad/004.png,1,0.52001953125
+dtd,Woven_068,/Woven_068/test/bad/005.png,1,0.556640625
+dtd,Woven_068,/Woven_068/test/bad/006.png,1,0.53076171875
+dtd,Woven_068,/Woven_068/test/bad/007.png,1,0.6572265625
+dtd,Woven_068,/Woven_068/test/bad/008.png,1,0.6181640625
+dtd,Woven_068,/Woven_068/test/bad/009.png,1,0.609375
+dtd,Woven_068,/Woven_068/test/bad/010.png,1,0.6123046875
+dtd,Woven_068,/Woven_068/test/bad/011.png,1,0.5859375
+dtd,Woven_068,/Woven_068/test/bad/012.png,1,0.5615234375
+dtd,Woven_068,/Woven_068/test/bad/013.png,1,0.6083984375
+dtd,Woven_068,/Woven_068/test/bad/014.png,1,0.6787109375
+dtd,Woven_068,/Woven_068/test/bad/015.png,1,0.62060546875
+dtd,Woven_068,/Woven_068/test/bad/016.png,1,0.6025390625
+dtd,Woven_068,/Woven_068/test/bad/017.png,1,0.67578125
+dtd,Woven_068,/Woven_068/test/bad/018.png,1,0.609375
+dtd,Woven_068,/Woven_068/test/bad/019.png,1,0.60595703125
+dtd,Woven_068,/Woven_068/test/bad/020.png,1,0.57666015625
+dtd,Woven_068,/Woven_068/test/bad/021.png,1,0.6044921875
+dtd,Woven_068,/Woven_068/test/bad/022.png,1,0.66455078125
+dtd,Woven_068,/Woven_068/test/bad/023.png,1,0.57275390625
+dtd,Woven_068,/Woven_068/test/bad/024.png,1,0.625
+dtd,Woven_068,/Woven_068/test/bad/025.png,1,0.66162109375
+dtd,Woven_068,/Woven_068/test/bad/026.png,1,0.67626953125
+dtd,Woven_068,/Woven_068/test/bad/027.png,1,0.57666015625
+dtd,Woven_068,/Woven_068/test/bad/028.png,1,0.58203125
+dtd,Woven_068,/Woven_068/test/bad/029.png,1,0.583984375
+dtd,Woven_068,/Woven_068/test/bad/030.png,1,0.5771484375
+dtd,Woven_068,/Woven_068/test/bad/031.png,1,0.60205078125
+dtd,Woven_068,/Woven_068/test/bad/032.png,1,0.61669921875
+dtd,Woven_068,/Woven_068/test/bad/033.png,1,0.69482421875
+dtd,Woven_068,/Woven_068/test/bad/034.png,1,0.6044921875
+dtd,Woven_068,/Woven_068/test/bad/035.png,1,0.59716796875
+dtd,Woven_068,/Woven_068/test/bad/036.png,1,0.619140625
+dtd,Woven_068,/Woven_068/test/bad/037.png,1,0.61669921875
+dtd,Woven_068,/Woven_068/test/bad/038.png,1,0.53125
+dtd,Woven_068,/Woven_068/test/bad/039.png,1,0.55712890625
+dtd,Woven_068,/Woven_068/test/bad/040.png,1,0.623046875
+dtd,Woven_068,/Woven_068/test/bad/041.png,1,0.59521484375
+dtd,Woven_068,/Woven_068/test/bad/042.png,1,0.646484375
+dtd,Woven_068,/Woven_068/test/bad/043.png,1,0.69677734375
+dtd,Woven_068,/Woven_068/test/bad/044.png,1,0.61181640625
+dtd,Woven_068,/Woven_068/test/bad/045.png,1,0.65771484375
+dtd,Woven_068,/Woven_068/test/bad/046.png,1,0.607421875
+dtd,Woven_068,/Woven_068/test/bad/047.png,1,0.5537109375
+dtd,Woven_068,/Woven_068/test/bad/048.png,1,0.6162109375
+dtd,Woven_068,/Woven_068/test/bad/049.png,1,0.62353515625
+dtd,Woven_068,/Woven_068/test/bad/050.png,1,0.6259765625
+dtd,Woven_068,/Woven_068/test/bad/051.png,1,0.5146484375
+dtd,Woven_068,/Woven_068/test/bad/052.png,1,0.708984375
+dtd,Woven_068,/Woven_068/test/bad/053.png,1,0.6748046875
+dtd,Woven_068,/Woven_068/test/bad/054.png,1,0.56298828125
+dtd,Woven_068,/Woven_068/test/bad/055.png,1,0.66845703125
+dtd,Woven_068,/Woven_068/test/bad/056.png,1,0.60986328125
+dtd,Woven_068,/Woven_068/test/bad/057.png,1,0.62451171875
+dtd,Woven_068,/Woven_068/test/bad/058.png,1,0.68115234375
+dtd,Woven_068,/Woven_068/test/bad/059.png,1,0.5888671875
+dtd,Woven_068,/Woven_068/test/bad/060.png,1,0.6044921875
+dtd,Woven_068,/Woven_068/test/bad/061.png,1,0.66943359375
+dtd,Woven_068,/Woven_068/test/bad/062.png,1,0.56201171875
+dtd,Woven_068,/Woven_068/test/bad/063.png,1,0.5419921875
+dtd,Woven_068,/Woven_068/test/bad/064.png,1,0.66650390625
+dtd,Woven_068,/Woven_068/test/bad/065.png,1,0.65087890625
+dtd,Woven_068,/Woven_068/test/bad/066.png,1,0.65966796875
+dtd,Woven_068,/Woven_068/test/bad/067.png,1,0.5869140625
+dtd,Woven_068,/Woven_068/test/bad/068.png,1,0.62939453125
+dtd,Woven_068,/Woven_068/test/bad/069.png,1,0.70751953125
+dtd,Woven_068,/Woven_068/test/bad/070.png,1,0.67236328125
+dtd,Woven_068,/Woven_068/test/bad/071.png,1,0.5771484375
+dtd,Woven_068,/Woven_068/test/bad/072.png,1,0.6142578125
+dtd,Woven_068,/Woven_068/test/bad/073.png,1,0.47265625
+dtd,Woven_068,/Woven_068/test/bad/074.png,1,0.68408203125
+dtd,Woven_068,/Woven_068/test/bad/075.png,1,0.61865234375
+dtd,Woven_068,/Woven_068/test/bad/076.png,1,0.46142578125
+dtd,Woven_068,/Woven_068/test/bad/077.png,1,0.60595703125
+dtd,Woven_068,/Woven_068/test/bad/078.png,1,0.6689453125
+dtd,Woven_068,/Woven_068/test/good/mesh_000.png,0,0.24560546875
+dtd,Woven_068,/Woven_068/test/good/mesh_001.png,0,0.256103515625
+dtd,Woven_068,/Woven_068/test/good/mesh_002.png,0,0.244140625
+dtd,Woven_068,/Woven_068/test/good/mesh_003.png,0,0.2481689453125
+dtd,Woven_068,/Woven_068/test/good/mesh_004.png,0,0.260986328125
+dtd,Woven_068,/Woven_068/test/good/mesh_005.png,0,0.240234375
+dtd,Woven_068,/Woven_068/test/good/mesh_006.png,0,0.271240234375
+dtd,Woven_068,/Woven_068/test/good/mesh_007.png,0,0.26318359375
+dtd,Woven_068,/Woven_068/test/good/mesh_008.png,0,0.2578125
+dtd,Woven_068,/Woven_068/test/good/mesh_009.png,0,0.228515625
+dtd,Woven_068,/Woven_068/test/good/mesh_010.png,0,0.260009765625
+dtd,Woven_068,/Woven_068/test/good/mesh_011.png,0,0.264892578125
+dtd,Woven_068,/Woven_068/test/good/mesh_012.png,0,0.2386474609375
+dtd,Woven_068,/Woven_068/test/good/mesh_013.png,0,0.27587890625
+dtd,Woven_068,/Woven_068/test/good/mesh_014.png,0,0.262939453125
+dtd,Woven_068,/Woven_068/test/good/mesh_015.png,0,0.2452392578125
+dtd,Woven_068,/Woven_068/test/good/mesh_016.png,0,0.243408203125
+dtd,Woven_068,/Woven_068/test/good/mesh_017.png,0,0.25732421875
+dtd,Woven_068,/Woven_068/test/good/mesh_018.png,0,0.26416015625
+dtd,Woven_068,/Woven_068/test/good/mesh_019.png,0,0.2335205078125
+dtd,Woven_068,/Woven_068/test/good/mesh_020.png,0,0.2529296875
+dtd,Woven_068,/Woven_068/test/good/mesh_021.png,0,0.2454833984375
+dtd,Woven_068,/Woven_068/test/good/mesh_022.png,0,0.2386474609375
+dtd,Woven_068,/Woven_068/test/good/mesh_023.png,0,0.263916015625
+dtd,Woven_068,/Woven_068/test/good/mesh_024.png,0,0.25146484375
+dtd,Woven_068,/Woven_068/test/good/mesh_025.png,0,0.2626953125
+dtd,Woven_068,/Woven_068/test/good/mesh_026.png,0,0.275146484375
+dtd,Woven_068,/Woven_068/test/good/mesh_027.png,0,0.2493896484375
+dtd,Woven_068,/Woven_068/test/good/mesh_028.png,0,0.264892578125
+dtd,Woven_068,/Woven_068/test/good/mesh_029.png,0,0.252685546875
+dtd,Woven_068,/Woven_068/test/good/mesh_030.png,0,0.25146484375
+dtd,Woven_068,/Woven_068/test/good/mesh_031.png,0,0.26708984375
+dtd,Woven_068,/Woven_068/test/good/mesh_032.png,0,0.2381591796875
+dtd,Woven_068,/Woven_068/test/good/mesh_033.png,0,0.251953125
+dtd,Woven_068,/Woven_068/test/good/mesh_034.png,0,0.25341796875
+dtd,Woven_068,/Woven_068/test/good/mesh_035.png,0,0.2666015625
+dtd,Woven_068,/Woven_068/test/good/mesh_036.png,0,0.226806640625
+dtd,Woven_068,/Woven_068/test/good/mesh_037.png,0,0.23828125
+dtd,Woven_068,/Woven_068/test/good/mesh_038.png,0,0.277099609375
+dtd,Woven_068,/Woven_068/test/good/mesh_039.png,0,0.2470703125
+dtd,Woven_068,/Woven_068/test/good/mesh_040.png,0,0.272216796875
+dtd,Woven_068,/Woven_068/test/good/mesh_041.png,0,0.263671875
+dtd,Woven_068,/Woven_068/test/good/mesh_042.png,0,0.2347412109375
+dtd,Woven_068,/Woven_068/test/good/mesh_043.png,0,0.262939453125
+dtd,Woven_068,/Woven_068/test/good/mesh_044.png,0,0.255126953125
+dtd,Woven_068,/Woven_068/test/good/mesh_045.png,0,0.262939453125
+dtd,Woven_068,/Woven_068/test/good/mesh_046.png,0,0.267822265625
+dtd,Woven_068,/Woven_068/test/good/mesh_047.png,0,0.2509765625
+dtd,Woven_068,/Woven_068/test/good/mesh_048.png,0,0.247314453125
+dtd,Woven_068,/Woven_068/test/good/mesh_049.png,0,0.269287109375
+dtd,Woven_068,/Woven_068/test/good/mesh_050.png,0,0.240234375
+dtd,Woven_125,/Woven_125/test/bad/000.png,1,0.63330078125
+dtd,Woven_125,/Woven_125/test/bad/001.png,1,0.7001953125
+dtd,Woven_125,/Woven_125/test/bad/002.png,1,0.6220703125
+dtd,Woven_125,/Woven_125/test/bad/003.png,1,0.61865234375
+dtd,Woven_125,/Woven_125/test/bad/004.png,1,0.609375
+dtd,Woven_125,/Woven_125/test/bad/005.png,1,0.56982421875
+dtd,Woven_125,/Woven_125/test/bad/006.png,1,0.61962890625
+dtd,Woven_125,/Woven_125/test/bad/007.png,1,0.619140625
+dtd,Woven_125,/Woven_125/test/bad/008.png,1,0.58154296875
+dtd,Woven_125,/Woven_125/test/bad/009.png,1,0.62451171875
+dtd,Woven_125,/Woven_125/test/bad/010.png,1,0.60986328125
+dtd,Woven_125,/Woven_125/test/bad/011.png,1,0.556640625
+dtd,Woven_125,/Woven_125/test/bad/012.png,1,0.5625
+dtd,Woven_125,/Woven_125/test/bad/013.png,1,0.4677734375
+dtd,Woven_125,/Woven_125/test/bad/014.png,1,0.63330078125
+dtd,Woven_125,/Woven_125/test/bad/015.png,1,0.73876953125
+dtd,Woven_125,/Woven_125/test/bad/016.png,1,0.68115234375
+dtd,Woven_125,/Woven_125/test/bad/017.png,1,0.728515625
+dtd,Woven_125,/Woven_125/test/bad/018.png,1,0.68017578125
+dtd,Woven_125,/Woven_125/test/bad/019.png,1,0.74951171875
+dtd,Woven_125,/Woven_125/test/bad/020.png,1,0.71728515625
+dtd,Woven_125,/Woven_125/test/bad/021.png,1,0.70458984375
+dtd,Woven_125,/Woven_125/test/bad/022.png,1,0.72607421875
+dtd,Woven_125,/Woven_125/test/bad/023.png,1,0.5556640625
+dtd,Woven_125,/Woven_125/test/bad/024.png,1,0.62060546875
+dtd,Woven_125,/Woven_125/test/bad/025.png,1,0.6298828125
+dtd,Woven_125,/Woven_125/test/bad/026.png,1,0.451904296875
+dtd,Woven_125,/Woven_125/test/bad/027.png,1,0.54345703125
+dtd,Woven_125,/Woven_125/test/bad/028.png,1,0.6201171875
+dtd,Woven_125,/Woven_125/test/bad/029.png,1,0.57470703125
+dtd,Woven_125,/Woven_125/test/bad/030.png,1,0.6728515625
+dtd,Woven_125,/Woven_125/test/bad/031.png,1,0.7451171875
+dtd,Woven_125,/Woven_125/test/bad/032.png,1,0.73095703125
+dtd,Woven_125,/Woven_125/test/bad/033.png,1,0.69189453125
+dtd,Woven_125,/Woven_125/test/bad/034.png,1,0.6474609375
+dtd,Woven_125,/Woven_125/test/bad/035.png,1,0.60400390625
+dtd,Woven_125,/Woven_125/test/bad/036.png,1,0.72314453125
+dtd,Woven_125,/Woven_125/test/bad/037.png,1,0.74853515625
+dtd,Woven_125,/Woven_125/test/bad/038.png,1,0.6669921875
+dtd,Woven_125,/Woven_125/test/bad/039.png,1,0.7001953125
+dtd,Woven_125,/Woven_125/test/bad/040.png,1,0.7578125
+dtd,Woven_125,/Woven_125/test/bad/041.png,1,0.6435546875
+dtd,Woven_125,/Woven_125/test/bad/042.png,1,0.69580078125
+dtd,Woven_125,/Woven_125/test/bad/043.png,1,0.75732421875
+dtd,Woven_125,/Woven_125/test/bad/044.png,1,0.72314453125
+dtd,Woven_125,/Woven_125/test/bad/045.png,1,0.60888671875
+dtd,Woven_125,/Woven_125/test/bad/046.png,1,0.712890625
+dtd,Woven_125,/Woven_125/test/bad/047.png,1,0.640625
+dtd,Woven_125,/Woven_125/test/bad/048.png,1,0.58544921875
+dtd,Woven_125,/Woven_125/test/bad/049.png,1,0.56298828125
+dtd,Woven_125,/Woven_125/test/bad/050.png,1,0.71728515625
+dtd,Woven_125,/Woven_125/test/bad/051.png,1,0.6728515625
+dtd,Woven_125,/Woven_125/test/bad/052.png,1,0.59814453125
+dtd,Woven_125,/Woven_125/test/bad/053.png,1,0.62451171875
+dtd,Woven_125,/Woven_125/test/bad/054.png,1,0.63525390625
+dtd,Woven_125,/Woven_125/test/bad/055.png,1,0.63720703125
+dtd,Woven_125,/Woven_125/test/bad/056.png,1,0.66015625
+dtd,Woven_125,/Woven_125/test/bad/057.png,1,0.56640625
+dtd,Woven_125,/Woven_125/test/bad/058.png,1,0.71875
+dtd,Woven_125,/Woven_125/test/bad/059.png,1,0.56787109375
+dtd,Woven_125,/Woven_125/test/bad/060.png,1,0.492919921875
+dtd,Woven_125,/Woven_125/test/bad/061.png,1,0.599609375
+dtd,Woven_125,/Woven_125/test/bad/062.png,1,0.40576171875
+dtd,Woven_125,/Woven_125/test/bad/063.png,1,0.46484375
+dtd,Woven_125,/Woven_125/test/bad/064.png,1,0.491943359375
+dtd,Woven_125,/Woven_125/test/bad/065.png,1,0.4443359375
+dtd,Woven_125,/Woven_125/test/bad/066.png,1,0.5439453125
+dtd,Woven_125,/Woven_125/test/bad/067.png,1,0.52001953125
+dtd,Woven_125,/Woven_125/test/bad/068.png,1,0.46630859375
+dtd,Woven_125,/Woven_125/test/bad/069.png,1,0.6875
+dtd,Woven_125,/Woven_125/test/bad/070.png,1,0.5966796875
+dtd,Woven_125,/Woven_125/test/bad/071.png,1,0.716796875
+dtd,Woven_125,/Woven_125/test/bad/072.png,1,0.66259765625
+dtd,Woven_125,/Woven_125/test/bad/073.png,1,0.6572265625
+dtd,Woven_125,/Woven_125/test/bad/074.png,1,0.63134765625
+dtd,Woven_125,/Woven_125/test/bad/075.png,1,0.71875
+dtd,Woven_125,/Woven_125/test/bad/076.png,1,0.6728515625
+dtd,Woven_125,/Woven_125/test/bad/077.png,1,0.65673828125
+dtd,Woven_125,/Woven_125/test/bad/078.png,1,0.56884765625
+dtd,Woven_125,/Woven_125/test/good/000.png,0,0.307861328125
+dtd,Woven_125,/Woven_125/test/good/001.png,0,0.31103515625
+dtd,Woven_125,/Woven_125/test/good/002.png,0,0.312744140625
+dtd,Woven_125,/Woven_125/test/good/003.png,0,0.306640625
+dtd,Woven_125,/Woven_125/test/good/004.png,0,0.294921875
+dtd,Woven_125,/Woven_125/test/good/005.png,0,0.30859375
+dtd,Woven_125,/Woven_125/test/good/006.png,0,0.299560546875
+dtd,Woven_125,/Woven_125/test/good/007.png,0,0.29736328125
+dtd,Woven_125,/Woven_125/test/good/008.png,0,0.310302734375
+dtd,Woven_125,/Woven_125/test/good/009.png,0,0.294189453125
+dtd,Woven_125,/Woven_125/test/good/010.png,0,0.2880859375
+dtd,Woven_125,/Woven_125/test/good/011.png,0,0.32080078125
+dtd,Woven_125,/Woven_125/test/good/012.png,0,0.313232421875
+dtd,Woven_125,/Woven_125/test/good/013.png,0,0.293212890625
+dtd,Woven_125,/Woven_125/test/good/014.png,0,0.316650390625
+dtd,Woven_125,/Woven_125/test/good/015.png,0,0.306396484375
+dtd,Woven_125,/Woven_125/test/good/016.png,0,0.28955078125
+dtd,Woven_125,/Woven_125/test/good/017.png,0,0.32421875
+dtd,Woven_125,/Woven_125/test/good/018.png,0,0.293212890625
+dtd,Woven_125,/Woven_125/test/good/019.png,0,0.30126953125
+dtd,Marbled_078,/Marbled_078/test/bad/000.png,1,0.6240234375
+dtd,Marbled_078,/Marbled_078/test/bad/001.png,1,0.58544921875
+dtd,Marbled_078,/Marbled_078/test/bad/002.png,1,0.62158203125
+dtd,Marbled_078,/Marbled_078/test/bad/003.png,1,0.58642578125
+dtd,Marbled_078,/Marbled_078/test/bad/004.png,1,0.63330078125
+dtd,Marbled_078,/Marbled_078/test/bad/005.png,1,0.62939453125
+dtd,Marbled_078,/Marbled_078/test/bad/006.png,1,0.70556640625
+dtd,Marbled_078,/Marbled_078/test/bad/007.png,1,0.7255859375
+dtd,Marbled_078,/Marbled_078/test/bad/008.png,1,0.67822265625
+dtd,Marbled_078,/Marbled_078/test/bad/009.png,1,0.70556640625
+dtd,Marbled_078,/Marbled_078/test/bad/010.png,1,0.6171875
+dtd,Marbled_078,/Marbled_078/test/bad/011.png,1,0.6455078125
+dtd,Marbled_078,/Marbled_078/test/bad/012.png,1,0.68994140625
+dtd,Marbled_078,/Marbled_078/test/bad/013.png,1,0.599609375
+dtd,Marbled_078,/Marbled_078/test/bad/014.png,1,0.6708984375
+dtd,Marbled_078,/Marbled_078/test/bad/015.png,1,0.68701171875
+dtd,Marbled_078,/Marbled_078/test/bad/016.png,1,0.744140625
+dtd,Marbled_078,/Marbled_078/test/bad/017.png,1,0.62841796875
+dtd,Marbled_078,/Marbled_078/test/bad/018.png,1,0.54052734375
+dtd,Marbled_078,/Marbled_078/test/bad/019.png,1,0.44775390625
+dtd,Marbled_078,/Marbled_078/test/bad/020.png,1,0.53564453125
+dtd,Marbled_078,/Marbled_078/test/bad/021.png,1,0.46240234375
+dtd,Marbled_078,/Marbled_078/test/bad/022.png,1,0.51171875
+dtd,Marbled_078,/Marbled_078/test/bad/023.png,1,0.48583984375
+dtd,Marbled_078,/Marbled_078/test/bad/024.png,1,0.5322265625
+dtd,Marbled_078,/Marbled_078/test/bad/025.png,1,0.424560546875
+dtd,Marbled_078,/Marbled_078/test/bad/026.png,1,0.5283203125
+dtd,Marbled_078,/Marbled_078/test/bad/027.png,1,0.57958984375
+dtd,Marbled_078,/Marbled_078/test/bad/028.png,1,0.72998046875
+dtd,Marbled_078,/Marbled_078/test/bad/029.png,1,0.6494140625
+dtd,Marbled_078,/Marbled_078/test/bad/030.png,1,0.62255859375
+dtd,Marbled_078,/Marbled_078/test/bad/031.png,1,0.58837890625
+dtd,Marbled_078,/Marbled_078/test/bad/032.png,1,0.58251953125
+dtd,Marbled_078,/Marbled_078/test/bad/033.png,1,0.6494140625
+dtd,Marbled_078,/Marbled_078/test/bad/034.png,1,0.64453125
+dtd,Marbled_078,/Marbled_078/test/bad/035.png,1,0.6083984375
+dtd,Marbled_078,/Marbled_078/test/bad/036.png,1,0.7138671875
+dtd,Marbled_078,/Marbled_078/test/bad/037.png,1,0.66650390625
+dtd,Marbled_078,/Marbled_078/test/bad/038.png,1,0.5439453125
+dtd,Marbled_078,/Marbled_078/test/bad/039.png,1,0.6689453125
+dtd,Marbled_078,/Marbled_078/test/bad/040.png,1,0.481201171875
+dtd,Marbled_078,/Marbled_078/test/bad/041.png,1,0.66650390625
+dtd,Marbled_078,/Marbled_078/test/bad/042.png,1,0.5673828125
+dtd,Marbled_078,/Marbled_078/test/bad/043.png,1,0.6875
+dtd,Marbled_078,/Marbled_078/test/bad/044.png,1,0.47265625
+dtd,Marbled_078,/Marbled_078/test/bad/045.png,1,0.630859375
+dtd,Marbled_078,/Marbled_078/test/bad/046.png,1,0.53759765625
+dtd,Marbled_078,/Marbled_078/test/bad/047.png,1,0.58203125
+dtd,Marbled_078,/Marbled_078/test/bad/048.png,1,0.5966796875
+dtd,Marbled_078,/Marbled_078/test/bad/049.png,1,0.52490234375
+dtd,Marbled_078,/Marbled_078/test/bad/050.png,1,0.58837890625
+dtd,Marbled_078,/Marbled_078/test/bad/051.png,1,0.5673828125
+dtd,Marbled_078,/Marbled_078/test/bad/052.png,1,0.611328125
+dtd,Marbled_078,/Marbled_078/test/bad/053.png,1,0.607421875
+dtd,Marbled_078,/Marbled_078/test/bad/054.png,1,0.630859375
+dtd,Marbled_078,/Marbled_078/test/bad/055.png,1,0.63037109375
+dtd,Marbled_078,/Marbled_078/test/bad/056.png,1,0.58154296875
+dtd,Marbled_078,/Marbled_078/test/bad/057.png,1,0.681640625
+dtd,Marbled_078,/Marbled_078/test/bad/058.png,1,0.6240234375
+dtd,Marbled_078,/Marbled_078/test/bad/059.png,1,0.6806640625
+dtd,Marbled_078,/Marbled_078/test/bad/060.png,1,0.60009765625
+dtd,Marbled_078,/Marbled_078/test/bad/061.png,1,0.587890625
+dtd,Marbled_078,/Marbled_078/test/bad/062.png,1,0.6982421875
+dtd,Marbled_078,/Marbled_078/test/bad/063.png,1,0.68115234375
+dtd,Marbled_078,/Marbled_078/test/bad/064.png,1,0.54638671875
+dtd,Marbled_078,/Marbled_078/test/bad/065.png,1,0.68017578125
+dtd,Marbled_078,/Marbled_078/test/bad/066.png,1,0.67578125
+dtd,Marbled_078,/Marbled_078/test/bad/067.png,1,0.6875
+dtd,Marbled_078,/Marbled_078/test/bad/068.png,1,0.58642578125
+dtd,Marbled_078,/Marbled_078/test/bad/069.png,1,0.6201171875
+dtd,Marbled_078,/Marbled_078/test/bad/070.png,1,0.685546875
+dtd,Marbled_078,/Marbled_078/test/bad/071.png,1,0.626953125
+dtd,Marbled_078,/Marbled_078/test/bad/072.png,1,0.69140625
+dtd,Marbled_078,/Marbled_078/test/bad/073.png,1,0.68310546875
+dtd,Marbled_078,/Marbled_078/test/bad/074.png,1,0.68115234375
+dtd,Marbled_078,/Marbled_078/test/bad/075.png,1,0.65673828125
+dtd,Marbled_078,/Marbled_078/test/bad/076.png,1,0.71337890625
+dtd,Marbled_078,/Marbled_078/test/bad/077.png,1,0.43310546875
+dtd,Marbled_078,/Marbled_078/test/bad/078.png,1,0.458251953125
+dtd,Marbled_078,/Marbled_078/test/bad/079.png,1,0.488037109375
+dtd,Marbled_078,/Marbled_078/test/good/000.png,0,0.3232421875
+dtd,Marbled_078,/Marbled_078/test/good/001.png,0,0.33203125
+dtd,Marbled_078,/Marbled_078/test/good/002.png,0,0.373779296875
+dtd,Marbled_078,/Marbled_078/test/good/003.png,0,0.3203125
+dtd,Marbled_078,/Marbled_078/test/good/004.png,0,0.328369140625
+dtd,Marbled_078,/Marbled_078/test/good/005.png,0,0.35205078125
+dtd,Marbled_078,/Marbled_078/test/good/006.png,0,0.315673828125
+dtd,Marbled_078,/Marbled_078/test/good/007.png,0,0.33837890625
+dtd,Marbled_078,/Marbled_078/test/good/008.png,0,0.328125
+dtd,Marbled_078,/Marbled_078/test/good/009.png,0,0.327392578125
+dtd,Marbled_078,/Marbled_078/test/good/010.png,0,0.3251953125
+dtd,Marbled_078,/Marbled_078/test/good/011.png,0,0.3681640625
+dtd,Marbled_078,/Marbled_078/test/good/012.png,0,0.333984375
+dtd,Marbled_078,/Marbled_078/test/good/013.png,0,0.338623046875
+dtd,Marbled_078,/Marbled_078/test/good/014.png,0,0.331787109375
+dtd,Marbled_078,/Marbled_078/test/good/015.png,0,0.327880859375
+dtd,Marbled_078,/Marbled_078/test/good/016.png,0,0.339599609375
+dtd,Marbled_078,/Marbled_078/test/good/017.png,0,0.343017578125
+dtd,Marbled_078,/Marbled_078/test/good/018.png,0,0.323974609375
+dtd,Marbled_078,/Marbled_078/test/good/019.png,0,0.38232421875
+dtd,Perforated_037,/Perforated_037/test/bad/000.png,1,0.61865234375
+dtd,Perforated_037,/Perforated_037/test/bad/001.png,1,0.666015625
+dtd,Perforated_037,/Perforated_037/test/bad/002.png,1,0.6318359375
+dtd,Perforated_037,/Perforated_037/test/bad/003.png,1,0.6220703125
+dtd,Perforated_037,/Perforated_037/test/bad/004.png,1,0.650390625
+dtd,Perforated_037,/Perforated_037/test/bad/005.png,1,0.57421875
+dtd,Perforated_037,/Perforated_037/test/bad/006.png,1,0.62646484375
+dtd,Perforated_037,/Perforated_037/test/bad/007.png,1,0.56103515625
+dtd,Perforated_037,/Perforated_037/test/bad/008.png,1,0.57568359375
+dtd,Perforated_037,/Perforated_037/test/bad/009.png,1,0.63916015625
+dtd,Perforated_037,/Perforated_037/test/bad/010.png,1,0.6162109375
+dtd,Perforated_037,/Perforated_037/test/bad/011.png,1,0.65087890625
+dtd,Perforated_037,/Perforated_037/test/bad/012.png,1,0.60302734375
+dtd,Perforated_037,/Perforated_037/test/bad/013.png,1,0.65966796875
+dtd,Perforated_037,/Perforated_037/test/bad/014.png,1,0.59765625
+dtd,Perforated_037,/Perforated_037/test/bad/015.png,1,0.611328125
+dtd,Perforated_037,/Perforated_037/test/bad/016.png,1,0.60107421875
+dtd,Perforated_037,/Perforated_037/test/bad/017.png,1,0.66748046875
+dtd,Perforated_037,/Perforated_037/test/bad/018.png,1,0.60791015625
+dtd,Perforated_037,/Perforated_037/test/bad/019.png,1,0.60498046875
+dtd,Perforated_037,/Perforated_037/test/bad/020.png,1,0.5546875
+dtd,Perforated_037,/Perforated_037/test/bad/021.png,1,0.65283203125
+dtd,Perforated_037,/Perforated_037/test/bad/022.png,1,0.6630859375
+dtd,Perforated_037,/Perforated_037/test/bad/023.png,1,0.634765625
+dtd,Perforated_037,/Perforated_037/test/bad/024.png,1,0.517578125
+dtd,Perforated_037,/Perforated_037/test/bad/025.png,1,0.623046875
+dtd,Perforated_037,/Perforated_037/test/bad/026.png,1,0.6083984375
+dtd,Perforated_037,/Perforated_037/test/bad/027.png,1,0.6630859375
+dtd,Perforated_037,/Perforated_037/test/bad/028.png,1,0.5947265625
+dtd,Perforated_037,/Perforated_037/test/bad/029.png,1,0.58056640625
+dtd,Perforated_037,/Perforated_037/test/bad/030.png,1,0.5576171875
+dtd,Perforated_037,/Perforated_037/test/bad/031.png,1,0.607421875
+dtd,Perforated_037,/Perforated_037/test/bad/032.png,1,0.6171875
+dtd,Perforated_037,/Perforated_037/test/bad/033.png,1,0.6376953125
+dtd,Perforated_037,/Perforated_037/test/bad/034.png,1,0.607421875
+dtd,Perforated_037,/Perforated_037/test/bad/035.png,1,0.65625
+dtd,Perforated_037,/Perforated_037/test/bad/036.png,1,0.603515625
+dtd,Perforated_037,/Perforated_037/test/bad/037.png,1,0.63525390625
+dtd,Perforated_037,/Perforated_037/test/bad/038.png,1,0.5771484375
+dtd,Perforated_037,/Perforated_037/test/bad/039.png,1,0.61181640625
+dtd,Perforated_037,/Perforated_037/test/bad/040.png,1,0.5615234375
+dtd,Perforated_037,/Perforated_037/test/bad/041.png,1,0.68359375
+dtd,Perforated_037,/Perforated_037/test/bad/042.png,1,0.6923828125
+dtd,Perforated_037,/Perforated_037/test/bad/043.png,1,0.66064453125
+dtd,Perforated_037,/Perforated_037/test/bad/044.png,1,0.41650390625
+dtd,Perforated_037,/Perforated_037/test/bad/045.png,1,0.6103515625
+dtd,Perforated_037,/Perforated_037/test/bad/046.png,1,0.5751953125
+dtd,Perforated_037,/Perforated_037/test/bad/047.png,1,0.52197265625
+dtd,Perforated_037,/Perforated_037/test/bad/048.png,1,0.56591796875
+dtd,Perforated_037,/Perforated_037/test/bad/049.png,1,0.59130859375
+dtd,Perforated_037,/Perforated_037/test/bad/050.png,1,0.46435546875
+dtd,Perforated_037,/Perforated_037/test/bad/051.png,1,0.56298828125
+dtd,Perforated_037,/Perforated_037/test/bad/052.png,1,0.61669921875
+dtd,Perforated_037,/Perforated_037/test/bad/053.png,1,0.58349609375
+dtd,Perforated_037,/Perforated_037/test/bad/054.png,1,0.59619140625
+dtd,Perforated_037,/Perforated_037/test/bad/055.png,1,0.5859375
+dtd,Perforated_037,/Perforated_037/test/bad/056.png,1,0.62841796875
+dtd,Perforated_037,/Perforated_037/test/bad/057.png,1,0.5078125
+dtd,Perforated_037,/Perforated_037/test/bad/058.png,1,0.6064453125
+dtd,Perforated_037,/Perforated_037/test/bad/059.png,1,0.6005859375
+dtd,Perforated_037,/Perforated_037/test/bad/060.png,1,0.57080078125
+dtd,Perforated_037,/Perforated_037/test/bad/061.png,1,0.625
+dtd,Perforated_037,/Perforated_037/test/bad/062.png,1,0.65234375
+dtd,Perforated_037,/Perforated_037/test/bad/063.png,1,0.640625
+dtd,Perforated_037,/Perforated_037/test/bad/064.png,1,0.66162109375
+dtd,Perforated_037,/Perforated_037/test/bad/065.png,1,0.6044921875
+dtd,Perforated_037,/Perforated_037/test/bad/066.png,1,0.52685546875
+dtd,Perforated_037,/Perforated_037/test/bad/067.png,1,0.66259765625
+dtd,Perforated_037,/Perforated_037/test/bad/068.png,1,0.666015625
+dtd,Perforated_037,/Perforated_037/test/bad/069.png,1,0.63671875
+dtd,Perforated_037,/Perforated_037/test/bad/070.png,1,0.5537109375
+dtd,Perforated_037,/Perforated_037/test/bad/071.png,1,0.61669921875
+dtd,Perforated_037,/Perforated_037/test/bad/072.png,1,0.55126953125
+dtd,Perforated_037,/Perforated_037/test/bad/073.png,1,0.66455078125
+dtd,Perforated_037,/Perforated_037/test/bad/074.png,1,0.60693359375
+dtd,Perforated_037,/Perforated_037/test/bad/075.png,1,0.642578125
+dtd,Perforated_037,/Perforated_037/test/bad/076.png,1,0.6328125
+dtd,Perforated_037,/Perforated_037/test/bad/077.png,1,0.64453125
+dtd,Perforated_037,/Perforated_037/test/bad/078.png,1,0.64599609375
+dtd,Perforated_037,/Perforated_037/test/bad/079.png,1,0.6611328125
+dtd,Perforated_037,/Perforated_037/test/good/000.png,0,0.24853515625
+dtd,Perforated_037,/Perforated_037/test/good/001.png,0,0.253173828125
+dtd,Perforated_037,/Perforated_037/test/good/002.png,0,0.260498046875
+dtd,Perforated_037,/Perforated_037/test/good/003.png,0,0.2391357421875
+dtd,Perforated_037,/Perforated_037/test/good/004.png,0,0.21728515625
+dtd,Perforated_037,/Perforated_037/test/good/005.png,0,0.215576171875
+dtd,Perforated_037,/Perforated_037/test/good/006.png,0,0.2183837890625
+dtd,Perforated_037,/Perforated_037/test/good/007.png,0,0.23388671875
+dtd,Perforated_037,/Perforated_037/test/good/008.png,0,0.2181396484375
+dtd,Perforated_037,/Perforated_037/test/good/009.png,0,0.2265625
+dtd,Perforated_037,/Perforated_037/test/good/010.png,0,0.2142333984375
+dtd,Perforated_037,/Perforated_037/test/good/011.png,0,0.2215576171875
+dtd,Perforated_037,/Perforated_037/test/good/012.png,0,0.2496337890625
+dtd,Perforated_037,/Perforated_037/test/good/013.png,0,0.2578125
+dtd,Perforated_037,/Perforated_037/test/good/014.png,0,0.25634765625
+dtd,Perforated_037,/Perforated_037/test/good/015.png,0,0.2254638671875
+dtd,Perforated_037,/Perforated_037/test/good/016.png,0,0.25341796875
+dtd,Perforated_037,/Perforated_037/test/good/017.png,0,0.256591796875
+dtd,Perforated_037,/Perforated_037/test/good/018.png,0,0.2425537109375
+dtd,Perforated_037,/Perforated_037/test/good/019.png,0,0.25439453125
+dtd,Mesh_114,/Mesh_114/test/bad/000.png,1,0.4794921875
+dtd,Mesh_114,/Mesh_114/test/bad/001.png,1,0.509765625
+dtd,Mesh_114,/Mesh_114/test/bad/002.png,1,0.404052734375
+dtd,Mesh_114,/Mesh_114/test/bad/003.png,1,0.3828125
+dtd,Mesh_114,/Mesh_114/test/bad/004.png,1,0.48388671875
+dtd,Mesh_114,/Mesh_114/test/bad/005.png,1,0.6025390625
+dtd,Mesh_114,/Mesh_114/test/bad/006.png,1,0.4091796875
+dtd,Mesh_114,/Mesh_114/test/bad/007.png,1,0.6748046875
+dtd,Mesh_114,/Mesh_114/test/bad/008.png,1,0.55224609375
+dtd,Mesh_114,/Mesh_114/test/bad/009.png,1,0.56201171875
+dtd,Mesh_114,/Mesh_114/test/bad/010.png,1,0.5556640625
+dtd,Mesh_114,/Mesh_114/test/bad/011.png,1,0.42724609375
+dtd,Mesh_114,/Mesh_114/test/bad/012.png,1,0.50830078125
+dtd,Mesh_114,/Mesh_114/test/bad/013.png,1,0.57177734375
+dtd,Mesh_114,/Mesh_114/test/bad/014.png,1,0.576171875
+dtd,Mesh_114,/Mesh_114/test/bad/015.png,1,0.286865234375
+dtd,Mesh_114,/Mesh_114/test/bad/016.png,1,0.55419921875
+dtd,Mesh_114,/Mesh_114/test/bad/017.png,1,0.537109375
+dtd,Mesh_114,/Mesh_114/test/bad/018.png,1,0.41162109375
+dtd,Mesh_114,/Mesh_114/test/bad/019.png,1,0.57568359375
+dtd,Mesh_114,/Mesh_114/test/bad/020.png,1,0.591796875
+dtd,Mesh_114,/Mesh_114/test/bad/021.png,1,0.748046875
+dtd,Mesh_114,/Mesh_114/test/bad/022.png,1,0.66796875
+dtd,Mesh_114,/Mesh_114/test/bad/023.png,1,0.5732421875
+dtd,Mesh_114,/Mesh_114/test/bad/024.png,1,0.60302734375
+dtd,Mesh_114,/Mesh_114/test/bad/025.png,1,0.57666015625
+dtd,Mesh_114,/Mesh_114/test/bad/026.png,1,0.66015625
+dtd,Mesh_114,/Mesh_114/test/bad/027.png,1,0.57861328125
+dtd,Mesh_114,/Mesh_114/test/bad/028.png,1,0.6494140625
+dtd,Mesh_114,/Mesh_114/test/bad/029.png,1,0.6513671875
+dtd,Mesh_114,/Mesh_114/test/bad/030.png,1,0.55078125
+dtd,Mesh_114,/Mesh_114/test/bad/031.png,1,0.73681640625
+dtd,Mesh_114,/Mesh_114/test/bad/032.png,1,0.666015625
+dtd,Mesh_114,/Mesh_114/test/bad/033.png,1,0.28759765625
+dtd,Mesh_114,/Mesh_114/test/bad/034.png,1,0.296875
+dtd,Mesh_114,/Mesh_114/test/bad/035.png,1,0.70263671875
+dtd,Mesh_114,/Mesh_114/test/bad/036.png,1,0.290283203125
+dtd,Mesh_114,/Mesh_114/test/bad/037.png,1,0.47802734375
+dtd,Mesh_114,/Mesh_114/test/bad/038.png,1,0.281494140625
+dtd,Mesh_114,/Mesh_114/test/bad/039.png,1,0.54248046875
+dtd,Mesh_114,/Mesh_114/test/bad/040.png,1,0.42431640625
+dtd,Mesh_114,/Mesh_114/test/bad/041.png,1,0.4228515625
+dtd,Mesh_114,/Mesh_114/test/bad/042.png,1,0.396240234375
+dtd,Mesh_114,/Mesh_114/test/bad/043.png,1,0.297119140625
+dtd,Mesh_114,/Mesh_114/test/bad/044.png,1,0.293212890625
+dtd,Mesh_114,/Mesh_114/test/bad/045.png,1,0.301025390625
+dtd,Mesh_114,/Mesh_114/test/bad/046.png,1,0.68603515625
+dtd,Mesh_114,/Mesh_114/test/bad/047.png,1,0.56103515625
+dtd,Mesh_114,/Mesh_114/test/bad/048.png,1,0.6357421875
+dtd,Mesh_114,/Mesh_114/test/bad/049.png,1,0.67724609375
+dtd,Mesh_114,/Mesh_114/test/bad/050.png,1,0.7080078125
+dtd,Mesh_114,/Mesh_114/test/bad/051.png,1,0.67626953125
+dtd,Mesh_114,/Mesh_114/test/bad/052.png,1,0.28955078125
+dtd,Mesh_114,/Mesh_114/test/bad/053.png,1,0.391357421875
+dtd,Mesh_114,/Mesh_114/test/bad/054.png,1,0.30859375
+dtd,Mesh_114,/Mesh_114/test/bad/055.png,1,0.607421875
+dtd,Mesh_114,/Mesh_114/test/bad/056.png,1,0.3662109375
+dtd,Mesh_114,/Mesh_114/test/bad/057.png,1,0.29248046875
+dtd,Mesh_114,/Mesh_114/test/bad/058.png,1,0.42529296875
+dtd,Mesh_114,/Mesh_114/test/bad/059.png,1,0.294677734375
+dtd,Mesh_114,/Mesh_114/test/bad/060.png,1,0.319580078125
+dtd,Mesh_114,/Mesh_114/test/bad/061.png,1,0.65380859375
+dtd,Mesh_114,/Mesh_114/test/bad/062.png,1,0.481689453125
+dtd,Mesh_114,/Mesh_114/test/bad/063.png,1,0.57421875
+dtd,Mesh_114,/Mesh_114/test/bad/064.png,1,0.607421875
+dtd,Mesh_114,/Mesh_114/test/bad/065.png,1,0.56640625
+dtd,Mesh_114,/Mesh_114/test/bad/066.png,1,0.57470703125
+dtd,Mesh_114,/Mesh_114/test/bad/067.png,1,0.55712890625
+dtd,Mesh_114,/Mesh_114/test/bad/068.png,1,0.52197265625
+dtd,Mesh_114,/Mesh_114/test/bad/069.png,1,0.497314453125
+dtd,Mesh_114,/Mesh_114/test/bad/070.png,1,0.525390625
+dtd,Mesh_114,/Mesh_114/test/bad/071.png,1,0.46435546875
+dtd,Mesh_114,/Mesh_114/test/bad/072.png,1,0.48828125
+dtd,Mesh_114,/Mesh_114/test/bad/073.png,1,0.5615234375
+dtd,Mesh_114,/Mesh_114/test/bad/074.png,1,0.483642578125
+dtd,Mesh_114,/Mesh_114/test/bad/075.png,1,0.6279296875
+dtd,Mesh_114,/Mesh_114/test/bad/076.png,1,0.36474609375
+dtd,Mesh_114,/Mesh_114/test/bad/077.png,1,0.5810546875
+dtd,Mesh_114,/Mesh_114/test/bad/078.png,1,0.50830078125
+dtd,Mesh_114,/Mesh_114/test/bad/079.png,1,0.446533203125
+dtd,Mesh_114,/Mesh_114/test/good/000.png,0,0.289306640625
+dtd,Mesh_114,/Mesh_114/test/good/001.png,0,0.28125
+dtd,Mesh_114,/Mesh_114/test/good/002.png,0,0.288818359375
+dtd,Mesh_114,/Mesh_114/test/good/003.png,0,0.287109375
+dtd,Mesh_114,/Mesh_114/test/good/004.png,0,0.291259765625
+dtd,Mesh_114,/Mesh_114/test/good/005.png,0,0.276123046875
+dtd,Mesh_114,/Mesh_114/test/good/006.png,0,0.280029296875
+dtd,Mesh_114,/Mesh_114/test/good/007.png,0,0.277587890625
+dtd,Mesh_114,/Mesh_114/test/good/008.png,0,0.2861328125
+dtd,Mesh_114,/Mesh_114/test/good/009.png,0,0.275146484375
+dtd,Mesh_114,/Mesh_114/test/good/010.png,0,0.28857421875
+dtd,Mesh_114,/Mesh_114/test/good/011.png,0,0.275634765625
+dtd,Mesh_114,/Mesh_114/test/good/012.png,0,0.277587890625
+dtd,Mesh_114,/Mesh_114/test/good/013.png,0,0.28955078125
+dtd,Mesh_114,/Mesh_114/test/good/014.png,0,0.273193359375
+dtd,Mesh_114,/Mesh_114/test/good/015.png,0,0.28515625
+dtd,Mesh_114,/Mesh_114/test/good/016.png,0,0.28466796875
+dtd,Mesh_114,/Mesh_114/test/good/017.png,0,0.280029296875
+dtd,Mesh_114,/Mesh_114/test/good/018.png,0,0.282958984375
+dtd,Mesh_114,/Mesh_114/test/good/019.png,0,0.2734375
+dtd,Mesh_114,/Mesh_114/test/good/020.png,0,0.296142578125
+dtd,Mesh_114,/Mesh_114/test/good/021.png,0,0.28857421875
+dtd,Mesh_114,/Mesh_114/test/good/022.png,0,0.286865234375
+dtd,Mesh_114,/Mesh_114/test/good/023.png,0,0.286376953125
+dtd,Mesh_114,/Mesh_114/test/good/024.png,0,0.300537109375
+dtd,Mesh_114,/Mesh_114/test/good/025.png,0,0.282470703125
+dtd,Mesh_114,/Mesh_114/test/good/026.png,0,0.282470703125
+dtd,Mesh_114,/Mesh_114/test/good/027.png,0,0.2861328125
+dtd,Mesh_114,/Mesh_114/test/good/028.png,0,0.28515625
+dtd,Mesh_114,/Mesh_114/test/good/029.png,0,0.28515625
+dtd,Mesh_114,/Mesh_114/test/good/030.png,0,0.281494140625
+dtd,Mesh_114,/Mesh_114/test/good/031.png,0,0.28955078125
+dtd,Mesh_114,/Mesh_114/test/good/032.png,0,0.295166015625
+dtd,Mesh_114,/Mesh_114/test/good/033.png,0,0.277587890625
+dtd,Mesh_114,/Mesh_114/test/good/034.png,0,0.287841796875
+dtd,Mesh_114,/Mesh_114/test/good/035.png,0,0.288330078125
+dtd,Fibrous_183,/Fibrous_183/test/bad/000.png,1,0.53125
+dtd,Fibrous_183,/Fibrous_183/test/bad/001.png,1,0.5693359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/002.png,1,0.6142578125
+dtd,Fibrous_183,/Fibrous_183/test/bad/003.png,1,0.56787109375
+dtd,Fibrous_183,/Fibrous_183/test/bad/004.png,1,0.57568359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/005.png,1,0.5673828125
+dtd,Fibrous_183,/Fibrous_183/test/bad/006.png,1,0.57763671875
+dtd,Fibrous_183,/Fibrous_183/test/bad/007.png,1,0.54443359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/008.png,1,0.56689453125
+dtd,Fibrous_183,/Fibrous_183/test/bad/009.png,1,0.54150390625
+dtd,Fibrous_183,/Fibrous_183/test/bad/010.png,1,0.6240234375
+dtd,Fibrous_183,/Fibrous_183/test/bad/011.png,1,0.58642578125
+dtd,Fibrous_183,/Fibrous_183/test/bad/012.png,1,0.572265625
+dtd,Fibrous_183,/Fibrous_183/test/bad/013.png,1,0.552734375
+dtd,Fibrous_183,/Fibrous_183/test/bad/014.png,1,0.59375
+dtd,Fibrous_183,/Fibrous_183/test/bad/015.png,1,0.59326171875
+dtd,Fibrous_183,/Fibrous_183/test/bad/016.png,1,0.59765625
+dtd,Fibrous_183,/Fibrous_183/test/bad/017.png,1,0.57470703125
+dtd,Fibrous_183,/Fibrous_183/test/bad/018.png,1,0.476318359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/019.png,1,0.5029296875
+dtd,Fibrous_183,/Fibrous_183/test/bad/020.png,1,0.487548828125
+dtd,Fibrous_183,/Fibrous_183/test/bad/021.png,1,0.460693359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/022.png,1,0.491943359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/023.png,1,0.50146484375
+dtd,Fibrous_183,/Fibrous_183/test/bad/024.png,1,0.491455078125
+dtd,Fibrous_183,/Fibrous_183/test/bad/025.png,1,0.54541015625
+dtd,Fibrous_183,/Fibrous_183/test/bad/026.png,1,0.481689453125
+dtd,Fibrous_183,/Fibrous_183/test/bad/027.png,1,0.55029296875
+dtd,Fibrous_183,/Fibrous_183/test/bad/028.png,1,0.5947265625
+dtd,Fibrous_183,/Fibrous_183/test/bad/029.png,1,0.54150390625
+dtd,Fibrous_183,/Fibrous_183/test/bad/030.png,1,0.56494140625
+dtd,Fibrous_183,/Fibrous_183/test/bad/031.png,1,0.5712890625
+dtd,Fibrous_183,/Fibrous_183/test/bad/032.png,1,0.56005859375
+dtd,Fibrous_183,/Fibrous_183/test/bad/033.png,1,0.70263671875
+dtd,Fibrous_183,/Fibrous_183/test/bad/034.png,1,0.6455078125
+dtd,Fibrous_183,/Fibrous_183/test/bad/035.png,1,0.6728515625
+dtd,Fibrous_183,/Fibrous_183/test/bad/036.png,1,0.685546875
+dtd,Fibrous_183,/Fibrous_183/test/bad/037.png,1,0.6181640625
+dtd,Fibrous_183,/Fibrous_183/test/bad/038.png,1,0.6904296875
+dtd,Fibrous_183,/Fibrous_183/test/bad/039.png,1,0.7216796875
+dtd,Fibrous_183,/Fibrous_183/test/bad/040.png,1,0.63232421875
+dtd,Fibrous_183,/Fibrous_183/test/bad/041.png,1,0.68359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/042.png,1,0.56689453125
+dtd,Fibrous_183,/Fibrous_183/test/bad/043.png,1,0.64697265625
+dtd,Fibrous_183,/Fibrous_183/test/bad/044.png,1,0.62451171875
+dtd,Fibrous_183,/Fibrous_183/test/bad/045.png,1,0.6572265625
+dtd,Fibrous_183,/Fibrous_183/test/bad/046.png,1,0.6259765625
+dtd,Fibrous_183,/Fibrous_183/test/bad/047.png,1,0.68017578125
+dtd,Fibrous_183,/Fibrous_183/test/bad/048.png,1,0.68359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/049.png,1,0.6611328125
+dtd,Fibrous_183,/Fibrous_183/test/bad/050.png,1,0.5859375
+dtd,Fibrous_183,/Fibrous_183/test/bad/051.png,1,0.53564453125
+dtd,Fibrous_183,/Fibrous_183/test/bad/052.png,1,0.64404296875
+dtd,Fibrous_183,/Fibrous_183/test/bad/053.png,1,0.4765625
+dtd,Fibrous_183,/Fibrous_183/test/bad/054.png,1,0.54736328125
+dtd,Fibrous_183,/Fibrous_183/test/bad/055.png,1,0.50634765625
+dtd,Fibrous_183,/Fibrous_183/test/bad/056.png,1,0.55078125
+dtd,Fibrous_183,/Fibrous_183/test/bad/057.png,1,0.6171875
+dtd,Fibrous_183,/Fibrous_183/test/bad/058.png,1,0.689453125
+dtd,Fibrous_183,/Fibrous_183/test/bad/059.png,1,0.634765625
+dtd,Fibrous_183,/Fibrous_183/test/bad/060.png,1,0.54541015625
+dtd,Fibrous_183,/Fibrous_183/test/bad/061.png,1,0.59326171875
+dtd,Fibrous_183,/Fibrous_183/test/bad/062.png,1,0.591796875
+dtd,Fibrous_183,/Fibrous_183/test/bad/063.png,1,0.580078125
+dtd,Fibrous_183,/Fibrous_183/test/bad/064.png,1,0.67724609375
+dtd,Fibrous_183,/Fibrous_183/test/bad/065.png,1,0.5712890625
+dtd,Fibrous_183,/Fibrous_183/test/bad/066.png,1,0.59716796875
+dtd,Fibrous_183,/Fibrous_183/test/bad/067.png,1,0.60986328125
+dtd,Fibrous_183,/Fibrous_183/test/bad/068.png,1,0.578125
+dtd,Fibrous_183,/Fibrous_183/test/bad/069.png,1,0.5654296875
+dtd,Fibrous_183,/Fibrous_183/test/bad/070.png,1,0.568359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/071.png,1,0.5966796875
+dtd,Fibrous_183,/Fibrous_183/test/bad/072.png,1,0.5888671875
+dtd,Fibrous_183,/Fibrous_183/test/bad/073.png,1,0.59033203125
+dtd,Fibrous_183,/Fibrous_183/test/bad/074.png,1,0.5810546875
+dtd,Fibrous_183,/Fibrous_183/test/bad/075.png,1,0.6513671875
+dtd,Fibrous_183,/Fibrous_183/test/bad/076.png,1,0.5693359375
+dtd,Fibrous_183,/Fibrous_183/test/bad/077.png,1,0.65576171875
+dtd,Fibrous_183,/Fibrous_183/test/bad/078.png,1,0.483154296875
+dtd,Fibrous_183,/Fibrous_183/test/bad/079.png,1,0.67822265625
+dtd,Fibrous_183,/Fibrous_183/test/good/000.png,0,0.400390625
+dtd,Fibrous_183,/Fibrous_183/test/good/001.png,0,0.388671875
+dtd,Fibrous_183,/Fibrous_183/test/good/002.png,0,0.39208984375
+dtd,Fibrous_183,/Fibrous_183/test/good/003.png,0,0.394775390625
+dtd,Fibrous_183,/Fibrous_183/test/good/004.png,0,0.4033203125
+dtd,Fibrous_183,/Fibrous_183/test/good/005.png,0,0.408203125
+dtd,Fibrous_183,/Fibrous_183/test/good/006.png,0,0.387451171875
+dtd,Fibrous_183,/Fibrous_183/test/good/007.png,0,0.3916015625
+dtd,Fibrous_183,/Fibrous_183/test/good/008.png,0,0.39697265625
+dtd,Fibrous_183,/Fibrous_183/test/good/009.png,0,0.396484375
+dtd,Fibrous_183,/Fibrous_183/test/good/010.png,0,0.41064453125
+dtd,Fibrous_183,/Fibrous_183/test/good/011.png,0,0.4033203125
+dtd,Fibrous_183,/Fibrous_183/test/good/012.png,0,0.400146484375
+dtd,Fibrous_183,/Fibrous_183/test/good/013.png,0,0.392578125
+dtd,Fibrous_183,/Fibrous_183/test/good/014.png,0,0.3994140625
+dtd,Fibrous_183,/Fibrous_183/test/good/015.png,0,0.404541015625
+dtd,Fibrous_183,/Fibrous_183/test/good/016.png,0,0.402587890625
+dtd,Fibrous_183,/Fibrous_183/test/good/017.png,0,0.39990234375
+dtd,Fibrous_183,/Fibrous_183/test/good/018.png,0,0.390625
+dtd,Fibrous_183,/Fibrous_183/test/good/019.png,0,0.39306640625
+dtd,Matted_069,/Matted_069/test/bad/000.png,1,0.4990234375
+dtd,Matted_069,/Matted_069/test/bad/001.png,1,0.57080078125
+dtd,Matted_069,/Matted_069/test/bad/002.png,1,0.56396484375
+dtd,Matted_069,/Matted_069/test/bad/003.png,1,0.6142578125
+dtd,Matted_069,/Matted_069/test/bad/004.png,1,0.52734375
+dtd,Matted_069,/Matted_069/test/bad/005.png,1,0.488037109375
+dtd,Matted_069,/Matted_069/test/bad/006.png,1,0.49658203125
+dtd,Matted_069,/Matted_069/test/bad/007.png,1,0.469482421875
+dtd,Matted_069,/Matted_069/test/bad/008.png,1,0.64599609375
+dtd,Matted_069,/Matted_069/test/bad/009.png,1,0.60009765625
+dtd,Matted_069,/Matted_069/test/bad/010.png,1,0.56787109375
+dtd,Matted_069,/Matted_069/test/bad/011.png,1,0.654296875
+dtd,Matted_069,/Matted_069/test/bad/012.png,1,0.69482421875
+dtd,Matted_069,/Matted_069/test/bad/013.png,1,0.5615234375
+dtd,Matted_069,/Matted_069/test/bad/014.png,1,0.64111328125
+dtd,Matted_069,/Matted_069/test/bad/015.png,1,0.56884765625
+dtd,Matted_069,/Matted_069/test/bad/016.png,1,0.6318359375
+dtd,Matted_069,/Matted_069/test/bad/017.png,1,0.53857421875
+dtd,Matted_069,/Matted_069/test/bad/018.png,1,0.607421875
+dtd,Matted_069,/Matted_069/test/bad/019.png,1,0.5390625
+dtd,Matted_069,/Matted_069/test/bad/020.png,1,0.564453125
+dtd,Matted_069,/Matted_069/test/bad/021.png,1,0.55029296875
+dtd,Matted_069,/Matted_069/test/bad/022.png,1,0.5654296875
+dtd,Matted_069,/Matted_069/test/bad/023.png,1,0.6044921875
+dtd,Matted_069,/Matted_069/test/bad/024.png,1,0.57861328125
+dtd,Matted_069,/Matted_069/test/bad/025.png,1,0.60986328125
+dtd,Matted_069,/Matted_069/test/bad/026.png,1,0.5888671875
+dtd,Matted_069,/Matted_069/test/bad/027.png,1,0.59521484375
+dtd,Matted_069,/Matted_069/test/bad/028.png,1,0.603515625
+dtd,Matted_069,/Matted_069/test/bad/029.png,1,0.6845703125
+dtd,Matted_069,/Matted_069/test/bad/030.png,1,0.58740234375
+dtd,Matted_069,/Matted_069/test/bad/031.png,1,0.6240234375
+dtd,Matted_069,/Matted_069/test/bad/032.png,1,0.6201171875
+dtd,Matted_069,/Matted_069/test/bad/033.png,1,0.6552734375
+dtd,Matted_069,/Matted_069/test/bad/034.png,1,0.57421875
+dtd,Matted_069,/Matted_069/test/bad/035.png,1,0.578125
+dtd,Matted_069,/Matted_069/test/bad/036.png,1,0.58935546875
+dtd,Matted_069,/Matted_069/test/bad/037.png,1,0.57763671875
+dtd,Matted_069,/Matted_069/test/bad/038.png,1,0.494384765625
+dtd,Matted_069,/Matted_069/test/bad/039.png,1,0.5830078125
+dtd,Matted_069,/Matted_069/test/bad/040.png,1,0.499267578125
+dtd,Matted_069,/Matted_069/test/bad/041.png,1,0.48291015625
+dtd,Matted_069,/Matted_069/test/bad/042.png,1,0.5341796875
+dtd,Matted_069,/Matted_069/test/bad/043.png,1,0.52685546875
+dtd,Matted_069,/Matted_069/test/bad/044.png,1,0.59375
+dtd,Matted_069,/Matted_069/test/bad/045.png,1,0.59814453125
+dtd,Matted_069,/Matted_069/test/bad/046.png,1,0.56005859375
+dtd,Matted_069,/Matted_069/test/bad/047.png,1,0.56201171875
+dtd,Matted_069,/Matted_069/test/bad/048.png,1,0.58447265625
+dtd,Matted_069,/Matted_069/test/bad/049.png,1,0.56005859375
+dtd,Matted_069,/Matted_069/test/bad/050.png,1,0.62744140625
+dtd,Matted_069,/Matted_069/test/bad/051.png,1,0.56005859375
+dtd,Matted_069,/Matted_069/test/bad/052.png,1,0.56396484375
+dtd,Matted_069,/Matted_069/test/bad/053.png,1,0.54638671875
+dtd,Matted_069,/Matted_069/test/bad/054.png,1,0.56884765625
+dtd,Matted_069,/Matted_069/test/bad/055.png,1,0.560546875
+dtd,Matted_069,/Matted_069/test/bad/056.png,1,0.57275390625
+dtd,Matted_069,/Matted_069/test/bad/057.png,1,0.54931640625
+dtd,Matted_069,/Matted_069/test/bad/058.png,1,0.546875
+dtd,Matted_069,/Matted_069/test/bad/059.png,1,0.59326171875
+dtd,Matted_069,/Matted_069/test/bad/060.png,1,0.59716796875
+dtd,Matted_069,/Matted_069/test/bad/061.png,1,0.63916015625
+dtd,Matted_069,/Matted_069/test/bad/062.png,1,0.56298828125
+dtd,Matted_069,/Matted_069/test/bad/063.png,1,0.50341796875
+dtd,Matted_069,/Matted_069/test/bad/064.png,1,0.54150390625
+dtd,Matted_069,/Matted_069/test/bad/065.png,1,0.53564453125
+dtd,Matted_069,/Matted_069/test/bad/066.png,1,0.4873046875
+dtd,Matted_069,/Matted_069/test/bad/067.png,1,0.6220703125
+dtd,Matted_069,/Matted_069/test/bad/068.png,1,0.564453125
+dtd,Matted_069,/Matted_069/test/bad/069.png,1,0.5966796875
+dtd,Matted_069,/Matted_069/test/bad/070.png,1,0.58642578125
+dtd,Matted_069,/Matted_069/test/bad/071.png,1,0.57275390625
+dtd,Matted_069,/Matted_069/test/bad/072.png,1,0.6552734375
+dtd,Matted_069,/Matted_069/test/bad/073.png,1,0.56787109375
+dtd,Matted_069,/Matted_069/test/bad/074.png,1,0.58203125
+dtd,Matted_069,/Matted_069/test/bad/075.png,1,0.5830078125
+dtd,Matted_069,/Matted_069/test/bad/076.png,1,0.59228515625
+dtd,Matted_069,/Matted_069/test/bad/077.png,1,0.6015625
+dtd,Matted_069,/Matted_069/test/bad/078.png,1,0.5791015625
+dtd,Matted_069,/Matted_069/test/good/000.png,0,0.5
+dtd,Matted_069,/Matted_069/test/good/001.png,0,0.4208984375
+dtd,Matted_069,/Matted_069/test/good/002.png,0,0.47802734375
+dtd,Matted_069,/Matted_069/test/good/003.png,0,0.41357421875
+dtd,Matted_069,/Matted_069/test/good/004.png,0,0.47216796875
+dtd,Matted_069,/Matted_069/test/good/005.png,0,0.398193359375
+dtd,Matted_069,/Matted_069/test/good/006.png,0,0.4033203125
+dtd,Matted_069,/Matted_069/test/good/007.png,0,0.3896484375
+dtd,Matted_069,/Matted_069/test/good/008.png,0,0.43017578125
+dtd,Matted_069,/Matted_069/test/good/009.png,0,0.375244140625
+dtd,Matted_069,/Matted_069/test/good/010.png,0,0.3583984375
+dtd,Matted_069,/Matted_069/test/good/011.png,0,0.4501953125
+dtd,Matted_069,/Matted_069/test/good/012.png,0,0.443603515625
+dtd,Matted_069,/Matted_069/test/good/013.png,0,0.382080078125
+dtd,Matted_069,/Matted_069/test/good/014.png,0,0.4462890625
+dtd,Matted_069,/Matted_069/test/good/015.png,0,0.484619140625
+dtd,Matted_069,/Matted_069/test/good/016.png,0,0.424560546875
+dtd,Matted_069,/Matted_069/test/good/017.png,0,0.455078125
+dtd,Matted_069,/Matted_069/test/good/018.png,0,0.4736328125
+dtd,Matted_069,/Matted_069/test/good/019.png,0,0.3876953125

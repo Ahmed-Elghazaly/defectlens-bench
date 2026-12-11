@@ -1,0 +1,122 @@
+{
+ "ok": true,
+ "phase": "done",
+ "steps": {
+  "bundle": {
+   "start_s": 0
+  },
+  "venv": {
+   "start_s": 69
+  },
+  "archives": {
+   "start_s": 153
+  },
+  "mvtec": {
+   "start_s": 219
+  },
+  "visa": {
+   "start_s": 264
+  },
+  "loaders": {
+   "start_s": 317
+  },
+  "manifest": {
+   "start_s": 484
+  },
+  "done": {
+   "start_s": 492
+  }
+ },
+ "notes": [],
+ "elapsed_s": 492,
+ "repo_commit": "b521fd58db6da6bf8d3eba7ff2d6d0f90bf95eda",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed"
+ },
+ "archives_input": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data",
+ "mvtec": {
+  "per_class": {
+   "bottle": {
+    "defective": 63,
+    "good": 20
+   },
+   "cable": {
+    "defective": 92,
+    "good": 58
+   },
+   "capsule": {
+    "defective": 109,
+    "good": 23
+   },
+   "carpet": {
+    "defective": 89,
+    "good": 28
+   },
+   "grid": {
+    "defective": 57,
+    "good": 21
+   },
+   "hazelnut": {
+    "defective": 70,
+    "good": 40
+   },
+   "leather": {
+    "defective": 92,
+    "good": 32
+   },
+   "metal_nut": {
+    "defective": 93,
+    "good": 22
+   },
+   "pill": {
+    "defective": 141,
+    "good": 26
+   },
+   "screw": {
+    "good": 41,
+    "defective": 119
+   },
+   "tile": {
+    "defective": 84,
+    "good": 33
+   },
+   "toothbrush": {
+    "defective": 30,
+    "good": 12
+   },
+   "transistor": {
+    "defective": 40,
+    "good": 60
+   },
+   "wood": {
+    "defective": 60,
+    "good": 19
+   },
+   "zipper": {
+    "defective": 119,
+    "good": 32
+   }
+  },
+  "total": {
+   "good": 467,
+   "defective": 1258
+  },
+  "files_copied": 2983
+ },
+ "visa": {
+  "files_copied": 3362
+ },
+ "loaders": {
+  "mvtec_ad": {
+   "n": 1725,
+   "anomalous": 1258
+  },
+  "visa": {
+   "n": 2162,
+   "anomalous": 1200
+  }
+ },
+ "tree_sha256": "4a7f1e902d89c7e4023e66899ff02138cd44981d89126c2af8d90c2e9fe3f781",
+ "n_files": 6345
+}

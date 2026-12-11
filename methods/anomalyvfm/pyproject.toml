@@ -1,0 +1,68 @@
+# AnomalyVFM-Repro: our tools, patches and tests around the official code (third_party/AnomalyVFM, third_party/RADIO).
+# The `dependencies` list IS the run environment: the official pins of upstream requirements.txt at 4da96b4, minus
+# two packages that cannot affect any number (K§4.1, DECISIONS 2026-11-29 S3):
+#   - opencv_contrib_python 4.12.0.88: a second copy of the `cv2` module that opencv_python 4.11.0.86 provides;
+#     with both installed, the files overlap and whichever is unpacked last wins. We keep opencv_python because
+#     ADEval itself requires it by name (without the pin the resolver pulls an unpinned 4.13). cv2 is used only by
+#     test.py's optional --save-images (cvtColor + imwrite), never for a metric.
+#   - diffusers 0.37.0: imported only by the data-generation code (image_gen_models/), never by train.py, test.py
+#     or anything they import.
+# pyyaml is ours (registry files). Python 3.10 = the authors' README. Kaggle installs the exported, hashed lock
+# env/requirements.lock.txt. Unpinned transitive packages are date-limited: see [tool.uv] below.
+# Mac only: sync with `MACOSX_DEPLOYMENT_TARGET=13.0 uv sync --locked --python-platform aarch64-apple-darwin`, because
+# scipy 1.15.3's macOS-14 wheel fails to load on macOS 27 (dyld: "__thread_bss … offset field is not zero"); its
+# macOS-12 wheel of the same version works (K§4.1). Kaggle is unaffected.
+[project]
+name = "anomalyvfm-repro"
+version = "0.1.0"
+description = "Faithful reproduction of AnomalyVFM (arXiv 2601.20524) on Kaggle"
+requires-python = "==3.10.*"
+dependencies = [
+    "adeval==1.1.0",
+    "einops==0.8.2",
+    "huggingface-hub==0.36.2",
+    "numpy==2.1.2",
+    "opencv-python==4.11.0.86",
+    "pandas==2.3.1",
+    "pillow==12.2.0",
+    "scikit-learn==1.6.1",
+    "timm==1.0.25",
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "tqdm==4.67.1",
+    "transformers==4.56.1",
+    "pyyaml>=6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anomalyvfm_repro"]
+
+[tool.uv]
+# Only the two machines we use: the Mac (tests, sampler replay on CPU) and Kaggle (Linux x86_64, T4).
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+# Packages not pinned above are resolved as they were when the pinned commit 4da96b4 was made (2026-04-21 06:54
+# UTC): nothing newer than the authors' code. certifi is the exception: every bundle before 2026.10.18 trusts
+# emSign roots whose intermediate keys were compromised (GHSA-6q48-6c7w-9gw2, critical, read 2026-11-29), so it is
+# resolved as of 2026-11-29 (a fixed date, so the lock stays reproducible). It only validates HTTPS downloads.
+exclude-newer = "2026-04-21T06:54:29Z"
+exclude-newer-package = { certifi = "2026-11-29T00:00:00Z" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["slow: runs the real train.py/test.py on CPU (minutes); quick check: -m \"not slow\""]
+
+[tool.ruff]
+line-length = 115
+target-version = "py310"
+extend-exclude = ["third_party", "tests/hooks"]  # hooks: copied unchanged from AdaptCLIP-Repro

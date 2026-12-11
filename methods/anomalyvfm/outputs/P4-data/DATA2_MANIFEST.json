@@ -1,0 +1,111 @@
+{
+ "kind": "adaptclip-repro-data2",
+ "repo_commit": "654e01bd29b91b419d51c22044752eb3d4d39644",
+ "files": {
+  "btad": {
+   "url": "https://avires.dimi.uniud.it/papers/btad/btad.zip",
+   "file": "btad.zip",
+   "bytes": 1229193337,
+   "sha256": "461c9387e515bfed41ecaae07c50cf6b10def647b36c9e31d239ab2736b10d2a",
+   "attempts": 1,
+   "seconds": 70.6
+  },
+  "dtd": {
+   "url": "https://drive.usercontent.google.com/download?id=1_8Puv1Hh0lpISDGx683_077NLkrWNhLE&export=download&confirm=t",
+   "file": "DTD-Synthetic.zip",
+   "bytes": 356827011,
+   "sha256": "4103033d31dda230129d077f22017a4faa6ddf9a654660f21fc66200d1a0a9d9",
+   "attempts": 1,
+   "seconds": 2.8
+  },
+  "mpdd": {
+   "url": "https://vutbr-my.sharepoint.com/:f:/g/personal/xjezek16_vutbr_cz/EhHS_ufVigxDo3MC6Lweau0BVMuoCmhMZj6ddamiQ7-FnA?e=oHKCxI",
+   "file": "mpdd.tar",
+   "files": 1628,
+   "bytes_of_files": 1824764281,
+   "sha256": "940cc8b1ed2a23663a87bbba46483251d479a324e54e6a524a3cceb11c448715",
+   "file_list_sha256": "11ff74146d6feade07c361f3388ca82ce96e77bf490ef3d21458134a359cd668"
+  },
+  "ksdd_strips": {
+   "source_images": 399,
+   "train_normal": 857,
+   "test_normal": 286,
+   "test_anomaly": 54
+  },
+  "ksdd_prepared": {
+   "file": "ksdd/ksdd_prepared.tar",
+   "sha256": "514d6667719c14cca443f5a9c98f55700c32a60956bc95ee7171dc90b099fd48"
+  },
+  "btad_meta": {
+   "file": "btad/meta.json",
+   "sha256": "982e1f0c9ba106af92864997b6863d112d85ffba86ce411dacd51f2490e79441",
+   "root_inside_archive": "BTech_Dataset_transformed"
+  },
+  "mpdd_meta": {
+   "file": "mpdd/meta.json",
+   "sha256": "9e338d5d9a3b1eb2c46086ddaa17f8bc3611edb8989bebb614f9f9ec2c0ddea6",
+   "root_inside_archive": "MPDD"
+  },
+  "dtd_meta": {
+   "file": "dtd/meta.json",
+   "sha256": "7e9eb9539ff4cf2afa7e6c4391e57a7cc234adbb5e90c6f657ab076287fbaa15",
+   "root_inside_archive": "DTD-Synthetic"
+  },
+  "ksdd_meta": {
+   "file": "ksdd/meta.json",
+   "sha256": "06faad677c5bc25e2308271659c2a183d93b3062b10baf58983011596768d353",
+   "root_inside_archive": "ksdd"
+  },
+  "ksdd_download": {
+   "url": "https://data.vicos.si/datasets/KSDD/KolektorSDD.zip",
+   "file": "KolektorSDD.zip",
+   "bytes": 101831129,
+   "sha256": "65dc621693418585de9c4467d1340ea7958a6181816f0dc2883a1e8b61f9d4dc",
+   "attempts": 1,
+   "seconds": 7.1
+  },
+  "ksdd": {
+   "file": "ksdd/ksdd_prepared.tar",
+   "sha256": "514d6667719c14cca443f5a9c98f55700c32a60956bc95ee7171dc90b099fd48",
+   "note": "KolektorSDD cut by adaptclip_repro.ksdd (see ksdd_download)"
+  }
+ },
+ "counts": {
+  "btad": {
+   "classes": 3,
+   "train_normal": 1799,
+   "test_normal": 451,
+   "test_anomaly": 290,
+   "train_anomaly": 0
+  },
+  "mpdd": {
+   "classes": 6,
+   "train_normal": 888,
+   "test_normal": 176,
+   "test_anomaly": 282,
+   "train_anomaly": 0
+  },
+  "dtd": {
+   "classes": 12,
+   "train_normal": 1200,
+   "test_normal": 357,
+   "test_anomaly": 947,
+   "train_anomaly": 0
+  },
+  "ksdd": {
+   "classes": 1,
+   "train_normal": 857,
+   "test_normal": 286,
+   "test_anomaly": 54,
+   "train_anomaly": 0
+  }
+ },
+ "python": "3.13.18",
+ "prep_venv": {
+  "opencv": "4.11.0",
+  "numpy": "1.26.2",
+  "scikit-learn": "1.7.2"
+ },
+ "finished_utc": "2026-11-30T07:39:17Z",
+ "seconds": 1385
+}

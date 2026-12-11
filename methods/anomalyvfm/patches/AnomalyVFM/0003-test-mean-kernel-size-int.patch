@@ -1,0 +1,19 @@
+REPRO patch 0003 (S4 c): test.py --mean-kernel-size is parsed as int.
+What: adds type=int to the -k/--mean-kernel-size argument.
+Why: without a type, a value given on the command line arrives as a string and AvgPool2d((k, k), 1, k // 2)
+fails; only the default (int 5) works. train.py already declares type=int for the same flag.
+Neutral: the default stays the int 5; a given value now has the type the code needs.
+
+diff --git a/test.py b/test.py
+index a64f23c..7b60a91 100644
+--- a/test.py
++++ b/test.py
+@@ -104,7 +104,7 @@ def get_args():
+         "--logging", action=argparse.BooleanOptionalAction, default=True
+     )
+     parser.add_argument("-o", "--out-path", default="./vis_res/")
+-    parser.add_argument("-k", "--mean-kernel-size", default=5)
++    parser.add_argument("-k", "--mean-kernel-size", default=5, type=int)  # REPRO 0003: was untyped
+     # REPRO 0002: must match the trained decoder (paper config: 2); default = released code
+     parser.add_argument("--num-up-layers", default=1, type=int)
+ 

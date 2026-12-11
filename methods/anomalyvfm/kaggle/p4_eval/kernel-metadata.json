@@ -1,0 +1,16 @@
+{
+  "id": "nanonanite/anomalyvfm-repro-gpu4",
+  "title": "anomalyvfm-repro-gpu4",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["nanonanite/anomalyvfm-repro-code"],
+  "competition_sources": [],
+  "kernel_sources": ["nanonanite/anomalyvfm-repro-weights", "nanonanite/anomalyvfm-repro-gpu2",
+                     "nanonanite/adaptclip-repro-data2"],
+  "model_sources": []
+}

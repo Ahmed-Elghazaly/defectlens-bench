@@ -1,0 +1,75 @@
+{
+ "classes": {
+  "Class1": {
+   "bytes": 80129205,
+   "file": "Class1.npz",
+   "n": 575,
+   "sha256": "baa7bdfc27497c07c242add3f86f17db8c426b071d670f55642b2898f8b2b511"
+  },
+  "Class10": {
+   "bytes": 160261780,
+   "file": "Class10.npz",
+   "n": 1150,
+   "sha256": "92def1adbb1c4a404ca444375f3d8d7335d9fb424977e008ec2231741bbce6e9"
+  },
+  "Class2": {
+   "bytes": 80129205,
+   "file": "Class2.npz",
+   "n": 575,
+   "sha256": "019470defb13500a7fa50f35de2b093c71ffeff49c7295cc06232463da3a219b"
+  },
+  "Class3": {
+   "bytes": 80129205,
+   "file": "Class3.npz",
+   "n": 575,
+   "sha256": "fa72868ac6aea6004475459db32c45b88acfa067dc89684adecf1673d2c5d3db"
+  },
+  "Class4": {
+   "bytes": 80129205,
+   "file": "Class4.npz",
+   "n": 575,
+   "sha256": "3208ed9379ac544ea949618aa9b232716c5bc11ef3c739a03517efe5b6dd74b1"
+  },
+  "Class5": {
+   "bytes": 80129205,
+   "file": "Class5.npz",
+   "n": 575,
+   "sha256": "bf4567e600cbc6b3394491887a4a07f401b99f8b0de20cafa541de670a8d4100"
+  },
+  "Class6": {
+   "bytes": 80129205,
+   "file": "Class6.npz",
+   "n": 575,
+   "sha256": "09f43f02f29f52a1dcfd2e0b3e2f55cbdd2b304b8a5557a6715f0b876edf4a50"
+  },
+  "Class7": {
+   "bytes": 160257180,
+   "file": "Class7.npz",
+   "n": 1150,
+   "sha256": "ca52620ec0f753e897c4fdac30954a56cc6fdc27f9775d21c4fe4339d3c5c907"
+  },
+  "Class8": {
+   "bytes": 160257180,
+   "file": "Class8.npz",
+   "n": 1150,
+   "sha256": "f4d0bf83b59684407476c855e604f22b94a5aaa98660f3ec8ef81aa863850a01"
+  },
+  "Class9": {
+   "bytes": 160257180,
+   "file": "Class9.npz",
+   "n": 1150,
+   "sha256": "be61eea67de0047bb88f7a17a236c730a8c0b48bcbac63b737909c32264c01ff"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "dagm",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

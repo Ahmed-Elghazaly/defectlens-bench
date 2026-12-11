@@ -1,0 +1,128 @@
+{
+ "headct": {
+  "classes": {
+   "head_ct": {
+    "loader_files": 200,
+    "on_disk": 200,
+    "normal": 100,
+    "anomalous": 100
+   }
+  },
+  "normal": 100,
+  "anomalous": 100,
+  "ok": true,
+  "problems": []
+ },
+ "brainmri": {
+  "classes": {
+   "brain": {
+    "loader_files": 253,
+    "on_disk": 253,
+    "normal": 98,
+    "anomalous": 155
+   }
+  },
+  "normal": 98,
+  "anomalous": 155,
+  "ok": true,
+  "problems": []
+ },
+ "br35h": {
+  "classes": {
+   "brain": {
+    "loader_files": 3000,
+    "on_disk": 3000,
+    "normal": 1500,
+    "anomalous": 1500
+   }
+  },
+  "normal": 1500,
+  "anomalous": 1500,
+  "ok": true,
+  "problems": []
+ },
+ "isic": {
+  "classes": {
+   "skin": {
+    "loader_files": 379,
+    "on_disk": 379,
+    "normal": 190,
+    "anomalous": 189
+   }
+  },
+  "normal": 190,
+  "anomalous": 189,
+  "ok": true,
+  "problems": []
+ },
+ "cvc_clinicdb": {
+  "classes": {
+   "polyp": {
+    "loader_files": 62,
+    "on_disk": 62,
+    "normal": 31,
+    "anomalous": 31
+   }
+  },
+  "normal": 31,
+  "anomalous": 31,
+  "ok": true,
+  "problems": []
+ },
+ "cvc_colondb": {
+  "classes": {
+   "polyp": {
+    "loader_files": 380,
+    "on_disk": 380,
+    "normal": 190,
+    "anomalous": 190
+   }
+  },
+  "normal": 190,
+  "anomalous": 190,
+  "ok": true,
+  "problems": []
+ },
+ "kvasir": {
+  "classes": {
+   "polyp": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 50,
+    "anomalous": 50
+   }
+  },
+  "normal": 50,
+  "anomalous": 50,
+  "ok": true,
+  "problems": []
+ },
+ "endo": {
+  "classes": {
+   "polyp": {
+    "loader_files": 200,
+    "on_disk": 200,
+    "normal": 100,
+    "anomalous": 100
+   }
+  },
+  "normal": 100,
+  "anomalous": 100,
+  "ok": true,
+  "problems": []
+ },
+ "thyro": {
+  "classes": {
+   "tn3k": {
+    "loader_files": 614,
+    "on_disk": 614,
+    "normal": 307,
+    "anomalous": 307
+   }
+  },
+  "normal": 307,
+  "anomalous": 307,
+  "ok": true,
+  "problems": []
+ }
+}

@@ -1,0 +1,379 @@
+{
+ "ok": false,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 429
+  },
+  "prepare": {
+   "start_s": 1518
+  },
+  "evaluate": {
+   "start_s": 2803
+  },
+  "parity": {
+   "start_s": 6755
+  },
+  "done": {
+   "start_s": 6756
+  }
+ },
+ "notes": [],
+ "elapsed_s": 6756,
+ "repo_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "probe": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "driver": [
+   "580.178.04",
+   "580.178.04"
+  ]
+ },
+ "inputs": {
+  "weights": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights",
+  "session2": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu2",
+  "evalsets": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-evalsets",
+  "data2": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2",
+  "medical": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-medical/medical",
+  "polyp": "/kaggle/input/datasets/nanonanite/anomalyvfm-repro-polyp/DataSet.zip.raw",
+  "data3": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data3",
+  "dagm": "/kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload",
+  "all_verified": true
+ },
+ "headct_layout": {
+  "good": 100,
+  "hemorrhage": 100
+ },
+ "data_check": {
+  "btad": {
+   "ok": true,
+   "normal": 451,
+   "anomalous": 290,
+   "problems": []
+  },
+  "mpdd": {
+   "ok": true,
+   "normal": 176,
+   "anomalous": 282,
+   "problems": []
+  },
+  "ksdd": {
+   "ok": true,
+   "normal": 347,
+   "anomalous": 52,
+   "problems": []
+  },
+  "dtd": {
+   "ok": true,
+   "normal": 357,
+   "anomalous": 947,
+   "problems": []
+  },
+  "headct": {
+   "ok": true,
+   "normal": 100,
+   "anomalous": 100,
+   "problems": []
+  },
+  "brainmri": {
+   "ok": true,
+   "normal": 98,
+   "anomalous": 155,
+   "problems": []
+  },
+  "br35h": {
+   "ok": true,
+   "normal": 1500,
+   "anomalous": 1500,
+   "problems": []
+  },
+  "isic": {
+   "ok": true,
+   "normal": 190,
+   "anomalous": 189,
+   "problems": []
+  },
+  "cvc_clinicdb": {
+   "ok": true,
+   "normal": 306,
+   "anomalous": 306,
+   "problems": []
+  },
+  "cvc_colondb": {
+   "ok": true,
+   "normal": 190,
+   "anomalous": 190,
+   "problems": []
+  },
+  "kvasir": {
+   "ok": true,
+   "normal": 500,
+   "anomalous": 500,
+   "problems": []
+  },
+  "endo": {
+   "ok": true,
+   "normal": 100,
+   "anomalous": 100,
+   "problems": []
+  },
+  "thyro": {
+   "ok": true,
+   "normal": 307,
+   "anomalous": 307,
+   "problems": []
+  },
+  "ksdd2": {
+   "ok": true,
+   "normal": 894,
+   "anomalous": 110,
+   "problems": []
+  },
+  "dagm": {
+   "ok": true,
+   "normal": 6996,
+   "anomalous": 1054,
+   "problems": []
+  }
+ },
+ "P7_done": {
+  "released": "ok",
+  "code": "ok",
+  "released_pranet_colondb": "ok",
+  "code_pranet_colondb": "ok"
+ },
+ "eval_errors": {},
+ "parity": {
+  "released": {
+   "br35h": {
+    "reference_run": "M-gpu5-v1-released",
+    "n_compared": 6,
+    "n_fail": 0,
+    "max_abs_delta_pp": 1.1102230246251565e-14,
+    "pass": true
+   },
+   "brainmri": {
+    "reference_run": "M-gpu5-v1-released",
+    "n_compared": 6,
+    "n_fail": 0,
+    "max_abs_delta_pp": 1.1102230246251565e-14,
+    "pass": true
+   },
+   "btad": {
+    "reference_run": "P4-gpu4-v1-released",
+    "n_compared": 28,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.06228814076468803,
+    "pass": true
+   },
+   "cvc_clinicdb": {
+    "reference_run": "M-gpu6-v1-released",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.010974857121914816,
+    "pass": true
+   },
+   "dtd": {
+    "reference_run": "P4-gpu4-v1-released",
+    "n_compared": 91,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.046526328945895035,
+    "pass": true
+   },
+   "endo": {
+    "reference_run": "M-gpu5-v1-released",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.013026555709660936,
+    "pass": true
+   },
+   "headct": {
+    "reference_run": "M-gpu5-v1-released",
+    "n_compared": 6,
+    "n_fail": 0,
+    "max_abs_delta_pp": 1.1102230246251565e-14,
+    "pass": true
+   },
+   "isic": {
+    "reference_run": "M-gpu5-v1-released",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.024302781908691617,
+    "pass": true
+   },
+   "ksdd": {
+    "reference_run": "P4-gpu4-v1-released",
+    "n_compared": 14,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.011425941313503163,
+    "pass": true
+   },
+   "kvasir": {
+    "reference_run": "M-gpu6-v1-released",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.01742353258519236,
+    "pass": true
+   },
+   "mpdd": {
+    "reference_run": "P4-gpu4-v1-released",
+    "n_compared": 49,
+    "n_fail": 1,
+    "max_abs_delta_pp": 0.20690152856908117,
+    "pass": false
+   },
+   "mvtec_ad": {
+    "reference_run": "A1-gpu1-v2-radio",
+    "n_compared": 112,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.07513778387784331,
+    "pass": true
+   },
+   "thyro": {
+    "reference_run": "M-gpu5-v1-released",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.021368700328150414,
+    "pass": true
+   },
+   "visa": {
+    "reference_run": "A1-gpu1-v2-radio",
+    "n_compared": 91,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.10639065807012335,
+    "pass": true
+   },
+   "cvc_colondb": {
+    "reference_run": "M-gpu5-v1-released",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.027760456717051962,
+    "pass": true
+   }
+  },
+  "code": {
+   "br35h": {
+    "reference_run": "M-gpu5-v1-code",
+    "n_compared": 6,
+    "n_fail": 0,
+    "max_abs_delta_pp": 1.1102230246251565e-14,
+    "pass": true
+   },
+   "brainmri": {
+    "reference_run": "M-gpu5-v1-code",
+    "n_compared": 6,
+    "n_fail": 0,
+    "max_abs_delta_pp": 1.1102230246251565e-14,
+    "pass": true
+   },
+   "btad": {
+    "reference_run": "P4-gpu4-v1-code",
+    "n_compared": 28,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.05325309333746864,
+    "pass": true
+   },
+   "cvc_clinicdb": {
+    "reference_run": "M-gpu6-v1-code",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.011037975456651417,
+    "pass": true
+   },
+   "dtd": {
+    "reference_run": "P4-gpu4-v1-code",
+    "n_compared": 91,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.023358719155364138,
+    "pass": true
+   },
+   "endo": {
+    "reference_run": "M-gpu5-v1-code",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.012949361277159177,
+    "pass": true
+   },
+   "headct": {
+    "reference_run": "M-gpu5-v1-code",
+    "n_compared": 6,
+    "n_fail": 0,
+    "max_abs_delta_pp": 1.1102230246251565e-14,
+    "pass": true
+   },
+   "isic": {
+    "reference_run": "M-gpu5-v1-code",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.024858996286314383,
+    "pass": true
+   },
+   "ksdd": {
+    "reference_run": "P4-gpu4-v1-code",
+    "n_compared": 14,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.011745230384740957,
+    "pass": true
+   },
+   "kvasir": {
+    "reference_run": "M-gpu6-v1-code",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.01668146215755284,
+    "pass": true
+   },
+   "mpdd": {
+    "reference_run": "P4-gpu4-v1-code",
+    "n_compared": 49,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.15347761132775972,
+    "pass": true
+   },
+   "mvtec_ad": {
+    "reference_run": "B3-gpu2-v1-code",
+    "n_compared": 112,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.06456401356076391,
+    "pass": true
+   },
+   "thyro": {
+    "reference_run": "M-gpu5-v1-code",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.02254907806740203,
+    "pass": true
+   },
+   "visa": {
+    "reference_run": "B3-gpu2-v1-code",
+    "n_compared": 91,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.10853865244275229,
+    "pass": true
+   },
+   "cvc_colondb": {
+    "reference_run": "M-gpu5-v1-code",
+    "n_compared": 8,
+    "n_fail": 0,
+    "max_abs_delta_pp": 0.02823999852636927,
+    "pass": true
+   }
+  }
+ },
+ "parity_pass": false,
+ "maps": {
+  "manifests": 34,
+  "gb": 6.27
+ }
+}

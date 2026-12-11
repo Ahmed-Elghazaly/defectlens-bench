@@ -1,0 +1,14 @@
+{
+ "device": "Tesla T4",
+ "torch": "2.10.0+cu128",
+ "total_seconds": 60.57956459900015,
+ "categories": [
+  {
+   "dataset": "cvc_colondb",
+   "category": "polyp",
+   "n_images": 380,
+   "seconds": 60.57956459900015,
+   "peak_mem_bytes": 3869786112
+  }
+ ]
+}

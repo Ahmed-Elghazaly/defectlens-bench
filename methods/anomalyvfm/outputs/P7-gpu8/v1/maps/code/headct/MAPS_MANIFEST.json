@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "head_ct": {
+   "bytes": 27874230,
+   "file": "head_ct.npz",
+   "n": 200,
+   "sha256": "7f2afb729bcb06ad29fd1521e6b8c99b85cd4ed4a947904be1f1d021ba92354f"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "headct",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": false
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

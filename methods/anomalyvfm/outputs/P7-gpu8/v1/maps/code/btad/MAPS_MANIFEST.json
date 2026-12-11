@@ -1,0 +1,33 @@
+{
+ "classes": {
+  "01": {
+   "bytes": 9755660,
+   "file": "01.npz",
+   "n": 70,
+   "sha256": "e2f05ff449df5f494fb536213538d63fea3abfea26e42b902d72faad339d7039"
+  },
+  "02": {
+   "bytes": 32051500,
+   "file": "02.npz",
+   "n": 230,
+   "sha256": "c54f772e7a8443d948f9024ccab36ce3bd361ce7995f815a496089a5f8f221c2"
+  },
+  "03": {
+   "bytes": 61454139,
+   "file": "03.npz",
+   "n": 441,
+   "sha256": "5d6b5e39a7f28c625d3234fb21edd3f1347afe4b5c713a60c78457dd2bb01e94"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "btad",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

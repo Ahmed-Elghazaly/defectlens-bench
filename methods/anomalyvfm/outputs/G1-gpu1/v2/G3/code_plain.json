@@ -1,0 +1,29 @@
+{
+ "argv": [
+  "--model",
+  "radio",
+  "--image-size",
+  "768",
+  "--seed",
+  "12",
+  "--no-evaluate",
+  "--train-steps",
+  "4",
+  "--file-list",
+  "/tmp/vfm/training_list.txt",
+  "-d",
+  "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth",
+  "-o",
+  "/tmp/vfm/g3/code_plain",
+  "--served-log",
+  "/kaggle/working/G3/code_plain.csv",
+  "--checkpoint-every",
+  "2"
+ ],
+ "status": "oom",
+ "error": "CUDA out of memory. Tried to allocate 290.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 22.81 MiB is free. Including non-PyTorch memory, this process has 14.54 GiB memory in use. Of the allocated memory 14.31 GiB is allocated by PyTorch, and 100.60 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stab",
+ "seconds": 68.0,
+ "peak_mem_bytes": 15367297536,
+ "peak_reserved_bytes": 15472787456,
+ "gpu": "Tesla T4"
+}

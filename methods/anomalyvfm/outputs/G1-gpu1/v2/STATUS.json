@@ -1,0 +1,156 @@
+{
+ "ok": true,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 165
+  },
+  "prepare": {
+   "start_s": 647
+  },
+  "gpus": {
+   "start_s": 752
+  },
+  "done": {
+   "start_s": 4025
+  }
+ },
+ "notes": [],
+ "elapsed_s": 4025,
+ "repo_commit": "c8cc44301d007e279a514b52a3b053abb1d701e1",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "G1": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "arch": [
+   "sm_70",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_90",
+   "sm_100",
+   "sm_120"
+  ],
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "fp16_matmul_ok": true,
+  "driver": [
+   "580.178.04",
+   "580.178.04"
+  ]
+ },
+ "inputs": {
+  "weights": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights",
+  "sample": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample",
+  "evalsets": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-evalsets"
+ },
+ "dinov2_base": {
+  "key": "dinov2_base",
+  "file": "torch_home/hub/checkpoints/dinov2_vitl14_reg4_pretrain.pth",
+  "bytes": 1217607321,
+  "sha256": "36e4deffbaef061a2576705b0c36f93621e2ae20bf6274694821b0b492551b51",
+  "kept": false,
+  "seconds": 4.8,
+  "source": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_reg4_pretrain.pth"
+ },
+ "hf_bases": {
+  "clip": {
+   "repo": "openai/clip-vit-large-patch14-336",
+   "revision": "ce19dc912ca5cd21c8a653c79e251e808ccabcd1",
+   "file": "pytorch_model.bin",
+   "bytes": 1711974081,
+   "sha256": "c6032c2e0caae3dc2d4fba35535fa6307dbb49df59c7e182b1bc4b3329b81801",
+   "snapshot": "/tmp/vfm/hf/hub/models--openai--clip-vit-large-patch14-336/snapshots/ce19dc912ca5cd21c8a653c79e251e808ccabcd1"
+  },
+  "siglip2": {
+   "repo": "google/siglip2-so400m-patch16-naflex",
+   "revision": "cc24074f717b612951c2dead130904ab9b65a81e",
+   "file": "model.safetensors",
+   "bytes": 4542792928,
+   "sha256": "11a61a2068800d5f4f35cb041c1fea25de86ce87725e4c97a9ed046d0b22c076",
+   "snapshot": "/tmp/vfm/hf/hub/models--google--siglip2-so400m-patch16-naflex/snapshots/cc24074f717b612951c2dead130904ab9b65a81e"
+  }
+ },
+ "paper_pull": {
+  "requested": 281,
+  "fetched": 281,
+  "kept": 0,
+  "bytes": 325017545,
+  "seconds": 6.125527861000023,
+  "resolves": 1
+ },
+ "dinov2_reconcile": {
+  "source": "anomalyvfm_dinov2.pkl",
+  "out": "anomalyvfm_dinov2_reconciled.pkl",
+  "dropped": 48,
+  "all_dropped_equal_pretrained": true,
+  "kept": 560,
+  "sha256": "4b178dba922abdd9fc3185f6a1baf99fdf507683184529897fb3404b8f701522",
+  "same_as_mac": false
+ },
+ "dinov2_load": {
+  "checkpoint": "anomalyvfm_dinov2_reconciled.pkl",
+  "loaded": true
+ },
+ "G3": {
+  "code_plain": {
+   "status": "oom",
+   "seconds": 68.0,
+   "peak_mem_bytes": 15367297536,
+   "gpu": "Tesla T4"
+  },
+  "code_ckpt": {
+   "status": "ok",
+   "seconds": 311.1,
+   "peak_mem_bytes": 6996851200,
+   "gpu": "Tesla T4"
+  },
+  "code_resumed": {
+   "status": "ok",
+   "seconds": 165.1,
+   "peak_mem_bytes": 6996589056,
+   "gpu": "Tesla T4"
+  },
+  "paper": {
+   "status": "ok",
+   "seconds": 324.4,
+   "peak_mem_bytes": 10066544640,
+   "gpu": "Tesla T4"
+  }
+ },
+ "G3_resume": {
+  "identical": false,
+  "n": 532,
+  "n_different": 188,
+  "max_abs_diff": 2.384185791015625e-07
+ },
+ "A1_radio_reference": "radio_official",
+ "G3_served_prefix": {
+  "code_plain": null,
+  "code_ckpt": true,
+  "code_resumed": true,
+  "paper": true
+ },
+ "G2": {
+  "reference": "radio_official",
+  "identical": {
+   "results.csv": true,
+   "results_dataset.csv": true
+  }
+ },
+ "A1_done": {
+  "dinov2": "ok",
+  "siglip2": "ok",
+  "clip": "ok"
+ },
+ "gpu_errors": {}
+}

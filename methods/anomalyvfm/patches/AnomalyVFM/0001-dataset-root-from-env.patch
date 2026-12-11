@@ -1,0 +1,22 @@
+REPRO patch 0001 (S4 a): test-data root from the environment variable ANOMALYVFM_DATA_ROOT.
+What: datasets/dataset.py reads DATASET_ROOT from ANOMALYVFM_DATA_ROOT, falling back to the official "./data/".
+Why: on Kaggle the test sets live outside the code folder; the official path is hard-coded relative to the cwd.
+Neutral: with the variable unset the value is byte-identical to the official one; with it set, only where the
+same files are read from changes (tests/test_patches.py).
+
+diff --git a/datasets/dataset.py b/datasets/dataset.py
+index ee4112b..72658ad 100644
+--- a/datasets/dataset.py
++++ b/datasets/dataset.py
+@@ -36,7 +36,10 @@ from datasets.eyecandies import EyecandiesTestDataset
+ from datasets.real_iad_d3 import RealIAD3DTestDataset
+ 
+ 
+-DATASET_ROOT="./data/"
++import os
++
++# REPRO 0001: test-data root from ANOMALYVFM_DATA_ROOT (Kaggle mounts data outside the repo); default unchanged
++DATASET_ROOT=os.environ.get("ANOMALYVFM_DATA_ROOT", "./data/")
+ 
+ 
+ class DatasetProperties(NamedTuple):

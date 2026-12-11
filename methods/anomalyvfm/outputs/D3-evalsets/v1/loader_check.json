@@ -1,0 +1,141 @@
+{
+ "mvtec_ad": {
+  "bottle": {
+   "n": 83,
+   "anomalous": 63,
+   "anomalous_with_mask_pixels": 61
+  },
+  "cable": {
+   "n": 150,
+   "anomalous": 92,
+   "anomalous_with_mask_pixels": 87
+  },
+  "capsule": {
+   "n": 132,
+   "anomalous": 109,
+   "anomalous_with_mask_pixels": 32
+  },
+  "carpet": {
+   "n": 117,
+   "anomalous": 89,
+   "anomalous_with_mask_pixels": 54
+  },
+  "grid": {
+   "n": 78,
+   "anomalous": 57,
+   "anomalous_with_mask_pixels": 19
+  },
+  "hazelnut": {
+   "n": 110,
+   "anomalous": 70,
+   "anomalous_with_mask_pixels": 50
+  },
+  "leather": {
+   "n": 124,
+   "anomalous": 92,
+   "anomalous_with_mask_pixels": 38
+  },
+  "metal_nut": {
+   "n": 115,
+   "anomalous": 93,
+   "anomalous_with_mask_pixels": 89
+  },
+  "pill": {
+   "n": 167,
+   "anomalous": 141,
+   "anomalous_with_mask_pixels": 97
+  },
+  "screw": {
+   "n": 160,
+   "anomalous": 119,
+   "anomalous_with_mask_pixels": 11
+  },
+  "tile": {
+   "n": 117,
+   "anomalous": 84,
+   "anomalous_with_mask_pixels": 71
+  },
+  "toothbrush": {
+   "n": 42,
+   "anomalous": 30,
+   "anomalous_with_mask_pixels": 17
+  },
+  "transistor": {
+   "n": 100,
+   "anomalous": 40,
+   "anomalous_with_mask_pixels": 36
+  },
+  "wood": {
+   "n": 79,
+   "anomalous": 60,
+   "anomalous_with_mask_pixels": 46
+  },
+  "zipper": {
+   "n": 151,
+   "anomalous": 119,
+   "anomalous_with_mask_pixels": 117
+  }
+ },
+ "visa": {
+  "candle": {
+   "n": 200,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 13
+  },
+  "capsules": {
+   "n": 160,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 31
+  },
+  "cashew": {
+   "n": 150,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 13
+  },
+  "chewinggum": {
+   "n": 150,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 53
+  },
+  "fryum": {
+   "n": 150,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 30
+  },
+  "macaroni1": {
+   "n": 200,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 0
+  },
+  "macaroni2": {
+   "n": 200,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 0
+  },
+  "pcb1": {
+   "n": 200,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 14
+  },
+  "pcb2": {
+   "n": 200,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 6
+  },
+  "pcb3": {
+   "n": 201,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 14
+  },
+  "pcb4": {
+   "n": 201,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 57
+  },
+  "pipe_fryum": {
+   "n": 150,
+   "anomalous": 100,
+   "anomalous_with_mask_pixels": 13
+  }
+ }
+}

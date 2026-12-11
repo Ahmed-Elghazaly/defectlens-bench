@@ -1,0 +1,11 @@
+applied 0001-dataset-root-from-env.patch:caad5ae40f4236bd4322cf678968a2c74bdc4716ddf7fc99e366fdc2e33f8dde
+applied 0002-num-up-layers-and-l1-clip-flags.patch:9f9ac0e4d35bdc946e7df0cd265716ef9df6344f1bb7072b3029edea0e54b3da
+applied 0003-test-mean-kernel-size-int.patch:d3a881d6b40476b016fc8991a2fd03241cfbbb124d7bf1dcf93f5fc7a85043aa
+applied 0004-radio-from-pinned-local-clone.patch:59387dfb5c2c7246fcc3273babfb87e3be8b8994ef1460d2e60d1219af4b5055
+applied 0005-train-file-list-microbatch-checkpoint-resume-log.patch:5fd9fb4a760e376249ace78534791901220e6067733eb687dd9f2d2338b8e801
+applied 0006-test-image-scores-and-timing.patch:95df35df85a05c6275af5c310f624ae5ba5531d3b62b35ada64d3f7f84f0cb9e
+applied 0007-test-load-hf-safetensors.patch:df078634daf8b31b1f3c36f1c3cfe9877a40926e6c3441a3d8e3b33141124c2c
+applied 0008-pin-dinov2-clip-siglip2-base-backbones.patch:676fca3de531f39bc1f406e91fa8dba484fc18e6a27c03f01acde4b1c1770b3d
+applied 0009-train-split-accumulation-across-gpus.patch:b3b9291531579a0390c02f147e32b16c4ecd0c04d82433148423139f81c3d663
+applied 0010-test-shared-fullmetrics-and-maps.patch:c62952f6f16906ca65f4c0f9c19ee002272476263d7f9768c81991d337aacd9d
+ready: /tmp/vfm/AnomalyVFM

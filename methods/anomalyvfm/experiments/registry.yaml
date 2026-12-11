@@ -1,0 +1,401 @@
+# One entry per experiment, written BEFORE running (AGENTS.md §5). Template:
+# - id: A1-released-radio-drive
+#   unit: A1
+#   purpose: released RADIO checkpoint (Google Drive .pkl) on MVTec AD and VisA test sets
+#   checkpoint: <file, sha256>
+#   reference: third_party/AnomalyVFM/results/radio/industrial/{mvtec_ad,visa}/result.csv
+#   command: <exact command>
+#   env_lock_sha256: <hash>
+#   pass_rule: <decided before running, with its reason>
+#   stop_rule: <e.g. stop if the rehearsal equality gate fails>
+- id: S5-replay-mac
+  unit: S5
+  purpose: >-
+    the exact training samples (in order) of the authors' runs, by replaying patched train.py up to its DataLoader
+    on CPU (K§2.2): code config (released defaults, 800 loader batches = 6,400 samples) and paper config
+    (--peft-type lora --num-up-layers 2 --no-l1-clip --train-steps 500; 2,000 batches = 16,000 samples)
+  checkpoint: RADIO base radio-v2.5-l_half.pth.tar sha256 50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1
+  code: AnomalyVFM 4da96b4 + patches 0001-0007; RADIO fbd19ec (ANOMALYVFM_RADIO_DIR); torch 2.10.0 (Mac CPU build 2)
+  data: full sorted list of the 56,406 training names (zipfetch.training_names); no image is read
+  command: >-
+    TORCH_HOME=weights/torch_home ANOMALYVFM_RADIO_DIR=third_party/RADIO uv run python -m anomalyvfm_repro.replay
+    <patched tree> outputs/S5-replay-mac/<config>_samples.txt <800|2000> -- --seed 12 --no-evaluate
+    -d ./synthetic_dataset_flux_filter_dinov3 --file-list <list> [paper flags]
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    each list has exactly 6,400 / 16,000 distinct names from the 56,406; a second Mac replay of each is
+    byte-identical; the paper list differs from the code list (different random draws before the loader).
+    Later gates (not part of this pass): the Kaggle CPU replay in D2 is byte-identical, and every GPU training
+    run's served log (patch 0005) equals its list's prefix. Equality with the authors' own run cannot be proven
+    directly (their order was never published): reported as "replayed", not "verified".
+  stop_rule: any failure of the above; do not pull data for a list that failed
+- id: D1-weights
+  unit: D1
+  purpose: >-
+    the released checkpoints (4 HF safetensors, 4 Drive .pkl: radio, dinov2, clip, siglip2) and the RADIO base
+    weights into one private notebook output, hash-checked; record the Kaggle environment; compare HF vs Drive
+    tensors; check that test.py's own loading code accepts both RADIO files
+  checkpoint: none trained; sources, sizes and hashes in src/anomalyvfm_repro/assets.py (= K§3.1)
+  code: kaggle/d1_weights/main.py; bundle nanonanite/anomalyvfm-repro-code built from the commit being pushed
+  data: none
+  command: scripts/kaggle.sh kernels push -p kaggle/d1_weights   (CPU, internet on, private)
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    every download matches its size and, where published, its SHA-256 (Drive SHA-256 recorded); the venv imports
+    the whole official chain and cv2; WEIGHTS_MANIFEST.json and checks/*.json written; the RADIO Drive .pkl loads
+    through unmodified-loading test.py (the reference path). Recorded as findings, not pass/fail: whether HF equals
+    Drive per backbone, whether the HF RADIO file loads strict (if not, patch 0007 needs a key map before A1), the
+    torch wheel build tag and compiled GPU architectures.
+  stop_rule: any size/hash mismatch or a failed import stops the notebook; no file that failed a check is used
+- id: D2-sample
+  unit: D2
+  purpose: >-
+    the replay on Kaggle's CPU must give byte-identical lists to the Mac replay (S5-replay-mac), then the code
+    config's 6,400 training images + 3,201 masks are pulled from the released zip (range requests, CRC-32 each)
+    into a private notebook output; the throughput budgets the paper config's pull inside the GPU session
+  checkpoint: RADIO base weights from D1-weights v2 (SHA-256 re-checked)
+  code: kaggle/d2_sample/main.py; bundle nanonanite/anomalyvfm-repro-code at the pushed commit
+  data: dataset.zip at revision 0187207a (reference/synthetic_zip_index.csv)
+  command: scripts/kaggle.sh kernels push -p kaggle/d2_sample   (CPU, internet on, private)
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    code list sha256 fcf08793761854805416b8b6865ba02c6d104d5162ad0ccac1e726de9c0f5bad and paper list sha256
+    109ae2ed952a8d9374650535c483445777b16bfcf5103042d3ad0e3b14b1891c, both byte-identical to the Mac files;
+    9,601 files fetched, every one size- and CRC-32-checked; counts train/ok 3,199, train/bad 3,201,
+    ground_truth/bad 3,201; SAMPLE_MANIFEST.json written; throughput recorded
+  stop_rule: a replay that differs from the Mac stops the notebook before any pull; any file failing its CRC after
+    retries stops it (no partial sample is used)
+- id: D3-evalsets
+  unit: D3
+  purpose: >-
+    MVTec AD and VisA test sets in the layout AnomalyVFM's loaders read (VisA via spot-diff's own 1cls script),
+    counted, and every test sample read through the official dataset classes; one private notebook output
+  checkpoint: none
+  code: kaggle/d3_evalsets/main.py; bundle nanonanite/anomalyvfm-repro-code at the pushed commit
+  data: >-
+    AdaptCLIP-Repro's data output nanonanite/adaptclip-repro-data (read-only; DECISIONS 2026-11-29):
+    mvtec_anomaly_detection.tar.xz cf4313b1…, VisA_20220922.tar 2eb8690c…, split_csv/1cls.csv a48557e6… (K§3.3)
+  command: scripts/kaggle.sh kernels push -p kaggle/d3_evalsets   (CPU, internet on for uv, private)
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    the three archive hashes match K§3.3; MVTec test = 467 good + 1,258 defective, each defect with its mask; VisA
+    1cls counts equal the split per class (test 962 + 1,200); the official loaders read 1,725 (1,258 anomalous)
+    MVTec and 2,162 (1,200 anomalous) VisA samples; EVALSETS_MANIFEST.json with per-file SHA-256 written
+  stop_rule: any hash or count mismatch, or a loader error, stops the notebook; nothing partial is used
+- id: G1-env
+  unit: G1
+  purpose: the locked venv on a 2×T4 Kaggle GPU session; versions, compiled architectures, driver, fp16 on each GPU
+  code: kaggle/g1_session/main.py (phase environment)
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: 2 GPUs visible; "sm_75" in torch.cuda.get_arch_list(); a 64×64 fp16 matmul on each GPU equals 64.0
+  stop_rule: any failure stops the whole session (nothing else runs)
+- id: G2-gate
+  unit: G2
+  purpose: >-
+    the patched test.py (patches 0001-0008) must reproduce the unchanged official test.py exactly, on the full
+    MVTec AD + VisA test sets with the released RADIO checkpoint (a single class cannot be used: the official code
+    crashes on an empty class)
+  checkpoint: Drive anomalyvfm_radio.pkl sha256 d4f735e2a92b8aca6e53b0559073092ed7d50b57baf97b2d0de63e70f17ecf9a
+  command: python <tree>/test.py -p <pkl> -d mvtec_ad visa -o <out>  (cwd /tmp/vfm/run, ./data/ = D3 evalsets)
+  pass_rule: >-
+    results.csv and results_dataset.csv byte-identical between the official run and the patched run. The official
+    run loads RADIO from GitHub main (4ffaf15, shown equivalent to fbd19ec, K§3.1); if it cannot run, the reference
+    becomes official + patch 0004 only (recorded as such)
+  stop_rule: gate not passed -> no patched evaluation (DINOv2, CLIP, SigLIP2) runs in this session
+- id: G3-train
+  unit: G3
+  purpose: >-
+    4-step training rehearsal of both configs on a T4: peak memory and time at batch 8 without and with gradient
+    checkpointing; resume from step 2; served samples = replay lists
+  checkpoint: RADIO base weights (D1); data D2 v2 (code config), first 128 paper-config samples pulled in-session
+  command: python -m anomalyvfm_repro.trainrun <tree> <out.json> -- --model radio --image-size 768 --seed 12
+    --no-evaluate --train-steps 4 --file-list <56,406 names> -d <data> [--grad-checkpoint] [paper flags]
+  pass_rule: >-
+    at least one setting runs 4 steps of each config without OOM; the resumed run's model.pkl equals the
+    uninterrupted run's (recorded: identical or max |diff|); every served log equals its list's prefix (128 names)
+  stop_rule: both settings OOM -> stop G3 and plan the micro-batch fallback (named change, DECISIONS S4)
+- id: A1-released
+  unit: A1
+  purpose: >-
+    the released checkpoints on MVTec AD + VisA: RADIO (Drive .pkl through the unchanged official test.py; HF is
+    bit-identical, D1); CLIP / SigLIP2 (HF safetensors, bit-identical to Drive) and DINOv2 (Drive .pkl reconciled:
+    48 frozen duplicates dropped, named change, DECISIONS) through the patched test.py, image sizes 672 / 768 / 672;
+    compared per class with third_party/AnomalyVFM/results/<bb>/industrial/{mvtec_ad,visa}/result.csv
+  command: test.py --model <bb> --image-size <size> -p <ckpt> -d mvtec_ad visa (fp16, kernel 5, defaults)
+  pass_rule: >-
+    decided before running: "matches" if every dataset-mean metric (all 7) is within 0.2 percentage points of the
+    authors' value; otherwise "differs", reported per class with the largest gaps (never retuned)
+  stop_rule: none beyond G2's (each backbone is reported on its own)
+- id: B1-split-gate
+  unit: B1
+  purpose: >-
+    before any long run: is the two-GPU accumulation split (patch 0009, DECISIONS 2026-11-30) the same run as a
+    one-GPU run, up to the GPU's own run-to-run noise? Also measures that noise (two one-GPU runs; G3 left it open)
+  checkpoint: RADIO base radio-v2.5-l_half.pth.tar sha256 50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1
+  code: AnomalyVFM 4da96b4 + patches 0001-0009; RADIO fbd19ec; Kaggle 2×T4 (session 2, nanonanite/anomalyvfm-repro-gpu2)
+  data: D2 sample v2 (code config, list sha256 fcf08793761854805416b8b6865ba02c6d104d5162ad0ccac1e726de9c0f5bad)
+  command: >-
+    trainrun -- --model radio --image-size 768 --seed 12 --no-evaluate --train-steps 4 --grad-checkpoint
+    --file-list <56,406 names> -d <sample>/synth --served-log <x>.csv --rng-log <x>_rng.csv: run A on T4 0 and run
+    B on T4 1 at the same time, then the same with --split-accumulation over both T4s (splitrun, one GPU per rank)
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    decided before running (anomalyvfm_repro.splitgate): (a) every micro-batch computed exactly once by the split
+    run; (b) its CUDA generator offsets before/after equal run A's exactly; (c) model.pkl: if B equals A bit for
+    bit the split run must too, else max |split - A| <= 3 x max |B - A|; (d) every micro-batch loss (total, image,
+    mask): |split - A| <= 3 x max |B - A| + 1e-6 |A|; (e) the served logs of A, B and the split run are identical
+    and equal the code list's prefix; (f) the split run finishes (its per-step cross-rank parameter check stops it
+    otherwise). Reason: GPU training is not bit-reproducible (G3: 2.4e-7), so the split is held to the GPU's own
+    noise; the random-number positions are exact by construction and must match exactly
+  stop_rule: >-
+    gate fails -> no split training in this session; fallback: code config on T4 0 and paper config on T4 1 at the
+    same time, one GPU each, with the same checkpoints and deadline
+- id: B2-code
+  unit: B2
+  purpose: retrain RADIO with the released code's settings (README command) on the exact 6,400 samples of its run
+  checkpoint: RADIO base (as B1-split-gate)
+  data: D2 sample v2; list sha256 fcf08793761854805416b8b6865ba02c6d104d5162ad0ccac1e726de9c0f5bad (6,400 = 800 x 8)
+  command: >-
+    splitrun --world 2 --gpus 0,1 -- trainrun -- --model radio --image-size 768 --seed 12 --no-evaluate
+    --train-steps 200 --grad-checkpoint --file-list <56,406 names> -d <sample>/synth --served-log served.csv
+    --rng-log rng.csv --checkpoint-every 25 --split-accumulation (all other settings = train.py defaults: DoRA
+    rank 64, 1 up layer, L1 clip, batch 32 = 4 x 8, lr 1e-4); fallback without the split: one T4
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: 200 steps complete; the served log equals the code-config list (6,400 names, in order); model.pkl written
+  stop_rule: >-
+    training deadline 10.5 h after the notebook start (Kaggle discards a run over 12 h, K§4): the run is stopped
+    and its last checkpoint (every 25 steps) is saved for a resume session (recorded as such)
+- id: B2-paper
+  unit: B2
+  purpose: retrain RADIO with the paper's settings (K§1.2) on the exact 16,000 samples of the paper-config replay
+  checkpoint: RADIO base (as B1-split-gate)
+  data: >-
+    the paper list's 24,014 files pulled into /tmp in-session (zipfetch, CRC-checked); list sha256
+    109ae2ed952a8d9374650535c483445777b16bfcf5103042d3ad0e3b14b1891c (16,000 = 2,000 x 8)
+  command: as B2-code with --train-steps 500 --peft-type lora --num-up-layers 2 --no-l1-clip and the pulled data
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: 500 steps complete; the served log equals the paper-config list (16,000 names, in order); model.pkl written
+  stop_rule: as B2-code
+- id: B3-eval
+  unit: B3
+  purpose: the two retrained RADIO models on MVTec AD + VisA, exactly as A1 (patched test.py, fp16, kernel 5, 768)
+  checkpoint: B2-code and B2-paper model.pkl (saved in the session output)
+  command: test.py --model radio -p <model.pkl> -d mvtec_ad visa --image-scores ... --timing-json ... (one per T4)
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    none (a measurement): per class and dataset means, all 7 metrics. Code config vs the repo CSVs
+    (results/radio/industrial) and vs A1's released-checkpoint run; paper config vs Table 2 (K§1.3) and the repo
+    CSVs. For orientation only, a 1.0-point band is shown next to the numbers (AdaptCLIP-Repro precedent): one
+    training run on other hardware is not expected to equal the authors' run; gaps get hypotheses, never retuning
+  stop_rule: evaluation starts only if the notebook has run less than 11.0 h (it takes ~12-19 min per model)
+- id: B3-eval-paper
+  unit: B3
+  purpose: >-
+    the paper-config model on MVTec AD + VisA, as B3-eval, with the model flags it was trained with. B3-gpu2-v1
+    passed test.py's defaults (DoRA, 1 up layer) for the LoRA / 2-up-layer model and load_state_dict refused it
+    (DECISIONS 2026-11-30 "paper model evaluation")
+  checkpoint: GPU session 2 output B2/paper/model.pkl (SHA-256 recorded in-session; that output found by its STATUS.json being byte-identical to outputs/B-gpu2/v1/STATUS.json)
+  code: AnomalyVFM 4da96b4 + patches 0001-0009 (test.py --num-up-layers from 0002); Kaggle 2×T4 (session 3, nanonanite/anomalyvfm-repro-gpu3)
+  command: >-
+    test.py --model radio --image-size 768 --peft-type lora --num-up-layers 2 -p <model.pkl> -d mvtec_ad visa
+    --image-scores ... --timing-json ... -o ... (flags from anomalyvfm_repro.configs.eval_flags("paper")); T4 0
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: none (a measurement), compared as B3-eval says for the paper config (Table 2 and the repo CSVs)
+  stop_rule: the evaluation is stopped after 2.0 h (it takes ~12-19 min)
+- id: B3-repeat
+  unit: B3
+  purpose: >-
+    the once-per-phase determinism check (AGENTS.md §5): the code-config evaluation of B3-gpu2-v1 run again in
+    another session, on another T4 machine, with the same model and settings
+  checkpoint: GPU session 2 output B2/code/model.pkl (SHA-256 recorded in-session)
+  command: >-
+    test.py --model radio --image-size 768 -p <model.pkl> -d mvtec_ad visa --image-scores ... --timing-json ...
+    (configs.eval_flags("code"): the same parsed arguments as session 2's command, which used the defaults); T4 1
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    decided before running: results.csv, results_dataset.csv and image_scores.csv byte-identical to session 2's
+    (outputs/B-gpu2/v1/B3/code). Otherwise it fails and the largest numeric difference per file is reported; the
+    B3 numbers then carry that evaluation noise in the report
+  stop_rule: as B3-eval-paper
+- id: P4-data-check
+  unit: P4
+  purpose: >-
+    before evaluating BTAD, MPDD, KSDD and DTD-Synthetic: our extracted copies are the archives AdaptCLIP-Repro
+    fetched from the original sources, and the official loaders see every test image with the expected labels
+  data: >-
+    AdaptCLIP-Repro's data2 notebook output (nanonanite/adaptclip-repro-data2, attached read-only): btad.zip,
+    mpdd.tar, KolektorSDD.zip (the original 399 images, as AnomalyVFM's loader reads them; not AdaptCLIP's strips),
+    DTD-Synthetic.zip; SHA-256 in outputs/P4-data/DATA2_MANIFEST.json (byte copy of AdaptCLIP-Repro outputs/data2-v1)
+  command: >-
+    extract to /tmp; ./data/{BTech_Dataset_transformed,MPDD,KSDD,DTD-Synthetic} links as datasets/dataset.py names
+    them; python -m anomalyvfm_repro.setcheck <patched tree> data_check.json btad mpdd ksdd dtd (cwd = the run folder)
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    decided before running, per dataset: the attached manifest is byte-identical to our copy and the archive's
+    SHA-256 equals it; the loader returns every image file under each class's test folder (KSDD: every image);
+    (normal, anomalous) test images = BTAD (451, 290), MPDD (176, 282), DTD-Synthetic (357, 947) [AdaptCLIP-Repro
+    data2-v1 counts], KSDD (347, 52) at the masks' own size [vicos.si: 399 images, 52 defective]. KSDD's anomalous
+    count after resizing the masks to 96 and 192 (test.py's sizes) is recorded, not judged
+  stop_rule: a dataset that fails is not evaluated; the others are
+- id: P4-eval
+  unit: P4
+  purpose: >-
+    the released RADIO checkpoint and our two retrained models on the four datasets that pass P4-data-check, as
+    A1 / B3 (patched test.py, fp16, kernel 5, 768); Kaggle 2×T4, session 4 (nanonanite/anomalyvfm-repro-gpu4)
+  checkpoint: >-
+    released: drive:anomalyvfm_radio.pkl sha256 d4f735e2...ecf9a (weights notebook), test.py defaults; ours code
+    B2-gpu2-v1-code model.pkl sha256 dc00b1b9...25180 and paper B2-gpu2-v1-paper sha256 dab730a4...e9151 (GPU session 2
+    output; hashes as recorded by B-gpu3-v1), flags from anomalyvfm_repro.configs.eval_flags
+  command: test.py <eval flags> -p <model> -d <datasets that passed> --image-scores ... --timing-json ... -o <model>
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    released checkpoint: the A1 rule ("matches" if every dataset-mean metric is within 0.2 points of the authors'
+    results files), per dataset; it checks our copy of the data and the evaluation on these sets. Our models: a
+    measurement (no pass rule): code config vs the authors' files and vs the released checkpoint's run in this
+    session; paper config vs Table 2 and the authors' files; 1.0-point band for orientation only. A dataset where
+    the released checkpoint "differs" is reported with that caveat, never adjusted
+  stop_rule: each evaluation is stopped after 2.0 h (one takes ~10-15 min [E])
+- id: M-data
+  unit: P4m
+  purpose: >-
+    fetch and pin the copies of the paper's nine medical test sets (Table 3) that AnomalyVFM's loaders read, from
+    their original sources, before any evaluation (DECISIONS 2026-12-01 "medical test sets")
+  data: >-
+    anomalyvfm_repro.medsets: ISIC 2016 Part 1 test data + ground truth (official ISIC S3, CC-0), PraNet
+    TestDataset.zip (ClinicDB, ColonDB, Kvasir), EndoTect_2020_Segmentation_Test_Dataset.zip (AnomalyCLIP's link),
+    TN3K "Thyroid Dataset.zip" (TRFE-Net's link): sizes read 2026-12-01; BrainMRI, Br35H, HeadCT copied from the
+    Kaggle datasets their authors published (navoneel, ahmedhamada0, felipekitamura)
+  command: Kaggle CPU notebook kaggle/m_data (nanonanite/anomalyvfm-repro-medical); output /kaggle/working/medical
+  pass_rule: >-
+    decided before running: every archive has its registered size (SHA-256 computed and recorded); no archive member
+    leaves its folder; copied file counts = the published lists (BrainMRI yes 155 / no 98, Br35H yes 1,500 / no
+    1,500, HeadCT 200 images + labels.csv with 100 hemorrhage / 100 normal); MEDICAL_MANIFEST.json written
+  stop_rule: any failed check stops the notebook (recorded); no GPU
+- id: M-eval
+  unit: P4m
+  purpose: >-
+    the released RADIO checkpoint and our two retrained models on the paper's nine medical sets (Table 3), as P4-eval;
+    Kaggle 2×T4, session 5 (nanonanite/anomalyvfm-repro-gpu5)
+  data: >-
+    M-data output (nanonanite/anomalyvfm-repro-medical v1): its MEDICAL_MANIFEST.json byte-identical to
+    outputs/M-data/v1/medical/MEDICAL_MANIFEST.json, every archive's SHA-256 and every copy's list hash re-checked;
+    extracted to /tmp and linked as datasets/dataset.py names the folders (HeadCT re-arranged into test/good and
+    test/hemorrhage from labels.csv: id N -> NNN.png, 1 = hemorrhage)
+  checkpoint: as P4-eval (released drive:anomalyvfm_radio.pkl; ours B2-gpu2-v1-code and -paper, hashes as recorded)
+  command: >-
+    data check (anomalyvfm_repro.setcheck) on headct brainmri br35h isic cvc_clinicdb cvc_colondb kvasir endo thyro,
+    then test.py <configs.eval_flags> -p <model> -d <sets that passed> --image-scores ... --timing-json ... -o ...
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    decided before running. Data check per set: the loader returns every image on disk and opens every mask;
+    (normal, abnormal) = HeadCT (100, 100), BrainMRI (98, 155), Br35H (1,500, 1,500); images = ISIC 379, ClinicDB 62,
+    ColonDB 380, Kvasir 100, Endo 200, TN3K 614 (pixel-level sets: their loaders' image labels alternate and test.py
+    does not use them). Released checkpoint: the A1 rule on the metrics test.py computes for the set (image metrics
+    for HeadCT, BrainMRI, Br35H; pixel metrics for the other six). Our models: a measurement, as P4-eval, against
+    Table 3 and the authors' files; 1.0-point band for orientation only
+  stop_rule: a set that fails the data check is not evaluated; each evaluation is stopped after 2.0 h (~15-20 min [E])
+- id: M-polyp
+  unit: P4m
+  purpose: >-
+    the whole ClinicDB (612) and Kvasir (1,000) sets (DECISIONS 2026-12-01 "ClinicDB and Kvasir"): put the copy
+    AnomalyCLIP's README links (figshare article 21221579, DataSet.zip) on Kaggle as a private dataset, unchanged
+  data: >-
+    DataSet.zip downloaded by the owner in a browser on 2026-12-01 (figshare blocks scripts): 583,433,585 B, MD5
+    0f544b107acb7c40af06a7961906f193 (= figshare's record), SHA-256 002f6dbe…57a8; inside CVC-ClinicDB 612,
+    CVC-ColonDB 380, Kvasir 1,000, CVC-300 60, each images/*.png + masks/*.png with the same names (listed on the Mac
+    without extraction)
+  command: >-
+    medsets.polyp_upload_dir (stored as DataSet.zip.raw: Kaggle unpacks archives, K§4), then
+    scripts/kaggle.sh datasets create -p DIR -r tar (private: the default) as nanonanite/anomalyvfm-repro-polyp
+  pass_rule: >-
+    decided before uploading: the uploaded file list is exactly DataSet.zip.raw with 583,433,585 B; GPU session 6
+    re-checks size, MD5 and SHA-256 before using it
+  stop_rule: any difference stops; nothing is evaluated from this dataset until the session's checks pass
+- id: M-eval-polyp
+  unit: P4m
+  purpose: >-
+    ClinicDB and Kvasir on the whole sets with the released RADIO checkpoint and our two models, as M-eval; Kaggle
+    2×T4, session 6 (nanonanite/anomalyvfm-repro-gpu6); replaces M-gpu5-v1's ClinicDB and Kvasir numbers (subsets)
+  data: >-
+    nanonanite/anomalyvfm-repro-polyp (M-polyp): size, MD5, SHA-256 re-checked; extracted to /tmp and linked as
+    ./data/polyp (datasets/dataset.py: polyp/CVC-ClinicDB, polyp/Kvasir). For the record only (no rule): how many
+    of PraNet's test files (M-data output) are in it with the same name, size and CRC-32
+  checkpoint: as M-eval (released drive:anomalyvfm_radio.pkl; ours B2-gpu2-v1-code and -paper, hashes as recorded)
+  command: >-
+    data check (anomalyvfm_repro.setcheck) on cvc_clinicdb kvasir, then test.py <configs.eval_flags> -p <model>
+    -d <sets that passed> --image-scores ... --timing-json ... -o ...; T4 0: released then paper, T4 1: code
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    decided before running. Data check: the loader returns every image on disk and opens every mask; images =
+    ClinicDB 612, Kvasir 1,000 (AnomalyCLIP / AdaCLIP dataset tables). Released checkpoint: the A1 rule on the pixel
+    metrics test.py computes (dataset means within 0.2 points of the authors' files). Our models: a measurement,
+    against Table 3 and the authors' files; 1.0-point band for orientation only. If the released checkpoint still
+    differs, the numbers are reported with that caveat, never adjusted
+  stop_rule: a set that fails the data check is not evaluated; each evaluation is stopped after 1.0 h (~5-8 min [E])
+- id: V-viz
+  unit: V
+  purpose: >-
+    pictures for the owner's slides (owner, 2026-12-03: "real images from dataset and model output"): the anomaly
+    maps of the released RADIO checkpoint and our two models on real test images; GPU session 7
+    (nanonanite/anomalyvfm-repro-gpu7). Not a new measurement: it repeats recorded evaluations with test.py's own
+    --save-images flag, which only writes files after each batch is scored
+  data: >-
+    MVTec AD test (evalsets, D3 v1; every file's SHA-256 re-checked) and Kvasir, the whole set (polyp dataset,
+    M-polyp; size, MD5 and SHA-256 re-checked; Kvasir data check as M-eval-polyp)
+  checkpoint: as M-eval (released drive:anomalyvfm_radio.pkl; ours B2-gpu2-v1-code and -paper, hashes as recorded)
+  command: >-
+    test.py <configs.eval_flags> -p <model> -d mvtec_ad kvasir --save-images --image-scores ... --timing-json ...
+    -o /tmp/...; T4 0: released then paper, T4 1: code; then viz.same_rows, viz.pick, viz.copy_picks
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  pass_rule: >-
+    decided before running. For every model and both sets, the rows of results.csv (per class) and of
+    image_scores.csv (per image) equal, byte for byte, those of the recorded runs (MVTec AD: A1-gpu1-v2-radio's
+    patched run, B3-gpu2-v1-code, B3-gpu3-v1-paper; Kvasir: M-gpu6-v1-released, -code, -paper). Only then are the
+    maps called the measured runs' maps; if any differ, the pictures are not used and the difference is reported.
+    Images kept, by a fixed rule (viz.PICK), in the loader's order: per MVTec AD class the first 2 defective and the
+    first normal image; Kvasir the first 4 images. The slides show, chosen now and not by how the maps look: the
+    first defective image of MVTec AD bottle, hazelnut and screw, the first normal bottle image, and the first
+    Kvasir image
+  stop_rule: any failed input check stops the session; each evaluation is stopped after 1.0 h (~10 min [E])
+  status: >-
+    cancelled by the owner on 2026-12-03 while still queued on Kaggle (about 2.5 h); it never ran (no GPU time,
+    no results). The notebook nanonanite/anomalyvfm-repro-gpu7 was deleted (the CLI has no cancel) and the
+    picture tooling removed; it is in git history (commit 74f6b6c: viz.py, figures.py, kaggle/v_viz)
+- id: P7-parity
+  unit: P7
+  purpose: >-
+    owner 2026-12-07 item 2: on every dataset measured before, the shared 10-metric evaluator (fullmetrics.py,
+    byte-identical to AdaptCLIP-Repro's, hash-pinned) must reproduce the metrics recorded in ledgers/RESULTS.csv
+  rule: >-
+    decided before the run. anomalyvfm_repro.parity: per model (released RADIO, our code-config model) and per
+    measured set (parity.REFERENCE_RUNS: A1-gpu1-v2-radio / B3-gpu2-v1-code for MVTec AD and VisA, P4-gpu4-v1-* for
+    BTAD/MPDD/KSDD/DTD, M-gpu5-v1-* for the seven medical sets incl. ColonDB on PraNet's copy, M-gpu6-v1-* for ClinicDB
+    and Kvasir), every recorded value (class rows and "mean"), mapped AUROC-IMG->I-AUROC, AP-IMG->I-AP, F1-IMG->I-F1max,
+    F1-PIXEL->P-F1max, AUROC-PIXEL->P-AUROC, AP-PIXEL->P-AP, AUPRO-0.3->AUPRO@30, within 0.2 points (the A1 rule's
+    tolerance; the last three were ADEval 200-bin values, so small differences are expected there); a missing value
+    fails
+  on_fail: stop, report per-class numbers; no retuning
+- id: P7-eval
+  unit: P7
+  purpose: >-
+    owner 2026-12-07: the released RADIO checkpoint and our code-config retrain (seed 12), zero-shot, on 17 datasets,
+    scored by the shared 10 metrics, with 256x256 float16 maps + scores + ids kept as private Kaggle output; GPU
+    session 8 (nanonanite/anomalyvfm-repro-gpu8)
+  data: >-
+    MVTec AD, VisA (evalsets D3 v1); BTAD, MPDD, KSDD, DTD (AdaptCLIP-Repro data2); HeadCT, BrainMRI, Br35H, ISIC,
+    Endo, TN3K, ColonDB-PraNet (M-data v1); ClinicDB, ColonDB, Kvasir whole sets (figshare polyp file); KSDD2 (data3
+    output zip, vicos.si) and DAGM (attached Kaggle copy mhskjelvareid/dagm-2007-competition-dataset-optical-inspection,
+    file list = AdaptCLIP-Repro data3's record); every input re-verified against committed manifests
+  checkpoint: released drive:anomalyvfm_radio.pkl (D1 v2); ours B2-gpu2-v1-code model.pkl (hash from B-gpu3 v1)
+  command: >-
+    test.py <configs.eval_flags("code")> -p <model> -d <17 sets> --image-scores .. --timing-json .. -o ..
+    --full-metrics <out>/fullmetrics.csv --maps-dir <maps>/<model>; then -d cvc_colondb on PraNet's copy (parity
+    only); T4 0 released, T4 1 code
+  env_lock_sha256: uv.lock b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52
+  rehearsal: >-
+    the CPU end-to-end test of patch 0010 (tests/test_patch_0006_0007_test.py: shared metrics = test.py's exact ones,
+    maps per category) and the data check over all 15 non-evalsets loaders before any GPU time; no separate GPU
+    subset run (whole session ~1.5 h [E])
+  pass_rule: P7-parity on the 15 measured sets; KSDD2 and DAGM are new (reported, no pass rule)
+  stop_rule: any failed input or data check stops the session; each test.py call is stopped after 3 h
+  estimate: ~3 min per 1,000 images per model [M sessions 4-6]; ~22,400 test images -> ~1.2 h per T4 [E]

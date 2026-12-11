@@ -1,0 +1,180 @@
+{
+ "ok": false,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 195
+  },
+  "prepare": {
+   "start_s": 402
+  },
+  "gate": {
+   "start_s": 402
+  },
+  "train": {
+   "start_s": 979
+  },
+  "evaluate": {
+   "start_s": 31916
+  },
+  "done": {
+   "start_s": 32717
+  }
+ },
+ "notes": [],
+ "elapsed_s": 32717,
+ "repo_commit": "e838aa5c4b4138d80ddba8161e64e58ded60bfba",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "probe": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "arch": [
+   "sm_70",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_90",
+   "sm_100",
+   "sm_120"
+  ],
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "driver": [
+   "580.178.04",
+   "580.178.04"
+  ]
+ },
+ "inputs": {
+  "weights": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights",
+  "sample": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample",
+  "evalsets": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-evalsets"
+ },
+ "B1_runs": {
+  "B": {
+   "status": "ok",
+   "seconds": 312.4,
+   "peak_mem_bytes": 6996851200
+  },
+  "A": {
+   "status": "ok",
+   "seconds": 326.7,
+   "peak_mem_bytes": 6996851200
+  }
+ },
+ "evalsets_verified": true,
+ "B1_split_run": {
+  "exit_codes": [
+   0,
+   0
+  ],
+  "ranks": [
+   {
+    "status": "ok",
+    "seconds": 207.8,
+    "peak_mem_bytes": 6993705472,
+    "gpu": "Tesla T4"
+   },
+   {
+    "status": "ok",
+    "seconds": 206.1,
+    "peak_mem_bytes": 6864409088,
+    "gpu": "Tesla T4"
+   }
+  ]
+ },
+ "B1_gate": {
+  "pass": true,
+  "checks": {
+   "same_micro_batches": true,
+   "offsets_equal": true,
+   "weights_within_noise": true,
+   "losses_within_noise": true,
+   "served_logs_equal_and_listed": true
+  },
+  "factor": 3.0,
+  "weights_max_abs_diff": {
+   "B_vs_A": 4.948582500219345e-06,
+   "split_vs_A": 5.010981112718582e-06
+  },
+  "weights_identical": {
+   "B_vs_A": false,
+   "split_vs_A": false
+  },
+  "loss_noise_B_vs_A": 2.1219232565483637e-08,
+  "loss_worst_margin": -1.0286457337567237e-07
+ },
+ "paper_pull": {
+  "requested": 24014,
+  "fetched": 24014,
+  "kept": 0,
+  "bytes": 26675897586,
+  "seconds": 638.855091098,
+  "resolves": 1
+ },
+ "B2": {
+  "code": {
+   "mode": "split over T4 0 + T4 1",
+   "exit_codes": [
+    0,
+    0
+   ],
+   "ranks": [
+    {
+     "status": "ok",
+     "seconds": 8678.0,
+     "peak_mem_bytes": 6993705472,
+     "gpu": "Tesla T4"
+    },
+    {
+     "status": "ok",
+     "seconds": 8676.7,
+     "peak_mem_bytes": 6864409088,
+     "gpu": "Tesla T4"
+    }
+   ],
+   "served_rows": 6400,
+   "served_equals_list": true,
+   "finished": true
+  },
+  "paper": {
+   "mode": "split over T4 0 + T4 1",
+   "exit_codes": [
+    0,
+    0
+   ],
+   "ranks": [
+    {
+     "status": "ok",
+     "seconds": 22235.4,
+     "peak_mem_bytes": 10067331072,
+     "gpu": "Tesla T4"
+    },
+    {
+     "status": "ok",
+     "seconds": 22233.9,
+     "peak_mem_bytes": 9919421440,
+     "gpu": "Tesla T4"
+    }
+   ],
+   "served_rows": 16000,
+   "served_equals_list": true,
+   "finished": true
+  }
+ },
+ "train_errors": {},
+ "B3_done": {
+  "code": "ok"
+ },
+ "eval_errors": {
+  "1": "RuntimeError: exit 1: /tmp/vfm/venv/bin/python -W ignore /tmp/vfm/AnomalyVFM/test.py --model radio -p /kaggle/working/B2/paper/model.pkl -d mvtec_ad visa --image-scores /kaggle/working/B3/paper/image_scores.csv --timing-json /kaggle/working/B3/paper/timing.json -o /kaggle/working/B3/paper\n--- /kaggle/working/logs/B3_paper.log (tail) ---\nTraceback (most recent call last):\n  File \"/tmp/vfm/AnomalyVFM/test.py\", line 468, in <module>\n    main(args)\n  File \"/tmp/vfm/AnomalyVFM/test.py\", line 431, in main\n    model.load_state_dict(state_dicts[\"model_state_dict\"])\n  File \"/tmp/vfm/venv/lib/python3.10/site-packages/torch/nn/modules/module.py\", line 2635, in load_state_dict\n    raise RuntimeError(\nRuntimeError: Error(s) in loading state_dict for RADIO:\n\tMissing key(s) in state_dict: \"net.model.blocks.0.attn.qkv.mag_q\", \"net.model.blocks.0.attn.qkv.mag_v\", \"net.model.blocks.0.attn.proj.magnitude\", \"net.model.blocks.1.attn.qkv.mag_q\", \"net.model.blocks.1.attn.qkv.mag_v\", \"net.model.blocks.1.attn.proj.magnitude\", \"net.model.blocks.2.attn.qkv.mag_q\", \"net.model.blocks.2.attn.qkv.mag_v\", \"net.model.blocks.2.attn.proj.magnitude\", \"net.model.blocks.3.attn.qkv.mag_q\", \"net.model.blocks.3.attn.qkv.mag_v\", \"net.model.blocks.3.attn.proj.magnitude\", \"net.model.blocks.4.attn.qkv.mag_q\", \"net.model.blocks.4.attn.qkv.mag_v\", \"net.model.blocks.4.attn.proj.magnitude\", \"net.model.blocks.5.attn.qkv.mag_q\", \"net.model.blocks.5.attn.qkv.mag_v\", \"net.model.blocks.5.attn.proj.magnitude\", \"net.model.blocks.6.attn.qkv.mag_q\", \"net.model.blocks.6.attn.qkv.mag_v\", \"net.model.blocks.6.attn.proj.magnitude\", \"net.model.blocks.7.attn.qkv.mag_q\", \"net.model.blocks.7.attn.qkv.mag_v\", \"net.model.blocks.7.attn.proj.magnitude\", \"net.model.blocks.8.attn.qkv.mag_q\", \"net.model.blocks.8.attn.qkv.mag_v\", \"net.model.blocks.8.attn.proj.magnitude\", \"net.model.blocks.9.attn.qkv.mag_q\", \"net.model.blocks.9.attn.qkv.mag_v\", \"net.model.blocks.9.attn.proj.magnitude\", \"net.model.blocks.10.attn.qkv.mag_q\", \"net.model.blocks.10.attn.qkv.mag_v\", \"net.model.blocks.10.attn.proj.magnitude\", \"net.model.blocks.11.attn.qkv.mag_q\", \"net.model.blocks.11.attn.qkv.mag_v\", \"net.model.blocks.11.attn.proj.magnitude\", \"net.model.blocks.12.attn.qkv.mag_q\", \"net.model.blocks.12.attn.qkv.mag_v\", \"net.model.blocks.12.attn.proj.magnitude\", \"net.model.blocks.13.attn.qkv.mag_q\", \"net.model.blocks.13.attn.qkv.mag_v\", \"net.model.blocks.13.attn.proj.magnitude\", \"net.model.blocks.14.attn.qkv.mag_q\", \"net.model.blocks.14.attn.qkv.mag_v\", \"net.model.blocks.14.attn.proj.magnitude\", \"net.model.blocks.15.attn.qkv.mag_q\", \"net.model.blocks.15.attn.qkv.mag_v\", \"net.model.blocks.15.attn.proj.magnitude\", \"net.model.blocks.16.attn.qkv.mag_q\", \"net.model.blocks.16.attn.qkv.mag_v\", \"net.model.blocks.16.attn.proj.magnitude\", \"net.model.blocks.17.attn.qkv.mag_q\", \"net.model.blocks.17.attn.qkv.mag_v\", \"net.model.blocks.17.attn.proj.magnitude\", \"net.model.blocks.18.attn.qkv.mag_q\", \"net.model.blocks.18.attn.qkv.mag_v\", \"net.model.blocks.18.attn.proj.magnitude\", \"net.model.blocks.19.attn.qkv.mag_q\", \"net.model.blocks.19.attn.qkv.mag_v\", \"net.model.blocks.19.attn.proj.magnitude\", \"net.model.blocks.20.attn.qkv.mag_q\", \"net.model.blocks.20.attn.qkv.mag_v\", \"net.model.blocks.20.attn.proj.magnitude\", \"net.model.blocks.21.attn.qkv.mag_q\", \"net.model.blocks.21.attn.qkv.mag_v\", \"net.model.blocks.21.attn.proj.magnitude\", \"net.model.blocks.22.attn.qkv.mag_q\", \"net.model.blocks.22.attn.qkv.mag_v\", \"net.model.blocks.22.attn.proj.magnitude\", \"net.model.blocks.23.attn.qkv.mag_q\", \"net.model.blocks.23.attn.qkv.mag_v\", \"net.model.blocks.23.attn.proj.magnitude\". \n"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "classes": {
+  "candle": {
+   "bytes": 27875830,
+   "file": "candle.npz",
+   "n": 200,
+   "sha256": "c90d958edb8041dee4f45a3d19c7a18f30943e1bd222c6ddf6a9c84e7fb7c0f4"
+  },
+  "capsules": {
+   "bytes": 22301550,
+   "file": "capsules.npz",
+   "n": 160,
+   "sha256": "1b51c1508ec3744a3c2bcfff0e9ab114aedf748f7f6497ecc4494b993a3d2d49"
+  },
+  "cashew": {
+   "bytes": 20906580,
+   "file": "cashew.npz",
+   "n": 150,
+   "sha256": "6cf181454d9f7df7162c06d1494b740542cc394c1d0cb79154621be04ac0e8a7"
+  },
+  "chewinggum": {
+   "bytes": 20908980,
+   "file": "chewinggum.npz",
+   "n": 150,
+   "sha256": "8bb7234efa8411d803a1c91da7f879087356fc7d92ef0687d787450d05893e04"
+  },
+  "fryum": {
+   "bytes": 20905980,
+   "file": "fryum.npz",
+   "n": 150,
+   "sha256": "edd86ae7183363aa08f4b3a2862e883b7ec2bf0d77d3efbae42cfd2e6aa05315"
+  },
+  "macaroni1": {
+   "bytes": 27878230,
+   "file": "macaroni1.npz",
+   "n": 200,
+   "sha256": "9b7d71db1ca88b37d5f3c707b33bb76c3a362de10d06aabdf6d28e0bb4a32669"
+  },
+  "macaroni2": {
+   "bytes": 27878230,
+   "file": "macaroni2.npz",
+   "n": 200,
+   "sha256": "80ba92cefde7923b0e193c2137b9b50a71e3e45a56fe84e82fe3525d5cd84e2d"
+  },
+  "pcb1": {
+   "bytes": 27874230,
+   "file": "pcb1.npz",
+   "n": 200,
+   "sha256": "82022a2ad3ca7f4cb6ce5fc50e5fadff2ed4b5008c13af726352aed20ba15313"
+  },
+  "pcb2": {
+   "bytes": 27874230,
+   "file": "pcb2.npz",
+   "n": 200,
+   "sha256": "963fc5d6f47fd5db172407d2b82bee44af90fd96c17d10aa90b971a8a081333b"
+  },
+  "pcb3": {
+   "bytes": 28013595,
+   "file": "pcb3.npz",
+   "n": 201,
+   "sha256": "6b594930546fda6f37dc7bab6a4fe12c913670bc05f6cf1ae43211a218e78dfe"
+  },
+  "pcb4": {
+   "bytes": 28013595,
+   "file": "pcb4.npz",
+   "n": 201,
+   "sha256": "f94387b489e8f481d1add8a8394ec731a92ef0dbca915c5d0871f5f7972e2d2a"
+  },
+  "pipe_fryum": {
+   "bytes": 20908980,
+   "file": "pipe_fryum.npz",
+   "n": 150,
+   "sha256": "b3b99b98a64aa2cf6ae674faed4de66688b00f5175365262e2ce0708950abe93"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "visa",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

@@ -1,0 +1,196 @@
+{
+ "device": "Tesla T4",
+ "torch": "2.10.0+cu128",
+ "total_seconds": 706.2062622270007,
+ "categories": [
+  {
+   "dataset": "mvtec_ad",
+   "category": "bottle",
+   "n_images": 83,
+   "seconds": 14.974782687000015,
+   "peak_mem_bytes": 5268083712
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "cable",
+   "n_images": 150,
+   "seconds": 23.667986365999923,
+   "peak_mem_bytes": 5273310720
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "capsule",
+   "n_images": 132,
+   "seconds": 21.525390770000058,
+   "peak_mem_bytes": 5271983616
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "carpet",
+   "n_images": 117,
+   "seconds": 20.05300481800009,
+   "peak_mem_bytes": 5270876672
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "grid",
+   "n_images": 78,
+   "seconds": 13.824280568999939,
+   "peak_mem_bytes": 5267018752
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "hazelnut",
+   "n_images": 110,
+   "seconds": 20.292661266000096,
+   "peak_mem_bytes": 5269656576
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "leather",
+   "n_images": 124,
+   "seconds": 24.050888579000002,
+   "peak_mem_bytes": 5271392768
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "metal_nut",
+   "n_images": 115,
+   "seconds": 22.30423339800018,
+   "peak_mem_bytes": 5270729216
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "pill",
+   "n_images": 167,
+   "seconds": 30.273068820000162,
+   "peak_mem_bytes": 5275223552
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "screw",
+   "n_images": 160,
+   "seconds": 28.44270366600017,
+   "peak_mem_bytes": 5274965504
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "tile",
+   "n_images": 117,
+   "seconds": 23.167780931000152,
+   "peak_mem_bytes": 5270876672
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "toothbrush",
+   "n_images": 42,
+   "seconds": 9.611586627999941,
+   "peak_mem_bytes": 5264364544
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "transistor",
+   "n_images": 100,
+   "seconds": 18.91355409999983,
+   "peak_mem_bytes": 5269656576
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "wood",
+   "n_images": 79,
+   "seconds": 15.438865849999956,
+   "peak_mem_bytes": 5268083712
+  },
+  {
+   "dataset": "mvtec_ad",
+   "category": "zipper",
+   "n_images": 151,
+   "seconds": 28.543780835999996,
+   "peak_mem_bytes": 5273384448
+  },
+  {
+   "dataset": "visa",
+   "category": "candle",
+   "n_images": 200,
+   "seconds": 36.81122297100001,
+   "peak_mem_bytes": 5278012928
+  },
+  {
+   "dataset": "visa",
+   "category": "capsules",
+   "n_images": 160,
+   "seconds": 28.738073687999986,
+   "peak_mem_bytes": 5274965504
+  },
+  {
+   "dataset": "visa",
+   "category": "cashew",
+   "n_images": 150,
+   "seconds": 27.48233991500001,
+   "peak_mem_bytes": 5273310720
+  },
+  {
+   "dataset": "visa",
+   "category": "chewinggum",
+   "n_images": 150,
+   "seconds": 27.022684171000037,
+   "peak_mem_bytes": 5273310720
+  },
+  {
+   "dataset": "visa",
+   "category": "fryum",
+   "n_images": 150,
+   "seconds": 27.25724735000017,
+   "peak_mem_bytes": 5273310720
+  },
+  {
+   "dataset": "visa",
+   "category": "macaroni1",
+   "n_images": 200,
+   "seconds": 36.087570442000015,
+   "peak_mem_bytes": 5278012928
+  },
+  {
+   "dataset": "visa",
+   "category": "macaroni2",
+   "n_images": 200,
+   "seconds": 35.66735422800002,
+   "peak_mem_bytes": 5278012928
+  },
+  {
+   "dataset": "visa",
+   "category": "pcb1",
+   "n_images": 200,
+   "seconds": 36.15892979799992,
+   "peak_mem_bytes": 5278012928
+  },
+  {
+   "dataset": "visa",
+   "category": "pcb2",
+   "n_images": 200,
+   "seconds": 35.79190693400005,
+   "peak_mem_bytes": 5278012928
+  },
+  {
+   "dataset": "visa",
+   "category": "pcb3",
+   "n_images": 201,
+   "seconds": 36.36494261300004,
+   "peak_mem_bytes": 5278049792
+  },
+  {
+   "dataset": "visa",
+   "category": "pcb4",
+   "n_images": 201,
+   "seconds": 36.23351249799998,
+   "peak_mem_bytes": 5278049792
+  },
+  {
+   "dataset": "visa",
+   "category": "pipe_fryum",
+   "n_images": 150,
+   "seconds": 27.50590833499996,
+   "peak_mem_bytes": 5273310720
+  }
+ ]
+}

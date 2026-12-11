@@ -1,0 +1,168 @@
+{
+ "btad": {
+  "classes": {
+   "01": {
+    "loader_files": 70,
+    "on_disk": 70,
+    "normal": 21,
+    "anomalous": 49
+   },
+   "02": {
+    "loader_files": 230,
+    "on_disk": 230,
+    "normal": 30,
+    "anomalous": 200
+   },
+   "03": {
+    "loader_files": 441,
+    "on_disk": 441,
+    "normal": 400,
+    "anomalous": 41
+   }
+  },
+  "normal": 451,
+  "anomalous": 290,
+  "ok": true,
+  "problems": []
+ },
+ "mpdd": {
+  "classes": {
+   "bracket_black": {
+    "loader_files": 79,
+    "on_disk": 79,
+    "normal": 32,
+    "anomalous": 47
+   },
+   "bracket_brown": {
+    "loader_files": 77,
+    "on_disk": 77,
+    "normal": 26,
+    "anomalous": 51
+   },
+   "bracket_white": {
+    "loader_files": 60,
+    "on_disk": 60,
+    "normal": 30,
+    "anomalous": 30
+   },
+   "connector": {
+    "loader_files": 44,
+    "on_disk": 44,
+    "normal": 30,
+    "anomalous": 14
+   },
+   "metal_plate": {
+    "loader_files": 97,
+    "on_disk": 97,
+    "normal": 26,
+    "anomalous": 71
+   },
+   "tubes": {
+    "loader_files": 101,
+    "on_disk": 101,
+    "normal": 32,
+    "anomalous": 69
+   }
+  },
+  "normal": 176,
+  "anomalous": 282,
+  "ok": true,
+  "problems": []
+ },
+ "ksdd": {
+  "classes": {
+   "electrical commutators": {
+    "loader_files": 399,
+    "on_disk": 399,
+    "normal": 347,
+    "anomalous": 52,
+    "anomalous_at_96": 50,
+    "anomalous_at_192": 52
+   }
+  },
+  "normal": 347,
+  "anomalous": 52,
+  "ok": true,
+  "problems": []
+ },
+ "dtd": {
+  "classes": {
+   "Woven_001": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 30,
+    "anomalous": 70
+   },
+   "Woven_127": {
+    "loader_files": 160,
+    "on_disk": 160,
+    "normal": 80,
+    "anomalous": 80
+   },
+   "Woven_104": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Stratified_154": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Blotchy_099": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Woven_068": {
+    "loader_files": 130,
+    "on_disk": 130,
+    "normal": 51,
+    "anomalous": 79
+   },
+   "Woven_125": {
+    "loader_files": 99,
+    "on_disk": 99,
+    "normal": 20,
+    "anomalous": 79
+   },
+   "Marbled_078": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Perforated_037": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Mesh_114": {
+    "loader_files": 116,
+    "on_disk": 116,
+    "normal": 36,
+    "anomalous": 80
+   },
+   "Fibrous_183": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Matted_069": {
+    "loader_files": 99,
+    "on_disk": 99,
+    "normal": 20,
+    "anomalous": 79
+   }
+  },
+  "normal": 357,
+  "anomalous": 947,
+  "ok": true,
+  "problems": []
+ }
+}

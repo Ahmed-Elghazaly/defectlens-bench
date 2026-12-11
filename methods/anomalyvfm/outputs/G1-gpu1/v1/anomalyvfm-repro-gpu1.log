@@ -1,0 +1,27 @@
+[{"stream_name":"stdout","time":40.828304694,"data":"\n"}
+,{"stream_name":"stdout","time":40.82834938,"data":"===== [      0 s] environment =====\n"}
+,{"stream_name":"stdout","time":146.822919596,"data":"\n"}
+,{"stream_name":"stdout","time":146.822954583,"data":"===== [    106 s] inputs =====\n"}
+,{"stream_name":"stdout","time":167.340691151,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":167.340725115,"data":"  File \"/kaggle/src/script.py\", line 193, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":167.340731133,"data":"    same_manifest(W / \"WEIGHTS_MANIFEST.json\", rec / \"D1-weights\" / \"v2\" / \"weights\" / \"WEIGHTS_MANIFEST.json\")\n"}
+,{"stream_name":"stdout","time":167.340736284,"data":"    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":167.340740831,"data":"  File \"/kaggle/src/script.py\", line 50, in same_manifest\n"}
+,{"stream_name":"stdout","time":167.340745153,"data":"    if found.read_bytes() != committed.read_bytes():\n"}
+,{"stream_name":"stdout","time":167.340749337,"data":"                             ~~~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":167.340753529,"data":"  File \"/usr/lib/python3.13/pathlib/_abc.py\", line 625, in read_bytes\n"}
+,{"stream_name":"stdout","time":167.340757912,"data":"    with self.open(mode='rb') as f:\n"}
+,{"stream_name":"stdout","time":167.340762182,"data":"         ~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":167.340770497,"data":"  File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n"}
+,{"stream_name":"stdout","time":167.340773761,"data":"    return io.open(self, mode, buffering, encoding, errors, newline)\n"}
+,{"stream_name":"stdout","time":167.340777029,"data":"           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":167.340779902,"data":"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/vfm/bundle/repo/outputs/D1-weights/v2/weights/WEIGHTS_MANIFEST.json'\n"}
+,{"stream_name":"stdout","time":167.340782888,"data":"\n"}
+,{"stream_name":"stdout","time":167.340968052,"data":"{\"ok\": false, \"phase\": \"inputs\", \"error\": \"FileNotFoundError: [Errno 2] No such file or directory: '/tmp/vfm/bundle/repo/outputs/D1-weights/v2/weights/WEIGHTS_MANIFEST.json'\", \"elapsed_s\": 127, \"gpu_errors\": null}\n"}
+,{"stream_name":"stderr","time":172.342360516,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":172.342398796,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":172.570642567,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":172.57067104,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":173.460084575,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":174.470230214,"data":"[NbConvertApp] Writing 354987 bytes to __results__.html\n"}
+]

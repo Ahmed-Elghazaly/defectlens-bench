@@ -1,0 +1,36 @@
+REPRO patch 0004 (S4 d): RADIO is built from the pinned local clone, not from GitHub main at run time.
+What: models/radio.py calls torch.hub.load(<ANOMALYVFM_RADIO_DIR>, "radio_model", source="local",
+version="radio_v2.5-l") and stops with an instruction if the variable is unset or the folder has no hubconf.py.
+Why: the official call fetches NVlabs/RADIO main, which can change under us (K§2.1); pin fbd19ec (DECISIONS S1).
+`skip_validation` only applies to GitHub sources, so it is dropped with source="local".
+Neutral: same hubconf.radio_model function and arguments; fbd19ec and the current main build the same model with
+the same random draws (K§3.1 diff audit). The weights still come from load_state_dict_from_url, which reads the
+pre-placed, hash-checked file in $TORCH_HOME/hub/checkpoints without downloading.
+
+diff --git a/models/radio.py b/models/radio.py
+index 1faa0c4..8c1c10f 100644
+--- a/models/radio.py
++++ b/models/radio.py
+@@ -1,3 +1,5 @@
++import os
++
+ import torch
+ import torch.nn as nn
+ import torchvision.transforms.v2 as T
+@@ -14,8 +16,15 @@ class RADIO(nn.Module):
+         if use_local:
+             self.net = RADIOModel()
+         else:
++            # REPRO 0004: the pinned RADIO clone (K§3.1) instead of unpinned GitHub main; no silent fallback
++            radio_dir = os.environ.get("ANOMALYVFM_RADIO_DIR")
++            if not radio_dir or not os.path.isfile(os.path.join(radio_dir, "hubconf.py")):
++                raise RuntimeError(
++                    "Set ANOMALYVFM_RADIO_DIR to the pinned NVlabs/RADIO tree (third_party/RADIO, verified by "
++                    "anomalyvfm_repro.upstream); its weights must already be in $TORCH_HOME/hub/checkpoints"
++                )
+             self.net = torch.hub.load(
+-                "NVlabs/RADIO", "radio_model", version="radio_v2.5-l", skip_validation=True
++                radio_dir, "radio_model", source="local", version="radio_v2.5-l"
+             )
+         
+         self.feature_dim = 1024

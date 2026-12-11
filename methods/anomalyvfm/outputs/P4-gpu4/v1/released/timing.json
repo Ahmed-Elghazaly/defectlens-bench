@@ -1,0 +1,161 @@
+{
+ "device": "Tesla T4",
+ "torch": "2.10.0+cu128",
+ "total_seconds": 452.0901912909999,
+ "categories": [
+  {
+   "dataset": "btad",
+   "category": "01",
+   "n_images": 70,
+   "seconds": 14.229494993000003,
+   "peak_mem_bytes": 3846453248
+  },
+  {
+   "dataset": "btad",
+   "category": "02",
+   "n_images": 230,
+   "seconds": 32.08603155200001,
+   "peak_mem_bytes": 3858364928
+  },
+  {
+   "dataset": "btad",
+   "category": "03",
+   "n_images": 441,
+   "seconds": 61.34935256699998,
+   "peak_mem_bytes": 3873923584
+  },
+  {
+   "dataset": "mpdd",
+   "category": "bracket_black",
+   "n_images": 79,
+   "seconds": 13.814380782000057,
+   "peak_mem_bytes": 3846453248
+  },
+  {
+   "dataset": "mpdd",
+   "category": "bracket_brown",
+   "n_images": 77,
+   "seconds": 14.014302238000028,
+   "peak_mem_bytes": 3846453248
+  },
+  {
+   "dataset": "mpdd",
+   "category": "bracket_white",
+   "n_images": 60,
+   "seconds": 12.308242973999995,
+   "peak_mem_bytes": 3844880384
+  },
+  {
+   "dataset": "mpdd",
+   "category": "connector",
+   "n_images": 44,
+   "seconds": 8.311543787000005,
+   "peak_mem_bytes": 3843667968
+  },
+  {
+   "dataset": "mpdd",
+   "category": "metal_plate",
+   "n_images": 97,
+   "seconds": 16.052386067000043,
+   "peak_mem_bytes": 3847632896
+  },
+  {
+   "dataset": "mpdd",
+   "category": "tubes",
+   "n_images": 101,
+   "seconds": 17.000251768999988,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "ksdd",
+   "category": "electrical commutators",
+   "n_images": 399,
+   "seconds": 59.821971224000094,
+   "peak_mem_bytes": 3870827008
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_001",
+   "n_images": 100,
+   "seconds": 15.682120123999994,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_127",
+   "n_images": 160,
+   "seconds": 24.26312071999996,
+   "peak_mem_bytes": 3853203968
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_104",
+   "n_images": 100,
+   "seconds": 15.828444114000149,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Stratified_154",
+   "n_images": 100,
+   "seconds": 15.696450087999892,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Blotchy_099",
+   "n_images": 100,
+   "seconds": 15.699448800000027,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_068",
+   "n_images": 130,
+   "seconds": 19.959949038000104,
+   "peak_mem_bytes": 3851835904
+  },
+  {
+   "dataset": "dtd",
+   "category": "Woven_125",
+   "n_images": 99,
+   "seconds": 15.227876044999903,
+   "peak_mem_bytes": 3847854080
+  },
+  {
+   "dataset": "dtd",
+   "category": "Marbled_078",
+   "n_images": 100,
+   "seconds": 15.530189438999969,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Perforated_037",
+   "n_images": 100,
+   "seconds": 16.284381636999797,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Mesh_114",
+   "n_images": 116,
+   "seconds": 17.929048559999956,
+   "peak_mem_bytes": 3849958912
+  },
+  {
+   "dataset": "dtd",
+   "category": "Fibrous_183",
+   "n_images": 100,
+   "seconds": 15.57415210399995,
+   "peak_mem_bytes": 3848943616
+  },
+  {
+   "dataset": "dtd",
+   "category": "Matted_069",
+   "n_images": 99,
+   "seconds": 15.427052668999977,
+   "peak_mem_bytes": 3847854080
+  }
+ ]
+}

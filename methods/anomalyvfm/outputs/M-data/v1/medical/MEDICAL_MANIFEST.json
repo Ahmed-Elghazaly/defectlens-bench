@@ -1,0 +1,367 @@
+{
+ "kind": "anomalyvfm-repro-medical",
+ "repo_commit": "998b56628e1d3275cdf65872c0f740f9b264cc99",
+ "archives": {
+  "isic_test_data": {
+   "key": "isic_test_data",
+   "file": "isic/ISBI2016_ISIC_Part1_Test_Data.zip",
+   "bytes": 242932767,
+   "sha256": "5cb5766aecc0c2981b6fae544de790908c9e2465186e94965bfe88b413f63c99",
+   "kept": false,
+   "seconds": 13.7,
+   "source": "https://isic-archive.s3.amazonaws.com/challenges/2016/ISBI2016_ISIC_Part1_Test_Data.zip",
+   "url": "https://isic-archive.s3.amazonaws.com/challenges/2016/ISBI2016_ISIC_Part1_Test_Data.zip"
+  },
+  "isic_test_gt": {
+   "key": "isic_test_gt",
+   "file": "isic/ISBI2016_ISIC_Part1_Test_GroundTruth.zip",
+   "bytes": 2376407,
+   "sha256": "065df24f07424aea8fdfe9f392d70d1ff8fba21a66736e1d51dc8b108492020e",
+   "kept": false,
+   "seconds": 2.2,
+   "source": "https://isic-archive.s3.amazonaws.com/challenges/2016/ISBI2016_ISIC_Part1_Test_GroundTruth.zip",
+   "url": "https://isic-archive.s3.amazonaws.com/challenges/2016/ISBI2016_ISIC_Part1_Test_GroundTruth.zip"
+  },
+  "polyp_testdataset": {
+   "key": "polyp_testdataset",
+   "file": "polyp/TestDataset.zip",
+   "bytes": 343133116,
+   "sha256": "b3be6da5b25679bed228dca52ae3d668dd89f329b2505c7b8961aa20dca4a90a",
+   "kept": false,
+   "seconds": 4.8,
+   "source": "https://drive.usercontent.google.com/download?id=1Y2z7FD5p5y31vkZwQQomXFRB0HutHyao&export=download&confirm=t",
+   "url": "https://drive.usercontent.google.com/download?id=1Y2z7FD5p5y31vkZwQQomXFRB0HutHyao&export=download&confirm=t"
+  },
+  "endotect_test": {
+   "key": "endotect_test",
+   "file": "endo/EndoTect_2020_Segmentation_Test_Dataset.zip",
+   "bytes": 43793457,
+   "sha256": "6685d1365e6631c7970ba23fbc1b5b34c511eec2416459c8d6ca38c2536c7ca9",
+   "kept": false,
+   "seconds": 6.1,
+   "source": "https://drive.usercontent.google.com/download?id=1LNpLkv5ZlEUzr_RPN5rdOHaqk0SkZa3m&export=download&confirm=t",
+   "url": "https://drive.usercontent.google.com/download?id=1LNpLkv5ZlEUzr_RPN5rdOHaqk0SkZa3m&export=download&confirm=t"
+  },
+  "tn3k": {
+   "key": "tn3k",
+   "file": "tn3k/Thyroid Dataset.zip",
+   "bytes": 394984103,
+   "sha256": "0ba1770076dab01b1f8fd661a227d80982168bc433de61c80fd266427b20cf60",
+   "kept": false,
+   "seconds": 2.7,
+   "source": "https://drive.usercontent.google.com/download?id=1reHyY5eTZ5uePXMVMzFOq5j3eFOSp50F&export=download&confirm=t",
+   "url": "https://drive.usercontent.google.com/download?id=1reHyY5eTZ5uePXMVMzFOq5j3eFOSp50F&export=download&confirm=t"
+  }
+ },
+ "listings": {
+  "isic_test_data": {
+   "files": 379,
+   "unsafe_members": [],
+   "folders": {
+    "ISBI2016_ISIC_Part1_Test_Data": {
+     "files": 379,
+     "suffixes": {
+      ".jpg": 379
+     }
+    }
+   }
+  },
+  "isic_test_gt": {
+   "files": 379,
+   "unsafe_members": [],
+   "folders": {
+    "ISBI2016_ISIC_Part1_Test_GroundTruth": {
+     "files": 379,
+     "suffixes": {
+      ".png": 379
+     }
+    }
+   }
+  },
+  "polyp_testdataset": {
+   "files": 1612,
+   "unsafe_members": [],
+   "folders": {
+    "TestDataset": {
+     "files": 1,
+     "suffixes": {
+      "": 1
+     }
+    },
+    "TestDataset/CVC-300": {
+     "files": 1,
+     "suffixes": {
+      "": 1
+     }
+    },
+    "TestDataset/CVC-300/images": {
+     "files": 60,
+     "suffixes": {
+      ".png": 60
+     }
+    },
+    "TestDataset/CVC-300/masks": {
+     "files": 60,
+     "suffixes": {
+      ".png": 60
+     }
+    },
+    "TestDataset/CVC-ClinicDB": {
+     "files": 1,
+     "suffixes": {
+      "": 1
+     }
+    },
+    "TestDataset/CVC-ClinicDB/images": {
+     "files": 62,
+     "suffixes": {
+      ".png": 62
+     }
+    },
+    "TestDataset/CVC-ClinicDB/masks": {
+     "files": 62,
+     "suffixes": {
+      ".png": 62
+     }
+    },
+    "TestDataset/CVC-ColonDB": {
+     "files": 1,
+     "suffixes": {
+      "": 1
+     }
+    },
+    "TestDataset/CVC-ColonDB/images": {
+     "files": 380,
+     "suffixes": {
+      ".png": 380
+     }
+    },
+    "TestDataset/CVC-ColonDB/masks": {
+     "files": 380,
+     "suffixes": {
+      ".png": 380
+     }
+    },
+    "TestDataset/ETIS-LaribPolypDB": {
+     "files": 1,
+     "suffixes": {
+      "": 1
+     }
+    },
+    "TestDataset/ETIS-LaribPolypDB/images": {
+     "files": 196,
+     "suffixes": {
+      ".png": 196
+     }
+    },
+    "TestDataset/ETIS-LaribPolypDB/masks": {
+     "files": 196,
+     "suffixes": {
+      ".png": 196
+     }
+    },
+    "TestDataset/Kvasir": {
+     "files": 1,
+     "suffixes": {
+      "": 1
+     }
+    },
+    "TestDataset/Kvasir/images": {
+     "files": 100,
+     "suffixes": {
+      ".png": 100
+     }
+    },
+    "TestDataset/Kvasir/masks": {
+     "files": 100,
+     "suffixes": {
+      ".png": 100
+     }
+    },
+    "__MACOSX/TestDataset": {
+     "files": 1,
+     "suffixes": {
+      ".ds_store": 1
+     }
+    },
+    "__MACOSX/TestDataset/CVC-300": {
+     "files": 1,
+     "suffixes": {
+      ".ds_store": 1
+     }
+    },
+    "__MACOSX/TestDataset/CVC-300/masks": {
+     "files": 1,
+     "suffixes": {
+      ".png": 1
+     }
+    },
+    "__MACOSX/TestDataset/CVC-ClinicDB": {
+     "files": 1,
+     "suffixes": {
+      ".ds_store": 1
+     }
+    },
+    "__MACOSX/TestDataset/CVC-ClinicDB/masks": {
+     "files": 1,
+     "suffixes": {
+      ".png": 1
+     }
+    },
+    "__MACOSX/TestDataset/CVC-ColonDB": {
+     "files": 1,
+     "suffixes": {
+      ".ds_store": 1
+     }
+    },
+    "__MACOSX/TestDataset/ETIS-LaribPolypDB": {
+     "files": 1,
+     "suffixes": {
+      ".ds_store": 1
+     }
+    },
+    "__MACOSX/TestDataset/ETIS-LaribPolypDB/masks": {
+     "files": 1,
+     "suffixes": {
+      ".png": 1
+     }
+    },
+    "__MACOSX/TestDataset/Kvasir": {
+     "files": 1,
+     "suffixes": {
+      ".ds_store": 1
+     }
+    },
+    "__MACOSX/TestDataset/Kvasir/masks": {
+     "files": 1,
+     "suffixes": {
+      ".png": 1
+     }
+    }
+   }
+  },
+  "endotect_test": {
+   "files": 400,
+   "unsafe_members": [],
+   "folders": {
+    "EndoTect_2020_Segmentation_Test_Dataset/images": {
+     "files": 200,
+     "suffixes": {
+      ".jpg": 200
+     }
+    },
+    "EndoTect_2020_Segmentation_Test_Dataset/masks": {
+     "files": 200,
+     "suffixes": {
+      ".png": 200
+     }
+    }
+   }
+  },
+  "tn3k": {
+   "files": 14165,
+   "unsafe_members": [],
+   "folders": {
+    "Thyroid Dataset/DDTI dataset": {
+     "files": 3,
+     "suffixes": {
+      ".pdf": 1,
+      ".zip": 1,
+      ".txt": 1
+     }
+    },
+    "Thyroid Dataset/tg3k": {
+     "files": 1,
+     "suffixes": {
+      ".json": 1
+     }
+    },
+    "Thyroid Dataset/tg3k/thyroid-image": {
+     "files": 3585,
+     "suffixes": {
+      ".jpg": 3585
+     }
+    },
+    "Thyroid Dataset/tg3k/thyroid-mask": {
+     "files": 3585,
+     "suffixes": {
+      ".jpg": 3585
+     }
+    },
+    "Thyroid Dataset/tn3k": {
+     "files": 5,
+     "suffixes": {
+      ".json": 5
+     }
+    },
+    "Thyroid Dataset/tn3k/test-image": {
+     "files": 614,
+     "suffixes": {
+      ".jpg": 614
+     }
+    },
+    "Thyroid Dataset/tn3k/test-mask": {
+     "files": 614,
+     "suffixes": {
+      ".jpg": 614
+     }
+    },
+    "Thyroid Dataset/tn3k/trainval-image": {
+     "files": 2879,
+     "suffixes": {
+      ".jpg": 2879
+     }
+    },
+    "Thyroid Dataset/tn3k/trainval-mask": {
+     "files": 2879,
+     "suffixes": {
+      ".jpg": 2879
+     }
+    }
+   }
+  }
+ },
+ "copies": {
+  "brainmri": {
+   "kaggle_dataset": "navoneel/brain-mri-images-for-brain-tumor-detection",
+   "parts": {
+    "yes": {
+     "files": 155,
+     "list_sha256": "101ec56f0f7e6b5dd0e892e9ee681f6181eca9cec66d633e8b3c042e1d3f2c51"
+    },
+    "no": {
+     "files": 98,
+     "list_sha256": "da7204fc7dbf0e5313f71ad381c377201b840c540012a408de00ff28c005c514"
+    }
+   }
+  },
+  "br35h": {
+   "kaggle_dataset": "ahmedhamada0/brain-tumor-detection",
+   "parts": {
+    "yes": {
+     "files": 1500,
+     "list_sha256": "a7fb2377d5bdf687bb138c6d8adb61d77be8c1876578a7114e7dcfdaf442528a"
+    },
+    "no": {
+     "files": 1500,
+     "list_sha256": "4a4842e9abd392120511020bbc7ae19264bf96bf0111410a377c821d3599f91b"
+    }
+   }
+  },
+  "headct": {
+   "kaggle_dataset": "felipekitamura/head-ct-hemorrhage",
+   "parts": {
+    "head_ct/head_ct": {
+     "files": 200,
+     "list_sha256": "4d87f89fc5c1fcc315a1387ca0e2bb1d2e1da93d951694f8f06f42d730123937"
+    },
+    "labels.csv": {
+     "files": 1,
+     "list_sha256": "2dd79d45eed1c1c4a0e6239e2509d16672fe0de4f45bab9961549237641b9569"
+    }
+   }
+  }
+ },
+ "python": "3.13.18",
+ "finished_utc": "2026-12-01T06:57:08Z"
+}

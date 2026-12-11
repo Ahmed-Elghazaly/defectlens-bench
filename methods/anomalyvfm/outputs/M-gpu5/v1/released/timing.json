@@ -1,0 +1,70 @@
+{
+ "device": "Tesla T4",
+ "torch": "2.10.0+cu128",
+ "total_seconds": 845.9973047869997,
+ "categories": [
+  {
+   "dataset": "headct",
+   "category": "head_ct",
+   "n_images": 200,
+   "seconds": 29.591929849000053,
+   "peak_mem_bytes": 3857333248
+  },
+  {
+   "dataset": "brainmri",
+   "category": "brain",
+   "n_images": 253,
+   "seconds": 37.52896847800014,
+   "peak_mem_bytes": 3861548032
+  },
+  {
+   "dataset": "br35h",
+   "category": "brain",
+   "n_images": 3000,
+   "seconds": 487.489180862,
+   "peak_mem_bytes": 4063958016
+  },
+  {
+   "dataset": "isic",
+   "category": "skin",
+   "n_images": 379,
+   "seconds": 64.11441827299996,
+   "peak_mem_bytes": 3870040064
+  },
+  {
+   "dataset": "cvc_clinicdb",
+   "category": "polyp",
+   "n_images": 62,
+   "seconds": 10.99131307599987,
+   "peak_mem_bytes": 3845036032
+  },
+  {
+   "dataset": "cvc_colondb",
+   "category": "polyp",
+   "n_images": 380,
+   "seconds": 64.1431608009998,
+   "peak_mem_bytes": 3870113792
+  },
+  {
+   "dataset": "kvasir",
+   "category": "polyp",
+   "n_images": 100,
+   "seconds": 17.30124598799989,
+   "peak_mem_bytes": 3850123264
+  },
+  {
+   "dataset": "endo",
+   "category": "polyp",
+   "n_images": 200,
+   "seconds": 34.22738656699994,
+   "peak_mem_bytes": 3857333248
+  },
+  {
+   "dataset": "thyro",
+   "category": "tn3k",
+   "n_images": 614,
+   "seconds": 100.60970089300008,
+   "peak_mem_bytes": 3888023552
+  }
+ ]
+}

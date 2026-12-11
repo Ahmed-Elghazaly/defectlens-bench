@@ -1,0 +1,29 @@
+{
+ "argv": [
+  "--model",
+  "radio",
+  "--image-size",
+  "768",
+  "--seed",
+  "12",
+  "--no-evaluate",
+  "--grad-checkpoint",
+  "--train-steps",
+  "4",
+  "--file-list",
+  "/tmp/vfm/training_list.txt",
+  "-d",
+  "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth",
+  "-o",
+  "/tmp/vfm/gate/B",
+  "--served-log",
+  "/kaggle/working/B1/B_served.csv",
+  "--rng-log",
+  "/kaggle/working/B1/B_rng.csv"
+ ],
+ "status": "ok",
+ "seconds": 312.4,
+ "peak_mem_bytes": 6996851200,
+ "peak_reserved_bytes": 7616856064,
+ "gpu": "Tesla T4"
+}

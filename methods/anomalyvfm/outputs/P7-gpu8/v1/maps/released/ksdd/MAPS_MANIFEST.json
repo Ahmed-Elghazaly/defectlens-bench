@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "electrical commutators": {
+   "bytes": 55595097,
+   "file": "electrical_commutators.npz",
+   "n": 399,
+   "sha256": "02882e2b8837b91a20310448fc64c57fec81c6bc553b1742cceb31a472395c7e"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "ksdd",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

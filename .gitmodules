@@ -1,0 +1,9 @@
+[submodule "methods/anomalyvfm/third_party/AnomalyVFM"]
+	path = methods/anomalyvfm/third_party/AnomalyVFM
+	url = https://github.com/MaticFuc/AnomalyVFM.git
+[submodule "methods/anomalyvfm/third_party/RADIO"]
+	path = methods/anomalyvfm/third_party/RADIO
+	url = https://github.com/NVlabs/RADIO.git
+[submodule "methods/anomalyvfm/third_party/dinov2"]
+	path = methods/anomalyvfm/third_party/dinov2
+	url = https://github.com/facebookresearch/dinov2.git

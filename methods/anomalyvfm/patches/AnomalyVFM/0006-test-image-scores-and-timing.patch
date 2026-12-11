@@ -1,0 +1,182 @@
+REPRO patch 0006 (S4 f): test.py can also write per-image scores and per-category time/memory.
+What: new repro_test.py (ImageScoreLog, Timing); test.py gains --image-scores <csv> and --timing-json <json>,
+passed through test() (image_scores_path, timing_path) and test_category() (image_scores callback).
+Why: Step A compares runs class by class and image by image; RUNS.csv needs wall time and peak memory.
+The official per-category metrics already go to <out>/results.csv at full precision (pandas), so no change there.
+Neutral: only additions (no official line changed or removed); with neither flag every new branch is skipped,
+and with them the code only reads values after they are computed. tests/test_patch_0006_0007_test.py runs
+official and patched test.py on CPU and finds byte-identical results.csv.
+
+diff --git a/repro_test.py b/repro_test.py
+new file mode 100644
+index 0000000..4a7c6d7
+--- /dev/null
++++ b/repro_test.py
+@@ -0,0 +1,63 @@
++"""REPRO patch 0006: extra outputs our evaluation patch adds to test.py. Each is off unless its flag is given.
++
++- ImageScoreLog: one CSV row per test image (dataset, category, path, label, score) at full float precision, so
++  image-level metrics can be recomputed and compared with other runs image by image.
++- Timing: wall time, image count and peak GPU memory per category, written as one JSON file.
++The official per-category metrics already go to <out>/results.csv at full precision (pandas); unchanged.
++"""
++
++import csv
++import json
++import time
++
++import torch
++
++
++class ImageScoreLog:
++    """CSV of per-image scores: dataset, category, path (as the dataset returns it), label (0/1), score."""
++
++    def __init__(self, path):
++        self._f = open(path, "w", newline="")
++        self._w = csv.writer(self._f)
++        self._w.writerow(["dataset", "category", "path", "label", "score"])
++
++    def write(self, dataset, category, paths, labels, scores):
++        if not (len(paths) == len(labels) == len(scores)):
++            raise ValueError("paths, labels and scores must have one entry per image")
++        for p, y, s in zip(paths, labels, scores):
++            self._w.writerow([dataset, category, p, int(y), repr(float(s))])  # repr: every digit of the value
++        self._f.flush()
++
++    def close(self):
++        self._f.close()
++
++
++class Timing:
++    """Per-category wall time and peak GPU memory (bytes; null on CPU)."""
++
++    def __init__(self):
++        self.rows = []
++
++    def start(self):
++        if torch.cuda.is_available():
++            torch.cuda.synchronize()
++            torch.cuda.reset_peak_memory_stats()
++        return time.perf_counter()
++
++    def stop(self, dataset, category, n_images, t0):
++        peak = None
++        if torch.cuda.is_available():
++            torch.cuda.synchronize()
++            peak = torch.cuda.max_memory_allocated()
++        self.rows.append({"dataset": dataset, "category": category, "n_images": n_images,
++                          "seconds": time.perf_counter() - t0, "peak_mem_bytes": peak})
++
++    def write(self, path):
++        info = {
++            "device": torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu",
++            "torch": torch.__version__,
++            "total_seconds": sum(r["seconds"] for r in self.rows),
++            "categories": self.rows,
++        }
++        with open(path, "w") as f:
++            json.dump(info, f, indent=1)
+diff --git a/test.py b/test.py
+index 7b60a91..2eb1be4 100644
+--- a/test.py
++++ b/test.py
+@@ -25,6 +25,7 @@ from enum import Enum
+ import json
+ 
+ from models.model import BACKBONES, FeatureExtractor
++from repro_test import ImageScoreLog, Timing  # REPRO 0006
+ 
+ 
+ class RETURN_VALUES(Enum):
+@@ -107,6 +108,9 @@ def get_args():
+     parser.add_argument("-k", "--mean-kernel-size", default=5, type=int)  # REPRO 0003: was untyped
+     # REPRO 0002: must match the trained decoder (paper config: 2); default = released code
+     parser.add_argument("--num-up-layers", default=1, type=int)
++    # REPRO 0006: extra outputs, off by default (see repro_test.py)
++    parser.add_argument("--image-scores", default=None, help="CSV path for per-image scores")
++    parser.add_argument("--timing-json", default=None, help="JSON path for per-category time and memory")
+ 
+     args = parser.parse_args()
+     return args
+@@ -164,8 +168,10 @@ def test_category(
+     feat_size=48,
+     batch_size=16,
+     fast=True,
++    image_scores=None,
+ ):
+     loader = DataLoader(ds, batch_size, num_workers=4)
++    all_paths = []  # REPRO 0006: only used when image_scores is given
+     ptr = 0
+ 
+     gts_scores = torch.zeros((len(ds))).cuda()
+@@ -189,6 +195,8 @@ def test_category(
+             mask_gt = sample["mask"].cuda()
+             score_gt = sample["is_anom"].cuda()
+             paths = sample["path"]
++            if image_scores is not None:  # REPRO 0006
++                all_paths.extend(paths)
+ 
+             batch_sz = image.size(0)
+ 
+@@ -251,6 +259,8 @@ def test_category(
+ 
+     gts_scores = gts_scores.cpu().numpy()
+     pred_scores = pred_scores.cpu().numpy()
++    if image_scores is not None:  # REPRO 0006
++        image_scores(all_paths, gts_scores, pred_scores)
+ 
+     precision, recall, thresholds = precision_recall_curve(gts, preds)
+     f1_score = (2 * precision * recall) / (precision + recall + 1e-10)
+@@ -297,7 +307,11 @@ def test(
+     batch_size=16,
+     fast=True,
+     logging=True,
++    image_scores_path=None,
++    timing_path=None,
+ ):
++    score_log = ImageScoreLog(image_scores_path) if image_scores_path else None  # REPRO 0006
++    timing = Timing() if timing_path else None
+     metric_names = list([str(r) for r in RETURN_VALUES])
+     img_metric_names = list([str(r) for r in RETURN_VALUES.image_metrics()])
+     pix_metric_names = list([str(r) for r in RETURN_VALUES.pixel_metrics()])
+@@ -325,6 +339,7 @@ def test(
+             print(f"Category {cls}")
+ 
+             ds = init_class(pth, cls, img_transform, mask_transform)
++            t0 = timing.start() if timing else None  # REPRO 0006
+             cls_res = test_category(
+                 model,
+                 decoder,
+@@ -338,7 +353,12 @@ def test(
+                 feat_size=feat_size,
+                 batch_size=batch_size,
+                 fast=fast,
++                image_scores=(  # REPRO 0006
++                    (lambda p, y, s, d=d, cls=cls: score_log.write(d, cls, p, y, s)) if score_log else None
++                ),
+             )
++            if timing:  # REPRO 0006
++                timing.stop(d, cls, len(ds), t0)
+ 
+             for m in metric_names:
+                 ds_avg_stats[m] += cls_res[m]
+@@ -378,6 +398,10 @@ def test(
+     avg_df.update(avg_stats)
+     if logging:
+         log_results(avg_df, out_path, file="results_dataset.csv")
++    if score_log:  # REPRO 0006
++        score_log.close()
++    if timing:
++        timing.write(timing_path)
+     return avg_stats
+ 
+ 
+@@ -429,6 +453,8 @@ def main(args):
+         feat_size=feat_size,
+         save_images=args.save_images,
+         kernel=args.mean_kernel_size,
++        image_scores_path=args.image_scores,  # REPRO 0006
++        timing_path=args.timing_json,
+     )
+ 
+ 

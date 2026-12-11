@@ -1,0 +1,40 @@
+{
+ "pkl_top_keys": [
+  "decoder_state_dict",
+  "model_state_dict",
+  "predictor_state_dict"
+ ],
+ "n_pkl": 630,
+ "n_safetensors": 582,
+ "n_common": 582,
+ "only_pkl": [
+  "model.net.blocks.0.attn.proj.layer.bias",
+  "model.net.blocks.0.attn.proj.weight",
+  "model.net.blocks.1.attn.proj.layer.bias",
+  "model.net.blocks.1.attn.proj.weight",
+  "model.net.blocks.10.attn.proj.layer.bias",
+  "model.net.blocks.10.attn.proj.weight",
+  "model.net.blocks.11.attn.proj.layer.bias",
+  "model.net.blocks.11.attn.proj.weight",
+  "model.net.blocks.12.attn.proj.layer.bias",
+  "model.net.blocks.12.attn.proj.weight",
+  "model.net.blocks.13.attn.proj.layer.bias",
+  "model.net.blocks.13.attn.proj.weight",
+  "model.net.blocks.14.attn.proj.layer.bias",
+  "model.net.blocks.14.attn.proj.weight",
+  "model.net.blocks.15.attn.proj.layer.bias",
+  "model.net.blocks.15.attn.proj.weight",
+  "model.net.blocks.16.attn.proj.layer.bias",
+  "model.net.blocks.16.attn.proj.weight",
+  "model.net.blocks.17.attn.proj.layer.bias",
+  "model.net.blocks.17.attn.proj.weight"
+ ],
+ "only_safetensors": [],
+ "n_equal": 582,
+ "n_shape_or_dtype_diff": 0,
+ "shape_or_dtype_diff": [],
+ "n_value_diff": 0,
+ "value_diff_examples": [],
+ "max_abs_diff": 0.0,
+ "identical": false
+}

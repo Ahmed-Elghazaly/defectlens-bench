@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "brain": {
+   "bytes": 417976230,
+   "file": "brain.npz",
+   "n": 3000,
+   "sha256": "509a7212cc6c35625ad2300bf83cbe0754c956bf698ad8cea102bca3c0847a07"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "br35h",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": false
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

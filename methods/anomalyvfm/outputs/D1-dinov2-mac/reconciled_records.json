@@ -1,0 +1,2949 @@
+{
+ "kind": "dinov2-reconciled-mac-records",
+ "file": "weights/derived/anomalyvfm_dinov2_reconciled.pkl",
+ "bytes": 1359579823,
+ "sha256": "99fa7157597ca5d8e66df1bae20aea631704833061ecde893a88eab9a7211350",
+ "records": [
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data.pkl",
+   "crc32": "a51ccecc",
+   "size": 66997
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/.format_version",
+   "crc32": "83dcefb7",
+   "size": 1
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/.storage_alignment",
+   "crc32": "e971773f",
+   "size": 2
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/byteorder",
+   "crc32": "19e33d85",
+   "size": 6
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/0",
+   "crc32": "92957be3",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/1",
+   "crc32": "73314819",
+   "size": 5611520
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/2",
+   "crc32": "54c5803e",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/3",
+   "crc32": "c71c0011",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/4",
+   "crc32": "4432460d",
+   "size": 2408448
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/5",
+   "crc32": "0b8a97d5",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/6",
+   "crc32": "e8a06043",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/7",
+   "crc32": "39116e26",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/8",
+   "crc32": "23d0e797",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/9",
+   "crc32": "37d393c0",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/10",
+   "crc32": "f10a418a",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/11",
+   "crc32": "6f8690e9",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/12",
+   "crc32": "3717b333",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/13",
+   "crc32": "22621305",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/14",
+   "crc32": "aac06b5f",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/15",
+   "crc32": "c8290ac0",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/16",
+   "crc32": "5c4eb520",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/17",
+   "crc32": "e8e30827",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/18",
+   "crc32": "a0753109",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/19",
+   "crc32": "07c23af4",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/20",
+   "crc32": "8d4e5527",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/21",
+   "crc32": "c9daf601",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/22",
+   "crc32": "06fa9456",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/23",
+   "crc32": "3ff33be4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/24",
+   "crc32": "040fd960",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/25",
+   "crc32": "dfe29ced",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/26",
+   "crc32": "375c1b80",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/27",
+   "crc32": "6b35793e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/28",
+   "crc32": "68c3e984",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/29",
+   "crc32": "99f84fe9",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/30",
+   "crc32": "455beeb4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/31",
+   "crc32": "62d1230d",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/32",
+   "crc32": "62810389",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/33",
+   "crc32": "cd231c2c",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/34",
+   "crc32": "ad49fead",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/35",
+   "crc32": "a43dfe5d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/36",
+   "crc32": "fcff79fc",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/37",
+   "crc32": "cb592db9",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/38",
+   "crc32": "ec36b436",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/39",
+   "crc32": "db6f33e2",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/40",
+   "crc32": "b3aeacbd",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/41",
+   "crc32": "ab75fc02",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/42",
+   "crc32": "bb80c547",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/43",
+   "crc32": "aadeb063",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/44",
+   "crc32": "5eebdc94",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/45",
+   "crc32": "f09e9b1c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/46",
+   "crc32": "d8e813d1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/47",
+   "crc32": "2976db93",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/48",
+   "crc32": "8c5cd915",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/49",
+   "crc32": "fa95ce13",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/50",
+   "crc32": "be204914",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/51",
+   "crc32": "2f203820",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/52",
+   "crc32": "051e0bb4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/53",
+   "crc32": "6820c7e7",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/54",
+   "crc32": "ea2f85d2",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/55",
+   "crc32": "9e1a1f06",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/56",
+   "crc32": "6e5736d0",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/57",
+   "crc32": "beafe24c",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/58",
+   "crc32": "9d0af338",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/59",
+   "crc32": "d0434e01",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/60",
+   "crc32": "2239b481",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/61",
+   "crc32": "925ad058",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/62",
+   "crc32": "1d7bcfb3",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/63",
+   "crc32": "c6fed17c",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/64",
+   "crc32": "9764ea9a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/65",
+   "crc32": "0e2af122",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/66",
+   "crc32": "38122681",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/67",
+   "crc32": "787f96cc",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/68",
+   "crc32": "1aeccdee",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/69",
+   "crc32": "e149167c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/70",
+   "crc32": "dfbd98b4",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/71",
+   "crc32": "5e589248",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/72",
+   "crc32": "47e33916",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/73",
+   "crc32": "76c4b87d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/74",
+   "crc32": "ae3b9324",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/75",
+   "crc32": "265f00b4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/76",
+   "crc32": "4bed6086",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/77",
+   "crc32": "abbb0b32",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/78",
+   "crc32": "411e8d1f",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/79",
+   "crc32": "15bb18b2",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/80",
+   "crc32": "adb1b699",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/81",
+   "crc32": "cd6e7a61",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/82",
+   "crc32": "8776fdec",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/83",
+   "crc32": "fd85e53e",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/84",
+   "crc32": "245c06f1",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/85",
+   "crc32": "e508fb34",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/86",
+   "crc32": "b63fe7d7",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/87",
+   "crc32": "38d85902",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/88",
+   "crc32": "492a2bc7",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/89",
+   "crc32": "a5ddb683",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/90",
+   "crc32": "689e0ae6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/91",
+   "crc32": "afbe6cf1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/92",
+   "crc32": "3df49227",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/93",
+   "crc32": "435c6303",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/94",
+   "crc32": "adfe4a81",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/95",
+   "crc32": "cdc173da",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/96",
+   "crc32": "694c4dc9",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/97",
+   "crc32": "71f4e495",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/98",
+   "crc32": "333f0fa4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/99",
+   "crc32": "7df55ab7",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/100",
+   "crc32": "990e01c3",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/101",
+   "crc32": "e77d631f",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/102",
+   "crc32": "b2bae2b9",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/103",
+   "crc32": "74a275d7",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/104",
+   "crc32": "96ff1a5f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/105",
+   "crc32": "e975d246",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/106",
+   "crc32": "966ae547",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/107",
+   "crc32": "437cfb77",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/108",
+   "crc32": "1d1e326c",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/109",
+   "crc32": "c7382f0d",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/110",
+   "crc32": "7709b5e4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/111",
+   "crc32": "96e0f37e",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/112",
+   "crc32": "2a726aaf",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/113",
+   "crc32": "de1bc21a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/114",
+   "crc32": "9dc4296b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/115",
+   "crc32": "618785e0",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/116",
+   "crc32": "4913e101",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/117",
+   "crc32": "6195a041",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/118",
+   "crc32": "3df796ca",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/119",
+   "crc32": "8e7eea9e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/120",
+   "crc32": "826663a7",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/121",
+   "crc32": "3bdd9867",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/122",
+   "crc32": "afdc8652",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/123",
+   "crc32": "cbb0bbaa",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/124",
+   "crc32": "58130a1a",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/125",
+   "crc32": "7edc9d39",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/126",
+   "crc32": "858f6ad1",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/127",
+   "crc32": "ade316db",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/128",
+   "crc32": "388971a6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/129",
+   "crc32": "0a2ee45e",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/130",
+   "crc32": "00434b3c",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/131",
+   "crc32": "a01de791",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/132",
+   "crc32": "6d6849fd",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/133",
+   "crc32": "e05750e1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/134",
+   "crc32": "3a2b2fc6",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/135",
+   "crc32": "dab89a1e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/136",
+   "crc32": "50d77b87",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/137",
+   "crc32": "5ae42261",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/138",
+   "crc32": "ebeafd15",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/139",
+   "crc32": "6162f0e3",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/140",
+   "crc32": "16e0ac4d",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/141",
+   "crc32": "74b1aa52",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/142",
+   "crc32": "67ede3d2",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/143",
+   "crc32": "17991340",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/144",
+   "crc32": "e98c507b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/145",
+   "crc32": "d6224417",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/146",
+   "crc32": "a116fbae",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/147",
+   "crc32": "f90fa160",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/148",
+   "crc32": "3a2ada5a",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/149",
+   "crc32": "ac20b8fe",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/150",
+   "crc32": "d612b338",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/151",
+   "crc32": "528d8ca2",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/152",
+   "crc32": "8c6eb1ce",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/153",
+   "crc32": "c594c648",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/154",
+   "crc32": "ccd05e22",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/155",
+   "crc32": "67d0738c",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/156",
+   "crc32": "17059cda",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/157",
+   "crc32": "cc2eda0e",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/158",
+   "crc32": "ce1e0691",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/159",
+   "crc32": "e7770f09",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/160",
+   "crc32": "ef76d9e4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/161",
+   "crc32": "b8c24fe3",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/162",
+   "crc32": "41cff021",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/163",
+   "crc32": "a4b61fd7",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/164",
+   "crc32": "6ca45a4f",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/165",
+   "crc32": "27d3f71d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/166",
+   "crc32": "022d7c2b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/167",
+   "crc32": "859c941f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/168",
+   "crc32": "ffe5218e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/169",
+   "crc32": "b6fc70c3",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/170",
+   "crc32": "7176d61d",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/171",
+   "crc32": "b433d9d8",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/172",
+   "crc32": "49f9089b",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/173",
+   "crc32": "87c65a38",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/174",
+   "crc32": "01a07f12",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/175",
+   "crc32": "fc9eaaf9",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/176",
+   "crc32": "0bd36a10",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/177",
+   "crc32": "6f1b1a51",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/178",
+   "crc32": "ddac7d3f",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/179",
+   "crc32": "739c060b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/180",
+   "crc32": "96e3b80c",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/181",
+   "crc32": "f6914bd3",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/182",
+   "crc32": "40c7d264",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/183",
+   "crc32": "8c0412d9",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/184",
+   "crc32": "347dbf9e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/185",
+   "crc32": "fbe84159",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/186",
+   "crc32": "de29556a",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/187",
+   "crc32": "fa728928",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/188",
+   "crc32": "64945b22",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/189",
+   "crc32": "cdd71175",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/190",
+   "crc32": "f2d1cc1f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/191",
+   "crc32": "3c148728",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/192",
+   "crc32": "9c4ec8c1",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/193",
+   "crc32": "2a1b9be4",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/194",
+   "crc32": "e4160074",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/195",
+   "crc32": "8afd798d",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/196",
+   "crc32": "4d1d01e8",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/197",
+   "crc32": "5ef077ef",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/198",
+   "crc32": "23cb93bd",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/199",
+   "crc32": "3160bb05",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/200",
+   "crc32": "7113b9db",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/201",
+   "crc32": "b7c7c135",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/202",
+   "crc32": "d0fbedfe",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/203",
+   "crc32": "e1743e82",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/204",
+   "crc32": "6b44e221",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/205",
+   "crc32": "ca6a31cb",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/206",
+   "crc32": "f2369002",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/207",
+   "crc32": "4c7d976f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/208",
+   "crc32": "6f768502",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/209",
+   "crc32": "e6908bf5",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/210",
+   "crc32": "36c0f368",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/211",
+   "crc32": "21554fa6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/212",
+   "crc32": "a300eb1a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/213",
+   "crc32": "14781126",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/214",
+   "crc32": "6fb658df",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/215",
+   "crc32": "dd4dba2e",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/216",
+   "crc32": "21868e4a",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/217",
+   "crc32": "b299ab2c",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/218",
+   "crc32": "a1124654",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/219",
+   "crc32": "e43ff8c1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/220",
+   "crc32": "767d35bf",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/221",
+   "crc32": "2374ca37",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/222",
+   "crc32": "ee1bc0d2",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/223",
+   "crc32": "52596568",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/224",
+   "crc32": "c92c8150",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/225",
+   "crc32": "773e71ca",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/226",
+   "crc32": "42b9d3e6",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/227",
+   "crc32": "75b9da0a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/228",
+   "crc32": "a6be5e49",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/229",
+   "crc32": "f21f2247",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/230",
+   "crc32": "499ba39f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/231",
+   "crc32": "c8adf52d",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/232",
+   "crc32": "403b195f",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/233",
+   "crc32": "4bce4899",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/234",
+   "crc32": "add2e267",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/235",
+   "crc32": "bb0a47b9",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/236",
+   "crc32": "c479a69b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/237",
+   "crc32": "86ef3b12",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/238",
+   "crc32": "35d19f7b",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/239",
+   "crc32": "c600e7b6",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/240",
+   "crc32": "13b9185d",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/241",
+   "crc32": "c0ee7658",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/242",
+   "crc32": "b6793955",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/243",
+   "crc32": "5598fa7a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/244",
+   "crc32": "d7333e11",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/245",
+   "crc32": "bc14b434",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/246",
+   "crc32": "a1d9bd41",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/247",
+   "crc32": "1239bb36",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/248",
+   "crc32": "f261c2d4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/249",
+   "crc32": "7780140e",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/250",
+   "crc32": "9b1f9921",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/251",
+   "crc32": "a67bd10f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/252",
+   "crc32": "143f2946",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/253",
+   "crc32": "b05ebfad",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/254",
+   "crc32": "b049011a",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/255",
+   "crc32": "8d8a4467",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/256",
+   "crc32": "29a31d9b",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/257",
+   "crc32": "01e273a6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/258",
+   "crc32": "194ddf60",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/259",
+   "crc32": "7eeccc84",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/260",
+   "crc32": "b104ab2b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/261",
+   "crc32": "81b22c5a",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/262",
+   "crc32": "f5967760",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/263",
+   "crc32": "9ecd84fd",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/264",
+   "crc32": "9ea8fe52",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/265",
+   "crc32": "551e92da",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/266",
+   "crc32": "27ec2b1b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/267",
+   "crc32": "4ffe1c82",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/268",
+   "crc32": "ef965933",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/269",
+   "crc32": "ca418419",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/270",
+   "crc32": "bf938c8b",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/271",
+   "crc32": "d9afd5a3",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/272",
+   "crc32": "6d8f5d22",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/273",
+   "crc32": "5634ebaf",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/274",
+   "crc32": "81c5ff8a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/275",
+   "crc32": "62b83e98",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/276",
+   "crc32": "94dc2b6e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/277",
+   "crc32": "cca517c4",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/278",
+   "crc32": "6e60926a",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/279",
+   "crc32": "2b70bee5",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/280",
+   "crc32": "5c3213ff",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/281",
+   "crc32": "e4e2841e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/282",
+   "crc32": "311f71a4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/283",
+   "crc32": "142883e8",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/284",
+   "crc32": "d2b3d589",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/285",
+   "crc32": "8b5b7546",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/286",
+   "crc32": "42fea487",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/287",
+   "crc32": "f4addffc",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/288",
+   "crc32": "0ae9d6ae",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/289",
+   "crc32": "ff9e5645",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/290",
+   "crc32": "a2ea2187",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/291",
+   "crc32": "4b714912",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/292",
+   "crc32": "a3f5daf7",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/293",
+   "crc32": "cb51536f",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/294",
+   "crc32": "19363944",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/295",
+   "crc32": "fc49ce82",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/296",
+   "crc32": "bbd1fba2",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/297",
+   "crc32": "a0774827",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/298",
+   "crc32": "6ee16af4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/299",
+   "crc32": "1e479eda",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/300",
+   "crc32": "8c68f389",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/301",
+   "crc32": "2ef9bb32",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/302",
+   "crc32": "eb2fcb25",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/303",
+   "crc32": "d8de13c6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/304",
+   "crc32": "418daf39",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/305",
+   "crc32": "b98a3af8",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/306",
+   "crc32": "d3d50c93",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/307",
+   "crc32": "5b805e9b",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/308",
+   "crc32": "9a69e756",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/309",
+   "crc32": "55137ca9",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/310",
+   "crc32": "00bab306",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/311",
+   "crc32": "9ffef1e1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/312",
+   "crc32": "655fbbe8",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/313",
+   "crc32": "dc0a59d0",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/314",
+   "crc32": "3e099f96",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/315",
+   "crc32": "e62ce283",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/316",
+   "crc32": "b23c407c",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/317",
+   "crc32": "89774d18",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/318",
+   "crc32": "915b8077",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/319",
+   "crc32": "35d4a02c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/320",
+   "crc32": "84f4baa6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/321",
+   "crc32": "1604a436",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/322",
+   "crc32": "60012a9f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/323",
+   "crc32": "3ebfb2bf",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/324",
+   "crc32": "e76b1325",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/325",
+   "crc32": "b49bc94e",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/326",
+   "crc32": "23bd597d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/327",
+   "crc32": "db4e9407",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/328",
+   "crc32": "7fc4c575",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/329",
+   "crc32": "5c3fa7fb",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/330",
+   "crc32": "af87403d",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/331",
+   "crc32": "6b693b92",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/332",
+   "crc32": "103e2a81",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/333",
+   "crc32": "533eae12",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/334",
+   "crc32": "3e0e384c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/335",
+   "crc32": "2203ae8d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/336",
+   "crc32": "b48f4512",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/337",
+   "crc32": "1710cc66",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/338",
+   "crc32": "ba76b9fc",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/339",
+   "crc32": "fdf48486",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/340",
+   "crc32": "ae66eead",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/341",
+   "crc32": "029a33b3",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/342",
+   "crc32": "e7e123a7",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/343",
+   "crc32": "bbe42fa6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/344",
+   "crc32": "d1d5f151",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/345",
+   "crc32": "b10a7174",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/346",
+   "crc32": "28517fea",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/347",
+   "crc32": "d18b39eb",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/348",
+   "crc32": "bca22d43",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/349",
+   "crc32": "0ba32936",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/350",
+   "crc32": "4be93034",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/351",
+   "crc32": "e35b8e86",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/352",
+   "crc32": "cbc28db4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/353",
+   "crc32": "61d8a9c3",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/354",
+   "crc32": "8e6898ee",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/355",
+   "crc32": "e0b622e2",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/356",
+   "crc32": "35b355c0",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/357",
+   "crc32": "03b9d28f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/358",
+   "crc32": "04103c7c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/359",
+   "crc32": "ea881344",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/360",
+   "crc32": "552d3f4b",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/361",
+   "crc32": "32637fe0",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/362",
+   "crc32": "c50a2117",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/363",
+   "crc32": "d3bba743",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/364",
+   "crc32": "2de5ea9d",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/365",
+   "crc32": "1bc35518",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/366",
+   "crc32": "a81d15be",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/367",
+   "crc32": "8f668a2c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/368",
+   "crc32": "c3e05680",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/369",
+   "crc32": "6897ede6",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/370",
+   "crc32": "6dcdd7fe",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/371",
+   "crc32": "6e9a6533",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/372",
+   "crc32": "b71e05a5",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/373",
+   "crc32": "cfc66aa9",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/374",
+   "crc32": "2e214657",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/375",
+   "crc32": "4398fc4e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/376",
+   "crc32": "fd8f3e0f",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/377",
+   "crc32": "7bb5ad14",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/378",
+   "crc32": "807b6c4b",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/379",
+   "crc32": "40b2a73a",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/380",
+   "crc32": "b996f07d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/381",
+   "crc32": "0b056f31",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/382",
+   "crc32": "6a3cc3fd",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/383",
+   "crc32": "20aea248",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/384",
+   "crc32": "262db9b7",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/385",
+   "crc32": "1c9a0559",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/386",
+   "crc32": "cda5584e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/387",
+   "crc32": "7af426b8",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/388",
+   "crc32": "04a2c5b6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/389",
+   "crc32": "722dcd5a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/390",
+   "crc32": "150a9206",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/391",
+   "crc32": "479f926d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/392",
+   "crc32": "12035234",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/393",
+   "crc32": "a82db623",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/394",
+   "crc32": "4ff52ab0",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/395",
+   "crc32": "1d486c74",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/396",
+   "crc32": "f4c2db24",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/397",
+   "crc32": "13336c00",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/398",
+   "crc32": "c437d7bc",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/399",
+   "crc32": "a14681ff",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/400",
+   "crc32": "9ec7d615",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/401",
+   "crc32": "412a2a95",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/402",
+   "crc32": "8ef960e4",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/403",
+   "crc32": "5af8d29b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/404",
+   "crc32": "df787dfb",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/405",
+   "crc32": "d3fb2da8",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/406",
+   "crc32": "da9feaeb",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/407",
+   "crc32": "792dbb94",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/408",
+   "crc32": "96e7d62a",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/409",
+   "crc32": "60f40a52",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/410",
+   "crc32": "35519926",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/411",
+   "crc32": "b9b7463c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/412",
+   "crc32": "d1a9e33a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/413",
+   "crc32": "e6437fce",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/414",
+   "crc32": "c5a926ce",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/415",
+   "crc32": "b0a191a2",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/416",
+   "crc32": "f5b3bf24",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/417",
+   "crc32": "e32a4505",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/418",
+   "crc32": "b59e32da",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/419",
+   "crc32": "bf270af4",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/420",
+   "crc32": "c0dafd56",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/421",
+   "crc32": "04d37aa3",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/422",
+   "crc32": "74a88cb7",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/423",
+   "crc32": "e053b6c6",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/424",
+   "crc32": "bdb0e20b",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/425",
+   "crc32": "64282b63",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/426",
+   "crc32": "5b1b87d6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/427",
+   "crc32": "ea61b59c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/428",
+   "crc32": "a1941732",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/429",
+   "crc32": "8265bc70",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/430",
+   "crc32": "880b59d5",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/431",
+   "crc32": "c45786cc",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/432",
+   "crc32": "ea9cacc6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/433",
+   "crc32": "6121d89e",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/434",
+   "crc32": "c935a046",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/435",
+   "crc32": "33f6979f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/436",
+   "crc32": "21cb55fd",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/437",
+   "crc32": "12b4eaba",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/438",
+   "crc32": "61676d56",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/439",
+   "crc32": "f06ceb86",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/440",
+   "crc32": "33e0e020",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/441",
+   "crc32": "72dcb821",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/442",
+   "crc32": "96df2713",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/443",
+   "crc32": "fca4f812",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/444",
+   "crc32": "5e00a53c",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/445",
+   "crc32": "58fd033f",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/446",
+   "crc32": "fa9d6205",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/447",
+   "crc32": "cc0c584e",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/448",
+   "crc32": "ea387e42",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/449",
+   "crc32": "91b9a549",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/450",
+   "crc32": "7a392fb5",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/451",
+   "crc32": "f930b465",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/452",
+   "crc32": "9804aff5",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/453",
+   "crc32": "b67652be",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/454",
+   "crc32": "03dc908a",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/455",
+   "crc32": "9bb8f9ff",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/456",
+   "crc32": "1bb4efde",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/457",
+   "crc32": "5c4d6ee5",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/458",
+   "crc32": "a007a3c7",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/459",
+   "crc32": "3bd86bc2",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/460",
+   "crc32": "ccab4932",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/461",
+   "crc32": "5d103348",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/462",
+   "crc32": "006530af",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/463",
+   "crc32": "6518aceb",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/464",
+   "crc32": "402007bb",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/465",
+   "crc32": "0c69a9b2",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/466",
+   "crc32": "034b50f1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/467",
+   "crc32": "dc03d078",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/468",
+   "crc32": "3ae49a84",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/469",
+   "crc32": "e3724f60",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/470",
+   "crc32": "372e0363",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/471",
+   "crc32": "e71c87c1",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/472",
+   "crc32": "7a9b06b1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/473",
+   "crc32": "2c8cb6da",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/474",
+   "crc32": "ec3831ca",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/475",
+   "crc32": "c8ab5f77",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/476",
+   "crc32": "0caf3076",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/477",
+   "crc32": "3d2680e3",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/478",
+   "crc32": "11b809d9",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/479",
+   "crc32": "6131c602",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/480",
+   "crc32": "f2c17894",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/481",
+   "crc32": "7b1d33af",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/482",
+   "crc32": "a396670b",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/483",
+   "crc32": "a7cd83a6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/484",
+   "crc32": "0ec26c51",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/485",
+   "crc32": "1b0df282",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/486",
+   "crc32": "ba0958ed",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/487",
+   "crc32": "77e13b42",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/488",
+   "crc32": "36f79848",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/489",
+   "crc32": "70b91fbf",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/490",
+   "crc32": "6c295e64",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/491",
+   "crc32": "e7fd2750",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/492",
+   "crc32": "1c1f01f5",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/493",
+   "crc32": "1c1e035d",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/494",
+   "crc32": "609837ca",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/495",
+   "crc32": "ed6cc4bc",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/496",
+   "crc32": "ab7106ee",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/497",
+   "crc32": "832632ea",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/498",
+   "crc32": "6ab22a0f",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/499",
+   "crc32": "5266769b",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/500",
+   "crc32": "6103aab8",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/501",
+   "crc32": "f2db7365",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/502",
+   "crc32": "6b2da7d9",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/503",
+   "crc32": "30632021",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/504",
+   "crc32": "8a58900e",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/505",
+   "crc32": "b64ccdb1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/506",
+   "crc32": "1e7776c7",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/507",
+   "crc32": "5d947d68",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/508",
+   "crc32": "d8f6bf1a",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/509",
+   "crc32": "95c90df3",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/510",
+   "crc32": "d8826202",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/511",
+   "crc32": "afbb7f67",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/512",
+   "crc32": "8d781a76",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/513",
+   "crc32": "b6e8391d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/514",
+   "crc32": "24e01142",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/515",
+   "crc32": "7855e3e5",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/516",
+   "crc32": "8e975a66",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/517",
+   "crc32": "6f9bd190",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/518",
+   "crc32": "0345c36d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/519",
+   "crc32": "c2ba7825",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/520",
+   "crc32": "b524c1d6",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/521",
+   "crc32": "5da05c18",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/522",
+   "crc32": "f108d882",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/523",
+   "crc32": "f28af738",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/524",
+   "crc32": "d6a3ba37",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/525",
+   "crc32": "0e46c5d3",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/526",
+   "crc32": "0b658b28",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/527",
+   "crc32": "54a4ad6d",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/528",
+   "crc32": "158c2eff",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/529",
+   "crc32": "a45c3c96",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/530",
+   "crc32": "5b108792",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/531",
+   "crc32": "8156df75",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/532",
+   "crc32": "29a99ff9",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/533",
+   "crc32": "609a2d24",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/534",
+   "crc32": "d2e84def",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/535",
+   "crc32": "ac704b97",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/536",
+   "crc32": "551a8dde",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/537",
+   "crc32": "9c1dbf53",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/538",
+   "crc32": "dc7cced7",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/539",
+   "crc32": "18d7f7ce",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/540",
+   "crc32": "df827ad7",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/541",
+   "crc32": "e777cdf3",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/542",
+   "crc32": "ed37a97f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/543",
+   "crc32": "6b8912de",
+   "size": 12582912
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/544",
+   "crc32": "23b6dedb",
+   "size": 12288
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/545",
+   "crc32": "663c9913",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/546",
+   "crc32": "0b965850",
+   "size": 262144
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/547",
+   "crc32": "be4d3c8f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/548",
+   "crc32": "c9964bb1",
+   "size": 4194304
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/549",
+   "crc32": "c538dca1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/550",
+   "crc32": "6ff13fa6",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/551",
+   "crc32": "2259be18",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/552",
+   "crc32": "26b86e54",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/553",
+   "crc32": "3687e33c",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/554",
+   "crc32": "4ce44f9a",
+   "size": 16384
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/555",
+   "crc32": "91c27a62",
+   "size": 16777216
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/556",
+   "crc32": "aae391dd",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/557",
+   "crc32": "c5fdc914",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/558",
+   "crc32": "d4e9c19a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/559",
+   "crc32": "bb5bc857",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/560",
+   "crc32": "c9ac6fb5",
+   "size": 37748736
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/561",
+   "crc32": "91e41c53",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/562",
+   "crc32": "7a0b093a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/563",
+   "crc32": "5bacc92f",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/564",
+   "crc32": "3321aa1f",
+   "size": 37748736
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/565",
+   "crc32": "e51a91d1",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/566",
+   "crc32": "c0c5ff10",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/567",
+   "crc32": "01efcb28",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/568",
+   "crc32": "dfcf0348",
+   "size": 18874368
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/569",
+   "crc32": "591f5340",
+   "size": 2048
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/570",
+   "crc32": "44e32a4d",
+   "size": 2048
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/571",
+   "crc32": "19d7f08f",
+   "size": 2048
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/572",
+   "crc32": "380d2e03",
+   "size": 9437184
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/573",
+   "crc32": "4cd30f3e",
+   "size": 2048
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/574",
+   "crc32": "fb833580",
+   "size": 2048
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/575",
+   "crc32": "d90dedad",
+   "size": 2048
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/576",
+   "crc32": "913c5695",
+   "size": 2048
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/577",
+   "crc32": "10d8acb5",
+   "size": 4
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/578",
+   "crc32": "faf353c7",
+   "size": 2048
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/579",
+   "crc32": "2d99d3ae",
+   "size": 4
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/580",
+   "crc32": "917eb10a",
+   "size": 4096
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/data/581",
+   "crc32": "2bd77941",
+   "size": 4
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/version",
+   "crc32": "55679ed1",
+   "size": 2
+  },
+  {
+   "name": "anomalyvfm_dinov2_reconciled/.data/serialization_id",
+   "crc32": "288feb03",
+   "size": 40
+  }
+ ],
+ "purpose": "K\u00a73.1: compare with the Kaggle file's records if DINOv2 is used again"
+}

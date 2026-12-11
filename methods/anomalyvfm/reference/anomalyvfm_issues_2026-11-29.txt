@@ -1,0 +1,58 @@
+#3 [open] 2026-07-22 by NielsRogge comments=0: Verify evals on Papers with Code
+Hi,
+
+Niels here from the open-source team at Hugging Face. Congratulations on your work!
+
+I've made the [paper](https://paperswithcode.co/paper/2601.20524) and [4 verified paper-native evaluations](https://paperswithcode.co/paper/2601.20524#results) available on Papers with Code.
+
+The paper is part of the [Anomaly Detection](https://paperswithcode.co/tasks/anomaly-detection) task page.
+
+Would it be possible to verify these results and let me know if any score, model name, benchmark protocol, or openness metadata should be corrected? The imported rows are tied to the paper or its official release artifacts; comparison-table baselines were not added.
+
+You can also edit the task, methods, project page, and GitHub URL directly from the paper page using your Hugging Face account.
+
+If you'd like to showcase the results in your repository README, you can copy these live leaderboard badges (or use the “Copy PwC badge” button in the Results section):
+
+[![Papers with Code: SOTA on Real-IAD (Zero-Shot Cross-Domain)](https://paperswithcode.co/api/v1/papers/2601.20524/leaderboard-badge.svg?eval=15267&live=1)](https://paperswithcode.co/benchmark/real-iad-zero-shot-cross-domain?task=anomaly-detection&eval=15267)
+
+Kind regards,
+
+Niels
+---
+#2 [open] 2026-05-29 by coordxyz comments=0: Misalignment between anomaly image and groundtruth mask
+Hi, 
+Thanks for sharing the dataset. I noticed that many images have misaligned ground truth masks. Some examples are shown below.
+
+<img width="1549" height="781" alt="Image" src="https://github.com/user-attachments/assets/3bc11bdc-b714-493e-a1ce-2910e5cb99f1" />
+
+<img width="2328" height="1185" alt="Image" src="https://github.com/user-attachments/assets/48b92a50-8189-43e3-a29c-243cfa85ea1b" />
+
+On the other hand, I also found some images align with the ground truth masks well, as also shown below.
+
+<img width="2331" height="1185" alt="Image" src="https://github.com/user-attachments/assets/d8bc5c8a-5fd2-4767-a9c8-f97faaaa6e78" />
+
+<img width="2322" height="1167" alt="Image" src="https://github.com/user-attachments/assets/fe9f6ecc-55e6-4627-9575-3ab078fac402" />
+
+Could you please help me check whether this is caused by file corruption, or if the data is intentionally this way? Since the dataset is too large to download fully, I would appreciate it if you could share separate download links for the folders: train/ok, train/bad, and ground_truth/bad.
+
+Thanks again.
+---
+#1 [closed] 2026-04-10 by NielsRogge comments=2: Release AnomalyVFM checkpoints on Hugging Face
+Hi @MaticFuc 🤗
+
+Niels here from the open-source team at Hugging Face. I discovered your work through Hugging Face's daily papers as yours got featured: https://huggingface.co/papers/2601.20524.
+The paper page lets people discuss about your paper and lets them find artifacts about it (your models, datasets or demo for instance), you can also claim
+the paper as yours which will show up on your public profile at HF, add Github and project page URLs.
+
+It's great to see that you've already started hosting the RADIO-based checkpoint and the synthetic dataset on the 🤗 hub! I noticed in your GitHub README's TODO list that you are planning to upload the remaining model weights (DINOv2, DINOv3, CLIP, SigLIP2) which are currently linked to Google Drive.
+
+It'd be awesome to make those checkpoints available on the hub as well, to improve their discoverability/visibility. We can add tags so that people find them when filtering https://huggingface.co/models.
+
+## Uploading models
+
+See here for a guide: https://huggingface.co/docs/hub/models-uploading.
+
+In this case, we could leverage the [PyTorchModelHubMixin](https://huggingface.co/docs/huggingface_hub/package_reference/mixins#huggingface_hub.PyTorchModelHubMixin) class which adds `from_pretrained` and `push_to_hub` to any custom `nn.Module`. Alternatively, one can leverages the [hf_hub_download](https://huggingface.co/docs/huggingface_hub/en/guides/download#download-a-single-file) one-liner to download a checkpoint from the hub.
+
+We encour
+---

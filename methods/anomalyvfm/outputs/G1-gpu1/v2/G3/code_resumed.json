@@ -1,0 +1,29 @@
+{
+ "argv": [
+  "--model",
+  "radio",
+  "--image-size",
+  "768",
+  "--seed",
+  "12",
+  "--no-evaluate",
+  "--train-steps",
+  "4",
+  "--file-list",
+  "/tmp/vfm/training_list.txt",
+  "-d",
+  "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-sample/synth",
+  "--grad-checkpoint",
+  "-o",
+  "/tmp/vfm/g3/code_resumed",
+  "--served-log",
+  "/kaggle/working/G3/code_resumed.csv",
+  "--resume",
+  "/tmp/vfm/g3/code_ckpt/checkpoint.pt"
+ ],
+ "status": "ok",
+ "seconds": 165.1,
+ "peak_mem_bytes": 6996589056,
+ "peak_reserved_bytes": 7826571264,
+ "gpu": "Tesla T4"
+}

@@ -1,0 +1,13 @@
+{
+ "source": "anomalyvfm_dinov2.pkl",
+ "out": "anomalyvfm_dinov2_reconciled.pkl",
+ "dropped": 48,
+ "dropped_examples": [
+  "net.blocks.0.attn.proj.bias",
+  "net.blocks.0.attn.proj.weight",
+  "net.blocks.1.attn.proj.bias",
+  "net.blocks.1.attn.proj.weight"
+ ],
+ "all_dropped_equal_pretrained": true,
+ "kept": 560
+}

@@ -1,0 +1,19 @@
+{
+ "pkl_top_keys": [
+  "decoder_state_dict",
+  "model_state_dict",
+  "predictor_state_dict"
+ ],
+ "n_pkl": 716,
+ "n_safetensors": 716,
+ "n_common": 716,
+ "only_pkl": [],
+ "only_safetensors": [],
+ "n_equal": 716,
+ "n_shape_or_dtype_diff": 0,
+ "shape_or_dtype_diff": [],
+ "n_value_diff": 0,
+ "value_diff_examples": [],
+ "max_abs_diff": 0.0,
+ "identical": true
+}

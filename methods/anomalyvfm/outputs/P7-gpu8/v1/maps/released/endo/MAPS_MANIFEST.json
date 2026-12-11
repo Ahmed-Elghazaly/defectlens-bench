@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "polyp": {
+   "bytes": 27893430,
+   "file": "polyp.npz",
+   "n": 200,
+   "sha256": "2bb9be62393e48f962420419d16f04e7ca0eead3dfd10aa58c1e87c35b9ec7a5"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "endo",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": false,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

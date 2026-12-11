@@ -1,0 +1,44 @@
+{
+ "ok": false,
+ "phase": "inputs",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 106
+  }
+ },
+ "notes": [],
+ "elapsed_s": 127,
+ "repo_commit": "1c22a665a76b0076edc0e1a8f2036873392bb062",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "G1": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "arch": [
+   "sm_70",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_90",
+   "sm_100",
+   "sm_120"
+  ],
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "fp16_matmul_ok": true,
+  "driver": [
+   "580.178.04",
+   "580.178.04"
+  ]
+ },
+ "error": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/vfm/bundle/repo/outputs/D1-weights/v2/weights/WEIGHTS_MANIFEST.json'",
+ "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 193, in <module>\n    same_manifest(W / \"WEIGHTS_MANIFEST.json\", rec / \"D1-weights\" / \"v2\" / \"weights\" / \"WEIGHTS_MANIFEST.json\")\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/src/script.py\", line 50, in same_manifest\n    if found.read_bytes() != committed.read_bytes():\n                             ~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/pathlib/_abc.py\", line 625, in read_bytes\n    with self.open(mode='rb') as f:\n         ~~~~~~~~~^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/vfm/bundle/repo/outputs/D1-weights/v2/weights/WEIGHTS_MANIFEST.json'\n"
+}

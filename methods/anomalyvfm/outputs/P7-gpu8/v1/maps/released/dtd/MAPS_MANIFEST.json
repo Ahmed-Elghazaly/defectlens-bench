@@ -1,0 +1,87 @@
+{
+ "classes": {
+  "Blotchy_099": {
+   "bytes": 13940130,
+   "file": "Blotchy_099.npz",
+   "n": 100,
+   "sha256": "c9b42171dd4fe53528d29e813d34a39068b64a364f989de8ff5e2959bd9079ef"
+  },
+  "Fibrous_183": {
+   "bytes": 13940130,
+   "file": "Fibrous_183.npz",
+   "n": 100,
+   "sha256": "0e0e049afae530e5e0d9896fcba75fdac7e88f6a572e567e7c0c113dc2f7faa0"
+  },
+  "Marbled_078": {
+   "bytes": 13940130,
+   "file": "Marbled_078.npz",
+   "n": 100,
+   "sha256": "378a84a7bced76053f3084a3fed868b76cf5c2e8a5add9ad48554f37552efd6b"
+  },
+  "Matted_069": {
+   "bytes": 13800345,
+   "file": "Matted_069.npz",
+   "n": 99,
+   "sha256": "4677ba88c3ecb7b91d22152a6a9c043238a73b2939effd2429179e94e5d829fc"
+  },
+  "Mesh_114": {
+   "bytes": 16168962,
+   "file": "Mesh_114.npz",
+   "n": 116,
+   "sha256": "665e294ebc4babd61eae3e83339bb8ae35659349d450ecccef30726b6acc28e9"
+  },
+  "Perforated_037": {
+   "bytes": 13941330,
+   "file": "Perforated_037.npz",
+   "n": 100,
+   "sha256": "18f58ee0d8474df33cafdfcaac80b12e9ca7c115e65937b1ea89f39d10950ea2"
+  },
+  "Stratified_154": {
+   "bytes": 13941330,
+   "file": "Stratified_154.npz",
+   "n": 100,
+   "sha256": "c8de0d5c25be23a9be05b91a5ae80408717eb1786de9927cdd47be4e6f45a87d"
+  },
+  "Woven_001": {
+   "bytes": 13939330,
+   "file": "Woven_001.npz",
+   "n": 100,
+   "sha256": "bed51115e77ce521439cedd49e22de1fcce07677701be1f9b0f53070db901af4"
+  },
+  "Woven_068": {
+   "bytes": 18123360,
+   "file": "Woven_068.npz",
+   "n": 130,
+   "sha256": "c65c4bc349f2909008c98aea3dd1b178e084f14c9f5327ce3c87b6307ffb54e5"
+  },
+  "Woven_104": {
+   "bytes": 13939330,
+   "file": "Woven_104.npz",
+   "n": 100,
+   "sha256": "4ac19ea51292cf5b4d3f2f7eb991d8100f4ad688580f4b73b37427cf7a261e5c"
+  },
+  "Woven_125": {
+   "bytes": 13799949,
+   "file": "Woven_125.npz",
+   "n": 99,
+   "sha256": "a397db4b5be14185319c72616f070dd96e407e12bf51841c9746185bf4030197"
+  },
+  "Woven_127": {
+   "bytes": 22302190,
+   "file": "Woven_127.npz",
+   "n": 160,
+   "sha256": "03bce528dfffee82cf3c8a9cc1dcdeef50ab6aa5a4984ef747ffcc92deabfbc4"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "dtd",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

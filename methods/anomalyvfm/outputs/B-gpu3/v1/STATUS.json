@@ -1,0 +1,72 @@
+{
+ "ok": true,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 478
+  },
+  "prepare": {
+   "start_s": 1087
+  },
+  "evaluate": {
+   "start_s": 1087
+  },
+  "repeat_check": {
+   "start_s": 1987
+  },
+  "done": {
+   "start_s": 1987
+  }
+ },
+ "notes": [],
+ "elapsed_s": 1987,
+ "repo_commit": "f8205d5e6b4850c3eb7f1239e56cc6f6222403e8",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "probe": {
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "driver": [
+   "580.178.04",
+   "580.178.04"
+  ]
+ },
+ "inputs": {
+  "weights": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights",
+  "evalsets": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-evalsets",
+  "session2": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-gpu2",
+  "evalsets_verified": true,
+  "models": {
+   "code": {
+    "sha256": "dc00b1b946f0e1275349db204e32cdba6a6e0e5d99cc8f5fb76c7009d1c25180",
+    "bytes": 1421601059
+   },
+   "paper": {
+    "sha256": "dab730a4396cad603d3cde744c1fccf36bb3befe793a17a4b116f44cf01e9151",
+    "bytes": 1428371811
+   }
+  }
+ },
+ "B3_done": {
+  "code_repeat": "ok",
+  "paper": "ok"
+ },
+ "eval_errors": {},
+ "B3_repeat": {
+  "byte_identical": {
+   "results.csv": true,
+   "results_dataset.csv": true,
+   "image_scores.csv": true
+  }
+ }
+}

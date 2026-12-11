@@ -1,0 +1,20 @@
+{
+  "run_id": "S5-replay-mac",
+  "registry": "experiments/registry.yaml#S5-replay-mac",
+  "date": "2026-11-29",
+  "machine": "Mac M1 8 GB, macOS 27.0.1, CPU only",
+  "repo_commit": "d6492f68843d0ee647d0a51a1ea1077346d968a1",
+  "upstream": {"AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c", "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed"},
+  "patches": "0001-0007",
+  "python": "3.10.22", "torch": "2.10.0 (torch-2.10.0-2-cp310-none-macosx_11_0_arm64)",
+  "env_lock_sha256": {"uv.lock": "b00c034a485eb4b9ea3343e6a752572115cf02eddfbbc073ddc4c36845642b52"},
+  "radio_weights_sha256": "50324e8cb086885126a896ad9ecbac46355cf0e4c1d8363763b01693a4618ff1",
+  "training_list": {"names": 56406, "source": "zipfetch.training_names(reference/synthetic_zip_index.csv)"},
+  "lists": {
+    "code_config_samples.txt": {"args": "--model radio --image-size 768 --train-steps 200 --seed 12 --no-evaluate", "loader_batches": 800, "samples": 6400, "distinct": 6400, "defective": 3201, "sha256": "fcf08793761854805416b8b6865ba02c6d104d5162ad0ccac1e726de9c0f5bad", "wall_s": 21.7},
+    "paper_config_samples.txt": {"args": "... --train-steps 500 --peft-type lora --num-up-layers 2 --no-l1-clip", "loader_batches": 2000, "samples": 16000, "distinct": 16000, "defective": 8014, "sha256": "109ae2ed952a8d9374650535c483445777b16bfcf5103042d3ad0e3b14b1891c", "wall_s": 19.3}
+  },
+  "checks": "each list replayed 3 times (twice before the commit, once from d6492f6): byte-identical; paper list != code list (overlap 1,836 names)",
+  "peak_memory": "2.79 GB footprint (first code-config replay, /usr/bin/time -l)",
+  "not_verified": "Kaggle CPU replay (D2) and the GPU runs' served logs (B2); equality with the authors' own order cannot be shown directly"
+}

@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "tn3k": {
+   "bytes": 85573796,
+   "file": "tn3k.npz",
+   "n": 614,
+   "sha256": "97d684b3789fbb82561a9dfdf94c6127ed5411917cf90005ca75835e1d1751fa"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "thyro",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": false,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

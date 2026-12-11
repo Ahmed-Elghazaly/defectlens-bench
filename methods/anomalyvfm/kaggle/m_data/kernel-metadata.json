@@ -1,0 +1,15 @@
+{
+  "id": "nanonanite/anomalyvfm-repro-medical",
+  "title": "anomalyvfm-repro-medical",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": ["nanonanite/anomalyvfm-repro-code", "navoneel/brain-mri-images-for-brain-tumor-detection",
+                      "ahmedhamada0/brain-tumor-detection", "felipekitamura/head-ct-hemorrhage"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

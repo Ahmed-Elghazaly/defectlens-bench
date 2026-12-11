@@ -1,0 +1,738 @@
+table,dataset,category,method,setting,metric,value,notes
+T1,Industrial9,mean,DINOv2,Z-X,I-AUROC,83.0,U
+T1,Industrial9,mean,DINOv2,Z-X,I-F1-max,78.9,U
+T1,Industrial9,mean,DINOv2,Z-X,P-AUROC,80.4,U
+T1,Industrial9,mean,DINOv2,Z-X,P-F1-max,23.9,U
+T1,Industrial9,mean,DINOv2+SD,Z-S,I-AUROC,86.4,U
+T1,Industrial9,mean,DINOv2+SD,Z-S,dI-AUROC,3.4,printed
+T1,Industrial9,mean,DINOv2+SD,Z-S,I-F1-max,79.3,U
+T1,Industrial9,mean,DINOv2+SD,Z-S,dI-F1-max,0.4,printed
+T1,Industrial9,mean,DINOv2+SD,Z-S,P-AUROC,93.2,U
+T1,Industrial9,mean,DINOv2+SD,Z-S,dP-AUROC,12.8,printed
+T1,Industrial9,mean,DINOv2+SD,Z-S,P-F1-max,41.2,U
+T1,Industrial9,mean,DINOv2+SD,Z-S,dP-F1-max,17.3,printed
+T1,Industrial9,mean,DINOv2+FA,Z-X,I-AUROC,89.3,U
+T1,Industrial9,mean,DINOv2+FA,Z-X,dI-AUROC,6.3,printed
+T1,Industrial9,mean,DINOv2+FA,Z-X,I-F1-max,82.7,U
+T1,Industrial9,mean,DINOv2+FA,Z-X,dI-F1-max,3.7,printed
+T1,Industrial9,mean,DINOv2+FA,Z-X,P-AUROC,82.5,U
+T1,Industrial9,mean,DINOv2+FA,Z-X,dP-AUROC,2.1,printed
+T1,Industrial9,mean,DINOv2+FA,Z-X,P-F1-max,27.1,U
+T1,Industrial9,mean,DINOv2+FA,Z-X,dP-F1-max,3.2,printed
+T1,Industrial9,mean,DINOv2+SD+FA,Z-S,I-AUROC,90.2,U
+T1,Industrial9,mean,DINOv2+SD+FA,Z-S,dI-AUROC,7.2,printed
+T1,Industrial9,mean,DINOv2+SD+FA,Z-S,I-F1-max,83.4,U
+T1,Industrial9,mean,DINOv2+SD+FA,Z-S,dI-F1-max,4.5,printed
+T1,Industrial9,mean,DINOv2+SD+FA,Z-S,P-AUROC,93.4,U
+T1,Industrial9,mean,DINOv2+SD+FA,Z-S,dP-AUROC,13.0,printed
+T1,Industrial9,mean,DINOv2+SD+FA,Z-S,P-F1-max,41.7,U
+T1,Industrial9,mean,DINOv2+SD+FA,Z-S,dP-F1-max,17.8,printed
+T1,Industrial9,mean,DINOv3,Z-X,I-AUROC,85.3,U
+T1,Industrial9,mean,DINOv3,Z-X,I-F1-max,80.1,U
+T1,Industrial9,mean,DINOv3,Z-X,P-AUROC,88.0,U
+T1,Industrial9,mean,DINOv3,Z-X,P-F1-max,32.5,U
+T1,Industrial9,mean,DINOv3+SD,Z-S,I-AUROC,89.0,U
+T1,Industrial9,mean,DINOv3+SD,Z-S,dI-AUROC,3.7,printed
+T1,Industrial9,mean,DINOv3+SD,Z-S,I-F1-max,82.0,U
+T1,Industrial9,mean,DINOv3+SD,Z-S,dI-F1-max,1.9,printed
+T1,Industrial9,mean,DINOv3+SD,Z-S,P-AUROC,95.0,U
+T1,Industrial9,mean,DINOv3+SD,Z-S,dP-AUROC,7.0,printed
+T1,Industrial9,mean,DINOv3+SD,Z-S,P-F1-max,44.9,U
+T1,Industrial9,mean,DINOv3+SD,Z-S,dP-F1-max,12.4,printed
+T1,Industrial9,mean,DINOv3+FA,Z-X,I-AUROC,90.5,U
+T1,Industrial9,mean,DINOv3+FA,Z-X,dI-AUROC,5.2,printed
+T1,Industrial9,mean,DINOv3+FA,Z-X,I-F1-max,83.9,U
+T1,Industrial9,mean,DINOv3+FA,Z-X,dI-F1-max,3.8,printed
+T1,Industrial9,mean,DINOv3+FA,Z-X,P-AUROC,90.2,U
+T1,Industrial9,mean,DINOv3+FA,Z-X,dP-AUROC,2.2,printed
+T1,Industrial9,mean,DINOv3+FA,Z-X,P-F1-max,39.3,U
+T1,Industrial9,mean,DINOv3+FA,Z-X,dP-F1-max,7.3,printed
+T1,Industrial9,mean,DINOv3+SD+FA,Z-S,I-AUROC,91.5,U
+T1,Industrial9,mean,DINOv3+SD+FA,Z-S,dI-AUROC,6.2,printed
+T1,Industrial9,mean,DINOv3+SD+FA,Z-S,I-F1-max,84.7,U
+T1,Industrial9,mean,DINOv3+SD+FA,Z-S,dI-F1-max,4.6,printed
+T1,Industrial9,mean,DINOv3+SD+FA,Z-S,P-AUROC,95.3,U
+T1,Industrial9,mean,DINOv3+SD+FA,Z-S,dP-AUROC,7.2,printed
+T1,Industrial9,mean,DINOv3+SD+FA,Z-S,P-F1-max,44.6,U
+T1,Industrial9,mean,DINOv3+SD+FA,Z-S,dP-F1-max,12.1,printed
+T1,Industrial9,mean,RADIO,Z-X,I-AUROC,89.1,R
+T1,Industrial9,mean,RADIO,Z-X,I-F1-max,83.9,R
+T1,Industrial9,mean,RADIO,Z-X,P-AUROC,84.9,R
+T1,Industrial9,mean,RADIO,Z-X,P-F1-max,30.8,R
+T1,Industrial9,mean,RADIO+SD,Z-S,I-AUROC,92.1,R
+T1,Industrial9,mean,RADIO+SD,Z-S,dI-AUROC,3.0,printed
+T1,Industrial9,mean,RADIO+SD,Z-S,I-F1-max,87.2,R
+T1,Industrial9,mean,RADIO+SD,Z-S,dI-F1-max,3.3,printed
+T1,Industrial9,mean,RADIO+SD,Z-S,P-AUROC,95.9,R
+T1,Industrial9,mean,RADIO+SD,Z-S,dP-AUROC,11.0,printed
+T1,Industrial9,mean,RADIO+SD,Z-S,P-F1-max,43.2,R
+T1,Industrial9,mean,RADIO+SD,Z-S,dP-F1-max,12.6,printed
+T1,Industrial9,mean,RADIO+FA,Z-X,I-AUROC,93.0,R
+T1,Industrial9,mean,RADIO+FA,Z-X,dI-AUROC,3.9,printed
+T1,Industrial9,mean,RADIO+FA,Z-X,I-F1-max,88.9,R
+T1,Industrial9,mean,RADIO+FA,Z-X,dI-F1-max,5.0,printed
+T1,Industrial9,mean,RADIO+FA,Z-X,P-AUROC,95.2,R
+T1,Industrial9,mean,RADIO+FA,Z-X,dP-AUROC,10.3,printed
+T1,Industrial9,mean,RADIO+FA,Z-X,P-F1-max,42.8,R
+T1,Industrial9,mean,RADIO+FA,Z-X,dP-F1-max,12.0,printed
+T1,Industrial9,mean,RADIO+SD+FA,Z-S,I-AUROC,94.1,R
+T1,Industrial9,mean,RADIO+SD+FA,Z-S,dI-AUROC,5.0,printed
+T1,Industrial9,mean,RADIO+SD+FA,Z-S,I-F1-max,87.6,R
+T1,Industrial9,mean,RADIO+SD+FA,Z-S,dI-F1-max,3.7,printed
+T1,Industrial9,mean,RADIO+SD+FA,Z-S,P-AUROC,96.9,R
+T1,Industrial9,mean,RADIO+SD+FA,Z-S,dP-AUROC,12.0,printed
+T1,Industrial9,mean,RADIO+SD+FA,Z-S,P-F1-max,44.3,R
+T1,Industrial9,mean,RADIO+SD+FA,Z-S,dP-F1-max,13.5,printed
+T2,MVTec AD,mean,SAA,Z-?,I-AUROC,63.5,U
+T2,MVTec AD,mean,SAA,Z-?,I-F1-max,87.4,U
+T2,MVTec AD,mean,WinCLIP,Z-?,I-AUROC,91.8,U
+T2,MVTec AD,mean,WinCLIP,Z-?,I-F1-max,92.9,U
+T2,MVTec AD,mean,AnomalyCLIP,Z-V,I-AUROC,91.6,U
+T2,MVTec AD,mean,AnomalyCLIP,Z-V,I-F1-max,92.7,U
+T2,MVTec AD,mean,AdaCLIP,Z-V,I-AUROC,89.2,U
+T2,MVTec AD,mean,AdaCLIP,Z-V,I-F1-max,90.6,U
+T2,MVTec AD,mean,AACLIP,Z-V,I-AUROC,90.5,U
+T2,MVTec AD,mean,AACLIP,Z-V,I-F1-max,90.4,U
+T2,MVTec AD,mean,Bayes-PFL,Z-V,I-AUROC,92.3,U
+T2,MVTec AD,mean,Bayes-PFL,Z-V,I-F1-max,93.1,U
+T2,MVTec AD,mean,FAPrompt,Z-V,I-AUROC,91.1,U
+T2,MVTec AD,mean,FAPrompt,Z-V,I-F1-max,92.2,U
+T2,MVTec AD,mean,AnomalyVFM,Z-S,I-AUROC,94.9,R
+T2,MVTec AD,mean,AnomalyVFM,Z-S,I-F1-max,94.1,R
+T2,VisA,mean,SAA,Z-?,I-AUROC,67.1,U
+T2,VisA,mean,SAA,Z-?,I-F1-max,75.9,U
+T2,VisA,mean,WinCLIP,Z-?,I-AUROC,78.1,U
+T2,VisA,mean,WinCLIP,Z-?,I-F1-max,80.7,U
+T2,VisA,mean,AnomalyCLIP,Z-M,I-AUROC,82.0,U
+T2,VisA,mean,AnomalyCLIP,Z-M,I-F1-max,80.4,U
+T2,VisA,mean,AdaCLIP,Z-M,I-AUROC,85.8,U
+T2,VisA,mean,AdaCLIP,Z-M,I-F1-max,83.1,U
+T2,VisA,mean,AACLIP,Z-M,I-AUROC,84.6,U
+T2,VisA,mean,AACLIP,Z-M,I-F1-max,78.8,U
+T2,VisA,mean,Bayes-PFL,Z-M,I-AUROC,87.0,U
+T2,VisA,mean,Bayes-PFL,Z-M,I-F1-max,84.1,U
+T2,VisA,mean,FAPrompt,Z-M,I-AUROC,82.8,U
+T2,VisA,mean,FAPrompt,Z-M,I-F1-max,81.3,U
+T2,VisA,mean,AnomalyVFM,Z-S,I-AUROC,93.6,R
+T2,VisA,mean,AnomalyVFM,Z-S,I-F1-max,90.1,R
+T2,BTAD,mean,SAA,Z-?,I-AUROC,59.0,U
+T2,BTAD,mean,SAA,Z-?,I-F1-max,89.7,U
+T2,BTAD,mean,WinCLIP,Z-?,I-AUROC,68.2,U
+T2,BTAD,mean,WinCLIP,Z-?,I-F1-max,67.8,U
+T2,BTAD,mean,AnomalyCLIP,Z-M,I-AUROC,88.2,U
+T2,BTAD,mean,AnomalyCLIP,Z-M,I-F1-max,83.8,U
+T2,BTAD,mean,AdaCLIP,Z-M,I-AUROC,88.6,U
+T2,BTAD,mean,AdaCLIP,Z-M,I-F1-max,88.2,U
+T2,BTAD,mean,AACLIP,Z-M,I-AUROC,94.8,U
+T2,BTAD,mean,AACLIP,Z-M,I-F1-max,93.7,U
+T2,BTAD,mean,Bayes-PFL,Z-M,I-AUROC,93.2,U
+T2,BTAD,mean,Bayes-PFL,Z-M,I-F1-max,91.9,U
+T2,BTAD,mean,FAPrompt,Z-M,I-AUROC,90.7,U
+T2,BTAD,mean,FAPrompt,Z-M,I-F1-max,88.1,U
+T2,BTAD,mean,AnomalyVFM,Z-S,I-AUROC,96.0,R
+T2,BTAD,mean,AnomalyVFM,Z-S,I-F1-max,91.0,R
+T2,MPDD,mean,SAA,Z-?,I-AUROC,42.7,U
+T2,MPDD,mean,SAA,Z-?,I-F1-max,73.9,U
+T2,MPDD,mean,WinCLIP,Z-?,I-AUROC,61.4,U
+T2,MPDD,mean,WinCLIP,Z-?,I-F1-max,77.5,U
+T2,MPDD,mean,AnomalyCLIP,Z-M,I-AUROC,77.5,U
+T2,MPDD,mean,AnomalyCLIP,Z-M,I-F1-max,80.4,U
+T2,MPDD,mean,AdaCLIP,Z-M,I-AUROC,76.0,U
+T2,MPDD,mean,AdaCLIP,Z-M,I-F1-max,82.5,U
+T2,MPDD,mean,AACLIP,Z-M,I-AUROC,75.1,U
+T2,MPDD,mean,AACLIP,Z-M,I-F1-max,79.8,U
+T2,MPDD,mean,Bayes-PFL,Z-M,I-AUROC,81.2,U
+T2,MPDD,mean,Bayes-PFL,Z-M,I-F1-max,83.5,U
+T2,MPDD,mean,FAPrompt,Z-M,I-AUROC,76.6,U
+T2,MPDD,mean,FAPrompt,Z-M,I-F1-max,80.4,U
+T2,MPDD,mean,AnomalyVFM,Z-S,I-AUROC,85.5,R
+T2,MPDD,mean,AnomalyVFM,Z-S,I-F1-max,87.8,R
+T2,Real-IAD,mean,SAA,Z-?,I-AUROC,51.4,U
+T2,Real-IAD,mean,SAA,Z-?,I-F1-max,64.6,U
+T2,Real-IAD,mean,WinCLIP,Z-?,I-AUROC,74.7,U
+T2,Real-IAD,mean,WinCLIP,Z-?,I-F1-max,69.8,U
+T2,Real-IAD,mean,AnomalyCLIP,Z-M,I-AUROC,78.7,U
+T2,Real-IAD,mean,AnomalyCLIP,Z-M,I-F1-max,80.0,U
+T2,Real-IAD,mean,AdaCLIP,Z-M,I-AUROC,79.2,U
+T2,Real-IAD,mean,AdaCLIP,Z-M,I-F1-max,73.5,U
+T2,Real-IAD,mean,AACLIP,Z-M,I-AUROC,81.3,U
+T2,Real-IAD,mean,AACLIP,Z-M,I-F1-max,76.4,U
+T2,Real-IAD,mean,Bayes-PFL,Z-M,I-AUROC,85.2,U
+T2,Real-IAD,mean,Bayes-PFL,Z-M,I-F1-max,78.7,U
+T2,Real-IAD,mean,FAPrompt,Z-M,I-AUROC,81.6,U
+T2,Real-IAD,mean,FAPrompt,Z-M,I-F1-max,75.2,U
+T2,Real-IAD,mean,AnomalyVFM,Z-S,I-AUROC,88.0,R
+T2,Real-IAD,mean,AnomalyVFM,Z-S,I-F1-max,81.6,R
+T2,KSDD,mean,SAA,Z-?,I-AUROC,68.6,U
+T2,KSDD,mean,SAA,Z-?,I-F1-max,37.6,U
+T2,KSDD,mean,WinCLIP,Z-?,I-AUROC,93.3,U
+T2,KSDD,mean,WinCLIP,Z-?,I-F1-max,79.0,U
+T2,KSDD,mean,AnomalyCLIP,Z-M,I-AUROC,84.5,U
+T2,KSDD,mean,AnomalyCLIP,Z-M,I-F1-max,71.1,U
+T2,KSDD,mean,AdaCLIP,Z-M,I-AUROC,97.1,U
+T2,KSDD,mean,AdaCLIP,Z-M,I-F1-max,90.7,U
+T2,KSDD,mean,AACLIP,Z-M,I-AUROC,69.3,U
+T2,KSDD,mean,AACLIP,Z-M,I-F1-max,57.1,U
+T2,KSDD,mean,Bayes-PFL,Z-M,I-AUROC,88.2,U
+T2,KSDD,mean,Bayes-PFL,Z-M,I-F1-max,56.0,U
+T2,KSDD,mean,FAPrompt,Z-M,I-AUROC,81.3,U
+T2,KSDD,mean,FAPrompt,Z-M,I-F1-max,71.1,U
+T2,KSDD,mean,AnomalyVFM,Z-S,I-AUROC,92.5,R
+T2,KSDD,mean,AnomalyVFM,Z-S,I-F1-max,69.7,R
+T2,KSDD2,mean,SAA,Z-?,I-AUROC,91.6,U
+T2,KSDD2,mean,SAA,Z-?,I-F1-max,67.0,U
+T2,KSDD2,mean,WinCLIP,Z-?,I-AUROC,94.2,U
+T2,KSDD2,mean,WinCLIP,Z-?,I-F1-max,71.5,U
+T2,KSDD2,mean,AnomalyCLIP,Z-M,I-AUROC,94.1,U
+T2,KSDD2,mean,AnomalyCLIP,Z-M,I-F1-max,80.0,U
+T2,KSDD2,mean,AdaCLIP,Z-M,I-AUROC,95.9,U
+T2,KSDD2,mean,AdaCLIP,Z-M,I-F1-max,86.7,U
+T2,KSDD2,mean,AACLIP,Z-M,I-AUROC,95.9,U
+T2,KSDD2,mean,AACLIP,Z-M,I-F1-max,84.4,U
+T2,KSDD2,mean,Bayes-PFL,Z-M,I-AUROC,97.3,U
+T2,KSDD2,mean,Bayes-PFL,Z-M,I-F1-max,87.6,U
+T2,KSDD2,mean,FAPrompt,Z-M,I-AUROC,95.6,U
+T2,KSDD2,mean,FAPrompt,Z-M,I-F1-max,84.8,U
+T2,KSDD2,mean,AnomalyVFM,Z-S,I-AUROC,97.1,R
+T2,KSDD2,mean,AnomalyVFM,Z-S,I-F1-max,79.2,R
+T2,DAGM,mean,SAA,Z-?,I-AUROC,87.1,U
+T2,DAGM,mean,SAA,Z-?,I-F1-max,88.8,U
+T2,DAGM,mean,WinCLIP,Z-?,I-AUROC,91.8,U
+T2,DAGM,mean,WinCLIP,Z-?,I-F1-max,87.6,U
+T2,DAGM,mean,AnomalyCLIP,Z-M,I-AUROC,97.7,U
+T2,DAGM,mean,AnomalyCLIP,Z-M,I-F1-max,90.1,U
+T2,DAGM,mean,AdaCLIP,Z-M,I-AUROC,99.1,U
+T2,DAGM,mean,AdaCLIP,Z-M,I-F1-max,97.5,U
+T2,DAGM,mean,AACLIP,Z-M,I-AUROC,93.2,U
+T2,DAGM,mean,AACLIP,Z-M,I-F1-max,79.4,U
+T2,DAGM,mean,Bayes-PFL,Z-M,I-AUROC,97.7,U
+T2,DAGM,mean,Bayes-PFL,Z-M,I-F1-max,95.7,U
+T2,DAGM,mean,FAPrompt,Z-M,I-AUROC,97.3,U
+T2,DAGM,mean,FAPrompt,Z-M,I-F1-max,89.3,U
+T2,DAGM,mean,AnomalyVFM,Z-S,I-AUROC,99.6,R
+T2,DAGM,mean,AnomalyVFM,Z-S,I-F1-max,95.8,R
+T2,DTD-Synthetic,mean,SAA,Z-?,I-AUROC,94.4,U
+T2,DTD-Synthetic,mean,SAA,Z-?,I-F1-max,93.5,U
+T2,DTD-Synthetic,mean,WinCLIP,Z-?,I-AUROC,95.1,U
+T2,DTD-Synthetic,mean,WinCLIP,Z-?,I-F1-max,94.1,U
+T2,DTD-Synthetic,mean,AnomalyCLIP,Z-M,I-AUROC,93.9,U
+T2,DTD-Synthetic,mean,AnomalyCLIP,Z-M,I-F1-max,93.6,U
+T2,DTD-Synthetic,mean,AdaCLIP,Z-M,I-AUROC,95.5,U
+T2,DTD-Synthetic,mean,AdaCLIP,Z-M,I-F1-max,94.7,U
+T2,DTD-Synthetic,mean,AACLIP,Z-M,I-AUROC,90.4,U
+T2,DTD-Synthetic,mean,AACLIP,Z-M,I-F1-max,92.8,U
+T2,DTD-Synthetic,mean,Bayes-PFL,Z-M,I-AUROC,95.1,U
+T2,DTD-Synthetic,mean,Bayes-PFL,Z-M,I-F1-max,95.1,U
+T2,DTD-Synthetic,mean,FAPrompt,Z-M,I-AUROC,95.9,U
+T2,DTD-Synthetic,mean,FAPrompt,Z-M,I-F1-max,94.7,U
+T2,DTD-Synthetic,mean,AnomalyVFM,Z-S,I-AUROC,99.4,R
+T2,DTD-Synthetic,mean,AnomalyVFM,Z-S,I-F1-max,99.0,R
+T2,Industrial9,mean,SAA,Z-?,I-AUROC,69.5,U
+T2,Industrial9,mean,SAA,Z-?,I-F1-max,75.4,U
+T2,Industrial9,mean,WinCLIP,Z-?,I-AUROC,83.2,U
+T2,Industrial9,mean,WinCLIP,Z-?,I-F1-max,80.1,U
+T2,Industrial9,mean,AnomalyCLIP,Z-X,I-AUROC,87.6,U
+T2,Industrial9,mean,AnomalyCLIP,Z-X,I-F1-max,83.6,U
+T2,Industrial9,mean,AdaCLIP,Z-X,I-AUROC,89.6,U
+T2,Industrial9,mean,AdaCLIP,Z-X,I-F1-max,87.5,U
+T2,Industrial9,mean,AACLIP,Z-X,I-AUROC,86.1,U
+T2,Industrial9,mean,AACLIP,Z-X,I-F1-max,81.4,U
+T2,Industrial9,mean,Bayes-PFL,Z-X,I-AUROC,90.8,U
+T2,Industrial9,mean,Bayes-PFL,Z-X,I-F1-max,85.1,U
+T2,Industrial9,mean,FAPrompt,Z-X,I-AUROC,88.1,U
+T2,Industrial9,mean,FAPrompt,Z-X,I-F1-max,84.1,U
+T2,Industrial9,mean,AnomalyVFM,Z-S,I-AUROC,94.1,R
+T2,Industrial9,mean,AnomalyVFM,Z-S,I-F1-max,87.6,R
+T2,MVTec AD,mean,SAA,Z-?,P-AUROC,75.5,U
+T2,MVTec AD,mean,SAA,Z-?,P-F1-max,38.1,U
+T2,MVTec AD,mean,WinCLIP,Z-?,P-AUROC,88.7,U
+T2,MVTec AD,mean,WinCLIP,Z-?,P-F1-max,43.4,U
+T2,MVTec AD,mean,AnomalyCLIP,Z-V,P-AUROC,91.1,U
+T2,MVTec AD,mean,AnomalyCLIP,Z-V,P-F1-max,39.1,U
+T2,MVTec AD,mean,AdaCLIP,Z-V,P-AUROC,88.7,U
+T2,MVTec AD,mean,AdaCLIP,Z-V,P-F1-max,43.4,U
+T2,MVTec AD,mean,AACLIP,Z-V,P-AUROC,91.4,U
+T2,MVTec AD,mean,AACLIP,Z-V,P-F1-max,46.4,U
+T2,MVTec AD,mean,Bayes-PFL,Z-V,P-AUROC,91.8,U
+T2,MVTec AD,mean,Bayes-PFL,Z-V,P-F1-max,49.0,U
+T2,MVTec AD,mean,FAPrompt,Z-V,P-AUROC,90.8,U
+T2,MVTec AD,mean,FAPrompt,Z-V,P-F1-max,39.3,U
+T2,MVTec AD,mean,AnomalyVFM,Z-S,P-AUROC,92.7,R
+T2,MVTec AD,mean,AnomalyVFM,Z-S,P-F1-max,45.2,R
+T2,VisA,mean,SAA,Z-?,P-AUROC,76.5,U
+T2,VisA,mean,SAA,Z-?,P-F1-max,31.6,U
+T2,VisA,mean,WinCLIP,Z-?,P-AUROC,95.5,U
+T2,VisA,mean,WinCLIP,Z-?,P-F1-max,37.7,U
+T2,VisA,mean,AnomalyCLIP,Z-M,P-AUROC,95.5,U
+T2,VisA,mean,AnomalyCLIP,Z-M,P-F1-max,28.3,U
+T2,VisA,mean,AdaCLIP,Z-M,P-AUROC,95.5,U
+T2,VisA,mean,AdaCLIP,Z-M,P-F1-max,37.7,U
+T2,VisA,mean,AACLIP,Z-M,P-AUROC,94.8,U
+T2,VisA,mean,AACLIP,Z-M,P-F1-max,30.2,U
+T2,VisA,mean,Bayes-PFL,Z-M,P-AUROC,95.6,U
+T2,VisA,mean,Bayes-PFL,Z-M,P-F1-max,34.3,U
+T2,VisA,mean,FAPrompt,Z-M,P-AUROC,95.6,U
+T2,VisA,mean,FAPrompt,Z-M,P-F1-max,27.6,U
+T2,VisA,mean,AnomalyVFM,Z-S,P-AUROC,96.2,R
+T2,VisA,mean,AnomalyVFM,Z-S,P-F1-max,31.2,R
+T2,BTAD,mean,SAA,Z-?,P-AUROC,65.8,U
+T2,BTAD,mean,SAA,Z-?,P-F1-max,14.8,U
+T2,BTAD,mean,WinCLIP,Z-?,P-AUROC,92.1,U
+T2,BTAD,mean,WinCLIP,Z-?,P-F1-max,51.7,U
+T2,BTAD,mean,AnomalyCLIP,Z-M,P-AUROC,94.2,U
+T2,BTAD,mean,AnomalyCLIP,Z-M,P-F1-max,49.7,U
+T2,BTAD,mean,AdaCLIP,Z-M,P-AUROC,92.1,U
+T2,BTAD,mean,AdaCLIP,Z-M,P-F1-max,51.7,U
+T2,BTAD,mean,AACLIP,Z-M,P-AUROC,97.3,U
+T2,BTAD,mean,AACLIP,Z-M,P-F1-max,55.1,U
+T2,BTAD,mean,Bayes-PFL,Z-M,P-AUROC,93.9,U
+T2,BTAD,mean,Bayes-PFL,Z-M,P-F1-max,52.0,U
+T2,BTAD,mean,FAPrompt,Z-M,P-AUROC,95.8,U
+T2,BTAD,mean,FAPrompt,Z-M,P-F1-max,52.6,U
+T2,BTAD,mean,AnomalyVFM,Z-S,P-AUROC,92.3,R
+T2,BTAD,mean,AnomalyVFM,Z-S,P-F1-max,49.7,R
+T2,MPDD,mean,SAA,Z-?,P-AUROC,81.7,U
+T2,MPDD,mean,SAA,Z-?,P-F1-max,18.9,U
+T2,MPDD,mean,WinCLIP,Z-?,P-AUROC,96.1,U
+T2,MPDD,mean,WinCLIP,Z-?,P-F1-max,34.9,U
+T2,MPDD,mean,AnomalyCLIP,Z-M,P-AUROC,96.5,U
+T2,MPDD,mean,AnomalyCLIP,Z-M,P-F1-max,34.2,U
+T2,MPDD,mean,AdaCLIP,Z-M,P-AUROC,96.1,U
+T2,MPDD,mean,AdaCLIP,Z-M,P-F1-max,32.8,U
+T2,MPDD,mean,AACLIP,Z-M,P-AUROC,96.7,U
+T2,MPDD,mean,AACLIP,Z-M,P-F1-max,30.0,U
+T2,MPDD,mean,Bayes-PFL,Z-M,P-AUROC,97.8,U
+T2,MPDD,mean,Bayes-PFL,Z-M,P-F1-max,35.0,U
+T2,MPDD,mean,FAPrompt,Z-M,P-AUROC,95.5,U
+T2,MPDD,mean,FAPrompt,Z-M,P-F1-max,31.9,U
+T2,MPDD,mean,AnomalyVFM,Z-S,P-AUROC,97.0,R
+T2,MPDD,mean,AnomalyVFM,Z-S,P-F1-max,38.1,R
+T2,Real-IAD,mean,SAA,Z-?,P-AUROC,73.5,U
+T2,Real-IAD,mean,SAA,Z-?,P-F1-max,4.5,U
+T2,Real-IAD,mean,WinCLIP,Z-?,P-AUROC,87.2,U
+T2,Real-IAD,mean,WinCLIP,Z-?,P-F1-max,10.8,U
+T2,Real-IAD,mean,AnomalyCLIP,Z-M,P-AUROC,96.3,U
+T2,Real-IAD,mean,AnomalyCLIP,Z-M,P-F1-max,39.0,U
+T2,Real-IAD,mean,AdaCLIP,Z-M,P-AUROC,97.2,U
+T2,Real-IAD,mean,AdaCLIP,Z-M,P-F1-max,43.0,U
+T2,Real-IAD,mean,AACLIP,Z-M,P-AUROC,96.2,U
+T2,Real-IAD,mean,AACLIP,Z-M,P-F1-max,40.2,U
+T2,Real-IAD,mean,Bayes-PFL,Z-M,P-AUROC,97.2,U
+T2,Real-IAD,mean,Bayes-PFL,Z-M,P-F1-max,41.2,U
+T2,Real-IAD,mean,FAPrompt,Z-M,P-AUROC,96.2,U
+T2,Real-IAD,mean,FAPrompt,Z-M,P-F1-max,38.3,U
+T2,Real-IAD,mean,AnomalyVFM,Z-S,P-AUROC,96.4,R
+T2,Real-IAD,mean,AnomalyVFM,Z-S,P-F1-max,40.4,R
+T2,KSDD,mean,SAA,Z-?,P-AUROC,78.8,U
+T2,KSDD,mean,SAA,Z-?,P-F1-max,6.6,U
+T2,KSDD,mean,WinCLIP,Z-?,P-AUROC,97.7,U
+T2,KSDD,mean,WinCLIP,Z-?,P-F1-max,54.5,U
+T2,KSDD,mean,AnomalyCLIP,Z-M,P-AUROC,90.6,U
+T2,KSDD,mean,AnomalyCLIP,Z-M,P-F1-max,42.5,U
+T2,KSDD,mean,AdaCLIP,Z-M,P-AUROC,97.7,U
+T2,KSDD,mean,AdaCLIP,Z-M,P-F1-max,54.5,U
+T2,KSDD,mean,AACLIP,Z-M,P-AUROC,87.1,U
+T2,KSDD,mean,AACLIP,Z-M,P-F1-max,28.0,U
+T2,KSDD,mean,Bayes-PFL,Z-M,P-AUROC,96.5,U
+T2,KSDD,mean,Bayes-PFL,Z-M,P-F1-max,6.6,U
+T2,KSDD,mean,FAPrompt,Z-M,P-AUROC,93.1,U
+T2,KSDD,mean,FAPrompt,Z-M,P-F1-max,47.2,U
+T2,KSDD,mean,AnomalyVFM,Z-S,P-AUROC,99.0,R
+T2,KSDD,mean,AnomalyVFM,Z-S,P-F1-max,10.1,R
+T2,KSDD2,mean,SAA,Z-?,P-AUROC,79.9,U
+T2,KSDD2,mean,SAA,Z-?,P-F1-max,63.4,U
+T2,KSDD2,mean,WinCLIP,Z-?,P-AUROC,94.4,U
+T2,KSDD2,mean,WinCLIP,Z-?,P-F1-max,23.9,U
+T2,KSDD2,mean,AnomalyCLIP,Z-M,P-AUROC,98.5,U
+T2,KSDD2,mean,AnomalyCLIP,Z-M,P-F1-max,59.8,U
+T2,KSDD2,mean,AdaCLIP,Z-M,P-AUROC,98.5,U
+T2,KSDD2,mean,AdaCLIP,Z-M,P-F1-max,67.0,U
+T2,KSDD2,mean,AACLIP,Z-M,P-AUROC,99.5,U
+T2,KSDD2,mean,AACLIP,Z-M,P-F1-max,63.4,U
+T2,KSDD2,mean,Bayes-PFL,Z-M,P-AUROC,97.0,U
+T2,KSDD2,mean,Bayes-PFL,Z-M,P-F1-max,62.0,U
+T2,KSDD2,mean,FAPrompt,Z-M,P-AUROC,99.1,U
+T2,KSDD2,mean,FAPrompt,Z-M,P-F1-max,60.4,U
+T2,KSDD2,mean,AnomalyVFM,Z-S,P-AUROC,99.3,R
+T2,KSDD2,mean,AnomalyVFM,Z-S,P-F1-max,55.9,R
+T2,DAGM,mean,SAA,Z-?,P-AUROC,91.5,U
+T2,DAGM,mean,SAA,Z-?,P-F1-max,57.5,U
+T2,DAGM,mean,WinCLIP,Z-?,P-AUROC,91.5,U
+T2,DAGM,mean,WinCLIP,Z-?,P-F1-max,57.5,U
+T2,DAGM,mean,AnomalyCLIP,Z-M,P-AUROC,95.6,U
+T2,DAGM,mean,AnomalyCLIP,Z-M,P-F1-max,58.9,U
+T2,DAGM,mean,AdaCLIP,Z-M,P-AUROC,91.5,U
+T2,DAGM,mean,AdaCLIP,Z-M,P-F1-max,57.5,U
+T2,DAGM,mean,AACLIP,Z-M,P-AUROC,96.2,U
+T2,DAGM,mean,AACLIP,Z-M,P-F1-max,53.3,U
+T2,DAGM,mean,Bayes-PFL,Z-M,P-AUROC,95.9,U
+T2,DAGM,mean,Bayes-PFL,Z-M,P-F1-max,49.8,U
+T2,DAGM,mean,FAPrompt,Z-M,P-AUROC,98.6,U
+T2,DAGM,mean,FAPrompt,Z-M,P-F1-max,60.2,U
+T2,DAGM,mean,AnomalyVFM,Z-S,P-AUROC,99.4,R
+T2,DAGM,mean,AnomalyVFM,Z-S,P-F1-max,61.3,R
+T2,DTD-Synthetic,mean,SAA,Z-?,P-AUROC,97.9,U
+T2,DTD-Synthetic,mean,SAA,Z-?,P-F1-max,71.6,U
+T2,DTD-Synthetic,mean,WinCLIP,Z-?,P-AUROC,97.9,U
+T2,DTD-Synthetic,mean,WinCLIP,Z-?,P-F1-max,71.6,U
+T2,DTD-Synthetic,mean,AnomalyCLIP,Z-M,P-AUROC,97.9,U
+T2,DTD-Synthetic,mean,AnomalyCLIP,Z-M,P-F1-max,62.2,U
+T2,DTD-Synthetic,mean,AdaCLIP,Z-M,P-AUROC,97.9,U
+T2,DTD-Synthetic,mean,AdaCLIP,Z-M,P-F1-max,71.6,U
+T2,DTD-Synthetic,mean,AACLIP,Z-M,P-AUROC,95.8,U
+T2,DTD-Synthetic,mean,AACLIP,Z-M,P-F1-max,59.6,U
+T2,DTD-Synthetic,mean,Bayes-PFL,Z-M,P-AUROC,98.4,U
+T2,DTD-Synthetic,mean,Bayes-PFL,Z-M,P-F1-max,65.2,U
+T2,DTD-Synthetic,mean,FAPrompt,Z-M,P-AUROC,98.1,U
+T2,DTD-Synthetic,mean,FAPrompt,Z-M,P-F1-max,61.9,U
+T2,DTD-Synthetic,mean,AnomalyVFM,Z-S,P-AUROC,99.4,R
+T2,DTD-Synthetic,mean,AnomalyVFM,Z-S,P-F1-max,66.5,R
+T2,Industrial9,mean,SAA,Z-?,P-AUROC,80.1,U
+T2,Industrial9,mean,SAA,Z-?,P-F1-max,34.1,U
+T2,Industrial9,mean,WinCLIP,Z-?,P-AUROC,93.5,U
+T2,Industrial9,mean,WinCLIP,Z-?,P-F1-max,42.9,U
+T2,Industrial9,mean,AnomalyCLIP,Z-X,P-AUROC,95.1,U
+T2,Industrial9,mean,AnomalyCLIP,Z-X,P-F1-max,46.0,U
+T2,Industrial9,mean,AdaCLIP,Z-X,P-AUROC,95.0,U
+T2,Industrial9,mean,AdaCLIP,Z-X,P-F1-max,51.0,U
+T2,Industrial9,mean,AACLIP,Z-X,P-AUROC,95.0,U
+T2,Industrial9,mean,AACLIP,Z-X,P-F1-max,45.1,U
+T2,Industrial9,mean,Bayes-PFL,Z-X,P-AUROC,96.0,U
+T2,Industrial9,mean,Bayes-PFL,Z-X,P-F1-max,43.9,U
+T2,Industrial9,mean,FAPrompt,Z-X,P-AUROC,95.9,U
+T2,Industrial9,mean,FAPrompt,Z-X,P-F1-max,46.6,U
+T2,Industrial9,mean,AnomalyVFM,Z-S,P-AUROC,96.9,R
+T2,Industrial9,mean,AnomalyVFM,Z-S,P-F1-max,44.3,R
+T3,HeadCT,mean,SAA,Z-?,I-AUROC,46.8,U
+T3,HeadCT,mean,SAA,Z-?,I-F1-max,68.0,U
+T3,HeadCT,mean,WinCLIP,Z-?,I-AUROC,84.1,U
+T3,HeadCT,mean,WinCLIP,Z-?,I-F1-max,79.8,U
+T3,HeadCT,mean,AnomalyCLIP,Z-M,I-AUROC,93.0,U
+T3,HeadCT,mean,AnomalyCLIP,Z-M,I-F1-max,88.4,U
+T3,HeadCT,mean,AdaCLIP,Z-M+med,I-AUROC,91.4,U
+T3,HeadCT,mean,AdaCLIP,Z-M+med,I-F1-max,85.2,U
+T3,HeadCT,mean,AACLIP,Z-M,I-AUROC,96.9,U
+T3,HeadCT,mean,AACLIP,Z-M,I-F1-max,93.1,U
+T3,HeadCT,mean,Bayes-PFL,Z-M,I-AUROC,92.6,U
+T3,HeadCT,mean,Bayes-PFL,Z-M,I-F1-max,86.3,U
+T3,HeadCT,mean,FAPrompt,Z-M,I-AUROC,93.0,U
+T3,HeadCT,mean,FAPrompt,Z-M,I-F1-max,88.2,U
+T3,HeadCT,mean,AnomalyVFM,Z-S,I-AUROC,94.8,R
+T3,HeadCT,mean,AnomalyVFM,Z-S,I-F1-max,90.5,R
+T3,BrainMRI,mean,SAA,Z-?,I-AUROC,34.4,U
+T3,BrainMRI,mean,SAA,Z-?,I-F1-max,76.7,U
+T3,BrainMRI,mean,WinCLIP,Z-?,I-AUROC,89.9,U
+T3,BrainMRI,mean,WinCLIP,Z-?,I-F1-max,86.9,U
+T3,BrainMRI,mean,AnomalyCLIP,Z-M,I-AUROC,90.0,U
+T3,BrainMRI,mean,AnomalyCLIP,Z-M,I-F1-max,86.5,U
+T3,BrainMRI,mean,AdaCLIP,Z-M+med,I-AUROC,94.8,U
+T3,BrainMRI,mean,AdaCLIP,Z-M+med,I-F1-max,91.2,U
+T3,BrainMRI,mean,AACLIP,Z-M,I-AUROC,80.2,U
+T3,BrainMRI,mean,AACLIP,Z-M,I-F1-max,91.5,U
+T3,BrainMRI,mean,Bayes-PFL,Z-M,I-AUROC,95.2,U
+T3,BrainMRI,mean,Bayes-PFL,Z-M,I-F1-max,94.4,U
+T3,BrainMRI,mean,FAPrompt,Z-M,I-AUROC,95.5,U
+T3,BrainMRI,mean,FAPrompt,Z-M,I-F1-max,93.2,U
+T3,BrainMRI,mean,AnomalyVFM,Z-S,I-AUROC,92.9,R
+T3,BrainMRI,mean,AnomalyVFM,Z-S,I-F1-max,92.5,R
+T3,BR35H,mean,SAA,Z-?,I-AUROC,33.2,U
+T3,BR35H,mean,SAA,Z-?,I-F1-max,67.3,U
+T3,BR35H,mean,WinCLIP,Z-?,I-AUROC,81.6,U
+T3,BR35H,mean,WinCLIP,Z-?,I-F1-max,74.4,U
+T3,BR35H,mean,AnomalyCLIP,Z-M,I-AUROC,94.2,U
+T3,BR35H,mean,AnomalyCLIP,Z-M,I-F1-max,86.8,U
+T3,BR35H,mean,AdaCLIP,Z-M+med,I-AUROC,97.7,U
+T3,BR35H,mean,AdaCLIP,Z-M+med,I-F1-max,92.4,U
+T3,BR35H,mean,AACLIP,Z-M,I-AUROC,95.4,U
+T3,BR35H,mean,AACLIP,Z-M,I-F1-max,90.2,U
+T3,BR35H,mean,Bayes-PFL,Z-M,I-AUROC,97.0,U
+T3,BR35H,mean,Bayes-PFL,Z-M,I-F1-max,93.2,U
+T3,BR35H,mean,FAPrompt,Z-M,I-AUROC,96.6,U
+T3,BR35H,mean,FAPrompt,Z-M,I-F1-max,90.3,U
+T3,BR35H,mean,AnomalyVFM,Z-S,I-AUROC,94.4,R
+T3,BR35H,mean,AnomalyVFM,Z-S,I-F1-max,90.2,R
+T3,Medical-I3,mean,SAA,Z-?,I-AUROC,38.1,U
+T3,Medical-I3,mean,SAA,Z-?,I-F1-max,70.7,U
+T3,Medical-I3,mean,WinCLIP,Z-?,I-AUROC,85.2,U
+T3,Medical-I3,mean,WinCLIP,Z-?,I-F1-max,80.4,U
+T3,Medical-I3,mean,AnomalyCLIP,Z-M,I-AUROC,92.4,U
+T3,Medical-I3,mean,AnomalyCLIP,Z-M,I-F1-max,87.2,U
+T3,Medical-I3,mean,AdaCLIP,Z-M+med,I-AUROC,94.6,U
+T3,Medical-I3,mean,AdaCLIP,Z-M+med,I-F1-max,89.6,U
+T3,Medical-I3,mean,AACLIP,Z-M,I-AUROC,90.8,U
+T3,Medical-I3,mean,AACLIP,Z-M,I-F1-max,91.6,U
+T3,Medical-I3,mean,Bayes-PFL,Z-M,I-AUROC,94.9,U
+T3,Medical-I3,mean,Bayes-PFL,Z-M,I-F1-max,91.3,U
+T3,Medical-I3,mean,FAPrompt,Z-M,I-AUROC,95.0,U
+T3,Medical-I3,mean,FAPrompt,Z-M,I-F1-max,90.6,U
+T3,Medical-I3,mean,AnomalyVFM,Z-S,I-AUROC,94.0,R
+T3,Medical-I3,mean,AnomalyVFM,Z-S,I-F1-max,91.1,R
+T3,ISIC,mean,SAA,Z-?,P-AUROC,83.8,U
+T3,ISIC,mean,SAA,Z-?,P-F1-max,74.2,U
+T3,ISIC,mean,WinCLIP,Z-?,P-AUROC,83.3,U
+T3,ISIC,mean,WinCLIP,Z-?,P-F1-max,64.1,U
+T3,ISIC,mean,AnomalyCLIP,Z-M,P-AUROC,89.4,U
+T3,ISIC,mean,AnomalyCLIP,Z-M,P-F1-max,71.6,U
+T3,ISIC,mean,AdaCLIP,Z-M+med,P-AUROC,89.3,U
+T3,ISIC,mean,AdaCLIP,Z-M+med,P-F1-max,71.4,U
+T3,ISIC,mean,AACLIP,Z-M,P-AUROC,94.6,U
+T3,ISIC,mean,AACLIP,Z-M,P-F1-max,80.4,U
+T3,ISIC,mean,Bayes-PFL,Z-M,P-AUROC,92.3,U
+T3,ISIC,mean,Bayes-PFL,Z-M,P-F1-max,76.8,U
+T3,ISIC,mean,FAPrompt,Z-M,P-AUROC,90.1,U
+T3,ISIC,mean,FAPrompt,Z-M,P-F1-max,72.0,U
+T3,ISIC,mean,AnomalyVFM,Z-S,P-AUROC,90.8,R
+T3,ISIC,mean,AnomalyVFM,Z-S,P-F1-max,74.4,R
+T3,ClinicDB,mean,SAA,Z-?,P-AUROC,66.2,U
+T3,ClinicDB,mean,SAA,Z-?,P-F1-max,29.1,U
+T3,ClinicDB,mean,WinCLIP,Z-?,P-AUROC,74.3,U
+T3,ClinicDB,mean,WinCLIP,Z-?,P-F1-max,30.7,U
+T3,ClinicDB,mean,AnomalyCLIP,Z-M,P-AUROC,82.9,U
+T3,ClinicDB,mean,AnomalyCLIP,Z-M,P-F1-max,42.4,U
+T3,ClinicDB,mean,AdaCLIP,Z-M+med,P-AUROC,84.4,U
+T3,ClinicDB,mean,AdaCLIP,Z-M+med,P-F1-max,58.2,U
+T3,ClinicDB,mean,AACLIP,Z-M,P-AUROC,89.6,U
+T3,ClinicDB,mean,AACLIP,Z-M,P-F1-max,54.1,U
+T3,ClinicDB,mean,Bayes-PFL,Z-M,P-AUROC,89.6,U
+T3,ClinicDB,mean,Bayes-PFL,Z-M,P-F1-max,51.7,U
+T3,ClinicDB,mean,FAPrompt,Z-M,P-AUROC,83.2,U
+T3,ClinicDB,mean,FAPrompt,Z-M,P-F1-max,43.4,U
+T3,ClinicDB,mean,AnomalyVFM,Z-S,P-AUROC,92.0,R
+T3,ClinicDB,mean,AnomalyVFM,Z-S,P-F1-max,57.6,R
+T3,ColonDB,mean,SAA,Z-?,P-AUROC,71.8,U
+T3,ColonDB,mean,SAA,Z-?,P-F1-max,31.5,U
+T3,ColonDB,mean,WinCLIP,Z-?,P-AUROC,61.2,U
+T3,ColonDB,mean,WinCLIP,Z-?,P-F1-max,19.6,U
+T3,ColonDB,mean,AnomalyCLIP,Z-M,P-AUROC,81.9,U
+T3,ColonDB,mean,AnomalyCLIP,Z-M,P-F1-max,37.5,U
+T3,ColonDB,mean,AdaCLIP,Z-M+med,P-AUROC,90.4,U
+T3,ColonDB,mean,AdaCLIP,Z-M+med,P-F1-max,58.2,U
+T3,ColonDB,mean,AACLIP,Z-M,P-AUROC,84.1,U
+T3,ColonDB,mean,AACLIP,Z-M,P-F1-max,38.1,U
+T3,ColonDB,mean,Bayes-PFL,Z-M,P-AUROC,82.1,U
+T3,ColonDB,mean,Bayes-PFL,Z-M,P-F1-max,39.2,U
+T3,ColonDB,mean,FAPrompt,Z-M,P-AUROC,84.1,U
+T3,ColonDB,mean,FAPrompt,Z-M,P-F1-max,38.8,U
+T3,ColonDB,mean,AnomalyVFM,Z-S,P-AUROC,85.6,R
+T3,ColonDB,mean,AnomalyVFM,Z-S,P-F1-max,42.8,R
+T3,Kvasir,mean,SAA,Z-?,P-AUROC,86.2,U
+T3,Kvasir,mean,SAA,Z-?,P-F1-max,65.9,U
+T3,Kvasir,mean,WinCLIP,Z-?,P-AUROC,38.6,U
+T3,Kvasir,mean,WinCLIP,Z-?,P-F1-max,27.0,U
+T3,Kvasir,mean,AnomalyCLIP,Z-M,P-AUROC,79.0,U
+T3,Kvasir,mean,AnomalyCLIP,Z-M,P-F1-max,46.2,U
+T3,Kvasir,mean,AdaCLIP,Z-M+med,P-AUROC,95.0,U
+T3,Kvasir,mean,AdaCLIP,Z-M+med,P-F1-max,77.1,U
+T3,Kvasir,mean,AACLIP,Z-M,P-AUROC,87.3,U
+T3,Kvasir,mean,AACLIP,Z-M,P-F1-max,57.3,U
+T3,Kvasir,mean,Bayes-PFL,Z-M,P-AUROC,85.3,U
+T3,Kvasir,mean,Bayes-PFL,Z-M,P-F1-max,54.8,U
+T3,Kvasir,mean,FAPrompt,Z-M,P-AUROC,81.6,U
+T3,Kvasir,mean,FAPrompt,Z-M,P-F1-max,48.8,U
+T3,Kvasir,mean,AnomalyVFM,Z-S,P-AUROC,90.6,R
+T3,Kvasir,mean,AnomalyVFM,Z-S,P-F1-max,63.2,R
+T3,Endo,mean,SAA,Z-?,P-AUROC,79.4,U
+T3,Endo,mean,SAA,Z-?,P-F1-max,51.6,U
+T3,Endo,mean,WinCLIP,Z-?,P-AUROC,43.7,U
+T3,Endo,mean,WinCLIP,Z-?,P-F1-max,25.3,U
+T3,Endo,mean,AnomalyCLIP,Z-M,P-AUROC,84.2,U
+T3,Endo,mean,AnomalyCLIP,Z-M,P-F1-max,50.3,U
+T3,Endo,mean,AdaCLIP,Z-M+med,P-AUROC,96.6,U
+T3,Endo,mean,AdaCLIP,Z-M+med,P-F1-max,80.1,U
+T3,Endo,mean,AACLIP,Z-M,P-AUROC,90.2,U
+T3,Endo,mean,AACLIP,Z-M,P-F1-max,59.7,U
+T3,Endo,mean,Bayes-PFL,Z-M,P-AUROC,89.2,U
+T3,Endo,mean,Bayes-PFL,Z-M,P-F1-max,57.9,U
+T3,Endo,mean,FAPrompt,Z-M,P-AUROC,86.4,U
+T3,Endo,mean,FAPrompt,Z-M,P-F1-max,52.7,U
+T3,Endo,mean,AnomalyVFM,Z-S,P-AUROC,92.2,R
+T3,Endo,mean,AnomalyVFM,Z-S,P-F1-max,64.4,R
+T3,TN3K,mean,SAA,Z-?,P-AUROC,66.8,U
+T3,TN3K,mean,SAA,Z-?,P-F1-max,32.6,U
+T3,TN3K,mean,WinCLIP,Z-?,P-AUROC,67.2,U
+T3,TN3K,mean,WinCLIP,Z-?,P-F1-max,30.0,U
+T3,TN3K,mean,AnomalyCLIP,Z-M,P-AUROC,81.4,U
+T3,TN3K,mean,AnomalyCLIP,Z-M,P-F1-max,47.8,U
+T3,TN3K,mean,AdaCLIP,Z-M+med,P-AUROC,77.2,U
+T3,TN3K,mean,AdaCLIP,Z-M+med,P-F1-max,41.9,U
+T3,TN3K,mean,AACLIP,Z-M,P-AUROC,80.5,U
+T3,TN3K,mean,AACLIP,Z-M,P-F1-max,43.0,U
+T3,TN3K,mean,Bayes-PFL,Z-M,P-AUROC,85.4,U
+T3,TN3K,mean,Bayes-PFL,Z-M,P-F1-max,42.4,U
+T3,TN3K,mean,FAPrompt,Z-M,P-AUROC,84.4,U
+T3,TN3K,mean,FAPrompt,Z-M,P-F1-max,49.2,U
+T3,TN3K,mean,AnomalyVFM,Z-S,P-AUROC,89.0,R
+T3,TN3K,mean,AnomalyVFM,Z-S,P-F1-max,55.6,R
+T3,Medical-P6,mean,SAA,Z-?,P-AUROC,75.7,U
+T3,Medical-P6,mean,SAA,Z-?,P-F1-max,47.5,U
+T3,Medical-P6,mean,WinCLIP,Z-?,P-AUROC,61.4,U
+T3,Medical-P6,mean,WinCLIP,Z-?,P-F1-max,32.8,U
+T3,Medical-P6,mean,AnomalyCLIP,Z-M,P-AUROC,83.1,U
+T3,Medical-P6,mean,AnomalyCLIP,Z-M,P-F1-max,49.3,U
+T3,Medical-P6,mean,AdaCLIP,Z-M+med,P-AUROC,88.8,U
+T3,Medical-P6,mean,AdaCLIP,Z-M+med,P-F1-max,64.5,U
+T3,Medical-P6,mean,AACLIP,Z-M,P-AUROC,87.7,U
+T3,Medical-P6,mean,AACLIP,Z-M,P-F1-max,55.4,U
+T3,Medical-P6,mean,Bayes-PFL,Z-M,P-AUROC,87.3,U
+T3,Medical-P6,mean,Bayes-PFL,Z-M,P-F1-max,53.8,U
+T3,Medical-P6,mean,FAPrompt,Z-M,P-AUROC,85.0,U
+T3,Medical-P6,mean,FAPrompt,Z-M,P-F1-max,50.8,U
+T3,Medical-P6,mean,AnomalyVFM,Z-S,P-AUROC,90.0,R
+T3,Medical-P6,mean,AnomalyVFM,Z-S,P-F1-max,59.7,R
+T4,MVTec AD,mean,PatchCore,1N+?,I-AUROC,83.4,U
+T4,MVTec AD,mean,PatchCore,2N+?,I-AUROC,86.3,U
+T4,MVTec AD,mean,PatchCore,4N+?,I-AUROC,88.8,U
+T4,VisA,mean,PatchCore,1N+?,I-AUROC,79.9,U
+T4,VisA,mean,PatchCore,2N+?,I-AUROC,81.6,U
+T4,VisA,mean,PatchCore,4N+?,I-AUROC,85.3,U
+T4,MVTec AD,mean,WinCLIP+,1N+?,I-AUROC,93.1,U
+T4,MVTec AD,mean,WinCLIP+,2N+?,I-AUROC,94.4,U
+T4,MVTec AD,mean,WinCLIP+,4N+?,I-AUROC,95.2,U
+T4,VisA,mean,WinCLIP+,1N+?,I-AUROC,83.8,U
+T4,VisA,mean,WinCLIP+,2N+?,I-AUROC,84.6,U
+T4,VisA,mean,WinCLIP+,4N+?,I-AUROC,87.3,U
+T4,MVTec AD,mean,PromptAD,1N+?,I-AUROC,94.6,U
+T4,MVTec AD,mean,PromptAD,2N+?,I-AUROC,95.7,U
+T4,MVTec AD,mean,PromptAD,4N+?,I-AUROC,96.6,U
+T4,VisA,mean,PromptAD,1N+?,I-AUROC,86.9,U
+T4,VisA,mean,PromptAD,2N+?,I-AUROC,88.3,U
+T4,VisA,mean,PromptAD,4N+?,I-AUROC,89.1,U
+T4,MVTec AD,mean,INP-Former,1N+?,I-AUROC,96.1,U
+T4,MVTec AD,mean,INP-Former,2N+?,I-AUROC,97.0,U
+T4,MVTec AD,mean,INP-Former,4N+?,I-AUROC,97.6,U
+T4,VisA,mean,INP-Former,1N+?,I-AUROC,91.4,U
+T4,VisA,mean,INP-Former,2N+?,I-AUROC,94.6,U
+T4,VisA,mean,INP-Former,4N+?,I-AUROC,96.4,U
+T4,MVTec AD,mean,AnomalyVFM,1N+S,I-AUROC,97.2,50updates;R
+T4,MVTec AD,mean,AnomalyVFM,2N+S,I-AUROC,97.9,50updates;R
+T4,MVTec AD,mean,AnomalyVFM,4N+S,I-AUROC,98.2,50updates;R
+T4,VisA,mean,AnomalyVFM,1N+S,I-AUROC,93.8,50updates;R
+T4,VisA,mean,AnomalyVFM,2N+S,I-AUROC,94.2,50updates;R
+T4,VisA,mean,AnomalyVFM,4N+S,I-AUROC,94.5,50updates;R
+T5,Industrial9,mean,AnomalyVFM/FLUX>QWEN-Image,Z-S,dI-AUROC,-0.1,delta;R
+T5,Industrial9,mean,AnomalyVFM/FLUX>QWEN-Image,Z-S,dI-F1-max,+0.1,delta;R
+T5,Industrial9,mean,AnomalyVFM/FLUX>QWEN-Image,Z-S,dP-AUROC,-0.5,delta;R
+T5,Industrial9,mean,AnomalyVFM/FLUX>QWEN-Image,Z-S,dP-F1-max,-0.2,delta;R
+T5,Industrial9,mean,AnomalyVFM/FLUX>WAN,Z-S,dI-AUROC,-0.4,delta;R
+T5,Industrial9,mean,AnomalyVFM/FLUX>WAN,Z-S,dI-F1-max,-0.8,delta;R
+T5,Industrial9,mean,AnomalyVFM/FLUX>WAN,Z-S,dP-AUROC,-2.1,delta;R
+T5,Industrial9,mean,AnomalyVFM/FLUX>WAN,Z-S,dP-F1-max,-1.0,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Filtering,Z-S,dI-AUROC,-3.8,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Filtering,Z-S,dI-F1-max,-2.7,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Filtering,Z-S,dP-AUROC,-14.6,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Filtering,Z-S,dP-F1-max,-18.7,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Foreground Selection,Z-S,dI-AUROC,-1.4,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Foreground Selection,Z-S,dI-F1-max,-0.8,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Foreground Selection,Z-S,dP-AUROC,-5.8,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Foreground Selection,Z-S,dP-F1-max,-12.3,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Confidence Loss,Z-S,dI-AUROC,-0.6,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Confidence Loss,Z-S,dI-F1-max,-0.1,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Confidence Loss,Z-S,dP-AUROC,-2.0,delta;R
+T5,Industrial9,mean,AnomalyVFM/No Confidence Loss,Z-S,dP-F1-max,-6.3,delta;R
+T5,Industrial9,mean,AnomalyVFM/LoRA>AdaLN,Z-S,dI-AUROC,-0.7,delta;R
+T5,Industrial9,mean,AnomalyVFM/LoRA>AdaLN,Z-S,dI-F1-max,-1.0,delta;R
+T5,Industrial9,mean,AnomalyVFM/LoRA>AdaLN,Z-S,dP-AUROC,-2.9,delta;R
+T5,Industrial9,mean,AnomalyVFM/LoRA>AdaLN,Z-S,dP-F1-max,-1.9,delta;R
+T5,Industrial9,mean,AnomalyVFM/LoRA>VPT,Z-S,dI-AUROC,-1.0,delta;R
+T5,Industrial9,mean,AnomalyVFM/LoRA>VPT,Z-S,dI-F1-max,+1.2,delta;R
+T5,Industrial9,mean,AnomalyVFM/LoRA>VPT,Z-S,dP-AUROC,-0.5,delta;R
+T5,Industrial9,mean,AnomalyVFM/LoRA>VPT,Z-S,dP-F1-max,+4.0,delta;R
+T5,Industrial9,mean,AnomalyVFM,Z-S,I-AUROC,94.1,R
+T5,Industrial9,mean,AnomalyVFM,Z-S,I-F1-max,87.6,R
+T5,Industrial9,mean,AnomalyVFM,Z-S,P-AUROC,96.9,R
+T5,Industrial9,mean,AnomalyVFM,Z-S,P-F1-max,44.3,R
+T6,not-stated,mean,Bayes-PFL,zero-shot,Inference-ms,208.5,A100
+T6,not-stated,mean,AdaCLIP,zero-shot,Inference-ms,82.4,A100
+T6,not-stated,mean,AnomalyVFM,zero-shot,Inference-ms,20.5,A100
+S1,Industrial9,mean,AACLIP,Z-X,I-AUROC,86.1,U
+S1,Industrial9,mean,AACLIP,Z-X,I-F1-max,81.4,U
+S1,Industrial9,mean,AACLIP,Z-X,P-AUROC,95.0,U
+S1,Industrial9,mean,AACLIP,Z-X,P-F1-max,45.1,U
+S1,Industrial9,mean,AACLIP,Z-S,I-AUROC,85.6,retrained;U
+S1,Industrial9,mean,AACLIP,Z-S,dI-AUROC,-0.5,printed
+S1,Industrial9,mean,AACLIP,Z-S,I-F1-max,81.1,retrained;U
+S1,Industrial9,mean,AACLIP,Z-S,dI-F1-max,-0.3,printed
+S1,Industrial9,mean,AACLIP,Z-S,P-AUROC,93.5,retrained;U
+S1,Industrial9,mean,AACLIP,Z-S,dP-AUROC,-1.5,printed
+S1,Industrial9,mean,AACLIP,Z-S,P-F1-max,44.2,retrained;U
+S1,Industrial9,mean,AACLIP,Z-S,dP-F1-max,-0.9,printed
+S1,Industrial9,mean,AnomalyCLIP,Z-X,I-AUROC,87.6,U
+S1,Industrial9,mean,AnomalyCLIP,Z-X,I-F1-max,83.6,U
+S1,Industrial9,mean,AnomalyCLIP,Z-X,P-AUROC,95.1,U
+S1,Industrial9,mean,AnomalyCLIP,Z-X,P-F1-max,46.0,U
+S1,Industrial9,mean,AnomalyCLIP,Z-S,I-AUROC,87.5,retrained;U
+S1,Industrial9,mean,AnomalyCLIP,Z-S,dI-AUROC,-0.1,printed
+S1,Industrial9,mean,AnomalyCLIP,Z-S,I-F1-max,82.5,retrained;U
+S1,Industrial9,mean,AnomalyCLIP,Z-S,dI-F1-max,-1.1,printed
+S1,Industrial9,mean,AnomalyCLIP,Z-S,P-AUROC,95.3,retrained;U
+S1,Industrial9,mean,AnomalyCLIP,Z-S,dP-AUROC,0.3,printed
+S1,Industrial9,mean,AnomalyCLIP,Z-S,P-F1-max,45.8,retrained;U
+S1,Industrial9,mean,AnomalyCLIP,Z-S,dP-F1-max,-0.2,printed
+S1,Industrial9,mean,FAPrompt,Z-X,I-AUROC,88.1,U
+S1,Industrial9,mean,FAPrompt,Z-X,I-F1-max,84.1,U
+S1,Industrial9,mean,FAPrompt,Z-X,P-AUROC,95.9,U
+S1,Industrial9,mean,FAPrompt,Z-X,P-F1-max,46.6,U
+S1,Industrial9,mean,FAPrompt,Z-S,I-AUROC,88.5,retrained;U
+S1,Industrial9,mean,FAPrompt,Z-S,dI-AUROC,0.4,printed
+S1,Industrial9,mean,FAPrompt,Z-S,I-F1-max,84.4,retrained;U
+S1,Industrial9,mean,FAPrompt,Z-S,dI-F1-max,0.3,printed
+S1,Industrial9,mean,FAPrompt,Z-S,P-AUROC,96.2,retrained;U
+S1,Industrial9,mean,FAPrompt,Z-S,dP-AUROC,0.3,printed
+S1,Industrial9,mean,FAPrompt,Z-S,P-F1-max,45.9,retrained;U
+S1,Industrial9,mean,FAPrompt,Z-S,dP-F1-max,-0.7,printed
+S1,Industrial9,mean,AdaCLIP,Z-X,I-AUROC,89.6,U
+S1,Industrial9,mean,AdaCLIP,Z-X,I-F1-max,87.5,U
+S1,Industrial9,mean,AdaCLIP,Z-X,P-AUROC,95.0,U
+S1,Industrial9,mean,AdaCLIP,Z-X,P-F1-max,51.0,U
+S1,Industrial9,mean,AdaCLIP,Z-S,I-AUROC,87.1,retrained;U
+S1,Industrial9,mean,AdaCLIP,Z-S,dI-AUROC,-2.5,printed
+S1,Industrial9,mean,AdaCLIP,Z-S,I-F1-max,84.9,retrained;U
+S1,Industrial9,mean,AdaCLIP,Z-S,dI-F1-max,-2.6,printed
+S1,Industrial9,mean,AdaCLIP,Z-S,P-AUROC,92.9,retrained;U
+S1,Industrial9,mean,AdaCLIP,Z-S,dP-AUROC,-2.1,printed
+S1,Industrial9,mean,AdaCLIP,Z-S,P-F1-max,47.9,retrained;U
+S1,Industrial9,mean,AdaCLIP,Z-S,dP-F1-max,-3.1,printed
+S1,Industrial9,mean,Bayes-PFL,Z-X,I-AUROC,90.8,U
+S1,Industrial9,mean,Bayes-PFL,Z-X,I-F1-max,85.1,U
+S1,Industrial9,mean,Bayes-PFL,Z-X,P-AUROC,96.0,U
+S1,Industrial9,mean,Bayes-PFL,Z-X,P-F1-max,43.9,U
+S1,Industrial9,mean,Bayes-PFL,Z-S,I-AUROC,91.2,retrained;U
+S1,Industrial9,mean,Bayes-PFL,Z-S,dI-AUROC,0.4,printed
+S1,Industrial9,mean,Bayes-PFL,Z-S,I-F1-max,85.6,retrained;U
+S1,Industrial9,mean,Bayes-PFL,Z-S,dI-F1-max,0.5,printed
+S1,Industrial9,mean,Bayes-PFL,Z-S,P-AUROC,96.1,retrained;U
+S1,Industrial9,mean,Bayes-PFL,Z-S,dP-AUROC,0.1,printed
+S1,Industrial9,mean,Bayes-PFL,Z-S,P-F1-max,43.8,retrained;U
+S1,Industrial9,mean,Bayes-PFL,Z-S,dP-F1-max,-0.1,printed
+S3,Industrial9,mean,AnomalyVFM/ViT-L>ViT-B,Z-S,dI-AUROC,-1.8,delta;R
+S3,Industrial9,mean,AnomalyVFM/ViT-L>ViT-B,Z-S,dI-F1-max,-1.9,delta;R
+S3,Industrial9,mean,AnomalyVFM/ViT-L>ViT-B,Z-S,dP-AUROC,-1.2,delta;R
+S3,Industrial9,mean,AnomalyVFM/ViT-L>ViT-B,Z-S,dP-F1-max,-2.5,delta;R
+S3,Industrial9,mean,AnomalyVFM/ViT-L>ViT-H,Z-S,dI-AUROC,-0.6,delta;R
+S3,Industrial9,mean,AnomalyVFM/ViT-L>ViT-H,Z-S,dI-F1-max,-0.4,delta;R
+S3,Industrial9,mean,AnomalyVFM/ViT-L>ViT-H,Z-S,dP-AUROC,-0.8,delta;R
+S3,Industrial9,mean,AnomalyVFM/ViT-L>ViT-H,Z-S,dP-F1-max,-2.3,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Rank 64>32,Z-S,dI-AUROC,-0.3,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Rank 64>32,Z-S,dI-F1-max,0.0,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Rank 64>32,Z-S,dP-AUROC,-0.3,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Rank 64>32,Z-S,dP-F1-max,+0.4,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Rank 64>128,Z-S,dI-AUROC,0.0,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Rank 64>128,Z-S,dI-F1-max,+0.1,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Rank 64>128,Z-S,dP-AUROC,-0.3,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Rank 64>128,Z-S,dP-F1-max,-0.2,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: QKV and Proj,Z-S,dI-AUROC,-0.1,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: QKV and Proj,Z-S,dI-F1-max,+0.2,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: QKV and Proj,Z-S,dP-AUROC,-0.2,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: QKV and Proj,Z-S,dP-F1-max,-0.2,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: All Norm Layers,Z-S,dI-AUROC,-0.1,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: All Norm Layers,Z-S,dI-F1-max,-0.4,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: All Norm Layers,Z-S,dP-AUROC,-0.4,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: All Norm Layers,Z-S,dP-F1-max,-1.1,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: All Linear Layers,Z-S,dI-AUROC,-0.3,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: All Linear Layers,Z-S,dI-F1-max,-1.3,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: All Linear Layers,Z-S,dP-AUROC,-0.1,delta;R
+S3,Industrial9,mean,AnomalyVFM/LoRA Positions: All Linear Layers,Z-S,dP-F1-max,-0.5,delta;R
+S3,Industrial9,mean,AnomalyVFM,Z-S,I-AUROC,94.1,R
+S3,Industrial9,mean,AnomalyVFM,Z-S,I-F1-max,87.6,R
+S3,Industrial9,mean,AnomalyVFM,Z-S,P-AUROC,96.9,R
+S3,Industrial9,mean,AnomalyVFM,Z-S,P-F1-max,44.3,R

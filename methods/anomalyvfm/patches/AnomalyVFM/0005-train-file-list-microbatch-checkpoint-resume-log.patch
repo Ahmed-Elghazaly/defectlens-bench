@@ -1,0 +1,320 @@
+REPRO patch 0005 (S4 e): training additions for running on Kaggle with only the needed files; all off by default.
+What: new repro_train.py; train.py gains --file-list, --micro-batch-size, --grad-checkpoint, --served-log,
+--checkpoint-every, --resume; aux_dataset.AuxilaryDataset gains file_list=None.
+Why: (1) the shuffle depends on the dataset length (56,406), but a run pulls only the 6,400/16,000 files it serves,
+so the full sorted name list must replace the glob; (2) batch 8 at 768² may not fit a 16 GB T4 (G3 decides);
+(3) the served-path log is compared with the sampler replay; (4) 12 h sessions need a checkpoint and resume.
+Neutral: with no new flag the computation is the official one (the loop body is only re-indented under a
+one-element chunk loop; loss / (accumulation_steps * 1) is the same division); tests/test_patch_0005_train.py
+runs official and patched train.py with a tiny stand-in backbone on CPU and finds identical final weights.
+--file-list with the complete list gives the same files in the same order as the glob (same common prefix).
+--grad-checkpoint uses timm's non-reentrant checkpointing with RNG state kept: same values, more compute.
+Resume rebuilds the run from the seed, re-reads the already served batches (checked against the log), restores
+trainable weights, optimizer, scheduler and RNG: tested equal to an uninterrupted run on CPU.
+Named change: --micro-batch-size splits each batch of 8; the loss mean is the same, but RADIO's positional
+dropout (p = 0.1, one GPU draw per image in train mode) then draws per micro-batch, so which images lose their
+position encoding changes ("statistically equivalent, not bit-identical"). Use only if checkpointing does not fit.
+
+diff --git a/aux_dataset.py b/aux_dataset.py
+index bcbb40c..405484f 100644
+--- a/aux_dataset.py
++++ b/aux_dataset.py
+@@ -9,12 +9,15 @@ from torch.utils.data import Dataset
+ class AuxilaryDataset(Dataset):
+ 
+     def __init__(
+-        self, path, transform=T.Compose([T.ToTensor()]), mask_transform=T.Compose([])
++        self, path, transform=T.Compose([T.ToTensor()]), mask_transform=T.Compose([]), file_list=None
+     ):
+         super().__init__()
+         self.transform = transform
+         self.mask_transform = mask_transform
+-        self.files = list(sorted(glob.glob(f"{path}/train/*/*.png")))
++        if file_list is None:
++            self.files = list(sorted(glob.glob(f"{path}/train/*/*.png")))
++        else:  # REPRO 0005: the full sorted list, so len() and the shuffle match the complete dataset
++            self.files = [f"{path}/{name}" for name in file_list]
+ 
+     def __len__(self):
+         return len(self.files)
+diff --git a/repro_train.py b/repro_train.py
+new file mode 100644
+index 0000000..7dc620d
+--- /dev/null
++++ b/repro_train.py
+@@ -0,0 +1,127 @@
++"""REPRO patch 0005: helpers our training patch adds to train.py. Every one is off unless its flag is given.
++
++- read_file_list: the full sorted training list (56,406 names from the released zip's index) so the shuffle sees the
++  real dataset length even when only the files a run will serve are on disk.
++- split_batch: cut one loaded batch into equal micro-batches (memory only; the loader and its order are untouched).
++- enable_grad_checkpointing: timm's own switch on RADIO's ViT (RADIO's forward honours it; non-reentrant, RNG kept).
++- ServedLog: one CSV row per served sample, to compare with the sampler replay.
++- save_checkpoint / resume: trainable weights, optimizer, scheduler and RNG every N steps; resume rebuilds the run
++  from the seed, re-reads the already served batches from the loader (checking their paths) and continues.
++"""
++
++import csv
++import os
++
++import torch
++
++LOG_HEADER = ["step", "accumulation_index", "path"]
++
++
++def read_file_list(path):
++    """Relative names ('train/<ok|bad>/<file>.png'), one per line; must be sorted and unique like the official glob."""
++    with open(path) as f:
++        names = [line.strip() for line in f if line.strip()]
++    if not names:
++        raise ValueError(f"{path} is empty")
++    if names != sorted(names) or len(set(names)) != len(names):
++        raise ValueError(f"{path} must be sorted and unique (the official code sorts the glob)")
++    bad = [n for n in names if not (n.startswith("train/") and n.endswith(".png") and n.count("/") == 2)]
++    if bad:
++        raise ValueError(f"{path}: names must look like train/<class>/<file>.png, e.g. not {bad[0]!r}")
++    return names
++
++
++def split_batch(sample, micro_batch_size):
++    """[sample] when no split is asked; else equal slices of every field (the loss is rescaled by the caller)."""
++    n = len(sample["path"])
++    if micro_batch_size is None or micro_batch_size >= n:
++        return [sample]
++    if micro_batch_size < 1 or n % micro_batch_size:
++        raise ValueError(f"--micro-batch-size {micro_batch_size} must divide the loader batch {n}")
++    return [{k: v[i:i + micro_batch_size] for k, v in sample.items()} for i in range(0, n, micro_batch_size)]
++
++
++def enable_grad_checkpointing(model):
++    """Turn on timm's gradient checkpointing inside RADIO (models/radio.py: model.net is the RADIOModel)."""
++    vit = getattr(getattr(model, "net", None), "model", None)
++    if vit is None or not hasattr(vit, "set_grad_checkpointing"):
++        raise RuntimeError("--grad-checkpoint is implemented for the RADIO backbone only (model.net.model)")
++    vit.set_grad_checkpointing(True)
++
++
++class ServedLog:
++    """Append-only CSV of served samples: step, accumulation index, path (as the dataset returned it)."""
++
++    def __init__(self, path):
++        new = not os.path.exists(path) or os.path.getsize(path) == 0
++        self._f = open(path, "a", newline="")
++        self._w = csv.writer(self._f)
++        if new:
++            self._w.writerow(LOG_HEADER)
++
++    def write(self, step, accumulation_index, paths):
++        for p in paths:
++            self._w.writerow([step, accumulation_index, p])
++
++    def flush(self):
++        self._f.flush()
++        os.fsync(self._f.fileno())
++
++
++def _trainable(module):
++    return {k: v.detach().cpu().clone() for k, v in module.named_parameters() if v.requires_grad}
++
++
++def save_checkpoint(path, step, model, decoder, predictor, optimizer, scheduler):
++    """Write atomically (temp file + rename) so a crash mid-write leaves the previous checkpoint intact."""
++    state = {
++        "step": step,  # number of completed optimizer steps
++        "model_trainable": _trainable(model),  # adapters only; the frozen backbone is rebuilt from its weights
++        "decoder": decoder.state_dict(),
++        "predictor": predictor.state_dict(),
++        "optimizer": optimizer.state_dict(),
++        "scheduler": scheduler.state_dict(),
++        "cpu_rng": torch.get_rng_state(),
++        "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
++    }
++    tmp = f"{path}.tmp"
++    torch.save(state, tmp)
++    os.replace(tmp, path)
++
++
++def _check_served_prefix(log_path, start_step, replayed):
++    """Compare re-read batches with the log, then drop log rows from steps after the checkpoint."""
++    with open(log_path, newline="") as f:
++        rows = list(csv.reader(f))
++    if rows[:1] != [LOG_HEADER]:
++        raise RuntimeError(f"{log_path} has no served-log header")
++    kept = [r for r in rows[1:] if int(r[0]) < start_step]
++    expected = [[str(s), str(a), p] for s, a, paths in replayed for p in paths]
++    if kept != expected:
++        raise RuntimeError(f"resume: re-read batches differ from {log_path}; the run is not the same run")
++    with open(log_path, "w", newline="") as f:
++        csv.writer(f).writerows([LOG_HEADER] + kept)
++
++
++def resume(path, model, decoder, predictor, optimizer, scheduler, loader_iter, accumulation_steps, served_log):
++    """Restore a checkpoint into the freshly rebuilt run; return the step to continue from."""
++    state = torch.load(path, map_location="cpu", weights_only=True)
++    trainable = {k for k, v in model.named_parameters() if v.requires_grad}
++    if set(state["model_trainable"]) != trainable:
++        raise RuntimeError("resume: the checkpoint's trainable parameters differ from this model's")
++    model.load_state_dict(state["model_trainable"], strict=False)
++    decoder.load_state_dict(state["decoder"])
++    predictor.load_state_dict(state["predictor"])
++    optimizer.load_state_dict(state["optimizer"])
++    scheduler.load_state_dict(state["scheduler"])
++    start = state["step"]
++    replayed = []
++    for step in range(start):  # the same loader order as the first run: re-read (not train on) what it served
++        for a in range(accumulation_steps):
++            replayed.append((step, a, list(next(loader_iter)["path"])))
++    if served_log:
++        _check_served_prefix(served_log, start, replayed)
++    torch.set_rng_state(state["cpu_rng"])
++    if state["cuda_rng"] is not None:
++        torch.cuda.set_rng_state_all(state["cuda_rng"])
++    return start
+diff --git a/train.py b/train.py
+index 7838fff..1c112f4 100644
+--- a/train.py
++++ b/train.py
+@@ -16,6 +16,8 @@ from models.model import BACKBONES, FeatureExtractor
+ from peft_local.peft_func import PeftType
+ from utils import (OPTIMIZERS, SCHEDULERS, get_optimizer, get_scheduler,
+                    torch_seed)
++from repro_train import (ServedLog, enable_grad_checkpointing, read_file_list, resume,  # REPRO 0005
++                         save_checkpoint, split_batch)
+ 
+ warnings.filterwarnings("ignore", message="invalid value encountered in divide")
+ 
+@@ -73,6 +75,13 @@ def get_args():
+     parser.add_argument("--num-up-layers", default=1, type=int)
+     parser.add_argument("--l1-clip", action=argparse.BooleanOptionalAction, default=True)
+     parser.add_argument("-ts", "--test-steps", default=100, type=int)
++    # REPRO 0005: all off by default (= the official run); see repro_train.py
++    parser.add_argument("--file-list", default=None)
++    parser.add_argument("--micro-batch-size", default=None, type=int)
++    parser.add_argument("--grad-checkpoint", action="store_true", default=False)
++    parser.add_argument("--served-log", default=None)
++    parser.add_argument("--checkpoint-every", default=0, type=int)
++    parser.add_argument("--resume", default=None)
+ 
+     parser.add_argument(
+         "--evaluate", action=argparse.BooleanOptionalAction, default=True
+@@ -143,6 +152,8 @@ def main(args):
+ 
+     peft_rank = args.peft_rank
+     model.add_peft(peft_rank, peft_type=args.peft_type)
++    if args.grad_checkpoint:  # REPRO 0005
++        enable_grad_checkpointing(model)
+ 
+     test_datasets = args.test_datasets
+     medical_test_datasets_img = args.medical_test_datasets_img
+@@ -191,7 +202,8 @@ def main(args):
+         ]
+     )
+ 
+-    dataset = AuxilaryDataset(args.data_path, img_transform, mask_transform)
++    file_list = read_file_list(args.file_list) if args.file_list else None  # REPRO 0005
++    dataset = AuxilaryDataset(args.data_path, img_transform, mask_transform, file_list=file_list)
+ 
+     batch_size = args.batch_size // args.accumulation_steps
+     loader = DataLoader(dataset, batch_size=batch_size, shuffle=True, num_workers=4)
+@@ -206,47 +218,62 @@ def main(args):
+     mask_foc_loss = torchvision.ops.sigmoid_focal_loss
+     mask_l1_loss = torch.nn.L1Loss(reduction="none")
+ 
+-    tqdm_obj = tqdm(range(args.train_steps))
++    start_step = 0  # REPRO 0005: resume and served-sample log
++    if args.resume:
++        start_step = resume(args.resume, model, decoder, predictor, optimizer, scheduler, infinite_loader,
++                            accumulation_steps, args.served_log)
++    served = ServedLog(args.served_log) if args.served_log else None
++    tqdm_obj = tqdm(range(start_step, args.train_steps))
+     test_num = args.test_steps
+     for it in tqdm_obj:
+         inner_loop = range(accumulation_steps)
+         loss = 0
+-        for _, sample in zip(inner_loop, infinite_loader):
+-            image = sample["image"].cuda()
+-            mask_gt = sample["mask"].cuda()
+-            score_gt = sample["is_anom"].cuda()
+-            summary, ftrs = model(image)
+-
+-            ftrs = ftrs.permute(0, 2, 1)
+-            ftrs = ftrs.reshape(-1, feat_dim, feat_size, feat_size)
+-
+-            mask, c = decoder(ftrs)
+-
+-            score = predictor(summary).squeeze(1)
+-            l_img = img_loss(score, score_gt, reduction="mean")
+-
+-            # The clipping makes the traning extremely more stable, it should be kept for general use
+-            # It will be detailed in a follow-up extension paper
+-            inner_mask_loss = 5 * mask_foc_loss(
+-                mask, mask_gt, reduction="none"
+-            ) + mask_l1_loss(
+-                mask.sigmoid().clip(0.1, 0.9) if args.l1_clip else mask.sigmoid(), mask_gt
+-            )
++        for acc_i, loaded in zip(inner_loop, infinite_loader):
++            if served:  # REPRO 0005
++                served.write(it, acc_i, loaded["path"])
++            chunks = split_batch(loaded, args.micro_batch_size)  # REPRO 0005: [loaded] unless split
++            for sample in chunks:
++                image = sample["image"].cuda()
++                mask_gt = sample["mask"].cuda()
++                score_gt = sample["is_anom"].cuda()
++                summary, ftrs = model(image)
++
++                ftrs = ftrs.permute(0, 2, 1)
++                ftrs = ftrs.reshape(-1, feat_dim, feat_size, feat_size)
++
++                mask, c = decoder(ftrs)
++
++                score = predictor(summary).squeeze(1)
++                l_img = img_loss(score, score_gt, reduction="mean")
++
++                # The clipping makes the traning extremely more stable, it should be kept for general use
++                # It will be detailed in a follow-up extension paper
++                inner_mask_loss = 5 * mask_foc_loss(
++                    mask, mask_gt, reduction="none"
++                ) + mask_l1_loss(
++                    mask.sigmoid().clip(0.1, 0.9) if args.l1_clip else mask.sigmoid(), mask_gt
++                )
+ 
+-            c = turn_to_exp(c)
+-            l_mask_1 = c * inner_mask_loss
+-            l_mask_2 = alpha * c.log()
+-            l_mask = l_mask_1 - l_mask_2
++                c = turn_to_exp(c)
++                l_mask_1 = c * inner_mask_loss
++                l_mask_2 = alpha * c.log()
++                l_mask = l_mask_1 - l_mask_2
+ 
+-            l_mask = l_mask.mean()
++                l_mask = l_mask.mean()
+ 
+-            loss = l_img + l_mask
+-            loss /= accumulation_steps
+-            loss.backward()
++                loss = l_img + l_mask
++                loss /= accumulation_steps * len(chunks)  # REPRO 0005: same mean over the 8 samples
++                loss.backward()
+ 
+         optimizer.step()
+         optimizer.zero_grad()
+         scheduler.step()
++        if args.checkpoint_every and (it + 1) % args.checkpoint_every == 0 and it + 1 < args.train_steps:
++            os.makedirs(args.out_path, exist_ok=True)  # REPRO 0005: resumable checkpoint
++            if served:
++                served.flush()
++            save_checkpoint(f"{args.out_path}/checkpoint.pt", it + 1, model, decoder, predictor, optimizer,
++                            scheduler)
+ 
+         if it % 1 == 0:
+             tqdm_obj.set_description(
+@@ -315,6 +342,8 @@ def main(args):
+             decoder.train()
+             predictor.train()
+ 
++    if served:  # REPRO 0005
++        served.flush()
+     os.makedirs(args.out_path, exist_ok=True)
+     torch.save(
+         {

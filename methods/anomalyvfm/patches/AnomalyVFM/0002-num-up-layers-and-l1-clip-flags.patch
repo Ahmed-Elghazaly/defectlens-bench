@@ -1,0 +1,63 @@
+REPRO patch 0002 (S4 b): decoder depth and the L1 clip become command-line flags.
+What: train.py gains --num-up-layers (default 1) and --l1-clip/--no-l1-clip (default on); test.py gains
+--num-up-layers (default 1). Both replace the hard-coded `num_up_layers = 1` and the fixed clip(0.1, 0.9).
+Why: the paper config (Step B, K§1.2) uses 2 upsampling blocks and the plain L1 term; the released code fixes both.
+Neutral: the defaults reproduce the official expressions exactly (same ops, same order; tests/test_patches.py).
+Named change when used: "paper config" (--num-up-layers 2 --no-l1-clip).
+
+diff --git a/test.py b/test.py
+index 405c796..a64f23c 100644
+--- a/test.py
++++ b/test.py
+@@ -105,6 +105,8 @@ def get_args():
+     )
+     parser.add_argument("-o", "--out-path", default="./vis_res/")
+     parser.add_argument("-k", "--mean-kernel-size", default=5)
++    # REPRO 0002: must match the trained decoder (paper config: 2); default = released code
++    parser.add_argument("--num-up-layers", default=1, type=int)
+ 
+     args = parser.parse_args()
+     return args
+@@ -388,7 +390,7 @@ def main(args):
+     peft_rank = args.peft_rank
+     model.add_peft(peft_rank, peft_type=args.peft_type)
+ 
+-    num_up_layers = 1
++    num_up_layers = args.num_up_layers
+     decoder = SimpleDecoder(feat_dim, num_up_layers, 1)
+ 
+     if args.model in [BACKBONES.RADIO]:
+diff --git a/train.py b/train.py
+index 1a93419..7838fff 100644
+--- a/train.py
++++ b/train.py
+@@ -69,6 +69,9 @@ def get_args():
+     )
+ 
+     parser.add_argument("-t", "--train-steps", default=200, type=int)
++    # REPRO 0002: the paper config needs 2 decoder blocks and the plain L1 (K§1.2); defaults = released code
++    parser.add_argument("--num-up-layers", default=1, type=int)
++    parser.add_argument("--l1-clip", action=argparse.BooleanOptionalAction, default=True)
+     parser.add_argument("-ts", "--test-steps", default=100, type=int)
+ 
+     parser.add_argument(
+@@ -145,7 +148,7 @@ def main(args):
+     medical_test_datasets_img = args.medical_test_datasets_img
+     medical_test_datasets_pix = args.medical_test_datasets_pix
+ 
+-    num_up_layers = 1
++    num_up_layers = args.num_up_layers
+ 
+     decoder = SimpleDecoder(feat_dim, num_up_layers, 1)
+ 
+@@ -226,7 +229,9 @@ def main(args):
+             # It will be detailed in a follow-up extension paper
+             inner_mask_loss = 5 * mask_foc_loss(
+                 mask, mask_gt, reduction="none"
+-            ) + mask_l1_loss(mask.sigmoid().clip(0.1, 0.9), mask_gt)
++            ) + mask_l1_loss(
++                mask.sigmoid().clip(0.1, 0.9) if args.l1_clip else mask.sigmoid(), mask_gt
++            )
+ 
+             c = turn_to_exp(c)
+             l_mask_1 = c * inner_mask_loss

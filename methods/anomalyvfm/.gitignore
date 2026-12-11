@@ -1,0 +1,31 @@
+# Paper files (copyright): local reading copies only
+reference/paper/
+# Data, weights and large run outputs never enter git (licences; size)
+data/
+/weights/
+pretrained_models/
+*.pth
+*.pt
+*.pkl
+*.safetensors
+*.tar
+*.tar.gz
+*.tar.xz
+*.zip
+outputs/**/*.png
+outputs/**/*.jpg
+outputs/**/*.npy
+# Python and tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+# Secrets (tokens live where each tool's docs say, never here)
+.env
+.env.*
+kaggle.json
+access_token
+.claude/settings.local.json
+.DS_Store

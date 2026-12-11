@@ -1,0 +1,35 @@
+{
+ "kind": "anomalyvfm-repro-sample",
+ "repo_commit": "7cd9f682f29355cc81ba7d07f2e10cd88d429b9a",
+ "zip_url": "https://huggingface.co/datasets/MaticFuc/AnomalyVFM_Synthetic_Dataset/resolve/0187207aba275abc207f6edf9c1fa409851a07e2/dataset.zip",
+ "data_root": "synth",
+ "config": "code",
+ "lists": {
+  "code": {
+   "sha256": "fcf08793761854805416b8b6865ba02c6d104d5162ad0ccac1e726de9c0f5bad",
+   "identical_to_mac": true,
+   "seconds": 24.1
+  },
+  "paper": {
+   "sha256": "109ae2ed952a8d9374650535c483445777b16bfcf5103042d3ad0e3b14b1891c",
+   "identical_to_mac": true,
+   "seconds": 12.9
+  }
+ },
+ "counts": {
+  "train/ok": 3199,
+  "train/bad": 3201,
+  "ground_truth/bad": 3201
+ },
+ "pull": {
+  "requested": 9601,
+  "fetched": 9601,
+  "kept": 0,
+  "bytes": 10664383730,
+  "seconds": 244.0152468,
+  "resolves": 1,
+  "mb_per_s": 43.7,
+  "files_per_s": 39.35
+ },
+ "finished_utc": "2026-11-29T18:36:04Z"
+}

@@ -1,0 +1,1 @@
+{"python": "3.10.22", "torch": "2.10.0+cu128", "torch_wheel": ["Tag: cp310-cp310-manylinux_2_28_x86_64", "Build: 3"], "cuda_build": "12.8", "arch_flags": "sm_70 sm_75 sm_80 sm_86 sm_90 sm_100 sm_120", "cv2": "4.11.0"}

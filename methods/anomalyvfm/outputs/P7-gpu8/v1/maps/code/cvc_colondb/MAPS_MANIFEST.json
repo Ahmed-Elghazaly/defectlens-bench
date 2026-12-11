@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "polyp": {
+   "bytes": 52946250,
+   "file": "polyp.npz",
+   "n": 380,
+   "sha256": "5f0a24b2cc8d46b7045b0c61b1e7367fd18e11d264f52b3b8b5d23638778cd59"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "cvc_colondb",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": false,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

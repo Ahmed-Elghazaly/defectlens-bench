@@ -1,0 +1,138 @@
+{
+ "maps/code/br35h/MAPS_MANIFEST.json": {
+  "sha256": "e888c41af0e0c241f71f750263be08e932d4298bd7550b609f3a1986746be84f",
+  "bytes": 417976230
+ },
+ "maps/code/brainmri/MAPS_MANIFEST.json": {
+  "sha256": "d1e4a00d5d2a04daa3ab1f97d4b5d624ea80a31e48872bc59e368558c45cfc0e",
+  "bytes": 35250455
+ },
+ "maps/code/btad/MAPS_MANIFEST.json": {
+  "sha256": "d7c4489e963a91af75495a850445a257f9c4faf0fb90617096692cdae57685f3",
+  "bytes": 103261299
+ },
+ "maps/code/cvc_clinicdb/MAPS_MANIFEST.json": {
+  "sha256": "d2a4477973a5912d957ef168628186edf802b1a2903dfe0c0cf516c8cda94dc8",
+  "bytes": 85270578
+ },
+ "maps/code/cvc_colondb/MAPS_MANIFEST.json": {
+  "sha256": "568be927873025aeab8e2f5e67375d01890273ec8b4a5d305d7c15786e3400b9",
+  "bytes": 52946250
+ },
+ "maps/code/dagm/MAPS_MANIFEST.json": {
+  "sha256": "958a3fab9efd75da0bf09ab0669384e6c19461ea20007c4eed1bb5604879a7f1",
+  "bytes": 1121808550
+ },
+ "maps/code/dtd/MAPS_MANIFEST.json": {
+  "sha256": "5845cba678fcd569c43eba4257a1643ddb59dd99be6add09961e7a3e08b682f3",
+  "bytes": 181776516
+ },
+ "maps/code/endo/MAPS_MANIFEST.json": {
+  "sha256": "5f142592c8aa8f1355665bbcc90f56db6cdb883fe88f9843f4a1d717c57c7b98",
+  "bytes": 27893430
+ },
+ "maps/code/headct/MAPS_MANIFEST.json": {
+  "sha256": "5492b9d671f59ca6afd4b1c87ad7b0a68ebabfaec72913b64c2659c5300f691b",
+  "bytes": 27874230
+ },
+ "maps/code/isic/MAPS_MANIFEST.json": {
+  "sha256": "e12b2900c53d103d0a53ae6252e94911262af3344f05fe17713d3012d4b70fb7",
+  "bytes": 52870593
+ },
+ "maps/code/ksdd/MAPS_MANIFEST.json": {
+  "sha256": "eaa6d46fdb14bc6f3da88b571229c98c015f3cab547e3ee62ecc792a48d474d4",
+  "bytes": 55595097
+ },
+ "maps/code/ksdd2/MAPS_MANIFEST.json": {
+  "sha256": "ca542307c828940e7d8e9a721b9b4ca85de789b5985c659216493b923bf4aecb",
+  "bytes": 139887546
+ },
+ "maps/code/kvasir/MAPS_MANIFEST.json": {
+  "sha256": "3d72a3c239c7a880989f9a7f07fd001524d288c5cd3a292303802d9182fa48d8",
+  "bytes": 139418230
+ },
+ "maps/code/mpdd/MAPS_MANIFEST.json": {
+  "sha256": "6c1770ad2de968861b88402aad9104e35720c15a600bfd58c6c61631aadea731",
+  "bytes": 63863394
+ },
+ "maps/code/mvtec_ad/MAPS_MANIFEST.json": {
+  "sha256": "e86070e0032c694b80aae63512c195443be3c9b5005f6cf2fbf5685594baab91",
+  "bytes": 240492871
+ },
+ "maps/code/thyro/MAPS_MANIFEST.json": {
+  "sha256": "068c33f5088078ad859d0a80bad32d1e178f0178f0411bf22be322468228dc05",
+  "bytes": 85573796
+ },
+ "maps/code/visa/MAPS_MANIFEST.json": {
+  "sha256": "dd3aaa7f1d6bf7c2109bcf5f8ca817bbf278bac10660c3a27cb035666d277c34",
+  "bytes": 301340010
+ },
+ "maps/released/br35h/MAPS_MANIFEST.json": {
+  "sha256": "d0a8905c998355dd7fbd27448d9b8c73de4e1054a74ffcbcdba4b32a65367bc6",
+  "bytes": 417976230
+ },
+ "maps/released/brainmri/MAPS_MANIFEST.json": {
+  "sha256": "9c9e7251383bab169f2284a7d8a30c5f43950227c12203f129872b9af2d15f26",
+  "bytes": 35250455
+ },
+ "maps/released/btad/MAPS_MANIFEST.json": {
+  "sha256": "c9c6e9164e3c48041c7099e02d4f9168ddb46af3eb6a5aae10209638caeb5340",
+  "bytes": 103261299
+ },
+ "maps/released/cvc_clinicdb/MAPS_MANIFEST.json": {
+  "sha256": "933575c95ecae5fa4da965d901ee40d02ecfdee1943d94fb5133fd761c4ee349",
+  "bytes": 85270578
+ },
+ "maps/released/cvc_colondb/MAPS_MANIFEST.json": {
+  "sha256": "5f8b87a0a8769cca139c7db5246bf1211c75e391a9fa9e94683764202519b028",
+  "bytes": 52946250
+ },
+ "maps/released/dagm/MAPS_MANIFEST.json": {
+  "sha256": "2f237cee0853433679f335292be8368c7404df54c2d356b23880dcdee30690ba",
+  "bytes": 1121808550
+ },
+ "maps/released/dtd/MAPS_MANIFEST.json": {
+  "sha256": "0af697a71331447310c030ba91b1b3ecfa7369dff9c6403de37c2b30fa133f7e",
+  "bytes": 181776516
+ },
+ "maps/released/endo/MAPS_MANIFEST.json": {
+  "sha256": "83ddf5b4451f8a7ef7eabc185d1e79ad8907f15f28b8268a4772f5ad5ed6573e",
+  "bytes": 27893430
+ },
+ "maps/released/headct/MAPS_MANIFEST.json": {
+  "sha256": "927acecebc58d82bfc8761304411b4e7be1f31b67833a401fe568ece7d8f3783",
+  "bytes": 27874230
+ },
+ "maps/released/isic/MAPS_MANIFEST.json": {
+  "sha256": "f8eddf22306f300d552f993087e7d81df3521d7e3fd2a9007735fdfc693a566c",
+  "bytes": 52870593
+ },
+ "maps/released/ksdd/MAPS_MANIFEST.json": {
+  "sha256": "1e183e243a7fdf475bfe9277afb060563d18dc40c85e6d9cb7ed8235ef05b202",
+  "bytes": 55595097
+ },
+ "maps/released/ksdd2/MAPS_MANIFEST.json": {
+  "sha256": "a3252e8b77e7d69195667a22a8fc71ea836557f57be639c8eb2d87a3141618e1",
+  "bytes": 139887546
+ },
+ "maps/released/kvasir/MAPS_MANIFEST.json": {
+  "sha256": "d0ba3127f451fb560fdda9f742fa4efaf50cf51147fc2468e0de9d69f77f9870",
+  "bytes": 139418230
+ },
+ "maps/released/mpdd/MAPS_MANIFEST.json": {
+  "sha256": "d59f8329275e5f12cd6b24b0a5e8256303f89afefdfda48987d5fad6390fc938",
+  "bytes": 63863394
+ },
+ "maps/released/mvtec_ad/MAPS_MANIFEST.json": {
+  "sha256": "66f362294474b5b9743d2b7deac4fd8aeda4c4673e38c19c4ef8f27b39cffa1e",
+  "bytes": 240492871
+ },
+ "maps/released/thyro/MAPS_MANIFEST.json": {
+  "sha256": "efa99b1854b485bab22f34b4aecaa5c578b0d4159e0109ad4ab9f799146a3525",
+  "bytes": 85573796
+ },
+ "maps/released/visa/MAPS_MANIFEST.json": {
+  "sha256": "e3440eaf851f1bb7ec36a60b1edfb5236d471c6b40341b1062b6f21e167af85c",
+  "bytes": 301340010
+ }
+}

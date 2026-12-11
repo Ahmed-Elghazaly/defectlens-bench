@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "skin": {
+   "bytes": 52870593,
+   "file": "skin.npz",
+   "n": 379,
+   "sha256": "6dcf341c9f04034020ce162ea40bf7723fa1d9d706a8c0dd5d6866ea257a4212"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "isic",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": false,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}
