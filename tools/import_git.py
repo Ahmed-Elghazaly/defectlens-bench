@@ -208,10 +208,11 @@ def import_untracked(src: Path, paths: list[str], dest: Path, source_id: str, so
     """Copy files that exist only in the source's working tree (never committed there, e.g. hidden by a too-broad
     .gitignore) into dest at the same relative paths; commit field 'working-tree <mtime UTC>'. Refuses tracked files
     (they must come from import_repo, i.e. from a commit)."""
+    tracked = [rel for rel in paths if git(src, "ls-files", "--", rel).strip()]
+    if tracked:  # checked before anything is written
+        raise ValueError(f"{tracked[0]} is tracked in {src}; import it from a commit with import_repo")
     prov, arts = [], []
     for rel in paths:
-        if git(src, "ls-files", "--", rel).strip():
-            raise ValueError(f"{rel} is tracked in {src}; import it from a commit with import_repo")
         source = src / rel
         meta = {"source_id": source_id, "source_url": source_url, "commit": f"working-tree {mtime_utc(source)}",
                 "source_path": rel}

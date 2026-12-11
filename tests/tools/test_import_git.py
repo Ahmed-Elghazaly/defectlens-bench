@@ -284,3 +284,10 @@ def test_big_notebook_whose_size_is_outputs_goes_to_staging():
     nb = _json.loads(_nb(True))
     nb["cells"][0]["outputs"][0]["text"] = ["y" * (ig.NOTEBOOK_LIMIT + 10)]
     assert not ig.notebook_stays_whole(_json.dumps(nb).encode())
+
+
+def test_untracked_import_checks_all_paths_before_writing(source, tmp_path):
+    (source / "hidden.txt").write_text("x\n")
+    with pytest.raises(ValueError, match="tracked"):
+        ig.import_untracked(source, ["hidden.txt", "a.txt"], tmp_path / "dest", "s", "u", **_ledgers(tmp_path))
+    assert not (tmp_path / "dest").exists()

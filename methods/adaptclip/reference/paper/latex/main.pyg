@@ -1,0 +1,30 @@
+"""
+image_encoder and textual_encoder: frozen CLIP model
+visual_adapter: learned visual adapter
+theta: learned two-class prompt embeddings
+prompt_query_adapter: learned prompt-query adapter
+Xq, Xp: query image and the normal image prompt
+T:  fixed two-class textual prompts
+inference_style: 'zero-shot' or 'few-shot' (default)
+"""
+# extract fixed visual and textual representations
+Fq = image_encoder(Xq), W = textual_encoder(T)
+# adapt visual tokens and textual embeddings, Eqs. 3 and 4
+Fq_a = visual_adapter(Fq), W_a = textual_encoder(theta)
+
+# AdaptCLIP via alternating learning for zero-shot AD
+# compute anomaly map with softmax, Eq. 1
+Yv = F.softmax(F.cosine_similarity(W, Fq_a))
+Yt = F.softmax(F.cosine_similarity(W_a, Fq))
+Y = (Yv + Yt)/2
+
+# AdaptCLIP via comparative learning for few-shot AD
+if inference_style == 'few-shot':
+    Fp = image_encoder(Xp)
+    # spatial alignment, Eq. 5
+    Fp_a = Fp[torch.min((Fq - Fp)**2)[1], dim = -1)]
+    # joint contextual and aligned residual feature, Eq. 6
+    Fq_ = Fq + torch.abs(Fq - Fp_a)
+    # perform anomaly segmentation, Eq. 7
+    Yp = prompt_query_adapter(Fq_)
+    Y = (Yv + Yt + Yp)/3

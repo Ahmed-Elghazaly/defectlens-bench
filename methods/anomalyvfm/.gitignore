@@ -29,3 +29,6 @@ kaggle.json
 access_token
 .claude/settings.local.json
 .DS_Store
+
+# defectlens-bench (private repo; owner asked for the papers): the paper folder is kept (PDFs live on Hugging Face)
+!reference/paper/

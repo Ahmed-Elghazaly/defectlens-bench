@@ -1,0 +1,143 @@
+\section{Methods}\label{sec:methods}
+\noindent\textbf{Problem Formulation}:
+Our objective is to learn a universal AD model that detects any anomalies from diverse domains without any training on target dataset.
+Thus, a reasonable assumption is that there is a different distribution between training and testing sets. 
+Formally, let $\mathcal{D}_\text{base} =\{X_i, Y_i, y_i\}_{i=1}^N$ be a training dataset, that consists of $N$ normal and anomalous images, $X_i \in \mathcal{R}^{h \times w \times 3}$ is the $i$-th image, and $Y_i \in \mathcal{R}^{h \times w}$ and $y_i=\{0,1\}$ is the corresponding anomaly mask and anomaly label, with $y_i = 0$ indicates normal and $y_i = 1$ signifies anomaly. The testing set $\mathcal{T}$ may consist of multiple different domains with various objects and anomaly types. Here, we denote the $t$-th novel domain as $\mathcal{D}_\text{novel}^t=\{X_i, Y_i, y_i\}_{i=1}^{N_t}$. Under a few-shot setting, a few normal images $\mathcal{P}_c = \{X_i\}_{i=1}^k$ are randomly drawn from each class of the target domain, where $c$ is the class index and $k$ is typically a small number, e.g., $k=\{1,2,4\}$. It is worth noting that $\mathcal{P}_c$ is only available during inference, and cannot be used in any way during training phase.
+
+\noindent\textbf{Overview}: 
+As illustrated in Fig.~\ref{fig:AdaptCLIP}, the visual adapter adapts patch and image tokens with fixed two-class textual prompt embeddings. The textual adapter learns two-class prompt embeddings to align with the fixed patch and image tokens. The prompt-query adapter operates in a one-prompt meta-learning manner, leveraging the joint distribution of query context features and the aligned residual features between the prompt and query.
+In a zero-shot scenario, image-level anomaly score and pixel-level anomaly map can be obtained using textual and visual adapters (Sec.~\ref{subsec:va}). In a few-shot scenario, anomaly score and map are derived by integrating predictions from zero-shot and prompt-query adapters~(Sec.~\ref{subsec:pqa}).
+Below we present them in detail.
+
+\subsection{Revisiting CLIP for Anomaly Detection}\label{sec:}
+For a query image $X^q\in \mathcal{R}^{h \times w \times 3}$, we feed it to visual encoder $\mathcal{F}(\cdot)$ and obtain local patch tokens $\{\vec F^q_{i} \in \mathcal{R}^d\}_{~i=1}^{hw/p^2}$ and global image token $\vec f^q \in \mathcal{R}^d$, where $p$ is patch size. WinCLIP~\cite{cvpr2023winclip} introduces two-class prompts describing normal and abnormal states. For example, ``a photo of a normal object" and ``a photo of a damaged object". In practical application, one could design multiple textual descriptions for normal and abnormal states. Feeding these normal and abnormal descriptions to textual encoder $\mathcal{T(\cdot)}$, we can obtain the embeddings of normal $\vec w_n\in \mathcal{R}^d$ and abnormal $\vec w_a\in \mathcal{R}^d$. The pixel-level anomaly map is computed by measuring the cosine similarities between all patch tokens and the textual embeddings, that is
+\begin{equation}\label{eq:localsoftmax}
+ \hat Y = \big{[} 
+\frac{\exp (\langle\vec w_a, \vec F^q_{i} \rangle)} {\exp (\langle \vec w_a, \vec F^q_{i}\rangle) + \exp (\langle\vec w_n, \vec F^q_{i}\rangle)}\big{]}, 
+\end{equation}
+where $\langle \cdot \rangle$ represents the cosine similarity, and $[\cdot]$ means that all patch-wise prediction scores are rearranged according to their spatial positions and interpolated to the original input resolution.
+Replacing $\vec F^q_{i}$ with $\vec f^q$ in Eq.~\ref{eq:localsoftmax}, we can obtain an image-level anomaly score $\hat y$ for $X^q$, that is
+\begin{equation}\label{eq:globalsoftmax}
+\hat y = 
+ \frac{\exp (\langle\vec w_a, \vec f^q \rangle)} {\exp (\langle \vec w_a, \vec f^q \rangle) + \exp (\langle\vec w_n, \vec f^q \rangle)}.
+\end{equation}
+
+\subsection{AdaptCLIP with Alternating Learning }\label{subsec:va}
+To adapt CLIP for universal visual anomaly detection, we design visual and textual adapters to alternately learn visual and textual representations.
+Specifically, the visual adapter learns adaptive visual tokens ($\vec F^{q\prime}_{i}$ and $\vec f^{q\prime}$) when fixing two-class static textual embeddings ($\vec w_a$ and $\vec w_n$), while the textual adapter learns two-class textual prompt embeddings ($\vec w_a^\prime$ and $\vec w_n^\prime$) when fixing visual tokens  ($\vec F^q_{i}$ and $\vec f^q$). 
+
+\noindent\textbf{Visual Adapter} adapts vision tokens ($\vec F^q_{i}$ and $\vec f^q$) with fixed textual embeddings ($\vec w_a$ and $\vec w_n$).
+It consists of two branches, global and local, which transform global image token and local patch tokens, respectively. Architecturally, the global and local branches are implemented using a simple residual multi-layer perception~(MLP), that is
+\begin{equation}\label{eq:resmlp}
+\vec F^{q\prime}_{i} = 
+\vec F^q_{i} + \text{MLP}(\vec F^q_{i};\theta_v^l); \\
+\vec f^{q\prime} = \vec f^q + \text{MLP}(\vec f^q; \theta_v^g),
+\end{equation}
+where $\theta_v^l$ and $\theta_v^g$ are learnable parameters. Replacing $\vec F^q_{i}$ and $\vec f^q$ in Eqs.~\ref{eq:localsoftmax} and \ref{eq:globalsoftmax} with $\vec F^{q\prime}_{i}$ and $\vec f^{q\prime}$, we obtain pixel-level anomaly map $\hat Y_v$  and image-level anomaly score $\hat y_v$.
+
+\noindent\textbf{Textual Adapter} aims to directly learn two-class prompts $\vec \theta_a,  \vec \theta_n \in \mathcal{R}^{r \times d}$ without prompt templates, where $r>0$ is the length of prompts. We feed them into the frozen textual encoder $\mathcal{T}(\cdot)$ of CLIP, and obtain the corresponding embeddings $\vec w_a^\prime$ and $\vec w_n^\prime$, that is 
+\begin{equation}\label{eq:lpt}
+    \vec w_a^\prime = \mathcal{T}(\vec \theta_a),
+    \vec w_n^\prime = \mathcal{T}(\vec \theta_n).
+\end{equation}
+Then, we replace the static $\vec w_a$ and $\vec w_n$ in Eqs.~\ref{eq:localsoftmax} and \ref{eq:globalsoftmax} with the learnable prompt embeddings $\vec w_a^\prime$ and $\vec w_n^\prime$ to derive local and global anomaly predictions, $\hat Y_t$ and $\hat y_t$.
+
+
+
+\noindent\textbf{Alternating Learning or Joint Learning?}
+A possible question is whether we can learn visual and textual representations jointly. That is, in Eqs.~\ref{eq:localsoftmax} and \ref{eq:globalsoftmax}, we simultaneously replace fixed textual embeddings and visual tokens with learnable prompt embeddings ($\vec w_a^\prime$ and $\vec w_n^\prime$) and adaptive visual tokens ($\vec F^{q\prime}_{i}$ and $\vec f^{q\prime}$). Indeed, this joint alignment mechanism is successful when a large-scale image-text dataset is available.
+However, we empirically find that it does not work well in the AD field, as shown in Tab.~\ref{tab:ab} (Lines \gray{3} vs. \gray{4}). This is not surprising because the available training data scale is still relatively small and lacks fine-grained textual annotations. The joint learning easily overfits and leads to poor generalization on novel datasets. In contrast, the alternating learning helps us fully utilize the prior knowledge of the CLIP model and thus improve the cross-domain generalization.
+
+
+
+\subsection{AdaptCLIP with Comparative Learning}\label{subsec:pqa}
+Compared to static or learnable textual prompts, using a normal image as a visual prompt is more intuitive. 
+Therefore, we expect to learn a comparison ability between a query image $X^q$ and its corresponding normal prompt $X^p$, which generalizes well to unseen objects. We find that applying multi-layer features yields better results. For simplicity, we use a single-layer feature in the following.
+
+
+\noindent\textbf{Spatial Alignment:} 
+A simple way is to directly measure their difference by the absolute value of their residual feature, that is $|\vec F^q_{i} -\vec F^p_{i}|$, where $\vec F^q_{i}$ and $\vec F^p_{i}$ are the patch token of $X^q$ and $X^p$, respectively.
+It may fail if the query and prompt images are not aligned in pixel space~(e.g., due to rotation and translation). 
+Therefore, we have to align query and prompt tokens for effective comparison. 
+For any query token $\vec F_{i}^q$, we search the nearest one among all normal tokens $\{\vec F_{j}^p\}_{~j=1}^{hw/p^2}$ using euclidean distance, that is
+\begin{equation}\label{eq:align}
+    \vec F_{i}^{p\prime} = \vec F^p_k, k= \arg \min_{j}  \|\vec F_{i}^q - \vec F_{j}^p \|_2.
+\end{equation}
+Then, we take $\vec F_{i}^{p\prime}$ as aligned prompt token of $\vec F_{i}^q$. Now, we can derive the aligned residual feature, i.e., $|\vec F_{i}^q - \vec F_{i}^{p\prime}|$.
+
+\noindent\textbf{Joint contextual and aligned residual feature:} 
+The aligned residual feature highlights differences or anomaly regions well. However, it may lose contextual information or introduce noise. Intuitively, the contextual information is critical to identify anomalies. Therefore, we aggregate the original query tokens and the aligned residual features by an element-wise sum,
+\begin{equation}\label{eq:absfeat}
+    \vec {\bar {F}}_{i} =  \vec F_{i}^q + |\vec F_{i}^q -\vec F_{i}^{p\prime}|.
+\end{equation}
+
+\noindent\textbf{Prompt-Query Adapter:} 
+The ultimate goal is to achieve pixel-level anomaly segmentation and image-level anomaly classification. Therefore, we propose a lightweight segmentation head $\mathcal{G}(\cdot; \theta_p^l)$ to learn anomaly segmentation based on the joint feature $\bar F$, that is 
+\begin{equation}
+    \hat Y_p = \mathcal{G} (\bar F; \theta_p^l),
+\end{equation}
+where $\theta_p^l$ is its parameters.
+Specifically, the segmentation head consists of several transposed convolution blocks following a 1$\times$1 convolution layer. Here, each transposed convolution block upsamples input feature by 2$\times$, and it is composed of a 3$\times$3 convolution, a BatchNorm, a ReLU, and a 2$\times$2 deconvolution. 
+
+Meanwhile, we need to obtain a global image-level prediction. First, we perform average-pooling and max-pooling on the joint feature $\bar F$ along the spatial dimension and then take their weighted average as the global image representation. Then, a simple MLP is used to map the global feature to an image-level prediction score, that is 
+\begin{equation}
+    \hat y_p = \text{MLP} \big((\text{AvgPool}(\bar F) + \text{MaxPool}(\bar F))/2; \theta_p^g\big),
+\end{equation}
+where $\theta_p^g$ is the parameter.
+
+\iffalse
+\begin{figure}[h]
+%\vspace{-5pt}
+\scriptsize 
+\midrule
+\begin{minted}{python}
+"""
+image_encoder and textual_encoder: frozen CLIP model
+visual_adapter: learned visual adapter
+theta: learned two-class prompt embeddings
+prompt_query_adapter: learned prompt-query adapter
+Xq, Xp: query image and the normal image prompt
+T:  fixed two-class textual prompts
+inference_style: 'zero-shot' or 'few-shot' (default)
+"""
+# extract fixed visual and textual representations
+Fq = image_encoder(Xq), W = textual_encoder(T)
+# adapt visual tokens and textual embeddings, Eqs. 3 and 4
+Fq_a = visual_adapter(Fq), W_a = textual_encoder(theta)
+
+# AdaptCLIP via alternating learning for zero-shot AD
+# compute anomaly map with softmax, Eq. 1
+Yv = F.softmax(F.cosine_similarity(W, Fq_a))
+Yt = F.softmax(F.cosine_similarity(W_a, Fq))
+Y = (Yv + Yt)/2
+
+# AdaptCLIP via comparative learning for few-shot AD
+if inference_style == 'few-shot':
+    Fp = image_encoder(Xp)
+    # spatial alignment, Eq. 5
+    Fp_a = Fp[torch.min((Fq - Fp)**2)[1], dim = -1)]
+    # joint contextual and aligned residual feature, Eq. 6
+    Fq_ = Fq + torch.abs(Fq - Fp_a)
+    # perform anomaly segmentation, Eq. 7
+    Yp = prompt_query_adapter(Fq_)
+    Y = (Yv + Yt + Yp)/3
+\end{minted}
+\vspace{-10pt}
+\midrule
+\caption{PyTorch pseudocode for the inference of AdaptCLIP.}\label{fig:pscodeadaptclip}
+\vspace{-10pt}
+\end{figure}
+\fi
+
+\begin{figure}[h]
+\includegraphics[width=0.48\textwidth,keepaspectratio]{figures/AdaptCLIP-PSCode.png} 
+\vspace{-15pt}
+\caption{PyTorch pseudocode for the inference of AdaptCLIP.}\label{fig:pscodeadaptclip}
+\vspace{-5pt}
+\end{figure}
+
+
+\subsection{Training and Inference}
+During training, we use cross-entropy loss for global image anomaly classification, and Focal and Dice losses for local patch anomaly segmentation, which is exactly the same as AnomalyCLIP~\cite{iclr2024anomalyclip}.
+For zero-shot inference, we average the predictions from visual and textual adapters. For few-shot inference, we fuse (i.e., average) all results from three adapters, i.e., prompt-query, visual and textual adapters, as the final predictions of AdaptCLIP. Fig.~\ref{fig:pscodeadaptclip} shows PyTorch pseudocode for the pixel-level inference of AdaptCLIP, where $W=[{\vec w_a}^T; {\vec w_n}^T]$, $W_a = [{\vec w_a^\prime}^T; {\vec w_n^\prime}^T]$, $Fq$ and $Fp$ means the fixed $\vec F^q_i$ and $\vec F^p_i$, and $Fq_a$ and $Fp_a$ refers the adaptive $\vec F^{q\prime}$ and the aligned $\vec F^{p^\prime}$. Here, we omit the image-level inference since it can be easily obtained by replacing local patch tokens with a global image token.
+

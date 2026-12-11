@@ -28,3 +28,6 @@ access_token
 # defectlens-bench: the adaptclip-repro-data notebook source lives in kaggle/data/ (hidden by the data/ rule above in
 # the original repo, so it was never committed there)
 !kaggle/data/
+
+# defectlens-bench (private repo; owner asked for the papers): the paper folder is kept (PDFs live on Hugging Face)
+!reference/paper/

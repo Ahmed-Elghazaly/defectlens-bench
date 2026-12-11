@@ -1,0 +1,353 @@
+\section{Experiments}
+\subsection{Experimental Setup}
+\noindent\textbf{Datasets:}
+We comprehensively evaluate AdaptCLIP on multiple datasets from industrial and medical domains.
+For industrial domain, we use MVTec~\cite{cvpr2019mvtec}, VisA~\cite{eccv2022visa}, BTAD~\cite{isie2021btad}, MVTec3D~\cite{visapp2022mvtec3d}, DTD~\cite{wacv2023dtd}, KSDD~\cite{jim2020ksdd}, MPDD~\cite{icumt2021mpdd}, and large-scale Real-IAD~\cite{cvpr2024realiad}. 
+In medical domain, we utilize brain tumor detection datasets, Br35H~\cite{Br35h} and COVID-19~\cite{cbm20covid19}, as well as gastrointestinal polyp datasets,~Kvasir~\cite{icmm2020kvasir} and Endo~\cite{jhe2017endo}. A detailed introduction to these datasets can be found in \texttt{Appendix}.
+
+\noindent\textbf{Evaluation Metrics:} 
+Following previous works, we use AUROC for image-level anomaly classification and AUPR for pixel-level anomaly segmentation in our main paper. Here, we emphasize that AUPR is better for anomaly segmentation, where the imbalance issue is very
+extreme between normal and anomaly pixels~\cite{eccv2022visa}. In \texttt{Appendix}, we also provide detailed comparisons using all metrics, including AUROC, AUPR, and F1$_\text{max}$.
+
+\noindent\textbf{Training and Testing Protocol:} 
+Following AnomalyCLIP~\cite{iclr2024anomalyclip}, we train AdaptCLIP using the testing data from MVTec and evaluate zero-/few-shot performance on other datasets. As for the evaluation of MVTec, we train AdaptCLIP using the testing data of VisA. For fair comparison, all models are trained and evaluated using the same protocol.
+
+\noindent\textbf{Competing Methods:} We compare our AdaptCLIP with diverse state-of-the-art zero-/few-shot AD methods including zero-shot WinCLIP~\cite{cvpr2023winclip}, AnomalyCLIP~\cite{iclr2024anomalyclip}, AdaCLIP~\cite{eccv24adaclip}, and few-shot WinCLIP+~\cite{cvpr2023winclip}, 
+InCtrl~\cite{cvpr2024inctrl} and
+AnomalyCLIP+. Here, AnomalyCLIP+ is a strong baseline we build on AnomalyCLIP~\cite{iclr2024anomalyclip} by adding patch-level feature associations like WinCLIP+. More implementation details about AdaptCLIP and competing methods can be found in \texttt{Appendix}. 
+
+
+
+\begin{table*}[t]
+\setlength\tabcolsep{3pt}
+\centering
+\small
+\caption{\small\textbf{Image-level anomaly classification comparisons with AUROC metric on industrial and medical domains.} The best and second-best results are highlighted in~\textcolor{red}{red} and \textcolor{blue}{blue}, respectively. The superscript$^\dag$
+indicates that the results are our
+re-implementation with the same training and testing protocol as AnomalyCLIP and our AdaptCLIP.
+Note that the results are averaged over all categories on each dataset and the full results of each category are presented in \texttt{Appendix}, the same below.}
+\label{tab:sota_auroc}
+\vspace{-10pt}
+\resizebox{1.0\textwidth}{!}{
+\begin{tabular}{cc|cc cc cc cc |c| cc|c}
+\toprule
+  \multirow{2}{*}{\textbf{Shots}}  &\multirow{2}{*}{\textbf{Methods}}    &\multicolumn{9}{c|}{\textbf{Industrial}}    & \multicolumn{3}{c}{\textbf{Medical}}     \\ 
+    \cmidrule{3-11}\cmidrule{12-14}
+  &
+  &\footnotesize{MVTec}	
+  &\footnotesize{VisA}  	
+  &\footnotesize{BTAD} 	
+  &\footnotesize{MVTec3D}
+  &\footnotesize{DTD} 
+  &\footnotesize{KSDD}
+  &\footnotesize{MPDD} 
+  &\footnotesize{Real-IAD}	
+  &\footnotesize{AVG}
+ &\footnotesize{Br35H} 	&\footnotesize{Covid} &\footnotesize{AVG}\\
+\midrule
+\multirow{4}{*}{\textbf{0}}		&WinCLIP~\cite{cvpr2023winclip}	&90.4	&75.5	&68.2	&69.4	&95.1	&92.9	&61.5	&67.0	&77.5	&80.5	&66.4	&73.5\\
+	&AdaCLIP$^\dag$~\cite{eccv24adaclip} 	&90.7	&81.7	&89.9	&76.2	&92.7	&96.6	&64.0	&73.3	&83.1	&96.7	&69.4	&83.0\\
+	&AnomalyCLIP~\cite{iclr2024anomalyclip} 	&91.6	&82.0	&88.3	&73.9	&93.9	&97.8	&77.5	&69.5	&\blue{84.3}	&94.2	&77.7	&\blue{86.0}\\
+	&\textbf{AdaptCLIP}-Zero	&93.5	&84.8	&91.0	&78.6	&96.0	&98.1	&73.6	&74.2	&\red{86.2}	&94.8	&86.5	&\red{90.7}\\
+\midrule
+\multirow{4}{*}{\textbf{1}}		&WinCLIP+~\cite{cvpr2023winclip}	&\pmerror{93.6}{0.4}	&\pmerror{80.0}{2.4}	&\pmerror{84.4}{1.5}	&\pmerror{74.1}{0.4}	&\pmerror{97.9}{0.2}	&\pmerror{93.8}{0.4}	&\pmerror{69.3}{2.9}	&\pmerror{74.7}{0.2}	&83.4	&\pmerror{80.1}{2.1}	&\pmerror{90.1}{3.6}	&85.1\\
+	&InCtrl~\cite{cvpr2024inctrl} 	&\pmerror{91.3}{0.4}	&\pmerror{83.2}{2.4}	&\pmerror{88.5}{0.4}	&\pmerror{75.3}{1.3}	&\pmerror{97.9}{0.3}	&\pmerror{ 92.0}{0.9}	&\pmerror{ 73.0}{2.7}	&\pmerror{76.6}{0.0}	&84.7	&\pmerror{83.9}{6.4}	&\pmerror{89.2}{5.3}	&86.6\\
+	&AnomalyCLIP+~\cite{iclr2024anomalyclip} 	&\pmerror{95.2}{0.2}	&\pmerror{86.1}{0.7}	&\pmerror{88.5}{0.8}	&\pmerror{76.7}{2.1}	&\pmerror{98.0}{0.2}	&\pmerror{ 97.5}{0.3}	&\pmerror{ 83.4}{2.6}	&\pmerror{78.2}{0.0}	&\blue{88.0}	&\pmerror{90.8}{5.1}	&\pmerror{87.3}{2.6}	&\blue{89.1}\\
+	&\textbf{AdaptCLIP}	&\pmerror{94.5}{0.5}	&\pmerror{90.5}{1.2}	&\pmerror{93.4}{0.0}	&\pmerror{81.7}{1.5}	&\pmerror{98.0}{0.0}	&\pmerror{96.9}{0.3}	&\pmerror{83.8}{2.2}	&\pmerror{81.8}{0.3}	&\red{90.1}	&\pmerror{93.7}{2.4}	&\pmerror{91.8}{2.5}	&\red{92.8}\\
+\midrule
+\multirow{4}{*}{\textbf{2}}		&WinCLIP+~\cite{cvpr2023winclip}	&\pmerror{94.5}{1.0}	&\pmerror{82.7}{1.0}	&\pmerror{85.8}{1.8}	&\pmerror{74.3}{0.3}	&\pmerror{98.1}{0.2}	&\pmerror{93.8}{0.2}	&\pmerror{69.3}{2.3}	&\pmerror{76.1}{0.1}	&84.3	&\pmerror{81.6}{0.6}	&\pmerror{91.8}{2.5}	&86.7\\
+	&InCtrl~\cite{cvpr2024inctrl} 	&\pmerror{91.8}{0.9}	&\pmerror{86.3}{1.4}	&\pmerror{86.2}{2.0}	&\pmerror{ 75.4}{0.5}	&\pmerror{98.3}{0.2}	&\pmerror{91.6}{0.9}	&\pmerror{ 74.2}{1.8}	&\pmerror{78.5}{0.0}	&85.3	&\pmerror{ 86.1}{1.7}	&\pmerror{89.7}{5.1}	&87.9\\
+	&AnomalyCLIP+~\cite{iclr2024anomalyclip} 	&\pmerror{95.4}{0.1}	&\pmerror{87.8}{0.5}	&\pmerror{89.2}{1.1}	&\pmerror{78.3}{1.3}	&\pmerror{98.2}{0.1}	&\pmerror{ 97.9}{0.2}	&\pmerror{ 83.4}{1.5}	&\pmerror{78.3}{0.0}	&\blue{88.6}	&\pmerror{91.5}{4.0}	&\pmerror{89.3}{2.7}	&\blue{90.4}\\
+	&\textbf{AdaptCLIP}	&\pmerror{95.7}{0.6}	&\pmerror{92.2}{0.8}	&\pmerror{93.4}{0.2}	&\pmerror{82.9}{1.1}	&\pmerror{98.3}{0.0}	&\pmerror{97.2}{0.0}	&\pmerror{84.4}{0.7}	&\pmerror{82.9}{0.2}	&\red{90.8}	&\pmerror{94.0}{1.7}	&\pmerror{94.9}{0.9}	&\red{94.5}\\
+\midrule
+\multirow{4}{*}{\textbf{4}}		&WinCLIP+~\cite{cvpr2023winclip}	&\pmerror{95.3}{0.1}	&\pmerror{84.3}{0.6}	&\pmerror{87.8}{0.8}	&\pmerror{75.7}{0.3}	&\pmerror{98.2}{0.0}	&\pmerror{94.0}{0.2}	&\pmerror{71.2}{1.6}	&\pmerror{77.0}{0.0}	&85.4	&\pmerror{82.3}{0.4}	&\pmerror{92.9}{2.1}	&87.6\\
+	&InCtrl~\cite{cvpr2024inctrl} 	&\pmerror{93.1}{0.7}	&\pmerror{87.8}{0.2}	&\pmerror{67.5}{2.4}	&\pmerror{78.1}{1.1}	&\pmerror{  97.7}{0.1}	&\pmerror{91.6}{0.9}	&\pmerror{78.6}{2.3}	&\pmerror{81.8}{0.0}	&84.5	&\pmerror{89.1}{1.2}	&\pmerror{91.4}{4.1}	&90.3\\
+	&AnomalyCLIP+~\cite{iclr2024anomalyclip} 	&\pmerror{96.1}{0.1}	&\pmerror{88.8}{0.5}	&\pmerror{90.5}{1.2}	&\pmerror{79.2}{1.3}	&\pmerror{98.4}{0.1}	&\pmerror{ 97.8}{0.1}	&\pmerror{86.3}{1.8}	&\pmerror{78.4}{0.0}	&\blue{89.4}	&\pmerror{ 91.1}{4.4}	&\pmerror{91.4}{3.0}	&\blue{91.3}\\
+	&\textbf{AdaptCLIP}	&\pmerror{96.6}{0.3}	&\pmerror{93.1}{0.2}	&\pmerror{93.3}{0.3}	&\pmerror{84.2}{0.6}	&\pmerror{98.5}{0.1}	&\pmerror{97.0}{0.2}	&\pmerror{86.8}{1.1}	&\pmerror{83.9}{0.2}	&\red{91.7}	&\pmerror{93.7}{2.0}	&\pmerror{95.8}{0.9}	&\red{94.8}\\
+\bottomrule
+\end{tabular}
+}
+\vspace{-5pt}
+\end{table*}
+
+\iffalse
+\noindent\textbf{Implementation Details:}
+We utilize the pre-trained CLIP (ViT-L/14@336) as the default backbone and extract local patch tokens from layers $\{6, 12, 18, 24\}$ and global image token from the last layer~$\{24\}$. All images are resized to a resolution of 518$\times$518 for training and testing.
+For visual and textual adapters, we only use features from the last layer (i.e., 24) of the visual encoder, while for the prompt-query adapter, we use features from all 4 layers.
+The visual adapter is a two-layer MLP, whose hidden layer dimension is 1/4 of the input layer, and the output layer dimension remains the same as the input layer. The length $r$ of learnable textual prompt embeddings is set to 12 in the textual adapter.  For the prompt-query adapter, the dimension of the first hidden layer is set to 128, and then the dimension of the next layer is halved until the last layer is set to 2 in both the lightweight segmentation head and global MLP. We train models for 15 epochs with a learning rate of 0.001. All experiments are conducted using PyTorch with a single NVIDIA V100 GPU. For fair comparison, we re-train AdaCLIP~\cite{eccv24adaclip} using the same training protocol as AnomalyCLIP and our AdaptCLIP, since its public model is trained with more datasets including industrial and medical, which is not conducive to cross-domain evaluation. WinCLIP+~\cite{cvpr2023winclip}, InCtrl~\cite{cvpr2024inctrl}, and AnomalyCLIP+~\cite{iclr2024anomalyclip} use the same normal image prompts as AdaptCLIP under few-shot setting. Note
+that no official implementation of WinCLIP is available, our results are based on an \href{https://github.com/zqhang/Accurate-WinCLIP-pytorch}{unofficial implementation}. For InCtrl~\cite{cvpr2024inctrl}, we use the residual map as pixel-level anomaly segmentation because its original method only supports image-level anomaly classification.
+\fi
+
+\subsection{Comparisons with Zero-/Few-Shot Methods}
+
+\begin{table*}[t]
+\setlength\tabcolsep{3pt}
+\centering
+\small
+\caption{\small\textbf{Pixel-level anomaly segmentation comparisons with AUPR metric on industrial and medical domains.}}
+\label{tab:sota_aupr}
+\vspace{-10pt}
+\resizebox{1.0\textwidth}{!}{
+\begin{tabular}{cc|cc cc cc cc |c| cc|c}
+\toprule
+  \multirow{2}{*}{\textbf{Shots}}  &\multirow{2}{*}{\textbf{Methods}}    &\multicolumn{9}{c|}{\textbf{Industrial}}    & \multicolumn{3}{c}{\textbf{Medical}}     \\ 
+    \cmidrule{3-11}\cmidrule{12-14}
+  &
+  &\footnotesize{MVTec}	
+  &\footnotesize{VisA}  	
+  &\footnotesize{BTAD} 	
+  &\footnotesize{MVTec3D}
+  &\footnotesize{DTD} 
+  &\footnotesize{KSDD}
+  &\footnotesize{MPDD} 
+  &\footnotesize{Real-IAD}	
+  &\footnotesize{AVG}
+ &\footnotesize{Kvasir} 	&\footnotesize{Endo} &\footnotesize{AVG}\\
+\midrule
+\multirow{4}{*}{\textbf{0}}		&WinCLIP~\cite{cvpr2023winclip}	&18.2	&~~5.4	&12.9	&~~5.3	&~~9.8	&~~7.1	&14.1	&~~3.3	&~~9.5	&27.8	&23.8	&25.8\\
+	&AdaCLIP$^\dag$~\cite{eccv24adaclip} 	&39.1	&31.0	&42.9	&37.5	&75.2	&48.2	&25.9	&30.5	&\red{41.3}	&36.6	&43.7	&40.1\\
+	&AnomalyCLIP~\cite{iclr2024anomalyclip} 	&34.5	&21.3	&45.5	&30.5	&62.6	&51.9	&28.9	&26.7	&37.7	&39.6	&46.6	&\blue{43.1}\\
+	&\textbf{AdaptCLIP}-Zero	&38.3	&26.1	&41.8	&31.4	&68.7	&58.3	&25.3	&28.2	&\blue{39.7}	&45.3	&52.0	&\red{48.7}\\
+\midrule
+\multirow{4}{*}{\textbf{1}}		&WinCLIP+~\cite{cvpr2023winclip}	&\pmerror{38.3}{0.8}	&\pmerror{15.8}{0.2}	&\pmerror{41.3}{2.6}	&\pmerror{18.4}{1.1}	&\pmerror{47.8}{0.9}	&\pmerror{19.2}{0.3}	&\pmerror{29.8}{2.0}	&\pmerror{13.9}{0.2}	&28.1	&\pmerror{27.6}{2.9}	&\pmerror{23.6}{0.1}	&25.6\\
+	&InCtrl~\cite{cvpr2024inctrl} 	&\pmerror{47.8}{1.1}	&\pmerror{17.7}{0.6}	&\pmerror{44.1}{1.4}	&\pmerror{18.7}{0.5}	&\pmerror{64.3}{0.5}	&\pmerror{26.7}{0.7}	&\pmerror{27.9}{2.2}	&\pmerror{19.1}{0.0}	&33.3	&\pmerror{22.1}{1.7}	&\pmerror{20.3}{3.7}	&21.2\\
+	&AnomalyCLIP+~\cite{iclr2024anomalyclip} 	&\pmerror{40.8}{0.1}	&\pmerror{24.8}{0.9}	&\pmerror{41.3}{1.1}	&\pmerror{30.6}{1.1}	&\pmerror{67.4}{0.4}	&\pmerror{47.5}{0.5}	&\pmerror{34.2}{0.8}	&\pmerror{27.9}{0.0}	&\blue{39.3}	&\pmerror{ 46.9}{3.9}	&\pmerror{47.8}{4.9}	&\blue{47.4}\\
+	&\textbf{AdaptCLIP}	&\pmerror{53.7}{0.9}	&\pmerror{38.9}{0.3}	&\pmerror{60.6}{1.0}	&\pmerror{40.7}{0.6}	&\pmerror{76.9}{0.1}	&\pmerror{57.8}{1.2}	&\pmerror{33.5}{2.5}	&\pmerror{36.6}{0.1}	&\red{49.8}	&\pmerror{49.2}{4.7}	&\pmerror{52.4}{4.7}	&\red{50.8}\\
+\midrule
+\multirow{4}{*}{\textbf{2}}		&WinCLIP+~\cite{cvpr2023winclip}	&\pmerror{39.5}{0.6}	&\pmerror{17.2}{0.8}	&\pmerror{42.8}{1.3}	&\pmerror{19.1}{0.8}	&\pmerror{48.2}{0.9}	&\pmerror{19.0}{0.5}	&\pmerror{30.7}{1.1}	&\pmerror{14.8}{0.1}	&28.9	&\pmerror{29.1}{0.2}	&\pmerror{27.6}{2.3}	&28.4\\
+	&InCtrl~\cite{cvpr2024inctrl} 	&\pmerror{49.2}{0.7}	&\pmerror{18.5}{0.2}	&\pmerror{44.2}{0.8}	&\pmerror{20.3}{0.6}	&\pmerror{64.4}{0.4}	&\pmerror{26.4}{2.5}	&\pmerror{29.2}{1.3}	&\pmerror{20.1}{0.0}	&34.0	&\pmerror{24.9}{1.9}	&\pmerror{24.5}{7.5}	&24.7\\
+	&AnomalyCLIP+~\cite{iclr2024anomalyclip} 	&\pmerror{41.5}{0.1}	&\pmerror{26.2}{0.7}	&\pmerror{41.9}{0.6}	&\pmerror{32.4}{1.5}	&\pmerror{68.1}{0.2}	&\pmerror{47.6}{0.4}	&\pmerror{ 35.3}{1.1}	&\pmerror{28.1}{0.0}	&\blue{40.1}	&\pmerror{47.3}{2.9}	&\pmerror{49.6}{4.8}	&\blue{48.5}\\
+	&\textbf{AdaptCLIP}	&\pmerror{55.1}{0.5}	&\pmerror{40.7}{0.6}	&\pmerror{61.0}{0.6}	&\pmerror{42.3}{1.1}	&\pmerror{77.4}{0.2}	&\pmerror{57.5}{1.1}	&\pmerror{35.0}{0.7}	&\pmerror{37.8}{0.1}	&\red{50.9}	&\pmerror{49.0}{4.1}	&\pmerror{53.1}{4.2}	&\red{51.1}\\
+\midrule
+\multirow{4}{*}{\textbf{4}}		&WinCLIP+~\cite{cvpr2023winclip}	&\pmerror{41.2}{0.9}	&\pmerror{18.1}{1.3}	&\pmerror{44.0}{0.4}	&\pmerror{19.9}{0.6}	&\pmerror{49.3}{0.1}	&\pmerror{19.1}{0.7}	&\pmerror{32.0}{0.2}	&\pmerror{15.4}{0.2}	&29.9	&\pmerror{29.6}{0.8}	&\pmerror{27.7}{0.5}	&28.7\\
+	&InCtrl~\cite{cvpr2024inctrl} 	&\pmerror{50.9}{0.3}	&\pmerror{19.2}{0.6}	&\pmerror{44.0}{0.2}	&\pmerror{22.2}{1.2}	&\pmerror{64.9}{0.3}	&\pmerror{26.0}{1.4}	&\pmerror{31.4}{0.8}	&\pmerror{21.0}{0.0}	&35.0	&\pmerror{24.7}{1.6}	&\pmerror{22.3}{1.0}	&23.5\\
+	&AnomalyCLIP+~\cite{iclr2024anomalyclip} 	&\pmerror{42.4}{0.0}	&\pmerror{27.5}{1.1}	&\pmerror{45.8}{3.0}	&\pmerror{33.4}{1.3}	&\pmerror{68.5}{0.2}	&\pmerror{46.4}{0.7}	&\pmerror{36.8}{1.0}	&\pmerror{28.2}{0.0}	&\blue{41.1}	&\pmerror{45.9}{1.5}	&\pmerror{49.2}{3.4}	&\blue{47.6}\\
+	&\textbf{AdaptCLIP}	&\pmerror{57.2}{0.8}	&\pmerror{41.8}{0.6}	&\pmerror{62.3}{0.3}	&\pmerror{44.5}{0.3}	&\pmerror{78.2}{0.2}	&\pmerror{56.4}{1.4}	&\pmerror{37.4}{1.1}	&\pmerror{39.1}{0.3}	&\red{52.1}	&\pmerror{47.5}{2.7}	&\pmerror{52.2}{3.1}	&\red{49.9}\\
+\bottomrule
+\end{tabular}
+}
+\vspace{-5pt}
+\end{table*}
+
+
+Tabs.~\ref{tab:sota_auroc} and~\ref{tab:sota_aupr} present comparisons of AdaptCLIP to competing zero-/few-shot methods in image-level anomaly classification and pixel-level anomaly segmentation, respectively, on 8 real-world industrial and 4 medical AD datasets. 
+Note that we only use image-level metrics to evaluate Br35H and Covid due to the lack of pixel-level annotations, and only report the results for Kvasir and Endo using pixel-level metrics since normal images are not included in these two datasets. Below we analyze these results in detail.
+
+\noindent\textbf{Generalization on Industrial Domain:}
+Generally, AdaptCLIP significantly outperforms all competing models on almost all industrial datasets across three few-shot settings, 1-shot, 2-shot and 4-shot.
+The performance of all methods generally gets better with more image prompts. Specifically, InCtrl~\cite{cvpr2024inctrl} surpasses WinCLIP~\cite{cvpr2023winclip} due to additional fine-tuning on a base training dataset. AnomalyCLIP~\cite{iclr2024anomalyclip} further achieves better generalization, which verifies the importance of learning object-agnostic prompts. AdaptCLIP exhibits superior performance, outperforming AnomalyCLIP~\cite{iclr2024anomalyclip} by a large margin (about 10\%+ in pixel AUPR and 2\%+ in image AUROC), particularly on challenging and large-scale datasets like VisA and Real-IAD. This reveals the power of comparative learning based on the joint contextual and aligned residual features for universal anomaly detection. Under zero-shot setting, AdaptCLIP-Zero significantly outperforms SOTA AdaCLIP~\cite{eccv24adaclip} on anomaly classification, although it shows a slight weakness in industrial anomaly segmentation. 
+However, AdaptCLIP is simpler, requires fewer learnable parameters (0.6M vs. 10.7M in Tab.~\ref{tab:sota_efficiency}), and generalizes better from the industrial to the medical domain. In addition, our one-shot AdaptCLIP easily outperforms zero-shot AdaCLIP~\cite{eccv24adaclip} if only one normal image prompt is available.
+
+
+\noindent\textbf{Generalization on Medical Domain:}
+Our AdaptCLIP performs strongly on medical AD regardless of zero-shot or few-shot settings when applying the same model trained on an industrial dataset (i.e., MVTec). Surprisingly, it significantly outperforms SOTA AdaCLIP on image anomaly classification~(i.e., 6.3\% in AUROC) and pixel anomaly segmentation~(i.e., 8.6\% in AUPR). Notably, our approach still works even when replacing normal image prompts with anomaly images. This is meaningful for some special datasets that don't contain any normal images, such as Kvasir and Endo. Here, this success is mainly due to the proposed spatial alignment mechanism, as well as a strong prior assumption that anomaly pixels are mostly sparse.
+
+
+
+
+\noindent\textbf{Efficiency Comparison:}
+We measure complexity and efficiency by the number of parameters and the forward inference time, as shown in Tab.~\ref{tab:sota_efficiency}. The evaluation is performed on one V100 GPU with batch size 32. The number of parameters of AdaCLIP and AnomalyCLIP is 17 times and 9 times that of our AdaptCLIP, respectively. Compared to SOTA, AdaptCLIP achieves competitive inference time yet better AD performance. When extending from zero-shot to one-shot, AnomalyCLIP+ and our AdaptCLIP require almost no additional inference time, unlike earlier WinCLIP. 
+
+
+
+
+
+
+\begin{table}[t]
+    \centering
+    \setlength\tabcolsep{2.0pt}
+    \caption{Complexity and efficiency comparisons.} \label{tab:sota_efficiency}
+    \vspace{-10pt}
+    \resizebox{0.48\textwidth}{!}{ 
+        \begin{tabular}{@{}c cccrc@{}}
+            \toprule
+Shots	&Methods	&CLIP Models	&Input Size	&\# Params (M)	&Inf.Time (ms) \\
+\midrule
+\multirow{7}{*}{0}	
+&\multirow{2}{*}{WinCLIP~\cite{cvpr2023winclip}}	&ViT-B-16+240	&240$\times$240 	&208.4 + ~0.0	&~~201.3\\
+&&ViT-B-16+240	&512$\times$512	&208.4 + ~0.0	&3912.6  \\
+&AdaCLIP~\cite{eccv24adaclip}	&ViT-L/14@336px	&518$\times$518	&428.8 + 10.7	&~~212.0 \\	
+%&VCPCLIP~\cite{eccv24vcpclip}	&ViT-L/14@336px	&518$\times$518	& & \\	
+&AnomalyCLIP~\cite{iclr2024anomalyclip}	&ViT-L/14@336px	 &518$\times$518 	&427.9 + ~5.6	&~~154.9 \\
+&\multirow{2}{*}{\textbf{AdaptCLIP-Zero}}	&ViT-B-16+240	&512$\times$512	&208.4 + ~0.4	&~~~~49.9\\ 
+&&ViT-L/14@336px	&518$\times$518	&427.9 + ~0.6	&~~162.2 \\
+\midrule
+\multirow{7}{*}{1}
+&\multirow{2}{*}{WinCLIP+~\cite{cvpr2023winclip}}	&ViT-B-16+240	&240$\times$240	&208.4 + ~0.0	&~~339.5 \\
+&&ViT-B-16+240	&512$\times$512	&208.4 + ~0.0	&7434.9 \\
+&InCtrl~\cite{cvpr2024inctrl}	&ViT-B-16+240	&240$\times$240 		&208.4 + ~0.3 &~~337.0 \\
+&AnomalyCLIP+~\cite{iclr2024anomalyclip}	&ViT-L/14@336px	&518$\times$518	&427.9 + ~5.6	&~~158.6 \\
+&\multirow{2}{*}{\textbf{AdaptCLIP}}	
+&ViT-B-16+240	&512$\times$512	&208.4 + ~1.4	&~~~~54.0\\ 
+&&ViT-L/14@336px	&518$\times$518	&427.9 + ~1.8	&~~168.2\\ 
+             \bottomrule
+        \end{tabular}
+    } 
+\vspace{-12pt}
+\end{table}
+
+
+\noindent\textbf{Qualitative Results:} Fig.~\ref{fig:comprompts} shows some selected visualizations from industrial and medical testing images using AdaptCLIP. Generally, few-shot normal image prompts help AdaptCLIP segment
+anomalies more accurately and produce fewer false positives than in a zero-shot manner.
+
+\begin{figure*}[t]
+    \centering
+    \begin{minipage}{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{./figures/mvtec_bottle_test_contamination_013.png_14.jpg}
+        \includegraphics[width=\linewidth]{./figures/VisA_capsules_Data_Images_Anomaly_062.JPG_123.jpg}
+        \includegraphics[width=\linewidth]{./figures/realiad_raw_audiojack_NG_ZW_S0019_audiojack__0019_NG_ZW_C4_20231023101059.jpg_31.jpg}
+        \includegraphics[width=\linewidth]{./figures/Endo_images_2ebcbece-dd17-43df-a8c7-54bb7ab1eeac.jpg_109.jpg}
+        \vspace{-0.5cm} 
+        
+        \begin{tabular}{*{5}{>{\centering\arraybackslash}p{0.15\linewidth}}}
+        \scriptsize{Query} &\scriptsize{GT Mask} &\scriptsize{0-shot}  &\scriptsize{1-shot} &\scriptsize{4-shot}  \\
+        \end{tabular}
+    \end{minipage}
+    \hspace{0.0001\linewidth} 
+    \begin{minipage}{0.48\linewidth}
+        \centering
+         \includegraphics[width=\linewidth]{./figures/mvtec_pill_test_color_009.png_152.jpg}
+         \includegraphics[width=\linewidth]{./figures/VisA_pcb2_Data_Images_Anomaly_013.JPG_114.jpg}
+        \includegraphics[width=\linewidth]{./figures/realiad_raw_regulator_NG_QS_S0014_regulator_0014_NG_QS_C3_20231011133817.jpg_99.jpg}
+        \includegraphics[width=\linewidth]{./figures/Kvasir_images_cju5vutu7ll8w0871dfp92n9p.jpg_394.jpg}
+        \vspace{-0.5cm} 
+        
+        \begin{tabular}{*{5}{>{\centering\arraybackslash}p{0.15\linewidth}}}
+        \scriptsize{Query} &\scriptsize{GT Mask} &\scriptsize{0-shot}  &\scriptsize{1-shot} &\scriptsize{4-shot}  \\
+        \end{tabular}
+    \end{minipage}
+ \vspace{-10pt}   
+\caption{\small{Qualitative comparisons of our AdaptCLIP with different prompt numbers on MVTec, VisA, Real-IAD, Kvasir and Endo. More qualitative results of AdaptCLIP can be found in \texttt{Appendix}. Best viewed in color and zoom.}}\label{fig:comprompts}
+\vspace{-10pt}
+\end{figure*}
+
+\subsection{Comparisons with Many-Shot Methods}
+In Tab.~\ref{tab:commanyshots}, we compare few-shot AdaptCLIP with many-shot and full-shot unified AD models.
+It can be seen that AdaptCLIP is better than the early many-shot methods, RegAD~\cite{eccv2022regad}, and comparable to the latest PromptAD~\cite{cvpr2024promptad}. It is worth noting that PromptAD~\cite{cvpr2024promptad} requires re-training with few-shot normal images while our method remains training-free on target domains. Furthermore, our method outperforms full-shot methods, such as SimpleNet~\cite{cvpr2023simplenet} and UniAD~\cite{neurips2022uniad}, and is also competitive with the latest OneNIP~\cite{eccv2024onenip}. In short, our method has shown excellent performance, especially in the open-world scenario for universal anomaly detection, although there is still some small gap compared to state-of-the-art full-shot methods. 
+
+\begin{table}[ht]
+    \centering
+    \setlength\tabcolsep{5.0pt}
+    \caption{Comparisons of image-level anomaly classification and pixel-level anomaly segmentation~(using AUROC/AUPR metric, and the same as below) with many-shot and full-shot methods.}
+    \vspace{-10pt}
+    \resizebox{0.48\textwidth}{!}{
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        Methods    &Shots  & MVTec         & VisA          & BTAD          \\ \midrule
+        \multirow{2}{*}{\textbf{AdaptCLIP}} &1  & 94.5 / 53.7   & 90.5 / 38.9   & \red{93.4} / \blue{60.6}   \\
+         &4  &\blue{96.6} / \blue{57.2}   & \red{93.1} / \blue{41.8}   & \blue{93.3} / \red{62.3}   \\
+        \midrule
+       RegAD~\cite{eccv2022regad} &8 & 91.2 / 51.1      & 79.7 / 28.6             & 90.7 / 40.5              \\
+       PromptAD~\cite{cvpr2024promptad} &4  &\blue{96.6} /  52.9       & 89.1 / 31.5             & -             \\
+    \midrule
+    SimpleNet~\cite{cvpr2023simplenet} &full & 78.2 / 24.8 &89.2 / 33.1   & 90.3 / 36.2   \\
+        UniAD~\cite{neurips2022uniad} &full &96.5 / 44.7  & 90.8 / 33.6   & 92.2 / 50.9   \\
+    OneNIP~\cite{eccv2024onenip}	&full	&\red{97.9} / \red{63.7}	&\blue{92.5} / \red{43.3}	&92.6 / 56.8 \\
+     \bottomrule
+    \end{tabular}}
+    \label{tab:commanyshots}
+\end{table}
+
+\subsection{Ablation Studies}
+To demonstrate the effectiveness of the proposed three adapters in AdaptCLIP, TA: Texual Adapter, VA: Visual Adapter, and PQA: Prompt-Query Adapter, and two main insights, alternating learning, and comparative learning based on the joint contextual and aligned residual feature, we conduct experiments on MVTec and VisA, and report results in Tab.~\ref{tab:ab}. 
+
+\noindent\textbf{Simple but effective baselines.} The first baseline is the naive CLIP~(Line \gray{0}), and it is simple and effective for zero-shot anomaly detection only using two-class textual prompts. However, it is still weak in pixel-level anomaly segmentation. The individual textual adapter and visual adapter are two addtional baselines. 
+Specifically, the textual adapter can be seen as an extreme simplification of AnomalyCLIP~\cite{iclr2024anomalyclip}, removing the textual prompt template and textual prompt tuning. The simple textual adapter performs better than the original AnomalyCLIP and naive CLIP in anomaly classification, although it is slightly inferior in anomaly segmentation~(Lines \gray{0} vs. \gray{1}). The visual adapter learns adaptive local patch tokens and global image tokens to align textual representations from CLIP in both patch and image levels. This significantly improves pixel-level anomaly segmentation (Lines \gray{0} vs. \gray{2)}.
+
+\begin{table}[t]
+    \centering
+    \setlength\tabcolsep{3pt}
+    \caption{Ablation studies about different components. 
+    }
+    \vspace{-10pt}
+    \resizebox{0.48\textwidth}{!}{ 
+        \begin{tabular}{@{}c ccccc cccc@{}}
+            \toprule
+No. &Methods  &Shots    &TA  &VA &PQA &MVTec &VisA \\ 
+\midrule
+\gray{0} &\multirow{3}{*}{baselines}   
+ &0    &\xmark &\xmark &\xmark &91.1 / 33.0 &82.1 / 18.0 \\
+\gray{1} & &0    &\cmark &\xmark &\xmark &92.2 / 31.4 &82.9 / 19.7 \\
+\gray{2} & &0    &\xmark &\cmark &\xmark &90.5 / 39.4 &81.0 / 22.1 \\
+\midrule
+\gray{3} &joint 
+&0    &\cmark &\cmark  &\xmark &89.3 / 36.2 &81.6 / 21.5 \\
+\gray{4} &\textcolor{azure}{alternating}  
+&0    &\cmark &\cmark  &\xmark &93.5 / 38.3 &84.8 / 26.1 \\
+\midrule
+\gray{5} &w/o context   
+&1    &\xmark &\xmark &\cmark  &62.6 / ~~7.0  &85.3 / 28.7 \\
+\gray{6} &\textcolor{azure}{w context}    
+&1    &\xmark &\xmark &\cmark  &88.1 / 50.2 &88.9 / 38.1 \\
+\midrule
+\gray{7} &\textcolor{azure}{AdaptCLIP}   
+&1    &\cmark &\cmark &\cmark  &\red{94.2} / \red{52.5} & \red{92.0} / \red{38.8} \\ 
+\bottomrule
+        \end{tabular}
+    } 
+    \label{tab:ab}
+\vspace{-10pt}
+\end{table}
+
+\noindent\textbf{Alternating learning is better than joint learning.}
+We explore the impact of alternating learning and joint learning strategies on AdaptCLIP's performance. Alternating learning adapts visual or textual representations independently, while joint learning optimizes both representations simultaneously.
+As shown (Lines \gray{3} vs. \gray{4}) in Tab.~\ref{tab:ab}, the alternating learning strategy significantly enhances the performance of AdaptCLIP compared to joint learning. Alternating learning not only fully leverages the strong prior guidance of CLIP's visual and textual representations but also mitigates the risk of over-fitting due to fine-tuning on a small training dataset. Additionally, we observe that the visual adapter alone excels in anomaly segmentation~(Line \gray{2}), whereas the textual adapter alone performs better in anomaly classification~(Line \gray{1}). By integrating the alternating learning into visual and textual adapters, AdaptCLIP generally achieves superior anomaly detection performance~(Line \gray{4}).
+
+
+\noindent\textbf{The joint of contextual information and aligned residual features performs better than residual features alone.}
+The aligned residual feature captures the distinctions between anomalous features and their corresponding normal counterparts. It effectively eliminates features related to individual objects and may improve generalization. However, we realize that isolated residual features may lose contextual information about visual objects, resulting in degraded model performance or even training failure (Line \gray{5}). Therefore, we propose a joint feature learning based on both contextual and aligned residual features, which further significantly boosts the model's performance~(Lines \gray{6} vs. \gray{5}). This means contextual information is equally important for anomaly identification.
+Notably, the optimal performance for AdaptCLIP is achieved when all proposed components are integrated~(Line \gray{7}).
+
+\noindent\textbf{Effects on pre-trained CLIP models.} We report zero- and one-shot results of AdaptCLIP using different CLIP models in Tab.~\ref{tab:ab-backbone}. It can be seen that a larger pre-trained model always brings better performance, especially in image-level classification. Furthermore, our method equipped with a lightweight model~(ViT-B-16+240) makes it possible to achieve competitive anomaly segmentation performance. 
+
+
+
+\begin{table}[ht]
+    \centering
+    \setlength\tabcolsep{5.0pt}
+    \caption{Ablation studies about different pre-trained CLIP models.}
+    \vspace{-10pt}
+    \resizebox{0.48\textwidth}{!}{ 
+        \begin{tabular}{@{}c ccccc cccc@{}}
+            \toprule
+
+ CLIP Models	&Input Size	&Shots	&MVTec			&VisA	\\		
+\midrule
+ViT-B-16+240	&512$\times$512	&0	&83.9 / 38.3	&75.4 / 19.5 \\
+ViT-L/14@336px	&518$\times$518	&0	&93.5 / 38.3	&84.8 / 26.1 \\
+\midrule
+ViT-B-16+240	&512$\times$512	&1	&92.4 / 52.3	&85.2 / 30.3\\
+ViT-L/14@336px	&518$\times$518	&1	&94.2 / 52.5	&92.0 / 38.8\\
+             \bottomrule
+        \end{tabular}
+    } 
+    \label{tab:ab-backbone}
+\vspace{-16pt}
+\end{table}
+
+
+\iffalse
+\begin{table}[ht]
+    \centering
+    \setlength\tabcolsep{3.0pt}
+    \caption{Ablation studies about different Backbone.}
+    \resizebox{0.4\textwidth}{!}{ 
+        \begin{tabular}{@{}c ccccc cccc@{}}
+            \toprule
+Datasets &Shots	&ViT-B-16+240			&ViT-L/14@336px \\		
+\midrule
+\multirow{2}{*}{MVTec}	
+&0	&83.9 / 38.3	&93.5 / 38.3 \\
+&1	&92.4 / 52.3 	&94.2 / 52.5 \\
+\midrule
+\multirow{2}{*}{VisA}	
+&0	&75.4 / 19.5 &84.8 / 26.1\\
+&1	&85.2 / 30.3 &92.0 / 38.8\\
+
+             \bottomrule
+        \end{tabular}
+    } 
+    \label{tab:ab}
+\end{table}
+\fi

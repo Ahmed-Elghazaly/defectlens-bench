@@ -1,0 +1,1144 @@
+                                              AnomalyVFM – Transforming Vision Foundation Models into Zero-Shot
+                                                                    Anomaly Detectors
+
+                                                                 Matic Fučka1,†        Vitjan Zavrtanik1,2,†     Danijel Skočaj1
+                                                       1
+                                                           University of Ljubljana, Faculty of Computer and Information Science, Slovenia
+                                                                                             2
+                                                                                               *codeplain
+                                                                  {matic.fucka, vitjan.zavrtanik, danijel.skocaj}@fri.uni-lj.si
+
+
+
+
+arXiv:2601.20524v2 [cs.CV] 9 Apr 2026
+                                                                    Abstract
+
+                                        Zero-shot anomaly detection aims to detect and localise                                                                 RADIO
+                                        abnormal regions in the image without access to any in-                                                              DINOv3
+                                        domain training images. While recent approaches lever-
+                                        age vision–language models (VLMs), such as CLIP, to
+                                        transfer high-level concept knowledge, methods based on                                               DINOv2
+                                        purely vision foundation models (VFMs), like DINOv2,
+                                        have lagged behind in performance. We argue that this
+                                        gap stems from two practical issues: (i) limited diversity
+                                        in existing auxiliary anomaly detection datasets and (ii)
+                                        overly shallow VFM adaptation strategies. To address both
+                                        challenges, we propose AnomalyVFM, a general and ef-
+                                        fective framework that turns any pretrained VFM into a
+                                        strong zero-shot anomaly detector. Our approach combines
+                                        a robust three-stage synthetic dataset generation scheme
+                                        with a parameter-efficient adaptation mechanism, utilising
+                                        low-rank feature adapters and a confidence-weighted pixel
+                                                                                                        Figure 1. Vision–language models excel in zero-shot anomaly de-
+                                        loss. Together, these components enable modern VFMs
+                                                                                                        tection thanks to their high-level concept knowledge, but purely
+                                        to substantially outperform current state-of-the-art meth-      visual foundation models hold untapped potential. AnomalyVFM
+                                        ods. More specifically, with RADIO as a backbone, Anoma-        unlocks this potential by addressing the two practical limitations
+                                        lyVFM achieves an average image-level AUROC of 94.1%            that hinder VFM underperformance: suboptimal training sets and
+                                        across 9 diverse datasets, surpassing previous methods by       suboptimal fine-tuning procedures.
+                                        significant 3.3 percentage points. Project Page
+                                                                                                        shot anomaly detection. Few-shot methods [40, 65, 87] re-
+                                                                                                        quire a handful of normal images of the object class, while
+                                        1. Introduction                                                 zero-shot methods [9, 54, 85] must generalise to unseen ob-
+                                                                                                        ject classes with no in-domain images at all.
+                                        Visual anomaly detection aims to identify abnormal re-
+                                                                                                           State-of-the-art zero-shot approaches [9, 54, 85] use vi-
+                                        gions at test time while training only on anomaly-free im-
+                                                                                                        sion–language models (VLMs) such as CLIP [55]. They
+                                        ages. This represents a foundational task within manufac-
+                                                                                                        typically use auxiliary anomaly detection datasets to train
+                                        turing [4, 70, 90], medical imaging [22, 29, 61] and road
+                                                                                                        the model to output text embeddings that encode generic
+                                        obstacle detection [14, 67, 68]. In industrial inspection, it
+                                                                                                        notions of normality and abnormality. Pretraining with
+                                        is typically assumed [18, 60] that many normal images are
+                                                                                                        image-text supervision introduces valuable high-level con-
+                                        available during training. However, practical deployments
+                                                                                                        cept knowledge, which facilitates generalisation across dif-
+                                        often require detecting anomalies on arbitrary object classes
+                                                                                                        ferent object categories. By contrast, pure vision foundation
+                                        without any or very few images. This extremely challenging
+                                                                                                        models (VFMs) such as DINOv2 [50] encode strong visual
+                                        setting has motivated recent interest in few-shot and zero-
+                                                                                                        representations but have so far trailed behind VLM-based
+                                          † Equal contribution.                                         methods when used as a basis for zero-shot anomaly detec-
+tion. This gap raises the question: Can VFMs, which are              object instances, realistic local defects, and automatic
+arguably better suited to the fundamentally visual nature of         feature-based verification to ensure data quality. This
+anomaly detection, be transformed into competitive zero-             yields data that is better suited for finetuning VFMs in
+shot detectors?                                                      comparison to existing datasets.
+    We argue that two practical limitations explain why           We validate our contributions by evaluating the pro-
+VFMs have underperformed in prior zero-shot work. First,          posed approach on nine standard industrial anomaly de-
+existing auxiliary anomaly datasets [4, 90] lack sufficient       tection benchmarks, surpassing the previous best zero-shot
+diversity and coverage of realistic defects, which are re-        anomaly detection methods by a significant 3.3 percentage
+quired for training VFMs. This is not a problem for VLMs          points (p. p.) in image-level AUROC and 0.9 p. p. in pixel-
+due to their high-level concept knowledge. When the model         level AUROC. Additionally, we demonstrate that Anoma-
+must generalise to arbitrary object classes, limited dataset      lyVFM also generalises well on medical anomaly detec-
+diversity prevents learning broadly applicable cues. Sec-         tion benchmarks, even though it was not finetuned for this
+ond, most prior VFM adaptations [8, 9, 50] fine-tune only         purpose. Finally, we demonstrate the versatility of Anoma-
+a small output head with simple pixel-wise losses, leaving        lyVFM by finetuning it on a few normal samples. With this,
+the model’s internal visual representations essentially un-       it is able to match the performance of state-of-the-art mod-
+changed. This makes it challenging for the model to ac-           els in the few-shot regime.
+curately learn the features necessary to distinguish between
+normal and abnormal appearances across various objects.           2. Related Work
+    To address both points, we propose AnomalyVFM,                Anomaly detection can be categorized into several
+a practical framework that transforms any modern VFM              paradigms. Most commonly they are divided in reconstruc-
+into a robust zero-shot anomaly detector. AnomalyVFM              tive [3, 80], discriminative [18, 45, 79, 81] and embedding-
+has two core components. First, a three-stage synthetic           based methods [13, 60]. Reconstructive approaches [2, 51]
+dataset generator that uses modern image generation mod-          are trained to reconstruct anomaly-free images. Since the
+els (e.g., FLUX [37]) to (i) create diverse anomaly-free          learnt models never see anomalous examples, it is as-
+object images, (ii) synthesise a wide variety of local de-        sumed that they will be poorly reconstructed, making them
+fects by inpainting at sampled locations, and (iii) filter gen-   detectable via reconstruction error. Discriminative meth-
+erated samples using a feature-based verification step to         ods [19, 58] are trained with synthetic anomalies under the
+ensure the presence and relevance of defects. This cre-           assumption that this will generalise well to actual anoma-
+ates a large and diverse auxiliary training set containing        lies. Embedding-based methods [15, 20, 86] fit a simple
+many object/background combinations. Second, we intro-            normality model, such as a coreset, on top of the features
+duce a parameter-efficient adaptation mechanism tailored          extracted from a pretrained encoder.
+for VFMs: low-rank feature adapters are injected through-         Training from generated data is common in solving or
+out the (transformer) backbone, coupled with a lightweight        evaluating text-based tasks [6, 52, 72, 78]. It has also started
+decoder and a confidence-weighted pixel loss that down-           being adapted in computer vision in areas such as video
+weights ambiguous supervision. The adapters enable the            generation [84] and dynamic scene reconstruction [10], but
+VFM to evolve its internal visual representations (not just       has not yet seen widespread usage. For training data gener-
+the final head) with minimal additional parameters. The           ation, powerful diffusion models [59] or flow-matching [17]
+decoder converts these adapted features into pixel-level          approaches are commonly used [32, 36, 43]. In [43], a dif-
+anomaly scores, and the confidence-weighted loss limits the       fusion model is utilised to generate samples according to
+impact of noisy gradients from imperfect synthetic labels.        a set of labels for out-of-distribution object detection. The
+Crucially, AnomalyVFM is model-agnostic and practical:            method focuses on outlier generation across different object
+it can be applied to any pretrained VFM with a transformer        classes but overlooks near-in-distribution cases.
+backbone (as shown in Figure 1).                                  Anomaly synthesis has started to receive more attention in
+    In summary, our contributions are:                            the past few years. The field was started by DRÆM [79],
+• As our main contribution, we introduce AnomalyVFM,              which synthesised anomalies by cropping and pasting parts
+   an effective framework that transforms any pretrained          of images from an external dataset [1]. Some approaches
+   VFM into a competitive zero-shot anomaly detector using        later improved upon this by refining how external images
+   a parameter-efficient adaptation scheme and a syntheti-        are augmented or by moving synthetic anomaly generation
+   cally generated dataset containing diverse data.               to the latent space [45, 57, 82]. Some of the later approaches
+• As our secondary contribution, we propose a scal-               improved upon the realism of the generated samples by us-
+   able scheme for generating synthetic anomaly detection         ing modern generative models, such as generative adversar-
+   datasets. We design a three-stage synthesis process that       ial networks [16, 83] of diffusion models [25, 77]. However,
+   leverages modern generative models to produce diverse          all of these methods typically require substantial amounts
+of normal and/or abnormal data. Furthermore, these meth-           The [Object] and [Texture] are replaced by an ob-
+ods can only generate samples similar to the training set,         ject or background class from a list of 100 objects and
+i.e., seen anomalies, but fail to generate unseen anomalies.       50 backgrounds generated by an LLM (in our case GPT-
+This makes them unsuitable for zero-shot anomaly detec-            4o [26]).
+tion. Unlike previous approaches, our generation approach          Anomalous Image Generation The anomalous image Ia
+does not require any samples, normal or abnormal.                  is generated using the anomaly-free image I. To do so, the
+Zero-shot anomaly detection methods detect anomalies at            rough anomaly location R (in our case, a rectangle) has to
+inference while never seeing an instance of the observed           be determined. As the first step, the foreground object mask
+object during training. Most recent zero-shot anomaly de-          Mf g must be extracted. In our case, this is done using a
+tection methods [9, 11, 27, 85, 88] focus on utilising the         pretrained salient object segmentation network IS-Net [53]
+general object appearance knowledge embedded in vision-            (Figure 3, Mf g ). To generate R, the location of the anomaly
+language [55] models. A minority of methods have utilised          (x, y) is first sampled on the foreground object, i.e., as a ran-
+Vision (only) Foundation Models for the task of zero-shot          dom positive pixel in Mf g . The initial location serves as the
+anomaly detection. SAA [8] uses the GroundingDINO [44]             centre of the anomaly rectangle R (Figure 3, R). The width
+and SAM [35] with handcrafted anomaly prompts to di-               and height are uniformly sampled according to the desired
+rectly segment anomalies. In [38], the method models the           anomaly width (wmin , wmax ) and height (hmin , hmax ) pa-
+distribution of object appearance within the batch to detect       rameters:
+anomalous samples. However, assumptions about the con-
+tents of a specific batch are often violated in real-world sce-            w ∼ U(wmin , wmax ), h ∼ U(hmin , hmax ).            (2)
+narios. Some methods [9, 50] have also investigated tuning
+VFMs directly on an auxiliary dataset, but achieved subop-            The anomaly is then generated by prompting the model
+timal results.                                                     G with an anomalous prompt pa , while restricting the
+    In this paper, we demonstrate that it is possible to achieve   generation to the region R and maintaining I in other
+state-of-the-art performance using a pretrained VFM fine-          regions, i.e. inpainting. To generate an anomalous version
+tuned on a sufficiently diverse dataset.                           of the generated image I, the prompt pa additionally
+                                                                   contains anomalous descriptions:
+3. Dataset Generation Scheme
+                                                                   A close-up photo of a [Anomaly]
+To address the issue of data diversity, a collection of real-      [Object] for industrial visual
+istic images of objects, both with and without anomalies,          inspection. Top-down view. Centered.
+is necessary. Additionally, each anomalous image should            [Texture] background.
+be accompanied by a pixel-level annotation. To do this, a
+three-stage generation scheme is proposed. (i) First, the ini-     The [Anomaly] tag is replaced with a description of
+tial image of the object is generated. (ii) Then, a realistic      an anomaly, such as cracked, damaged, smudged,
+defect is inpainted on top of the object. (iii) Ultimately, the    rotten. A list of [Anomaly] descriptions for each
+anomaly segmentation map is generated by subtracting the           [Object] is generated by an LLM (again GPT-4o [26]).
+features of the normal image from those of the anomalous           This ensures the [Anomaly] is relevant for the object. The
+image, and based on this, poorly generated images are fil-         [Object], [Anomaly] and [Texture] lists are listed
+tered. Each of these steps will be described in detail below.      in the Supplementary material.
+Some examples of generated samples are shown in Figure 2.              No inpainting-specific models are used; instead, the
+Anomaly-free Image Generation To generate the initial              characteristics of the iterative generation process (diffu-
+(anomaly-free) image I (Figure 3, I), an image generation          sion or flow matching) are used, using the RePaint ap-
+model G is prompted with an anomaly-free text prompt p:            proach [46]. The iteratively generated image Ia (Figure 3,
+                                                                   Ia ) contains the object generated in I with an anomaly in re-
+                          I = G(p).                         (1)
+                                                                   gion R whose visual appearance follows the prompt in pa .
+As the image generation model G, the flow-matching-based           However, accurate prompt adherence is not a solved prob-
+FLUX model [37] is used in all experiments unless stated           lem in image generation [17], so some generated images
+otherwise. Anomaly-free text prompt p is constructed as            may not contain anomalies at all. To address this, a filter-
+follows:                                                           ing process is proposed which removes the vast majority of
+                                                                   examples where anomalies are not generated in Ia .
+A close-up photo of [Object] for                                   Dataset filtering To filter out examples with poor adher-
+industrial visual inspection. Top-down                             ence to pa , a comparison between the anomaly-free I and
+view. Centered. [Texture] background.                              the corresponding anomalous Ia is performed. First, DI-
+                                                                   NOv2 [50] features are extracted from I and Ia , obtaining
+              Figure 2. Examples of generated anomaly-free images I, anomalous images Ia and corresponding masks M .
+
+
+                                                                     weighted loss to mitigate potential ambiguity caused by in-
+                                                                     accurate labels. The adaptation network and the confidence-
+                                                                     weighted loss will be described in detail below. The archi-
+                                                                     tecture of AnomalyVFM is shown in Figure 4.
+                                                                     Feature Adaptation Module and Decoder The input im-
+                                                                     age I is input into the pretrained backbone F . Each trans-
+Figure 3. Dataset generation pipeline. The image I is generated      former block b of F is integrated with a Feature Adapta-
+using a text-conditioned image generation model. Then, the fore-
+                                                                     tion Module. More specifically, we integrate a LoRA [24]
+ground mask Mf g is extracted and an anomalous region R is sam-
+                                                                     block into the attention mechanism [66] by injecting it into
+pled from it. Then, the anomalous image Ia is generated by in-
+painting an anomaly inside R. Finally, features are extracted from   the query, value, and output projection layers, as shown
+I and Ia , and then compared and thresholded to obtain M .           in Figure 4. If not stated otherwise, the rank of LoRA is
+                                                                     equal to 64. The extracted features f from the final block
+                                                                     of the backbone F are reshaped to fr . Then, fr is input
+f and fa , respectively. The extracted features are then com-
+                                                                     into a small convolutional decoder that upsamples the fea-
+pared using cosine distance, obtaining a distance map Md .
+                                                                     tures. The decoder is composed of two sequential upsam-
+The maximum value of Md is obtained as the distance score
+                                                                     pling blocks, which are constructed as a convolutional layer,
+D. The mask is binarised according to a threshold T to ob-
+                                                                     a GroupNorm layer [75], a ReLU activation function, and a
+tain the final mask M . The generated sample is accepted if
+                                                                     bilinear upsampling operation. A final Convolutional Layer
+the distance D exceeds a set threshold T . The idea behind
+                                                                     is used to output both the output anomaly segmentation map
+this filtering process is that if the anomaly generation step
+                                                                     Mo and the confidence map c. The [CLS] tokens of the
+fails to adhere to pa , an anomaly-free object region will be
+                                                                     backbone are input into a simple linear layer, which pre-
+generated in region R instead of the anomaly. In this case,
+                                                                     dicts an image-level anomaly score Ao .
+the inpainted region will be closer to the anomaly-free ob-
+                                                                     Confidence-weighted loss The Feature Adaptation Mod-
+ject appearance distribution, so the distance between f and
+                                                                     ules, Anomaly Decoder and Anomaly Score Predictor are
+fa should be smaller, enabling the detection of failed exam-
+                                                                     trained jointly. For the image-level loss Limg , Focal
+ples.
+                                                                     Loss [42] is used, while the base loss for segmentation
+    Generated triplets containing an anomaly-free image I,           Lbase is a combination of Focal loss and L1 loss, follow-
+an anomalous example Ia , and the corresponding anomaly              ing recent anomaly detection methods [76]:
+mask M can be seen in Figure 2.
+                                                                        Lbase = L1 (Mo , MGT ) + β ∗ Lf ocal (Mo , MGT ),     (3)
+4. AnomalyVFM                                                        where β is equal to 5. Additionally, to better handle the
+Recent attempts [9] at using VFMs for zero-shot anomaly              noisy segmentation masks that occur during data generation
+detection have only appended a simple MLP on top of                  and any ambiguities in the ground truth masks, we weight
+the method to generate an anomaly mask, disregarding the             the loss with the confidence output from the anomaly de-
+adaptation of internal values, the design of the decoder and         coder, similar to 3D reconstruction methods [34, 71]. More
+the losses used to train them. To improve upon this, an ef-          specifically, the segmentation loss is defined as follows:
+fective and parameter-efficient finetuning technique is pro-                 Lseg = Lbase (Mo , MGT ) ∗ C − αlog(C),           (4)
+posed. First, we improve upon the decoder and inject fea-
+ture adaptation modules within the VFM to enable adapta-             where C is defined as C = 1 + exp(c), where c is the con-
+tion of internal layers. In addition, we propose a confidence-       fidence map predicted by the decoder, and α is equal to 0.1.
+                                                       Pretrained (Transformer) VFM
+
+
+                                                   Q                                                                                                                         Anomaly Score
+
+
+
+
+                                                                   Scaled Dot-Product Attention
+                                                       LoRA                                                                                                                                  0.95
+
+                                                                                                                                                                               Predictor
+                                                       Linear
+
+
+
+
+                 Patch Embed
+                                                   K
+                                           Norm           Linear                                  +     LoRA   Linear   Norm   Linear   +
+
+
+                                                   V
+                                                       LoRA                                                                                                               Anomaly
+                                                        Linear                                                                                     Reshape
+                                                                                                                                                                          Decoder
+
+
+
+
+                                    Figure 4. Architecture of AnomalyVFM. All additions to the base VFM are colored in blue.
+
+Table 1. Generalisation across different VFMs. Improvement over                                                                   approaches that are trained on auxiliary data. More specifi-
+the baseline is shown in green. SD stands for Synthetic dataset,                                                                  cally, when evaluated on the MVTec AD [4] dataset, the re-
+and FA stands for Feature Adaptors. The average results across 9                                                                  cent zero-shot AD methods are trained on the VisA [90] test
+industrial datasets are reported.
+                                                                                                                                  set and are trained on the MVTec AD test set when evalu-
+               Additions                   Image-level                                            Pixel-level                     ated on other datasets. In contrast, AnomalyVFM is trained
+ Model
+               SD              FA     AUROC        F1 -Max               AUROC                            F1 -Max                 solely on automatically generated data.
+                                        83.0         78.9             80.4                                  23.9
+               ✓                      86.4 ↑ 3.4   79.3 ↑ 0.4      93.2 ↑ 12.8                           41.2 ↑ 17.3
+ DINOv2 [50]
+                               ✓      89.3 ↑ 6.3   82.7 ↑ 3.7      82.5 ↑ 2.1                            27.1 ↑ 3.2
+                                                                                                                                  5.2. Implementation Details
+               ✓               ✓      90.2 ↑ 7.2   83.4 ↑ 4.5      93.4 ↑ 13.0                           41.7 ↑ 17.8
+                                                                                                                                  In the data generation pipeline, the FLUX [37] conditional
+                                        85.3         80.1             88.0                                  32.5
+               ✓                      89.0 ↑ 3.7   82.0 ↑ 1.9       95.0 ↑ 7.0                           44.9 ↑ 12.4              image generation model is used. The (wmin , wmax ) and
+ DINOv3 [62]
+                               ✓      90.5 ↑ 5.2   83.9 ↑ 3.8       90.2 ↑ 2.2                           39.3 ↑ 7.3               (hmin , hmax ) are set to (50, 350) in all experiments, when
+               ✓               ✓      91.5 ↑ 6.2   84.7 ↑ 4.6       95.3 ↑ 7.2                           44.6 ↑ 12.1              generating images of dimension 1024 × 1024. The filtering
+                                        89.1         83.9             84.9                                  30.8                  threshold, T , is set to 0.3 in all experiments. A synthetic
+               ✓                      92.1 ↑ 3.0   87.2 ↑ 3.3      95.9 ↑ 11.0                           43.2 ↑ 12.6
+ RADIO [56]                                                                                                                       dataset of 10,000 images was generated for all experiments,
+                               ✓      93.0 ↑ 3.9   88.9 ↑ 5.0      95.2 ↑ 10.3                           42.8 ↑ 12.0
+               ✓               ✓      94.1 ↑ 5.0   87.6 ↑ 3.7      96.9 ↑ 12.0                           44.3 ↑ 13.5              unless stated otherwise. More details about the generated
+                                                                                                                                  dataset are provided in the Supplementary Material.
+The full loss is the sum L = Lseg + Limg .                                                                                            Zero-shot anomaly detection training is performed on
+   At inference, the image I is passed through the model,                                                                         generated data. AnomalyVFM is trained for 500 iterations
+which directly returns both the output anomaly segmenta-                                                                          with a batch size of 32 using the AdamW optimiser and a
+tion mask Mo and the image-level anomaly score Ao .                                                                               learning rate of 10−4 . The RADIOv2.5 [56] ViT-L with a
+                                                                                                                                  patch-size of 16 is used as the backbone for most experi-
+5. Experiments                                                                                                                    ments. Since RADIO has been trained on multiple resolu-
+                                                                                                                                  tions, the input images are resized to 768 × 768 for training
+5.1. Datasets                                                                                                                     and evaluation. The confidence parameter α in Equation 4
+We evaluate AnomalyVFM on 9 industrial and 9 medi-                                                                                is set to 0.1 in all experiments.
+cal anomaly detection datasets as standard in other zero-
+                                                                                                                                  5.3. Generalisation of the proposed framework
+shot methods [9, 15]. For industrial anomaly detection,
+MVTec AD [4], VisA [90], BTAD [49], MPDD [28], Real-                                                                              First, we evaluate our contribution across a set of diverse
+IAD [70], KSDD [63], KSDD2 [7], DAGM [73], and DTD-                                                                               VFMs to verify our claims. More specifically, we use DI-
+Synthetic [1] were used, and for medical anomaly detec-                                                                           NOv2 [50], DINOv3 [62] and RADIO [56]. We evaluate
+tion, HeadCT [61], BrainMRI [31], BR35H [22], ISIC [12],                                                                          each VFM in 4 different settings to verify our contribution.
+ClinicDB [5], ColonDB [64], Kvasir [29], Endo [23] and                                                                            We modulate two settings: the training dataset and the adap-
+TN3K [21] were used. The evaluation metrics follow Ada-                                                                           tation strategy. For the dataset, we either follow the standard
+CLIP [9], where the AUROC and F1-max are used for                                                                                 practice [9, 54, 85] of training on the test set of MVTec AD
+image-level anomaly detection, and the pixel-wise AUROC                                                                           (the model is trained on the test set of VisA when evaluated
+and the pixel-wise F1-max are used for anomaly localisa-                                                                          on MVTec AD) or the dataset generated with the proposed
+tion. We compare AnomalyVFM to recent state-of-the-art                                                                            synthetic generation procedure. For the adaptation strategy,
+Table 2. Comparisons of zero-shot anomaly detection methods on industrial inspection datasets. The best performance is colored in red
+and the second best in blue.
+                                 SAA [8]       WinCLIP [27] AnomalyCLIP [85] AdaCLIP [9] AACLIP [48] Bayes-PFL [54] FAPrompt [89] AnomalyVFM
+      Metric        Dataset
+                                 ToC’25         CVPR’23        ICLR’24        ECCV’24     CVPR’25      CVPR’25        ICCV’25
+                 MVTec AD (63.5, 87.4)          (91.8, 92.9)    (91.6, 92.7)   (89.2, 90.6)   (90.5, 90.4)   (92.3, 93.1)   (91.1, 92.2)   (94.9, 94.1)
+                   VisA   (67.1, 75.9)          (78.1, 80.7)    (82.0, 80.4)   (85.8, 83.1)   (84.6, 78.8)   (87.0, 84.1)   (82.8, 81.3)   (93.6, 90.1)
+                   BTAD   (59.0, 89.7)          (68.2, 67.8)    (88.2, 83.8)   (88.6, 88.2)   (94.8, 93.7)   (93.2, 91.9)   (90.7, 88.1)   (96.0, 91.0)
+                   MPDD (42.7, 73.9)            (61.4, 77.5)    (77.5, 80.4)   (76.0, 82.5)   (75.1, 79.8)   (81.2, 83.5)   (76.6, 80.4)   (85.5, 87.8)
+    Image-level   RealIAD (51.4, 64.6)          (74.7, 69.8)    (78.7, 80.0)   (79.2, 73.5)   (81.3, 76.4)   (85.2, 78.7)   (81.6, 75.2)   (88.0, 81.6)
+ (AUROC, max-F1)   KSDD   (68.6, 37.6)          (93.3, 79.0)    (84.5, 71.1)   (97.1, 90.7)   (69.3, 57.1)   (88.2, 56.0)   (81.3, 71.1)   (92.5, 69.7)
+                  KSDD2 (91.6, 67.0)            (94.2, 71.5)    (94.1, 80.0)   (95.9, 86.7)   (95.9, 84.4)   (97.3, 87.6)   (95.6, 84.8)   (97.1, 79.2)
+                  DAGM (87.1, 88.8)             (91.8, 87.6)    (97.7, 90.1)   (99.1, 97.5)   (93.2, 79.4)   (97.7, 95.7)   (97.3, 89.3)   (99.6, 95.8)
+                   DTD    (94.4, 93.5)          (95.1, 94.1)    (93.9, 93.6)   (95.5, 94.7)   (90.4, 92.8)   (95.1, 95.1)   (95.9, 94.7)   (99.4, 99.0)
+                   Average     (69.5, 75.4)     (83.2, 80.1)    (87.6, 83.6)   (89.6, 87.5)   (86.1, 81.4)   (90.8, 85.1)   (88.1, 84.1)   (94.1, 87.6)
+                 MVTec AD (75.5, 38.1)          (88.7, 43.4)    (91.1, 39.1)   (88.7, 43.4)   (91.4, 46.4)   (91.8, 49.0)   (90.8, 39.3)   (92.7, 45.2)
+                   VisA   (76.5, 31.6)          (95.5, 37.7)    (95.5, 28.3)   (95.5, 37.7)   (94.8, 30.2)   (95.6, 34.3)   (95.6, 27.6)   (96.2, 31.2)
+                   BTAD   (65.8, 14.8)          (92.1, 51.7)    (94.2, 49.7)   (92.1, 51.7)   (97.3, 55.1)   (93.9, 52.0)   (95.8, 52.6)   (92.3, 49.7)
+                   MPDD (81.7, 18.9)            (96.1, 34.9)    (96.5, 34.2)   (96.1, 32.8)   (96.7, 30.0)   (97.8, 35.0)   (95.5, 31.9)   (97.0, 38.1)
+    Pixel-level   RealIAD (73.5, 4.5)           (87.2, 10.8)    (96.3, 39.0)   (97.2, 43.0)   (96.2, 40.2)   (97.2, 41.2)   (96.2, 38.3)   (96.4, 40.4)
+ (AUROC, max-F1)   KSDD    (78.8, 6.6)          (97.7, 54.5)    (90.6, 42.5)   (97.7, 54.5)   (87.1, 28.0)    (96.5, 6.6)   (93.1, 47.2)   (99.0, 10.1)
+                  KSDD2 (79.9, 63.4)            (94.4, 23.9)    (98.5, 59.8)   (98.5, 67.0)   (99.5, 63.4)   (97.0, 62.0)   (99.1, 60.4)   (99.3, 55.9)
+                  DAGM (91.5, 57.5)             (91.5, 57.5)    (95.6, 58.9)   (91.5, 57.5)   (96.2, 53.3)   (95.9, 49.8)   (98.6, 60.2)   (99.4, 61.3)
+                   DTD    (97.9, 71.6)          (97.9, 71.6)    (97.9, 62.2)   (97.9, 71.6)   (95.8, 59.6)   (98.4, 65.2)   (98.1, 61.9)   (99.4, 66.5)
+                   Average     (80.1, 34.1)     (93.5, 42.9)    (95.1, 46.0)   (95.0, 51.0)   (95.0, 45.1)   (96.0, 43.9)   (95.9, 46.6)   (96.9, 44.3)
+
+Table 3. Comparisons of zero-shot anomaly detection methods on medical datasets. † - AdaCLIP is also trained with auxiliary medical
+datasets. Other methods are not.
+                               SAA [8]        WinCLIP [27] AnomalyCLIP [85] AdaCLIP† [9] AACLIP [48] Bayes-PFL [54] FAPrompt [89] AnomalyVFM
+      Metric       Dataset
+                               ToC’25          CVPR’23        ICLR’24        ECCV’24      CVPR’25      CVPR’25        ICCV’25
+                  HeadCT (46.8, 68.0)          (84.1, 79.8)    (93.0, 88.4)    (91.4, 85.2)   (96.9, 93.1)   (92.6, 86.3)   (93.0, 88.2)   (94.8, 90.5)
+    Image-level  BrainMRI (34.4, 76.7)         (89.9, 86.9)    (90.0, 86.5)    (94.8, 91.2)   (80.2, 91.5)   (95.2, 94.4)   (95.5, 93.2)   (92.9, 92.5)
+ (AUROC, max-F1) BR35H (33.2, 67.3)            (81.6, 74.4)    (94.2, 86.8)    (97.7, 92.4)   (95.4, 90.2)   (97.0, 93.2)   (96.6, 90.3)   (94.4, 90.2)
+                   Average    (38.1, 70.7)     (85.2, 80.4)    (92.4, 87.2)    (94.6, 89.6)   (90.8, 91.6)   (94.9, 91.3)   (95.0, 90.6)   (94.0, 91.1)
+                   ISIC       (83.8, 74.2)     (83.3, 64.1)    (89.4, 71.6)    (89.3, 71.4)   (94.6, 80.4)   (92.3, 76.8)   (90.1, 72.0)   (90.8, 74.4)
+                 ClinicDB     (66.2, 29.1)     (74.3, 30.7)    (82.9, 42.4)    (84.4, 58.2)   (89.6, 54.1)   (89.6, 51.7)   (83.2, 43.4)   (92.0, 57.6)
+                 ColonDB      (71.8, 31.5)     (61.2, 19.6)    (81.9, 37.5)    (90.4, 58.2)   (84.1, 38.1)   (82.1, 39.2)   (84.1, 38.8)   (85.6, 42.8)
+    Pixel-level
+                  Kvasir      (86.2, 65.9)     (38.6, 27.0)    (79.0, 46.2)    (95.0, 77.1)   (87.3, 57.3)   (85.3, 54.8)   (81.6, 48.8)   (90.6, 63.2)
+ (AUROC, max-F1)
+                   Endo       (79.4, 51.6)     (43.7, 25.3)    (84.2, 50.3)    (96.6, 80.1)   (90.2, 59.7)   (89.2, 57.9)   (86.4, 52.7)   (92.2, 64.4)
+                  TN3K        (66.8, 32.6)     (67.2, 30.0)    (81.4, 47.8)    (77.2, 41.9)   (80.5, 43.0)   (85.4, 42.4)   (84.4, 49.2)   (89.0, 55.6)
+                   Average    (75.7, 47.5)     (61.4, 32.8)    (83.1, 49.3)    (88.8, 64.5)   (87.7, 55.4)   (87.3, 53.8)   (85.0, 50.8)   (90.0, 59.7)
+
+
+we either train a simple decoder and leave the internal repre-                 lyVFM outperforms the state-of-the-art considerably in
+sentations unchanged or we employ the proposed adaptation                      both anomaly detection and anomaly localisation. More
+strategy. To demonstrate generalisation, we evaluated our                      specifically, it outperforms the next best method (Bayes-
+model on nine industrial datasets described in Section 5.1.                    PFL) in terms of image-level AUROC by a substantial 3.3
+The results can be seen in Table 1. All Chosen VFM achieve                     percentage points (p. p.). AnomalyVFM also slightly im-
+a significant improvement in performance in both detection                     proves the results in terms of image-level F1-Max. Ad-
+and localisation, showcasing the generality and the strength                   ditionally, AnomalyVFM significantly improves results on
+of the contribution. On average, the image-level AUROC                         the widely used MVTec AD, VisA, and Real IAD, achiev-
+is improved by 6.1 p. p. and the pixel-level AUROC is im-                      ing results close to those of full-shot methods, reiterating
+proved by 10.7 p. p. This is also visually represented in                      the contribution of our model.
+Figure 1, where it can be seen that all of the VFMs match
+the performance of current methods.                                               In terms of anomaly localisation, AnomalyVFM also im-
+                                                                               proves upon previous methods in terms of pixel-level AU-
+5.4. Comparison to zero-shot methods                                           ROC and achieves competitive results in terms of pixel-
+                                                                               level F1-Max. More specifically, AnomalyVFM improves
+Quantitative results In Table 2, the comparison of Anoma-                      previous methods by 0.9 p. p. in terms of pixel-level AU-
+lyVFM to the state-of-the-art zero-shot anomaly detec-                         ROC. In terms of pixel-level F1-Max, it trails behind Ada-
+tion methods on industrial datasets is shown. Anoma-                           CLIP [9], which achieves lower scores in terms of pixel-
+       1         2          3          4         5          6          7          8            9             10           11           12
+
+
+
+
+Figure 5. Qualitative comparison of the anomaly segmentation masks produced by AnomalyVFM and two other best-performing methods.
+In the first row, the image is shown. In the next three rows, the anomaly segmentations produced by Bayes-PFL [54], AdaCLIP [9] and
+AnomalyVFM are depicted, and in the last row, the ground truth mask is depicted.
+
+
+level AUROC.                                                        Table 4. Comparison to few-shot methods on MVTec AD and
+    The results for zero-shot anomaly detection and local-          VisA benchmarks. Results are in image-level AUROC. The best
+                                                                    results are marked in bold.
+isation in the medical domain are presented in Table 3.
+AnomalyVFM achieves competitive results in terms of de-                                            MVTec AD                     VisA
+                                                                      Method
+tection and improves previous methods in terms of localisa-                                    1-shot 2-shot 4-shot 1-shot 2-shot 4-shot
+tion scores. In terms of pixel-level AUROC, AnomalyVFM                PatchCore [60]CVPR’22    83.4   86.3        88.8   79.9   81.6   85.3
+improves previous methods by 1.2 p. p. More importantly,              WinCLIP+ [27]CVPR’23     93.1   94.4        95.2   83.8   84.6   87.3
+the results demonstrate the generalisation of AnomalyVFM              PromptAD [39]CVPR’24     94.6   95.7        96.6   86.9   88.3   89.1
+                                                                      INP-Former [47]CVPR’25   96.1   97.0        97.6   91.4   94.6   96.4
+to the medical domain, despite not being finetuned on any
+medical data.                                                         AnomalyVFM               97.2   97.9        98.2   93.8   94.2   94.5
+Qualitative results Qualitative examples can be seen in
+Figure 5. AnomalyVFM produces sharper anomaly masks                 transferability of AnomalyVFM, underscoring its potential
+in comparison to Bayes-PFL and is able to localise anoma-           as a strong and versatile backbone for future anomaly de-
+lies even in cases where AdaCLIP fails. Additionally, it is         tection research.
+able to detect both small defects (Columns 4 and 5) and
+larger defects (Columns 2, 3 and 10). Additionally, it suc-         6. Ablation study
+cessfully detects medical defects (Columns 9 and 12).
+                                                                    Ablation experiments validating the individual contribu-
+5.5. Comparison to few-shot methods                                 tions of AnomalyVFM are performed on 9 industrial
+To verify the effectiveness of AnomalyVFM as a backbone,            datasets presented in the Section 5.1. Results are shown in
+we have fine-tuned the zero-shot model for an additional            Table 5. Additional experiments are presented in the Sup-
+50 iterations using a few normal samples. We have chosen            plementary Material.
+MVTec AD [4] and VisA [90] as our evaluation datasets due           Image Generation Model FLUX [37] is used as the de-
+to their widespread use. The results can be seen in Table 4.        fault image generation model in our experiments. To verify
+AnomalyVFM achieves the highest image-level AUROC in                the importance of this choice, we replaced it with two re-
+all settings on MVTec AD and in the 1-shot setting on VisA.         cent generative models: QWEN-Image [74] and WAN [69].
+    Remarkably, despite being designed for the zero-shot            This leads to a very slight decrease in performance: 0.1 p.
+regime, AnomalyVFM matches or even surpasses the per-               p. and 0.4 p. p. in image-level AUROC, respectively and 0.5
+formance of recent few-shot methods such as INP-Former              p. p. and 2.1 p. p. in pixel-level AUROC, respectively. This
+[47], without any architecture changes and with minimal             shows that our generation pipeline is robust to this choice.
+fine-tuning. These results highlight the robustness and             Dataset Filtering To measure the importance of verifying
+                                  Table 5. Ablation of the anomaly detection method components.
+                                                                            Image-level           Pixel-level
+                       Group              Condition
+                                                                         AUROC     F1 -Max    AUROC      F1 -Max
+                                          FLUX [37] → QWEN-Image [74]      -0.1      +0.1       -0.5        -0.2
+                                          FLUX [37] → WAN [69]             -0.4      -0.8       -2.1        -1.0
+                       Image Generation
+                                          No Filtering                     -3.8      -2.7      -14.6       -18.7
+                                          No Foreground Selection          -1.4      -0.8       -5.8       -12.3
+                                          No Confidence Loss               -0.6      -0.1       -2.0       -6.3
+                       Module Ablation    LoRA [24] → AdaLN [41]           -0.7      -1.0       -2.9       -1.9
+                                          LoRA [24] → VPT [30]             -1.0      +1.2       -0.5       +4.0
+                       AnomalyVFM                                          94.1      87.6      96.9        44.3
+
+
+that the generated images actually do contain anomalies,            Table 6. Results for average inference time of a single sample with
+we have omitted the dataset filtering step. This leads to a         NVIDIA A100 GPU. Inference times are reported in milliseconds.
+decrease in image-level AUROC for a significant 3.8 p. p.               Method            Bayes-PFL [54]        AdaCLIP [9]   AnomalyVFM
+and a decrease in pixel-level AUROC for 14.6 p. p. This                 Inference [ms]        208.5                82.4          20.5
+showcases both the problems with current image generation
+models and the necessity of having clean data.                      an A100 GPU, whereas model training requires only about
+Anomaly Location Importance In our pipeline, the                    two hours. Additional discussion of these limitations and
+anomaly region is selected by sampling a rectangle R on             related analyses can be found in the Supplementary.
+the foreground Mf g produced by an external model. To
+verify the importance of this step, we set Mf g to be equal
+                                                                    7. Conclusion
+to the whole image. This means that sometimes the gen-
+erated images contain a defect in the background, so the            We present AnomalyVFM, a practical and model-agnostic
+model is trained to focus not only on the object but also           framework that transforms any pretrained Vision Founda-
+on the background. This leads to a decrease of 1.4 p. p. in         tion Model into a strong zero-shot anomaly detector. Un-
+image-level AUROC and 5.8 p. p. in pixel-level AUROC.               like prior approaches that rely on high-level concept knowl-
+This highlights the importance of selecting the inpainting          edge from vision–language models, AnomalyVFM lever-
+location intelligently.                                             ages the rich visual representations of VFMs and enhances
+Confidence Loss To show the importance of the introduced            them through two key innovations. First, we introduced
+confidence loss, we have retrained the model without it.            a three-stage synthetic dataset generator that produces di-
+This has led to a slight decrease in both image-level and           verse and realistic training samples, capturing a broad range
+pixel-level AUROC (0.6 p. p. and 2.0 p. p. respectively).           of object categories and defect types. Second, we de-
+This reiterates the importance of this loss for optimal per-        signed a parameter-efficient adaptation strategy that inserts
+formance.                                                           low-rank adapters throughout the backbone and employs a
+Adapter Architecture To even further show the general-              confidence-weighted loss to refine the model’s representa-
+ity of our framework, LoRA [24] adapters were exchanged             tions with minimal parameters and robust supervision.
+with two other Parameter Efficient Techniques, AdaLN [41]              Together, these components allow VFMs to generalise to
+and VPT [30]. This has led to a decrease in performance of          unseen object classes and outperform existing VLM-based
+0.7 p. p. and 1.0 p. p. in image-level AUROC and 2.9 p.             methods in the zero-shot regime. More specifically, we
+p. and 0.5 p. p. in pixel-level AUROC, respectively. All of         achieve an average image-level AUROC of 94.1% across 9
+these results are still significantly above SOTA and show           diverse industrial datasets, improving upon previous meth-
+the robustness of our framework to this choice. Addition-           ods by a significant 3.3. percentage points. Additionally, we
+ally, it shows possible extensions to newer VFMs, which             demonstrate the effectiveness of AnomalyVFM as a potent
+might have different architectures.                                 backbone by finetuning it on a few normal samples without
+Inference Speed and Computational Complexity The in-                any bells and whistles. With this, AnomalyVFM achieves a
+ference speed can be seen in Table 6. The protocol from             performance comparable to SOTA in the few-shot regime.
+EfficientAD [2] was used to calculate them. AnomalyVFM                 Looking ahead, further efforts to improve defect realism
+is significantly faster than its main competitors. Anoma-           and resulting labels are a good avenue for future research.
+lyVFM requires approximately 2 hours to train on a single           Additionally, integrating depth data via monodepth founda-
+A100 GPU and has 345.8 million parameters. Out of these             tional models, such as Marigold [33], could be used to en-
+35.4 million are trainable.                                         able zero-shot RGBD anomaly detection. Most importantly,
+Limitations At present, the main bottleneck lies in the im-         the results also indicate that AnomalyVFM could be used as
+age generation stage, which takes approximately one day on          a backbone for future few-shot and full-shot models.
+Acknowledgements This work was in part sup-                         [11] Xuhai Chen, Jiangning Zhang, Guanzhong Tian, Haoyang
+ported by the ARIS research projects MUXAD                               He, Wuhao Zhang, Yabiao Wang, Chengjie Wang, and Yong
+(J2-60055)   and AI4Science  (GC-0001),   re-                            Liu. Clip-AD: A Language-Guided Staged Dual-Path Model
+search programme P2-0214 and the supercomput-                            for Zero-shot Anomaly Detection. In International Joint
+ing network SLING (ARNES, EuroHPC Vega).                                 Conference on Artificial Intelligence, pages 17–33. Springer,
+                                                                         2024. 3
+                                                                    [12] Noel CF Codella, David Gutman, M Emre Celebi, Brian
+References                                                               Helba, Michael A Marchetti, Stephen W Dusza, Aadi
+                                                                         Kalloo, Konstantinos Liopyris, Nabin Mishra, Harald Kit-
+ [1] Toshimichi Aota, Lloyd Teh Tzer Tong, and Takayuki                  tler, et al. Skin lesion analysis toward melanoma detection:
+     Okatani. Zero-shot versus many-shot: Unsupervised texture           A challenge at the 2017 international symposium on biomed-
+     anomaly detection. In Proceedings of the IEEE/CVF Win-              ical imaging (isbi), hosted by the international skin imaging
+     ter Conference on Applications of Computer Vision, pages            collaboration (isic). In 2018 IEEE 15th international sym-
+     5564–5572, 2023. 2, 5                                               posium on biomedical imaging (ISBI 2018), pages 168–172.
+ [2] Kilian Batzner, Lars Heckler, and Rebecca König. Efficien-         IEEE, 2018. 5
+     tAD: Accurate Visual Anomaly Detection at Millisecond-         [13] Thomas Defard, Aleksandr Setkov, Angelique Loesch, and
+     Level Latencies. In Proceedings of the IEEE/CVF Winter              Romaric Audigier. Padim: a patch distribution modeling
+     Conference on Applications of Computer Vision, pages 128–           framework for anomaly detection and localization. In Inter-
+     138, 2024. 2, 8                                                     national conference on pattern recognition, pages 475–489.
+ [3] Paul Bergmann, Sindy Löwe, Michael Fauser, David Sattleg-          Springer, 2021. 2
+     ger, and Carsten Steger. Improving Unsupervised defect seg-    [14] Anja Delić, Matej Grcic, and Siniša Šegvić. Outlier detec-
+     mentation by applying structural similarity to autoencoders.        tion by ensembling uncertainty with negative objectness. In
+     ArXiv, abs/1807.02011, 2018. 2                                      35th British Machine Vision Conference 2024, BMVC 2024,
+ [4] Paul Bergmann, Michael Fauser, David Sattlegger, and                Glasgow, UK, November 25-28, 2024. BMVA, 2024. 1
+     Carsten Steger. MVTec AD–A Comprehensive Real-World            [15] Hanqiu Deng and Xingyu Li. Anomaly Detection via Re-
+     Dataset for Unsupervised Anomaly Detection. In Proceed-             verse Distillation from One-Class Embedding. In Proceed-
+     ings of the IEEE/CVF conference on computer vision and              ings of the IEEE/CVF conference on computer vision and
+     pattern recognition, pages 9592–9600, 2019. 1, 2, 5, 7              pattern recognition, pages 9737–9746, 2022. 2, 5
+                                                                    [16] Yuxuan Duan, Yan Hong, Li Niu, and Liqing Zhang. Few-
+ [5] Jorge Bernal, F Javier Sánchez, Gloria Fernández-
+                                                                         shot defect image generation via defect-aware feature ma-
+     Esparrach, Debora Gil, Cristina Rodrı́guez, and Fernando
+                                                                         nipulation. Proceedings of the AAAI Conference on Artificial
+     Vilariño. Wm-dova maps for accurate polyp highlighting
+                                                                         Intelligence, 37(1):571–578, 2023. 2
+     in colonoscopy: Validation vs. saliency maps from physi-
+                                                                    [17] Patrick Esser, Sumith Kulal, Andreas Blattmann, Rahim
+     cians. Computerized medical imaging and graphics, 43:99–
+     111, 2015. 5                                                        Entezari, Jonas Müller, Harry Saini, Yam Levi, Dominik
+                                                                         Lorenz, Axel Sauer, Frederic Boesel, et al. Scaling Rectified
+ [6] Vadim Borisov, Kathrin Seßler, Tobias Leemann, Mar-
+                                                                         Flow Transformers for High-Resolution Image Synthesis. In
+     tin Pawelczyk, and Gjergji Kasneci.          Language mod-
+                                                                         Forty-first International Conference on Machine Learning,
+     els are realistic tabular data generators. arXiv preprint
+                                                                         2024. 2, 3
+     arXiv:2210.06280, 2022. 2
+                                                                    [18] Matic Fučka, Vitjan Zavrtanik, and Danijel Skočaj.
+ [7] Jakob Božič, Domen Tabernik, and Danijel Skočaj. Mixed           TransFusion–a Transparency-based Diffusion Model for
+     supervision for surface-defect detection: From weakly to            Anomaly Detection. In European conference on computer
+     fully supervised learning. Computers in Industry, 129:              vision, pages 91–108. Springer, 2025. 1, 2
+     103459, 2021. 5                                                [19] Matic Fučka, Vitjan Zavrtanik, and Danijel Skočaj. SALAD
+ [8] Yunkang Cao, Xiaohao Xu, Chen Sun, Yuqi Cheng, Zongwei              – Semantics-Aware Logical Anomaly Detection. In Pro-
+     Du, Liang Gao, and Weiming Shen. Segment Any Anomaly                ceedings of the IEEE/CVF International Conference on
+     without Training via Hybrid Prompt Regularization. arXiv            Computer Vision (ICCV), pages 21843–21852, 2025. 2
+     preprint arXiv:2305.10724, 2023. 2, 3, 6                       [20] Matic Fučka, Vitjan Zavrtanik, and Danijel Skočaj.
+ [9] Yunkang Cao, Jiangning Zhang, Luca Frittoli, Yuqi Cheng,            Objectcore-efficient few-shot logical anomaly detection us-
+     Weiming Shen, and Giacomo Boracchi. AdaCLIP: Adapting               ing object representations. In Proceedings of the IEEE/CVF
+     CLIP with hybrid learnable prompts for zero-shot anomaly            Winter Conference on Applications of Computer Vision,
+     detection. In European Conference on Computer Vision,               pages 3857–3867, 2026. 2
+     pages 55–72. Springer, 2024. 1, 2, 3, 4, 5, 6, 7, 8            [21] Haifan Gong, Guanqi Chen, Ranran Wang, Xiang Xie,
+[10] Weirong Chen, Ganlin Zhang, Felix Wimbauer, Rui Wang,               Mingzhi Mao, Yizhou Yu, Fei Chen, and Guanbin Li. Multi-
+     Nikita Araslanov, Andrea Vedaldi, and Daniel Cremers.               task learning for thyroid nodule segmentation with thyroid
+     Back on track: Bundle adjustment for dynamic scene re-              region prior. In 2021 IEEE 18th international symposium on
+     construction. In Proceedings of the IEEE/CVF International          biomedical imaging (ISBI), pages 257–261. IEEE, 2021. 5
+     Conference on Computer Vision (ICCV), pages 4951–4960,         [22] A. Hamada. Br35h: Brain tumor detection. https:
+     2025. 2                                                             //www.kaggle.com/datasets/ahmedhamada0/
+     braintumor - detection, 2020. Online; accessed                     computer vision and pattern recognition, pages 7482–7491,
+     2020. 1, 5                                                         2018. 4
+[23] Steven A Hicks, Debesh Jha, Vajira Thambawita, Pål           [35] Alexander Kirillov, Eric Mintun, Nikhila Ravi, Hanzi Mao,
+     Halvorsen, Hugo L Hammer, and Michael A Riegler. The               Chloe Rolland, Laura Gustafson, Tete Xiao, Spencer White-
+     endotect 2020 challenge: evaluation and comparison of clas-        head, Alexander C Berg, Wan-Yen Lo, et al. Segment any-
+     sification, segmentation and inference time for endoscopy.         thing. In Proceedings of the IEEE/CVF International Con-
+     In International Conference on Pattern Recognition, pages          ference on Computer Vision, pages 4015–4026, 2023. 3
+     263–274. Springer, 2021. 5                                    [36] Orest Kupyn and Christian Rupprecht. Dataset Enhancement
+[24] Edward J Hu, yelong shen, Phillip Wallis, Zeyuan Allen-            with Instance-Level Augmentations. In European Confer-
+     Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen.             ence on Computer Vision, pages 384–402. Springer, 2024.
+     LoRA: Low-rank adaptation of large language models. In In-         2
+     ternational Conference on Learning Representations, 2022.     [37] Black Forest Labs. Flux. https://github.com/
+     4, 8                                                               black-forest-labs/flux, 2024. 2, 3, 5, 7, 8, 1
+[25] Teng Hu, Jiangning Zhang, Ran Yi, Yuzhen Du, Xu Chen,         [38] Aodong Li, Chen Qiu, Marius Kloft, Padhraic Smyth, Maja
+     Liang Liu, Yabiao Wang, and Chengjie Wang. Anomalyd-               Rudolph, and Stephan Mandt. Zero-Shot Anomaly Detection
+     iffusion: Few-shot anomaly image generation with diffusion         via Batch Normalization. Advances in Neural Information
+     model. Proceedings of the AAAI Conference on Artificial            Processing Systems, 36, 2024. 3
+     Intelligence, 38(8):8526–8534, 2024. 2
+                                                                   [39] Xiaofan Li, Zhizhong Zhang, Xin Tan, Chengwei Chen,
+[26] Aaron Hurst, Adam Lerer, Adam P Goucher, Adam Perel-
+                                                                        Yanyun Qu, Yuan Xie, and Lizhuang Ma. PromptAD:
+     man, Aditya Ramesh, Aidan Clark, AJ Ostrow, Akila Weli-
+                                                                        Learning Prompts with only Normal Samples for Few-Shot
+     hinda, Alan Hayes, Alec Radford, et al. GPT-4o system card.
+                                                                        Anomaly Detection. In Proceedings of the IEEE/CVF Con-
+     arXiv preprint arXiv:2410.21276, 2024. 3
+                                                                        ference on Computer Vision and Pattern Recognition, pages
+[27] Jongheon Jeong, Yang Zou, Taewan Kim, Dongqing Zhang,
+                                                                        16838–16848, 2024. 7
+     Avinash Ravichandran, and Onkar Dabeer. WinCLIP: Zero-
+                                                                   [40] Xiaofan Li, Zhizhong Zhang, Xin Tan, Chengwei Chen,
+     /Few-Shot Anomaly Classification and Segmentation. In
+                                                                        Yanyun Qu, Yuan Xie, and Lizhuang Ma. PromptAD:
+     Proceedings of the IEEE/CVF Conference on Computer Vi-
+                                                                        Learning Prompts with only Normal Samples for Few-Shot
+     sion and Pattern Recognition, pages 19606–19616, 2023. 3,
+                                                                        Anomaly Detection. In Proceedings of the IEEE/CVF
+     6, 7
+                                                                        Conference on Computer Vision and Pattern Recognition
+[28] Stepan Jezek, Martin Jonak, Radim Burget, Pavel Dvorak,
+                                                                        (CVPR), pages 16838–16848, 2024. 1
+     and Milos Skotak. Deep learning-based defect detection of
+     metal parts: evaluating current methods in complex condi-     [41] Dongze Lian, Daquan Zhou, Jiashi Feng, and Xinchao
+     tions. In 2021 13th International Congress on Ultra Modern         Wang. Scaling & Shifting Your Features: A New Baseline
+     Telecommunications and Control Systems and Workshops               for Efficient Model Tuning. Advances in Neural Information
+     (ICUMT), pages 66–71, 2021. 5                                      Processing Systems, 35:109–123, 2022. 8
+[29] Debesh Jha, Pia H Smedsrud, Michael A Riegler, Pål           [42] Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He, and
+     Halvorsen, Thomas De Lange, Dag Johansen, and Håvard D            Piotr Dollár. Focal loss for dense object detection. In Pro-
+     Johansen. Kvasir-seg: A segmented polyp dataset. In In-            ceedings of the IEEE international conference on computer
+     ternational conference on multimedia modeling, pages 451–          vision, pages 2980–2988, 2017. 4
+     462. Springer, 2019. 1, 5                                     [43] Jiahui Liu, Xin Wen, Shizhen Zhao, Yingxian Chen, and Xi-
+[30] Menglin Jia, Luming Tang, Bor-Chun Chen, Claire Cardie,            aojuan Qi. Can OOD Object Detectors Learn from Founda-
+     Serge Belongie, Bharath Hariharan, and Ser-Nam Lim. Vi-            tion Models? In European Conference on Computer Vision,
+     sual prompt tuning. In European Conference on Computer             pages 213–231. Springer, 2024. 2
+     Vision, pages 709–727. Springer, 2022. 8                      [44] Shilong Liu, Zhaoyang Zeng, Tianhe Ren, Feng Li, Hao
+[31] Pranita Balaji Kanade and PP Gumaste. Brain tumor detec-           Zhang, Jie Yang, Qing Jiang, Chunyuan Li, Jianwei Yang,
+     tion using mri images. Brain, 3(2):146–150, 2015. 5                Hang Su, et al. Grounding DINO: Marrying dino with
+[32] Laurynas Karazija, Iro Laina, Andrea Vedaldi, and Christian        grounded pre-training for open-set object detection. In
+     Rupprecht. Diffusion Models for Open-Vocabulary Segmen-            European Conference on Computer Vision, pages 38–55.
+     tation. In European Conference on Computer Vision, pages           Springer, 2024. 3
+     299–317. Springer, 2024. 2                                    [45] Zhikang Liu, Yiming Zhou, Yuansheng Xu, and Zilei Wang.
+[33] Bingxin Ke, Anton Obukhov, Shengyu Huang, Nando Met-               SimpleNet: A Simple Network for Image Anomaly Detec-
+     zger, Rodrigo Caye Daudt, and Konrad Schindler. Repurpos-          tion and Localization. In Proceedings of the IEEE/CVF Con-
+     ing diffusion-based image generators for monocular depth           ference on Computer Vision and Pattern Recognition, pages
+     estimation. In Proceedings of the IEEE/CVF conference on           20402–20411, 2023. 2
+     computer vision and pattern recognition, pages 9492–9502,     [46] Andreas Lugmayr, Martin Danelljan, Andres Romero, Fisher
+     2024. 8                                                            Yu, Radu Timofte, and Luc Van Gool. RePaint: Inpainting
+[34] Alex Kendall, Yarin Gal, and Roberto Cipolla. Multi-task           using denoising diffusion probabilistic models. In Proceed-
+     learning using uncertainty to weigh losses for scene geome-        ings of the IEEE/CVF conference on computer vision and
+     try and semantics. In Proceedings of the IEEE conference on        pattern recognition, pages 11461–11471, 2022. 3
+[47] Wei Luo, Yunkang Cao, Haiming Yao, Xiaotian Zhang,            [57] Blaž Rolih, Matic Fučka, and Danijel Skočaj. SuperSim-
+     Jianan Lou, Yuqi Cheng, Weiming Shen, and Wenyong Yu.              pleNet: Unifying Unsupervised and Supervised Learning for
+     Exploring intrinsic normal prototypes within a single im-          Fast and Reliable Surface Defect Detection. In International
+     age for universal anomaly detection. In Proceedings of the         Conference on Pattern Recognition, 2024. 2
+     Computer Vision and Pattern Recognition Conference, pages     [58] Blaž Rolih, Matic Fučka, and Danijel Skočaj. No Label Left
+     9974–9983, 2025. 7                                                 Behind: A Unified Surface Defect Detection model for all
+[48] Wenxin Ma, Xu Zhang, Qingsong Yao, Fenghe Tang,                    Supervision Regimes. Journal of Intelligent Manufacturing,
+     Chenxu Wu, Yingtai Li, Rui Yan, Zihang Jiang, and S Kevin          2025. 2
+     Zhou. Aa-clip: Enhancing zero-shot anomaly detection via      [59] Robin Rombach, Andreas Blattmann, Dominik Lorenz,
+     anomaly-aware clip. In Proceedings of the Computer Vi-             Patrick Esser, and Björn Ommer. High-Resolution Image
+     sion and Pattern Recognition Conference, pages 4744–4754,          Synthesis with Latent Diffusion Models. In Proceedings of
+     2025. 6, 1                                                         the IEEE/CVF conference on computer vision and pattern
+[49] Pankaj Mishra, Riccardo Verk, Daniele Fornasier, Claudio           recognition, pages 10684–10695, 2022. 2
+     Piciarelli, and Gian Luca Foresti. VT-ADL: A vision trans-    [60] Karsten Roth, Latha Pemula, Joaquin Zepeda, Bernhard
+     former network for image anomaly detection and localiza-           Schölkopf, Thomas Brox, and Peter Gehler. Towards To-
+     tion. In 30th IEEE/IES International Symposium on Indus-           tal Recall in Industrial Anomaly Detection. In Proceedings
+     trial Electronics (ISIE), 2021. 5                                  of the IEEE/CVF conference on computer vision and pattern
+[50] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy V.           recognition, pages 14318–14328, 2022. 1, 2, 7
+     Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez,        [61] Mohammadreza Salehi, Niousha Sadjadi, Soroosh
+     Daniel HAZIZA, Francisco Massa, Alaaeldin El-Nouby,                Baselizadeh, Mohammad H Rohban, and Hamid R Ra-
+     Mido Assran, Nicolas Ballas, Wojciech Galuba, Russell              biee. Multiresolution knowledge distillation for anomaly
+     Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra, Michael            detection.       In Proceedings of the IEEE/CVF confer-
+     Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu Xu, Herve Je-            ence on computer vision and pattern recognition, pages
+     gou, Julien Mairal, Patrick Labatut, Armand Joulin, and Pi-        14902–14912, 2021. 1, 5
+     otr Bojanowski. DINOv2: Learning Robust Visual Features       [62] Oriane Siméoni, Huy V Vo, Maximilian Seitzer, Federico
+     without Supervision. Transactions on Machine Learning Re-          Baldassarre, Maxime Oquab, Cijo Jose, Vasil Khalidov,
+     search, 2024. 1, 2, 3, 5                                           Marc Szafraniec, Seungeun Yi, Michaël Ramamonjisoa,
+                                                                        et al. Dinov3. arXiv preprint arXiv:2508.10104, 2025. 5
+[51] Jonathan Pirnay and Keng Chai. Inpainting transformer for
+                                                                   [63] Domen Tabernik, Samo Šela, Jure Skvarč, and Danijel
+     anomaly detection. In International Conference on Image
+                                                                        Skočaj. Segmentation-Based Deep-Learning Approach for
+     Analysis and Processing, pages 394–406. Springer, 2022. 2
+                                                                        Surface-Defect Detection. Journal of Intelligent Manufac-
+[52] Anamaria-Roberta Preda, Christoph Mayr-Dorn, Atif                  turing, 2019. 5
+     Mashkoor, and Alexander Egyed. Supporting high-level to
+                                                                   [64] Nima Tajbakhsh, Suryakanth R Gurudu, and Jianming
+     low-level requirements coverage reviewing with large lan-
+                                                                        Liang. Automated polyp detection in colonoscopy videos
+     guage models. In Proceedings of the 21st International Con-
+                                                                        using shape and context information. IEEE transactions on
+     ference on Mining Software Repositories, pages 242–253,
+                                                                        medical imaging, 35(2):630–644, 2015. 5
+     2024. 2
+                                                                   [65] Fenfang Tao, Guo-Sen Xie, Fang Zhao, and Xiangbo Shu.
+[53] Xuebin Qin, Hang Dai, Xiaobin Hu, Deng-Ping Fan, Ling              Kernel-aware graph prompt learning for few-shot anomaly
+     Shao, and Luc Van Gool. Highly Accurate Dichotomous Im-            detection. In Proceedings of the AAAI Conference on Artifi-
+     age Segmentation. In European Conference on Computer               cial Intelligence, pages 7347–7355, 2025. 1
+     Vision, pages 38–56. Springer, 2022. 3                        [66] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszko-
+[54] Zhen Qu, Xian Tao, Xinyi Gong, ShiChen Qu, Qiyu                    reit, Llion Jones, Aidan N Gomez, Łukasz Kaiser, and Illia
+     Chen, Zhengtao Zhang, Xingang Wang, and Guiguang Ding.             Polosukhin. Attention is all you need. Advances in neural
+     Bayesian Prompt Flow Learning for Zero-Shot Anomaly De-            information processing systems, 30, 2017. 4
+     tection. In Proceedings of the Computer Vision and Pattern    [67] Tomáš Vojı́ř and Jiřı́ Matas. Image-consistent detection of
+     Recognition Conference (CVPR), pages 30398–30408, 2025.            road anomalies as unpredictable patches. In Proceedings of
+     1, 5, 6, 7, 8                                                      the IEEE/CVF Winter Conference on Applications of Com-
+[55] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya                 puter Vision, pages 5491–5500, 2023. 1
+     Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,         [68] Tomáš Vojı́ř, Jan Šochman, and Jiřı́ Matas. Pixood: Pixel-
+     Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learn-           level out-of-distribution detection. In European Conference
+     ing Transferable Visual Models From Natural Language Su-           on Computer Vision, pages 93–109. Springer, 2024. 1
+     pervision. In International conference on machine learning,   [69] Team Wan, Ang Wang, Baole Ai, Bin Wen, Chaojie Mao,
+     pages 8748–8763. PMLR, 2021. 1, 3                                  Chen-Wei Xie, Di Chen, Feiwu Yu, Haiming Zhao, Jianxiao
+[56] Mike Ranzinger, Greg Heinrich, Jan Kautz, and Pavlo                Yang, et al. Wan: Open and advanced large-scale video gen-
+     Molchanov. AM-RADIO: Agglomerative vision founda-                  erative models. arXiv preprint arXiv:2503.20314, 2025. 7,
+     tion model reduce all domains into one. In Proceedings of          8, 1
+     the IEEE/CVF Conference on Computer Vision and Pattern        [70] Chengjie Wang, Wenbing Zhu, Bin-Bin Gao, Zhenye Gan,
+     Recognition (CVPR), pages 12490–12500, 2024. 5                     Jiangning Zhang, Zhihao Gu, Shuguang Qian, Mingang
+     Chen, and Lizhuang Ma. Real-IAD: A real-world multi-view        [83] Gongjie Zhang, Kaiwen Cui, Tzu-Yi Hung, and Shijian Lu.
+     dataset for benchmarking versatile industrial anomaly detec-         Defect-gan: High-fidelity defect synthesis for automated de-
+     tion. In Proceedings of the IEEE/CVF Conference on Com-              fect inspection. In Proceedings of the IEEE/CVF Winter
+     puter Vision and Pattern Recognition, pages 22883–22892,             Conference on Applications of Computer Vision (WACV),
+     2024. 1, 5                                                           pages 2524–2534, 2021. 2
+[71] Shuzhe Wang, Vincent Leroy, Yohann Cabon, Boris                 [84] Qi Zhao, Xingyu Ni, Ziyu Wang, Feng Cheng, Ziyan Yang,
+     Chidlovskii, and Jerome Revaud. DUST3R: Geometric 3d                 Lu Jiang, and Bohan Wang. Synthetic video enhances
+     vision made easy. In Proceedings of the IEEE/CVF Con-                physical fidelity in video synthesis. In Proceedings of the
+     ference on Computer Vision and Pattern Recognition, pages            IEEE/CVF International Conference on Computer Vision
+     20697–20709, 2024. 4                                                 (ICCV), pages 12135–12146, 2025. 2
+[72] Chenxi Whitehouse, Monojit Choudhury, and Alham Fikri           [85] Qihang Zhou, Guansong Pang, Yu Tian, Shibo He, and Jim-
+     Aji. LLM-powered data augmentation for enhanced cross-               ing Chen. AnomalyCLIP: Object-agnostic Prompt Learning
+     lingual performance. In The 2023 Conference on Empirical             for Zero-shot Anomaly Detection. In ICLR, 2024. 1, 3, 5, 6
+     Methods in Natural Language Processing, 2023. 2                 [86] Yixuan Zhou, Xing Xu, Jingkuan Song, Fumin Shen, and
+[73] Matthias Wieler and Tobias Hahn. Weakly supervised learn-            Heng Tao Shen. Msflow: Multiscale flow-based framework
+     ing for industrial optical inspection. In DAGM symposium             for unsupervised anomaly detection. IEEE transactions on
+     in, page 11, 2007. 5                                                 neural networks and learning systems, 2024. 2
+                                                                     [87] Jiawen Zhu and Guansong Pang. Toward generalist anomaly
+[74] Chenfei Wu, Jiahao Li, Jingren Zhou, Junyang Lin, Kaiyuan
+                                                                          detection via in-context residual learning with few-shot sam-
+     Gao, Kun Yan, Sheng-ming Yin, Shuai Bai, Xiao Xu, Yilei
+                                                                          ple prompts. In Proceedings of the IEEE/CVF conference
+     Chen, et al. Qwen-image technical report. arXiv preprint
+                                                                          on computer vision and pattern recognition, pages 17826–
+     arXiv:2508.02324, 2025. 7, 8, 1
+                                                                          17836, 2024. 1
+[75] Yuxin Wu and Kaiming He. Group normalization. In Pro-
+                                                                     [88] Jiaqi Zhu, Shaofeng Cai, Fang Deng, Beng Chin Ooi, and
+     ceedings of the European conference on computer vision
+                                                                          Junran Wu. Do LLMs Understand Visual Anomalies? Un-
+     (ECCV), pages 3–19, 2018. 4
+                                                                          covering LLM’s Capabilities in Zero-shot Anomaly Detec-
+[76] Minghui Yang, Peng Wu, and Hui Feng. Memseg: A semi-                 tion. In Proceedings of the 32nd ACM International Confer-
+     supervised method for image surface defect detection using           ence on Multimedia, pages 48–57, 2024. 3
+     differences and commonalities. Engineering Applications of      [89] Jiawen Zhu, Yew-Soon Ong, Chunhua Shen, and Guansong
+     Artificial Intelligence, 119:105835, 2023. 4                         Pang. Fine-grained abnormality prompt learning for zero-
+[77] Shuai Yang, Zhifei Chen, Pengguang Chen, Xi Fang, Yixun              shot anomaly detection. In Proceedings of the IEEE/CVF
+     Liang, Shu Liu, and Yingcong Chen. Defect spectrum: A                International Conference on Computer Vision, pages 22241–
+     granular look of large-scale defect datasets with rich seman-        22251, 2025. 6, 1
+     tics. In Computer Vision – ECCV 2024, pages 187–203,            [90] Yang Zou, Jongheon Jeong, Latha Pemula, Dongqing Zhang,
+     Cham, 2024. Springer Nature Switzerland. 2                           and Onkar Dabeer. SPot-the-Difference Self-supervised Pre-
+[78] Kang Min Yoo, Dongju Park, Jaewook Kang, Sang-Woo                    training for Anomaly Detection and Segmentation. In Eu-
+     Lee, and Woomyoung Park. GPT3Mix: Leveraging large-                  ropean Conference on Computer Vision, pages 392–408.
+     scale language models for text augmentation. In Findings             Springer, 2022. 1, 2, 5, 7
+     of the Association for Computational Linguistics: EMNLP
+     2021, pages 2225–2239, Punta Cana, Dominican Republic,
+     2021. Association for Computational Linguistics. 2
+[79] Vitjan Zavrtanik, Matej Kristan, and Danijel Skočaj. DRÆM
+     - a Discriminatively Trained Reconstruction Embedding
+     for Surface Anomaly Detection. In Proceedings of the
+     IEEE/CVF international conference on computer vision,
+     pages 8330–8339, 2021. 2
+[80] Vitjan Zavrtanik, Matej Kristan, and Danijel Skočaj. Recon-
+     struction by inpainting for visual anomaly detection. Pattern
+     Recognition, 112:107706, 2021. 2
+[81] Vitjan Zavrtanik, Matej Kristan, and Danijel Skočaj. DSR–
+     a dual subspace re-projection network for surface anomaly
+     detection. In European conference on computer vision, pages
+     539–554. Springer, 2022. 2
+[82] Vitjan Zavrtanik, Matej Kristan, and Danijel Skočaj. Cheat-
+     ing depth: Enhancing 3d surface anomaly detection via depth
+     simulation. In Proceedings of the IEEE/CVF Winter Confer-
+     ence on Applications of Computer Vision, pages 2164–2172,
+     2024. 2
+      AnomalyVFM – Transforming Vision Foundation Models into Zero-Shot
+                            Anomaly Detectors
+                                             Supplementary Material
+   In this Appendix, we provide extensive additional details
+and supporting information that extend beyond the scope of
+the main manuscript. The Appendix is organised as follows:
+• Limitations in Section A.
+• Discussion about the Dataset Generation Phase in Sec-
+  tion B.
+• Results of competing methods when trained on the
+  synthetic dataset and a discussion about them in Sec-
+  tion C.
+• Extended synthetic dataset details in Section D.
+• Extended ablation studies in Section E.
+• Additional qualitative results in Section F.
+• Data generation data in Section G.
+
+A. Limitations
+                                                                      Figure 1. Failure Cases in Image Generation Process
+The main limitation currently is the time required to gen-
+erate the synthetic dataset, which takes approximately one
+day on an A100 GPU, whereas model training requires only
+about two hours. While this represents a lot of time, it is a   Table 1. Comparison of performance of competing methods when
+one-time investment, and the same dataset can be used for       trained on the proposed synthetic dataset versus when using the
+every VFM. With the improvements to the generation speed        default datasets. SD stands for Synthetic Dataset
+of current image generation models, we expect this time to                                  Image-level          Pixel-level
+                                                                 Method             SD
+drop even further. In Section E, we also conducted addi-                                 AUROC     F1-Max    AUROC      F1-Max
+tional experiments, demonstrating that good performance
+                                                                                        86.1       81.4       95.0       45.1
+can be achieved with fewer than 10,000 images, meaning           AACLIP [48]
+                                                                                    ✓ 85.6 ↓ 0.5 81.1 ↓ 0.3 93.5 ↓ 1.5 44.2 ↓ 0.9
+the generation phase can be shorter if needed.
+                                                                                        87.6       83.6       95.1       46.0
+    Additionally, while AnomalyVFM performs well on              AnomalyCLIP [85]
+                                                                                    ✓ 87.5 ↓ 0.1 82.5 ↓ 1.1 95.3 ↑ 0.3 45.8 ↓ 0.2
+medical datasets, its performance could be further im-
+                                                                                        88.1       84.1       95.9       46.6
+proved. In our preliminary attempts, the pretrained im-          FAPrompt [89]
+                                                                                    ✓ 88.5 ↑ 0.4 84.4 ↑ 0.3 96.2 ↑ 0.3 45.9 ↓ 0.7
+age generation models [37, 69, 74] failed to output realis-
+                                                                                        89.6       87.5       95.0       51.0
+tic medical images suitable for zero-shot anomaly detection      AdaCLIP [9]
+                                                                                    ✓ 87.1 ↓ 2.5 84.9 ↓ 2.6 92.9 ↓ 2.1 47.9 ↓ 3.1
+training. While this was not needed for industrial anomaly
+                                                                                        90.8       85.1       96.0       43.9
+detection, fine-tuning the image generator on an auxiliary       Bayes-PFL [54]
+                                                                                    ✓ 91.2 ↑ 0.4 85.6 ↑ 0.5 96.1 ↑ 0.1 43.8 ↓ 0.1
+medical imaging dataset may enable the image-generation
+model to output data of suitable quality.
+
+B. Discussion about dataset generation phase
+                                                                ment in Section E, we hypothesise that this would improve
+While our synthetic dataset generation works well, it could     the performance even further. We have, however, left this
+be further improved. More specifically, the anomaly mask        for future work.
+estimation and image filtering could be further improved.
+Although the dataset filtering is quite robust, some images        To ensure that no data leakage occurred during the gen-
+without anomalies still pass through. Some examples of this     eration phase, we manually reviewed the [Object] tags
+can be seen in Figure 1. A trained AnomalyVFM could be          and excluded any tags that were included in the evaluation
+used to further filter the data and improve the data quality    test sets. We have left [Anomaly] and [Texture] as
+even further. On top of that, the amount and the content of     they were generated, as these represent more general con-
+[Object] tags could be improved. Based on the experi-           cepts.
+       Table 2. Dataset Statistics for the generated dataset                 0.35
+    Dataset Statistic                                 Value
+                                                                             0.30
+    No. of images                                    10,000
+    No. of different objects                           100
+    No. of different backgrounds                        50                   0.25
+    No. of different anomalies                         204
+    No. of object background combinations             4,596                  0.20
+
+                                                                   Density
+    Avg. Anomalous Area                               2.52%
+    Min. Anomalous Area                              0.28%                   0.15
+    Max. Anomalous Area                              11.24%
+                                                                             0.10
+
+C. Training Competing methods with the pro-
+                                                                             0.05
+    posed synthetic dataset
+To demonstrate that the diversity of the datasets is not prob-               0.00
+lematic for VLM-based methods, we retrained them using                              0   2    4       6        8       10      12
+the proposed synthetic dataset. The results can be seen                                     Anomalous Area [%]
+in Table 1. While it does help for some methods, it does
+not significantly alter the results. This indicates that VLM      Figure 2. Anomalous Area Distribution in the generated synthetic
+methods do not suffer from the same problem of inadequate         dataset.
+data diversity as VFMs.
+
+D. Synthetic Dataset Details                                      of having a diverse dataset, we varied the number of
+                                                                  [Object] tags during the synthetic data generation phase.
+Here, we provide details about the synthetic dataset gener-
+                                                                  The results can be seen in Figure 4. The results consistently
+ated for training our model. High-level statistics can be seen
+                                                                  rise with the number of [Object] tags. The performance
+in Table 2. The generated dataset contains all of the possi-
+                                                                  with 20 [Object] tags is similar to the performance when
+ble objects and backgrounds. Additionally, it contains 204
+                                                                  AnomalyVFM is trained on MVTec AD [4], which has 15
+different anomalies, significantly more than current datasets
+                                                                  different objects inside the dataset. We have not gone above
+(e.g. MVTec AD [4] contains 73 different anomaly types).
+                                                                  100 tags, as that is the list we initially generated with an
+The generated anomalies are, in general, relatively small
+                                                                  LLM. In the future, we will increase this to see if the per-
+(on average, they account for 2.52% of the image). In con-
+                                                                  formance can be improved even further.
+trast, in MVTec AD, they occupy 4.39% of the image. A
+                                                                  Number of images During all of our experiments, we used
+more detailed visualisation of the anomaly area distribution
+                                                                  10,000 generated images. To verify the importance of this,
+is depicted in Figure 2.
+                                                                  we have tried several different quantities: 100, 500, 1,000,
+                                                                  and 10,000. The results are depicted in Figure 5. The per-
+E. Additional Ablation Studies
+                                                                  formance increases steadily with each increment. We hy-
+In this section, we present additional experiments that verify    pothesise that further scaling could improve performance
+the design choices in AnomalyVFM. Most of the results are         even further. We have not done so to maintain a training set
+presented in Table 3                                              size similar to that of the related methods.
+Filtering Threshold To verify the impact of the threshold         LoRA Rank To verify the robustness of the proposed
+T used during dataset filtering, we re-filtered the dataset us-   method towards the rank of the LoRA adapters, we varied
+ing various values of T . On top of the performance met-          this parameter. More specifically, we decreased the rank to
+rics, we also measured the rejection rate (i.e., the percent-     32 and then increased it to 128. Decreasing it leads to a
+age of images discarded). The results and the rejection rate      decrease of 0.3 p. p. in image-level AUROC and 0.3 p. p.
+can be seen in Figure 3. The results show that the image-         in pixel-level AUROC. Increasing the LoRA rank leads to
+level AUROC is quite robust to the set threshold, while the       no differences in image-level metrics, while the pixel-level
+pixel-level AUROC is more reliant on a correct choice of          AUROC decreases for 0.3 p. p. This shows the robustness
+a threshold. At the default setting, the rejection rate is ap-    of the proposed method to this parameter.
+proximately 30%, showcasing that prompt adherence is far          LoRA Positions In the implementation, LoRA is added to
+from a solved problem in generative models.                       query, value and projection layers inside the attention mech-
+Number of [Object] tags To verify the importance                  anism. This was done based on the insights from the open-
+                                                             Table 3. Additional ablations of the anomaly detection method components.
+                                                                                                                                               Image-level                                    Pixel-level
+                                           Group                        Condition
+                                                                                                                                          AUROC              F1 -Max                   AUROC           F1 -Max
+                                                                        ViT-L → ViT-B                                                         -1.8            -1.9                       -1.2                -2.5
+                                                                        ViT-L → ViT-H                                                         -0.6            -0.4                       -0.8                -2.3
+                                                                        LoRA Rank 64 → 32                                                     -0.3             0.0                       -0.3                +0.4
+                                           Module Ablation              LoRA Rank 64 → 128                                                    0.0             +0.1                       -0.3                -0.2
+                                                                        LoRA Positions: QKV and Proj                                          -0.1            +0.2                       -0.2                -0.2
+                                                                        LoRA Positions: All Norm Layers                                       -0.1            -0.4                       -0.4                -1.1
+                                                                        LoRA Positions: All Linear Layers                                     -0.3            -1.3                       -0.1                -0.5
+                                           AnomalyVFM                   LoRA Positions: QV and Proj                                           94.1            87.6                       96.9                44.3
+
+                      94.5
+                                                                                                                                                                                  50
+                                                                                                    97.0
+
+
+                                                                                                                                                                                  40
+                                                                                                    96.0
+
+
+
+
+  Image-level AUROC
+                      94.0
+
+
+
+
+                                                                                Pixel-level AUROC
+                                                                                                                                                                 Rejection Rate
+                                                                                                                                                                                  30
+                                                                                                    95.0
+
+                                                                                                                                                                                  20
+                      93.5
+                                                                                                    94.0
+
+                                                                                                                                                                                  10
+
+                                                                                                    93.0
+
+                      93.0
+                             0.15   0.20    0.25   0.30   0.35   0.40    0.45                              0.15   0.20   0.25   0.30   0.35    0.40   0.45                             0.15    0.20   0.25     0.30   0.35   0.40   0.45
+                                               Threshold T                                                                  Threshold T                                                                  Threshold T
+
+
+
+                                                      Figure 3. Model performance and rejection rate in relation to filtering threshold T .
+
+
+source community on how to efficiently adapt image gen-                                                                            G. Image Generation Data
+eration models. To verify the importance of this choice,
+we performed experiments with more layouts. All of the                                                                             To enable reproducibility and to ensure transparency,
+layouts keep a similar performance, showcasing robustness                                                                          we provide the list of [Object], [Anomaly] and
+to this choice. The largest dip in performance is observed                                                                         [Texture] used in the synthetic dataset generation. The
+when LoRA adaptors are added to all linear layers. We as-                                                                          lists of [Object] and [Anomaly] tags can be seen in
+                                                                                                                                   Table 4 and Table 5. The list of [Texture] tags can be
+sume this is the case as the model cannot pass the informa-
+tion globally but rather only locally.                                                                                             seen in Table 6.
+Model Size RADIO has multiple model sizes. To verify
+the importance of this parameter, we exchanged it with a
+smaller (ViT-B) and larger (ViT-H) model. Using a smaller
+model leads to a decrease of 1.8 p. p. in image-level AU-
+ROC and 1.2 p. p. in pixel-level AUROC. A larger model
+leads to a decrease of 0.6 p. p. in image-level AUROC and
+1.2 p. p. in pixel-level AUROC. This shows that ViT-L is
+the optimal choice. We also hypothesise that increasing the
+number of [Object] tags and the total number of images
+would make ViT-H more optimal.
+
+
+F. Additional Qualitative Examples
+In this section, we add additional qualitative examples of
+anomaly segmentations produced by AnomalyVFM. The
+examples can be seen in Figure 6. AnomalyVFM can de-
+tect anomalies across a wide range of objects.
+                                         94.5
+
+
+
+                                                                                                                       97.0
+
+
+
+
+                     Image-level AUROC
+                                         94.0
+
+
+
+
+                                                                                                   Pixel-level AUROC
+                                                                                                                       96.5
+
+
+
+                                                                                                                       96.0
+                                         93.5
+
+
+                                                                                                                       95.5
+
+
+
+                                         93.0
+                                                    20    40            60           80     100                               20        40          60           80        100
+                                                           No. of [Object] tags                                                          No. of [Object] tags
+
+
+                                                Figure 4. Model performance in comparison to the number of [Object] tags.
+
+
+
+
+                                         94.5
+                                                                                                                       97
+
+
+
+                                                                                                                       96
+
+
+
+
+                     Image-level AUROC                                                             Pixel-level AUROC
+                                         94.0
+
+
+                                                                                                                       95
+
+
+
+                                         93.5                                                                          94
+
+
+
+                                                                                                                       93
+
+                                         93.0
+                                                    100        500           1,000        10,000                              100            500         1,000        10,000
+                                                                   No. of images                                                              No. of images
+
+
+                                         Figure 5. Model performance in comparison to the number of images in the training set.
+
+
+
+       1         2                              3              4               5              6                          7          8                9                10         11   12
+
+
+
+
+Figure 6. Qualitative examples of anomaly segmentation masks produced by AnomalyVFM. In the first row, the image is shown. In the
+next row, the anomaly segmentation produced by AnomalyVFM is depicted, and in the last row, the ground truth mask is depicted.
+   Table 4. [Object] and [Anomaly] data used for synthetic data generation. Here are listed objects from A to L.
+[Object]                 [Anomaly]
+apple            [bruised, wrinkled, rotten, moldy, dented, discolored, soft spots]
+apple slice      [oxidized, bruised, dried out]
+asphalt          [cracked, pitted, faded, eroded, oil-stained, uneven]
+ball             [deflated, scuffed, punctured, faded, cracked surface]
+banana           [bruised, overripe, blackened, split peel, mushy, spotted]
+battery          [leaking, corroded, dented, faded label]
+belt             [cracked leather, frayed edges, worn holes, peeling finish]
+bicycle          [flat tire, rusty chain, scratched frame, worn seat]
+board game       [torn box, missing pieces, faded board, bent cards]
+bread            [stale, moldy, crumbling, burnt, hardened, soggy]
+brushed aluminum [scratched, dented, stained, faded, oxidized, pitted]
+butter           [rancid, melted, discolored, greasy residue, hardened]
+car tire         [bald tread, cracked rubber, punctured, worn sidewall]
+carbon fiber     [frayed, chipped, cracked, delaminated, scratched, discolored]
+carrot           [softened, cracked, dehydrated, spotted, moldy, bent]
+chair            [scratched wood, stained cushion, wobbly leg]
+chalkboard       [scratched, smudged, cracked, chipped, stained, uneven]
+cheese           [moldy, dried out, cracked, discolored, sweating, crumbly]
+chocolate bar    [melted, bloomed, crumbled, discolored]
+concrete         [cracked, pitted, stained, eroded, chipped, weathered]
+cookies          [crumbled, stale, burnt, moldy]
+cork             [cracked, crumbled, stained, dried out, warped, pitted]
+corrugated metal [dented, rusted, bent, scratched, corroded, pitted]
+denim            [frayed, torn, stained, faded, pilled, worn]
+doll             [torn clothing, missing eye, stained, frayed hair, loose limbs]
+drill            [worn chuck, scratched casing, broken switch, dented battery]
+egg              [cracked, leaking, discolored shell, dented, rotten, thin shell]
+fabric           [frayed, torn, stained, faded, pilled, snagged]
+fur              [matted, shedding, stained, torn, faded, dull]
+garden hose      [cracked, leaking, kinked, faded]
+garlic           [sprouted, dried out, moldy]
+glasses          [scratched lenses, bent frame, loose arms, cloudy lenses]
+gloves           [frayed fingers, stretched out, stained]
+grape            [wrinkled, moldy, shriveled]
+grill            [rusty grates, blackened residue, scratched body]
+hammer           [rusty, chipped, bent, dented, scratched, loose head]
+hat              [faded color, stretched, frayed edges]
+headphones       [frayed cable, scratched ear cups, loose padding]
+helmet           [scratched shell, cracked foam, loose straps]
+hemp fabric      [frayed, torn, faded, pilled, stained, snagged]
+jacket           [broken zipper, faded color, torn lining]
+jeans            [worn knees, frayed hem, ripped pocket, faded]
+key              [bent, worn teeth, rusty, scratched surface]
+kite             [torn fabric, bent frame, frayed string, missing tail]
+laminate         [scratched, chipped, peeled, bubbled, stained, warped]
+lamp             [flickering, scratched base, broken switch]
+laptop           [scratched casing, cracked hinge, faded keyboard keys]
+lettuce          [wilting, yellowing, rotting]
+light bulb       [burnt out, cracked, blackened, loose filament]
+linen            [wrinkled, stained, faded, torn, frayed, pilled]
+     Table 5. [Object] and [Anomaly] data used for synthetic data generation. Here are listed objects from M to Z.
+[Object]                    [Anomaly]
+mesh                [frayed, torn, snagged, discolored, brittle, stretched]
+milk carton         [dented, leaking, stained, faded label, torn packaging]
+mirror              [scratched, chipped edge, cloudy, stained surface]
+onion               [sprouted, dried layers, rotting]
+orange              [dried skin, moldy, bruised, discolored]
+paintbrush          [frayed bristles, stiffened bristles, dried paint]
+paper               [torn, wrinkled, stained, yellowed, brittle, moldy]
+parquet flooring    [scratched, warped, faded, chipped, stained, dull]
+phone               [cracked screen, scratched back, worn buttons]
+plastic             [scratched, cracked, discolored, warped, brittle, faded]
+pliers              [rusty, loose grip, scratched, chipped, stiff joint]
+plywood             [warped, splintered, chipped, stained, delaminated, cracked]
+potato              [sprouted, rotting, green spots, wrinkled, moldy, soft spots]
+rake                [bent tines, rusty, loose handle]
+rattan              [splintered, frayed, cracked, stained, brittle, discolored]
+rubber floor        [cracked, brittle, discolored, stiffened, melted, torn]
+saw                 [rusty blade, dull teeth, chipped handle, bent blade]
+scarf               [pilled fabric, snagged threads, stained]
+screwdriver         [worn tip, rusty, scratched, bent, cracked handle]
+shoes               [worn sole, scuffed leather, torn fabric, faded color]
+shovel              [rusty blade, dented handle, worn grip]
+smooth ceramic tile [chipped, cracked, stained, crazed, dull, scratched]
+smooth glass        [scratched, cracked, chipped, foggy, stained, shattered]
+smooth metal        [rusted, scratched, dented, corroded, pitted, tarnished]
+smooth wood plank   [cracked, splintered, warped, knotted, rotten, scratched, stained]
+socks               [hole in toe, stretched elastic, faded]
+stainless steel     [scratched, dented, stained, scuffed, fingerprinted, corroded]
+stone tile          [chipped, cracked, eroded, stained, pitted, weathered]
+strawberry          [moldy, bruised, shrinking]
+synthetic fiber     [frayed, torn, stained, faded, pilled, melted]
+table               [scratched surface, dented corner, water stains]
+tape measure        [cracked casing, faded markings, stuck mechanism]
+teddy bear          [ripped seam, matted fur, faded color, stained, missing stuffing]
+tent                [torn fabric, bent poles, moldy spots]
+tomato              [soft spots, cracked skin, moldy]
+toy car             [scratched paint, missing wheel, cracked body, loose parts]
+TV remote           [worn-out buttons, cracked case, faded labels]
+velvet              [crushed, faded, stained, pilled, torn, frayed]
+wallet              [worn edges, cracked leather, faded color, frayed stitching]
+wallpaper           [peeled, torn, stained, faded, bubbled, wrinkled]
+watch               [scratched face, broken strap, faded markings, cracked casing]
+whiteboard          [scratched, stained, ghosting, cracked, faded, dented]
+window              [scratched glass, cracked, foggy]
+woven mat           [frayed, torn, faded, loose fibers, stained, worn]
+wrench              [rusty, scratched, dented, worn edges, corroded]
+yo-yo               [scratched, cracked, tangled string, chipped edge]
+    Table 6. [Texture] data used for synthetic dataset generation.
+                           [Texture]
+   asphalt, bamboo, brick, brushed aluminum, canvas
+carbon fiber, ceramic, chalkboard, clouds, concrete
+    cork, corrugated metal, denim, fabric, fleece
+            foam, fur, glass, granite, grass
+       gravel, hemp fabric, ice, laminate, linen
+       marble, mesh, metal, mirror, painted wall
+ paper, parquet flooring, pebbles, plastic, plywood
+      rattan, rubber, sand, snow, stainless steel
+  stone, synthetic fiber, tarpaulin, terrazzo, tile
+velvet, wallpaper, whiteboard, wire mesh, woven mat
+

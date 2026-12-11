@@ -6,3 +6,5 @@ methods/mrad/.gitignore,2026-12-11,"cache/, checkpoints/, data/, tmp/ anchored t
 methods/mrad/tests_v2/test_py311_compat_and_immutability.py,2026-12-11,"bundle drift check ignores CRLF vs LF only (bundles built on Windows; repo keeps the GitHub LF copy); the stored SHA-256 now checks the embedded bytes"
 methods/mrad/requirements_v2.txt,2026-12-11,"tabulate added (imported by src/test_mrad.py; missing from the original list, so tests_v2 failed to collect in a clean environment)"
 enhancements/tests/enhance/test_v1_w1_analyse.py,2026-12-11,"the two real-output tests also skip when the score files (*.npz, on Hugging Face) are not fetched; with them fetched they run and pass"
+methods/anomalyvfm/.gitignore,2026-12-11,"!reference/paper/ appended: the original kept paper files out of git (copyright, public repo); this private repo keeps them on the owner's request (PDFs on Hugging Face)"
+methods/adaptclip/.gitignore,2026-12-11,"!reference/paper/ appended: the original kept paper files out of git (copyright, public repo); this private repo keeps them on the owner's request (PDFs on Hugging Face)"

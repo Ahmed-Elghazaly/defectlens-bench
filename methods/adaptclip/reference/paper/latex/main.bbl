@@ -1,0 +1,376 @@
+\begin{thebibliography}{55}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aota et~al.(2023)Aota, Tong, and Okatani]{wacv2023dtd}
+Toshimichi Aota, Lloyd Teh~Tzer Tong, and Takayuki Okatani.
+\newblock Zero-shot versus many-shot: Unsupervised texture anomaly detection.
+\newblock In \emph{WACV}, 2023.
+
+\bibitem[Bengio et~al.(2013)Bengio, Yao, Alain, and Vincent]{neurips2013gdae}
+Yoshua Bengio, Li Yao, Guillaume Alain, and Pascal Vincent.
+\newblock Generalized denoising auto-encoders as generative models.
+\newblock In \emph{NeurIPS}, 2013.
+
+\bibitem[Bergmann et~al.(2019)Bergmann, Fauser, Sattlegger, and
+  Steger]{cvpr2019mvtec}
+Paul Bergmann, Michael Fauser, David Sattlegger, and Carsten Steger.
+\newblock {MVTec-AD}: A comprehensive real-world dataset for unsupervised
+  anomaly detection.
+\newblock In \emph{CVPR}, 2019.
+
+\bibitem[Bergmann et~al.(2020)Bergmann, Fauser, Sattlegger, and
+  Steger]{cvpr2020us}
+Paul Bergmann, Michael Fauser, David Sattlegger, and Carsten Steger.
+\newblock {Uninformed Students}: Student-teacher anomaly detection with
+  discriminative latent embeddings.
+\newblock In \emph{CVPR}, 2020.
+
+\bibitem[Bergmann. et~al.(2022)Bergmann., Jin., Sattlegger., and
+  Steger.]{visapp2022mvtec3d}
+Paul Bergmann., Xin Jin., David Sattlegger., and Carsten Steger.
+\newblock The mvtec 3d-ad dataset for unsupervised 3d anomaly detection and
+  localization.
+\newblock In \emph{VISAPP}, 2022.
+
+\bibitem[Cao et~al.(2024)Cao, Zhang, Frittoli, Cheng, Shen, and
+  Boracchi]{eccv24adaclip}
+Yunkang Cao, Jiangning Zhang, Luca Frittoli, Yuqi Cheng, Weiming Shen, and
+  Giacomo Boracchi.
+\newblock Adaclip: Adapting clip with hybrid learnable prompts for zero-shot
+  anomaly detection.
+\newblock In \emph{ECCV}, 2024.
+
+\bibitem[Defard et~al.(2021)Defard, Setkov, Loesch, and
+  Audigier]{icpr2021padim}
+Thomas Defard, Aleksandr Setkov, Angelique Loesch, and Romaric Audigier.
+\newblock {PaDiM}: a patch distribution modeling framework for anomaly
+  detection and localization.
+\newblock In \emph{ICPR}, 2021.
+
+\bibitem[Deng and Li(2022)]{cvpr2022rd}
+Hanqiu Deng and Xingyu Li.
+\newblock Anomaly detection via reverse distillation from one-class embedding.
+\newblock In \emph{CVPR}, 2022.
+
+\bibitem[Ding et~al.(2022)Ding, Pang, and Shen]{cvpr2022catching}
+Choubo Ding, Guansong Pang, and Chunhua Shen.
+\newblock Catching both gray and black swans: Open-set supervised anomaly
+  detection.
+\newblock In \emph{CVPR}, 2022.
+
+\bibitem[Fang et~al.(2023)Fang, Wang, Li, Liu, Hu, and Xiao]{iccv2023fastrecon}
+Zheng Fang, Xiaoyang Wang, Haocheng Li, Jiejie Liu, Qiugui Hu, and Jimin Xiao.
+\newblock {FastRecon}: Few-shot industrial anomaly detection via fast feature
+  reconstruction.
+\newblock In \emph{ICCV}, 2023.
+
+\bibitem[Gao(2024)]{eccv2024onenip}
+Bin-Bin Gao.
+\newblock Learning to detect multi-class anomalies with just one normal image
+  prompt.
+\newblock In \emph{ECCV}, 2024.
+
+\bibitem[Gong et~al.(2019)Gong, Liu, Le, Saha, Mansour, Venkatesh, and
+  Hengel]{iccv2019memorize}
+Dong Gong, Lingqiao Liu, Vuong Le, Budhaditya Saha, Moussa~Reda Mansour, Svetha
+  Venkatesh, and Anton van~den Hengel.
+\newblock Memorizing normality to detect anomaly: Memory-augmented deep
+  autoencoder for unsupervised anomaly detection.
+\newblock In \emph{ICCV}, 2019.
+
+\bibitem[Hamada(2020)]{Br35h}
+Ahmed Hamada.
+\newblock Br35h: Brain tumor detection 2020, 2020.
+
+\bibitem[Hou et~al.(2021)Hou, Zhang, Zhong, Xie, Pu, and
+  Zhou]{iccv2021divideassemble}
+Jinlei Hou, Yingying Zhang, Qiaoyong Zhong, Di Xie, Shiliang Pu, and Hong Zhou.
+\newblock {Divide-and-Assemble}: Learning block-wise memory for unsupervised
+  anomaly detection.
+\newblock In \emph{ICCV}, 2021.
+
+\bibitem[Huang et~al.(2022)Huang, Guan, Jiang, Zhang, Spratling, and
+  Wang]{eccv2022regad}
+Chaoqin Huang, Haoyan Guan, Aofan Jiang, Ya Zhang, Michael Spratling, and
+  Yan-Feng Wang.
+\newblock Registration based few-shot anomaly detection.
+\newblock In \emph{ECCV}, 2022.
+
+\bibitem[Jeong et~al.(2023)Jeong, Zou, Kim, Zhang, Ravichandran, and
+  Dabeer]{cvpr2023winclip}
+Jongheon Jeong, Yang Zou, Taewan Kim, Dongqing Zhang, Avinash Ravichandran, and
+  Onkar Dabeer.
+\newblock {WinCLIP}: Zero-/few-shot anomaly classification and segmentation.
+\newblock In \emph{CVPR}, 2023.
+
+\bibitem[Jezek et~al.(2021)Jezek, Jonak, Burget, Dvorak, and
+  Skotak]{icumt2021mpdd}
+Stepan Jezek, Martin Jonak, Radim Burget, Pavel Dvorak, and Milos Skotak.
+\newblock Deep learning-based defect detection of metal parts: evaluating
+  current methods in complex conditions.
+\newblock In \emph{ICUMT}, 2021.
+
+\bibitem[Jha et~al.(2020)Jha, Smedsrud, Riegler, Halvorsen, de~Lange, Johansen,
+  and Johansen]{icmm2020kvasir}
+Debesh Jha, Pia~H Smedsrud, Michael~A Riegler, P{\aa}l Halvorsen, Thomas de
+  Lange, Dag Johansen, and H{\aa}vard~D Johansen.
+\newblock Kvasir-seg: A segmented polyp dataset.
+\newblock In \emph{International Conference on Multimedia Modeling}, pages
+  451--462, 2020.
+
+\bibitem[Lei et~al.(2023)Lei, Hu, Wang, and Liu]{cvpr2023pyramidflow}
+Jiarui Lei, Xiaobo Hu, Yue Wang, and Dong Liu.
+\newblock {PyramidFlow}: High-resolution defect contrastive localization using
+  pyramid normalizing flow.
+\newblock In \emph{CVPR}, 2023.
+
+\bibitem[Li et~al.(2023)Li, Qiu, Kloft, Smyth, Rudolph, and Mandt]{nips2023acr}
+Aodong Li, Chen Qiu, Marius Kloft, Padhraic Smyth, Maja Rudolph, and Stephan
+  Mandt.
+\newblock Zero-shot anomaly detection via batch normalization.
+\newblock In \emph{NeurIPS}, 2023.
+
+\bibitem[Li et~al.(2021)Li, Sohn, Yoon, and Pfister]{cvpr2021cutpaste}
+Chun-Liang Li, Kihyuk Sohn, Jinsung Yoon, and Tomas Pfister.
+\newblock {CutPaste}: Self-supervised learning for anomaly detection and
+  localization.
+\newblock In \emph{CVPR}, 2021.
+
+\bibitem[Li et~al.(2024{\natexlab{a}})Li, Huang, Xue, and Zhou]{iclr2024musc}
+Xurui Li, Ziming Huang, Feng Xue, and Yu Zhou.
+\newblock {MuSc}: Zero-shot industrial anomaly classification and segmentation
+  with mutual scoring of the unlabeled images.
+\newblock In \emph{ICLR}, 2024{\natexlab{a}}.
+
+\bibitem[Li et~al.(2024{\natexlab{b}})Li, Zhang, Tan, Chen, Qu, Xie, and
+  Ma]{cvpr2024promptad}
+Xiaofan Li, Zhizhong Zhang, Xin Tan, Chengwei Chen, Yanyun Qu, Yuan Xie, and
+  Lizhuang Ma.
+\newblock {PromptAD}: Learning prompts with only normal samples for few-shot
+  anomaly detection.
+\newblock In \emph{CVPR}, 2024{\natexlab{b}}.
+
+\bibitem[Liu et~al.(2023{\natexlab{a}})Liu, Chang, Ma, Shan, and
+  Chen]{cvpr2023diversitymeas}
+Wenrui Liu, Hong Chang, Bingpeng Ma, Shiguang Shan, and Xilin Chen.
+\newblock Diversity-measurable anomaly detection.
+\newblock In \emph{CVPR}, 2023{\natexlab{a}}.
+
+\bibitem[Liu et~al.(2023{\natexlab{b}})Liu, Zhou, Xu, and
+  Wang]{cvpr2023simplenet}
+Zhikang Liu, Yiming Zhou, Yuansheng Xu, and Zilei Wang.
+\newblock {SimpleNet}: A simple network for image anomaly detection and
+  localization.
+\newblock In \emph{CVPR}, 2023{\natexlab{b}}.
+
+\bibitem[Mishra et~al.(2021)Mishra, Verk, Fornasier, Piciarelli, and
+  Foresti]{isie2021btad}
+Pankaj Mishra, Riccardo Verk, Daniele Fornasier, Claudio Piciarelli, and
+  Gian~Luca Foresti.
+\newblock {VT-ADL}: A vision transformer network for image anomaly detection
+  and localization.
+\newblock In \emph{ISIE}, 2021.
+
+\bibitem[Perera et~al.(2019)Perera, Nallapati, and Xiang]{cvpr2019ocgan}
+Pramuditha Perera, Ramesh Nallapati, and Bing Xiang.
+\newblock {OCGAN}: One-class novelty detection using {GANs} with constrained
+  latent representations.
+\newblock In \emph{CVPR}, 2019.
+
+\bibitem[Qu et~al.(2024)Qu, Tao, Prasad, Shen, Zhang, Gong, and
+  Ding]{eccv24vcpclip}
+Zhen Qu, Xian Tao, Mukesh Prasad, Fei Shen, Zhengtao Zhang, Xinyi Gong, and
+  Guiguang Ding.
+\newblock Vcp-clip: A visual context prompting model for zero-shot anomaly
+  segmentation.
+\newblock In \emph{ECCV}, 2024.
+
+\bibitem[Radford et~al.(2021)Radford, Kim, Hallacy, Ramesh, Goh, Agarwal,
+  Sastry, Askell, Mishkin, Clark, et~al.]{icml2021clip}
+Alec Radford, Jong~Wook Kim, Chris Hallacy, Aditya Ramesh, Gabriel Goh,
+  Sandhini Agarwal, Girish Sastry, Amanda Askell, Pamela Mishkin, Jack Clark,
+  et~al.
+\newblock Learning transferable visual models from natural language
+  supervision.
+\newblock In \emph{ICML}, 2021.
+
+\bibitem[Rahman et~al.(2021)Rahman, Khandakar, Qiblawey, Tahir, Kiranyaz,
+  Kashem, Islam, Al~Maadeed, Zughaier, Khan, et~al.]{cbm20covid19}
+Tawsifur Rahman, Amith Khandakar, Yazan Qiblawey, Anas Tahir, Serkan Kiranyaz,
+  Saad Bin~Abul Kashem, Mohammad~Tariqul Islam, Somaya Al~Maadeed, Susu~M
+  Zughaier, Muhammad~Salman Khan, et~al.
+\newblock Exploring the effect of image enhancement techniques on covid-19
+  detection using chest x-ray images.
+\newblock \emph{Computers in biology and medicine}, 2021.
+
+\bibitem[Rao and Ballard(1999)]{predictivecoding}
+Rajesh~PN Rao and Dana~H Ballard.
+\newblock Predictive coding in the visual cortex: a functional interpretation
+  of some extra-classical receptive-field effects.
+\newblock \emph{Nature Neuroscience}, 2\penalty0 (1), 1999.
+
+\bibitem[Rippel et~al.(2021)Rippel, Mertens, and Merhof]{icpr2021mdnd}
+Oliver Rippel, Patrick Mertens, and Dorit Merhof.
+\newblock Modeling the distribution of normal data in pretrained deep features
+  for anomaly detection.
+\newblock In \emph{ICPR}, 2021.
+
+\bibitem[Ristea et~al.(2022)Ristea, Madan, Ionescu, Nasrollahi, Khan, Moeslund,
+  and Shah]{cvpr2022sspcab}
+Nicolae-C{\u{a}}t{\u{a}}lin Ristea, Neelu Madan, Radu~Tudor Ionescu, Kamal
+  Nasrollahi, Fahad~Shahbaz Khan, Thomas~B Moeslund, and Mubarak Shah.
+\newblock Self-supervised predictive convolutional attentive block for anomaly
+  detection.
+\newblock In \emph{CVPR}, 2022.
+
+\bibitem[Roth et~al.(2022)Roth, Pemula, Zepeda, Sch{\"o}lkopf, Brox, and
+  Gehler]{cvpr2022patchcore}
+Karsten Roth, Latha Pemula, Joaquin Zepeda, Bernhard Sch{\"o}lkopf, Thomas
+  Brox, and Peter Gehler.
+\newblock Towards total recall in industrial anomaly detection.
+\newblock In \emph{CVPR}, 2022.
+
+\bibitem[Rudolph et~al.(2022)Rudolph, Wehrbein, Rosenhahn, and
+  Wandt]{wacv2022csflow}
+Marco Rudolph, Tom Wehrbein, Bodo Rosenhahn, and Bastian Wandt.
+\newblock Fully convolutional cross-scale-flows for image-based defect
+  detection.
+\newblock In \emph{WACV}, 2022.
+
+\bibitem[Salehi et~al.(2021)Salehi, Sadjadi, Baselizadeh, Rohban, and
+  Rabiee]{cvpr2021mkd}
+Mohammadreza Salehi, Niousha Sadjadi, Soroosh Baselizadeh, Mohammad~H Rohban,
+  and Hamid~R Rabiee.
+\newblock Multiresolution knowledge distillation for anomaly detection.
+\newblock In \emph{CVPR}, 2021.
+
+\bibitem[Sheynin et~al.(2021)Sheynin, Benaim, and Wolf]{iccv2021tdg}
+Shelly Sheynin, Sagie Benaim, and Lior Wolf.
+\newblock A hierarchical transformation-discriminating generative model for few
+  shot anomaly detection.
+\newblock In \emph{ICCV}, 2021.
+
+\bibitem[Tabernik et~al.(2020)Tabernik, {\v{S}}ela, Skvar{\v{c}}, and
+  Sko{\v{c}}aj]{jim2020ksdd}
+Domen Tabernik, Samo {\v{S}}ela, Jure Skvar{\v{c}}, and Danijel Sko{\v{c}}aj.
+\newblock Segmentation-based deep-learning approach for surface-defect
+  detection.
+\newblock \emph{Journal of Intelligent Manufacturing}, 31\penalty0
+  (3):\penalty0 759--776, 2020.
+
+\bibitem[V{\'a}zquez et~al.(2017)V{\'a}zquez, Bernal, S{\'a}nchez,
+  Fern{\'a}ndez-Esparrach, L{\'o}pez, Romero, Drozdzal, Courville,
+  et~al.]{jhe2017endo}
+David V{\'a}zquez, Jorge Bernal, F~Javier S{\'a}nchez, Gloria
+  Fern{\'a}ndez-Esparrach, Antonio~M L{\'o}pez, Adriana Romero, Michal
+  Drozdzal, Aaron Courville, et~al.
+\newblock A benchmark for endoluminal scene segmentation of colonoscopy images.
+\newblock \emph{Journal of healthcare engineering}, 2017, 2017.
+
+\bibitem[Vincent et~al.(2008)Vincent, Larochelle, Bengio, and
+  Manzagol]{icml2008demae}
+Pascal Vincent, Hugo Larochelle, Yoshua Bengio, and Pierre-Antoine Manzagol.
+\newblock Extracting and composing robust features with denoising autoencoders.
+\newblock In \emph{ICML}, 2008.
+
+\bibitem[Wang et~al.(2024)Wang, Zhu, Gao, Gan, Zhang, Gu, Qian, Chen, and
+  Ma]{cvpr2024realiad}
+Chengjie Wang, Wenbing Zhu, Bin-Bin Gao, Zhenye Gan, Jiangning Zhang, Zhihao
+  Gu, Shuguang Qian, Mingang Chen, and Lizhuang Ma.
+\newblock Real-iad: A real-world multi-view dataset for benchmarking versatile
+  industrial anomaly detection.
+\newblock In \emph{CVPR}, 2024.
+
+\bibitem[Wang et~al.(2021{\natexlab{a}})Wang, Han, Ding, and
+  Huang]{bmvc2021stfpm}
+Guodong Wang, Shumin Han, Errui Ding, and Di Huang.
+\newblock Student-teacher feature pyramid matching for anomaly detection.
+\newblock \emph{BMVC}, 2021{\natexlab{a}}.
+
+\bibitem[Wang et~al.(2021{\natexlab{b}})Wang, Wu, Cui, and
+  Shen]{cvpr2021glancing}
+Shenzhi Wang, Liwei Wu, Lei Cui, and Yujun Shen.
+\newblock Glancing at the patch: Anomaly localization with global and local
+  feature comparison.
+\newblock In \emph{CVPR}, 2021{\natexlab{b}}.
+
+\bibitem[Xie et~al.(2023)Xie, Wang, Liu, Zheng, and Jin]{iclr2023graphcore}
+Guoyang Xie, Jingbao Wang, Jiaqi Liu, Feng Zheng, and Yaochu Jin.
+\newblock Pushing the limits of fewshot anomaly detection in industry vision:
+  Graphcore.
+\newblock In \emph{ICLR}, 2023.
+
+\bibitem[Yan et~al.(2021)Yan, Zhang, Xu, Hu, and Heng]{aaai2021scadn}
+Xudong Yan, Huaidong Zhang, Xuemiao Xu, Xiaowei Hu, and Pheng-Ann Heng.
+\newblock Learning semantic context from normal samples for unsupervised
+  anomaly detection.
+\newblock In \emph{AAAI}, 2021.
+
+\bibitem[Yao et~al.(2023{\natexlab{a}})Yao, Li, Qian, Luo, and
+  Zhang]{iccv2023focus}
+Xincheng Yao, Ruoqi Li, Zefeng Qian, Yan Luo, and Chongyang Zhang.
+\newblock {Focus the Discrepancy}: Intra-and inter-correlation learning for
+  image anomaly detection.
+\newblock In \emph{ICCV}, 2023{\natexlab{a}}.
+
+\bibitem[Yao et~al.(2023{\natexlab{b}})Yao, Li, Zhang, Sun, and
+  Zhang]{cvpr2023bgad}
+Xincheng Yao, Ruoqi Li, Jing Zhang, Jun Sun, and Chongyang Zhang.
+\newblock Explicit boundary guided semi-push-pull contrastive learning for
+  supervised anomaly detection.
+\newblock In \emph{CVPR}, 2023{\natexlab{b}}.
+
+\bibitem[You et~al.(2022)You, Cui, Shen, Yang, Lu, Zheng, and
+  Le]{neurips2022uniad}
+Zhiyuan You, Lei Cui, Yujun Shen, Kai Yang, Xin Lu, Yu Zheng, and Xinyi Le.
+\newblock A unified model for multi-class anomaly detection.
+\newblock In \emph{NeurIPS}, 2022.
+
+\bibitem[Zaheer et~al.(2020)Zaheer, Lee, Astrid, and Lee]{cvpr2020oldgold}
+Muhammad~Zaigham Zaheer, Jin-ha Lee, Marcella Astrid, and Seung-Ik Lee.
+\newblock {Old is Gold}: Redefining the adversarially learned one-class
+  classifier training paradigm.
+\newblock In \emph{CVPR}, 2020.
+
+\bibitem[Zavrtanik et~al.(2021{\natexlab{a}})Zavrtanik, Kristan, and
+  Sko{\v{c}}aj]{iccv2021draem}
+Vitjan Zavrtanik, Matej Kristan, and Danijel Sko{\v{c}}aj.
+\newblock {DRAEM}: A discriminatively trained reconstruction embedding for
+  surface anomaly detection.
+\newblock In \emph{ICCV}, 2021{\natexlab{a}}.
+
+\bibitem[Zavrtanik et~al.(2021{\natexlab{b}})Zavrtanik, Kristan, and
+  Sko{\v{c}}aj]{pr2021reconstruction}
+Vitjan Zavrtanik, Matej Kristan, and Danijel Sko{\v{c}}aj.
+\newblock Reconstruction by inpainting for visual anomaly detection.
+\newblock \emph{PR}, 112, 2021{\natexlab{b}}.
+
+\bibitem[Zhao(2023)]{cvpr2023omnial}
+Ying Zhao.
+\newblock {OmniAL}: A unified cnn framework for unsupervised anomaly
+  localization.
+\newblock In \emph{CVPR}, 2023.
+
+\bibitem[Zhou et~al.(2024)Zhou, Pang, Tian, He, and Chen]{iclr2024anomalyclip}
+Qihang Zhou, Guansong Pang, Yu Tian, Shibo He, and Jiming Chen.
+\newblock {AnomalyCLIP}: Object-agnostic prompt learning for zero-shot anomaly
+  detection.
+\newblock In \emph{ICLR}, 2024.
+
+\bibitem[Zhu and Pang(2024)]{cvpr2024inctrl}
+Jiawen Zhu and Guansong Pang.
+\newblock Toward generalist anomaly detection via in-context residual learning
+  with few-shot sample prompts.
+\newblock In \emph{CVPR}, 2024.
+
+\bibitem[Zou et~al.(2022)Zou, Jeong, Pemula, Zhang, and Dabeer]{eccv2022visa}
+Yang Zou, Jongheon Jeong, Latha Pemula, Dongqing Zhang, and Onkar Dabeer.
+\newblock Spot-the-difference self-supervised pre-training for anomaly
+  detection and segmentation.
+\newblock In \emph{ECCV}, 2022.
+
+\end{thebibliography}

@@ -1,0 +1,359 @@
+\clearpage
+\setcounter{page}{1}
+\setcounter{footnote}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\maketitlesupplementary
+
+\appendix
+
+In this Appendix, we provide extensive additional details and supporting information that extend beyond the scope of the main manuscript. The Appendix is organised as follows: 
+\begin{itemize}
+    \item \textbf{Limitations} in Section~\ref{a:limit_social}.
+    \item \textbf{Discussion about the Dataset Generation Phase} in Section~\ref{a:img_gen}.
+    \item \textbf{Results of competing methods when trained on the synthetic dataset and a discussion about them} in Section~\ref{a:comp_meth}.
+    \item \textbf{Extended synthetic dataset details} in Section~\ref{a:syn_data}.
+    \item \textbf{Extended ablation studies} in Section~\ref{a:abl}.
+    \item \textbf{Additional qualitative results} in Section~\ref{a:qual}.
+    \item \textbf{Data generation data} in Section~\ref{a:gen_data}.
+    
+\end{itemize}
+
+\section{Limitations}
+\label{a:limit_social}
+
+The main limitation currently is the time required to generate the synthetic dataset, which takes approximately one day on an A100 GPU, whereas model training requires only about two hours. While this represents a lot of time, it is a one-time investment, and the same dataset can be used for every VFM. With the improvements to the generation speed of current image generation models, we expect this time to drop even further. In Section~\ref{a:abl}, we also conducted additional experiments, demonstrating that good performance can be achieved with fewer than 10,000 images, meaning the generation phase can be shorter if needed. 
+
+Additionally, while AnomalyVFM performs well on medical datasets, its performance could be further improved. In our preliminary attempts, the pretrained image generation models~\cite{flux2024,wu2025qwen,wan2025wan} failed to output realistic medical images suitable for zero-shot anomaly detection training. While this was not needed for industrial anomaly detection, fine-tuning the image generator on an auxiliary medical imaging dataset may enable the image-generation model to output data of suitable quality.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=1.0\columnwidth]{figures/failure_cases.pdf}
+    \caption{Failure Cases in Image Generation Process
+    }
+    \label{fig:failure}
+\end{figure}
+
+\begin{table}[]
+\caption{Comparison of performance of competing methods when trained on the proposed synthetic dataset versus when using the default datasets. SD stands for Synthetic Dataset}
+\centering
+\vspace{-8pt}
+\resizebox{1.0\columnwidth}{!}{
+\setlength{\tabcolsep}{1mm}
+\begin{tabular}{lccccc}
+\toprule
+\multicolumn{1}{l}{\multirow{2}{*}{Method}} & \multirow{2}{*}{SD} &  \multicolumn{2}{c}{Image-level}        & \multicolumn{2}{c}{Pixel-level}       \\
+\cmidrule(r){3-4} \cmidrule(r){5-6}
+& & AUROC & F1-Max & AUROC & F1-Max \\ \midrule
+\multirow{2}{*}{AACLIP~\cite{ma2025aa}} & & 86.1 & 81.4 & 95.0 & 45.1 \\
+& \checkmark & 85.6 \textcolor{BrickRed}{\footnotesize $\downarrow 0.5$} & 81.1 \textcolor{BrickRed}{\footnotesize $\downarrow 0.3$} & 93.5 \textcolor{BrickRed}{\footnotesize $\downarrow 1.5$} & 44.2 \textcolor{BrickRed}{\footnotesize $\downarrow 0.9$} \\ \midrule
+
+\multirow{2}{*}{AnomalyCLIP~\cite{zhou2024anomalyclip}} & & 87.6 & 83.6 & 95.1 & 46.0 \\
+& \checkmark & 87.5 \textcolor{BrickRed}{\footnotesize $\downarrow 0.1$} & 82.5 \textcolor{BrickRed}{\footnotesize $\downarrow 1.1$} & 95.3 \textcolor{ForestGreen}{\footnotesize $\uparrow 0.3$} & 45.8 \textcolor{BrickRed}{\footnotesize $\downarrow 0.2$} \\ \midrule
+
+\multirow{2}{*}{FAPrompt~\cite{zhu2025fine}} & & 88.1 & 84.1 & 95.9 & 46.6\\
+& \checkmark & 88.5 \textcolor{ForestGreen}{\footnotesize $\uparrow 0.4$} & 84.4 \textcolor{ForestGreen}{\footnotesize $\uparrow 0.3$} & 96.2 \textcolor{ForestGreen}{\footnotesize $\uparrow 0.3$} & 45.9 \textcolor{BrickRed}{\footnotesize $\downarrow 0.7$} \\ \midrule
+
+\multirow{2}{*}{AdaCLIP~\cite{cao2024adaclip}} & & 89.6 & 87.5 & 95.0 & 51.0\\
+& \checkmark & 87.1 \textcolor{BrickRed}{\footnotesize $\downarrow 2.5$} & 84.9 \textcolor{BrickRed}{\footnotesize $\downarrow 2.6$}& 92.9 \textcolor{BrickRed}{\footnotesize $\downarrow 2.1$}& 47.9 \textcolor{BrickRed}{\footnotesize $\downarrow 3.1$}\\  \midrule
+
+\multirow{2}{*}{Bayes-PFL~\cite{BayesFPL}} & & 90.8 & 85.1 & 96.0 & 43.9\\
+& \checkmark & 91.2 \textcolor{ForestGreen}{\footnotesize $\uparrow 0.4$} & 85.6 \textcolor{ForestGreen}{\footnotesize $\uparrow 0.5$}& 96.1 \textcolor{ForestGreen}{\footnotesize $\uparrow 0.1$}& 43.8 \textcolor{BrickRed}{\footnotesize $\downarrow 0.1$}\\ 
+
+
+\bottomrule
+\end{tabular}
+}
+\label{tab:comp_syn_data}
+\vspace{-10pt}
+\end{table}
+
+\section{Discussion about dataset generation phase}
+\label{a:img_gen}
+
+While our synthetic dataset generation works well, it could be further improved. More specifically, the anomaly mask estimation and image filtering could be further improved. Although the dataset filtering is quite robust, some images without anomalies still pass through. Some examples of this can be seen in Figure~\ref{fig:failure}. A trained AnomalyVFM could be used to further filter the data and improve the data quality even further. On top of that, the amount and the content of $\texttt{[Object]}$ tags could be improved. Based on the experiment in Section~\ref{a:abl}, we hypothesise that this would improve the performance even further. We have, however, left this for future work.
+
+To ensure that \textbf{no data leakage} occurred during the generation phase, we manually reviewed the $\texttt{[Object]}$ tags and excluded any tags that were included in the evaluation test sets. We have left $\texttt{[Anomaly]}$ and $\texttt{[Texture]}$ as they were generated, as these represent more general concepts.
+
+
+
+
+\section{Training Competing methods with the proposed synthetic dataset}
+\label{a:comp_meth}
+
+\begin{table}[]
+    \centering
+    \caption{Dataset Statistics for the generated dataset}
+    \vspace{-8pt}
+    \begin{tabular}{lc}
+        \toprule
+         Dataset Statistic & Value \\ \midrule
+         No. of images & 10,000 \\
+         No. of different objects & 100 \\
+         No. of different backgrounds & 50 \\
+         No. of different anomalies & 204 \\
+         No. of object background combinations & 4,596 \\
+         Avg. Anomalous Area & 2.52\% \\
+         Min. Anomalous Area & 0.28\% \\
+         Max. Anomalous Area & 11.24\%\\
+         % Rejection Rate & 28.4\% \\
+         \bottomrule
+    \end{tabular}
+    
+    \label{tab:syn_data}
+\end{table}
+
+
+\begin{table*}[t]
+\centering
+\caption{Additional ablations of the anomaly detection method components.}
+\label{tab:abl_extra}
+\vspace{-8pt}
+\resizebox{0.75\textwidth}{!}{
+\begin{tabular}{llcccc} 
+         \toprule
+         \multirow{2}{*}{\textbf{Group}} & \multirow{2}{*}{\textbf{Condition}}  & \multicolumn{2}{c}{Image-level} & \multicolumn{2}{c}{Pixel-level}  \\
+          \cmidrule(r){3-4} \cmidrule(r){5-6}&   & AUROC & $F_1$-Max & AUROC & $F_1$-Max \\
+        \midrule
+        \multirow{7}{*}{\textit{Module Ablation}} & ViT-L $\rightarrow$ ViT-B & \textcolor{gray}{-1.8} & \textcolor{gray}{-1.9} & \textcolor{gray}{-1.2} & \textcolor{gray}{-2.5} \\
+        & ViT-L $\rightarrow$ ViT-H & \textcolor{gray}{-0.6} & \textcolor{gray}{-0.4} & \textcolor{gray}{-0.8} & \textcolor{gray}{-2.3} \\
+        & LoRA Rank 64 $\rightarrow$ 32 & \textcolor{gray}{-0.3} & \textcolor{gray}{0.0} & \textcolor{gray}{-0.3} & \textcolor{gray}{+0.4}  \\
+        & LoRA Rank 64 $\rightarrow$ 128 & \textcolor{gray}{0.0} & \textcolor{gray}{+0.1} & \textcolor{gray}{-0.3} & \textcolor{gray}{-0.2}  \\
+        & LoRA Positions: QKV and Proj & \textcolor{gray}{-0.1} & \textcolor{gray}{+0.2} & \textcolor{gray}{-0.2} & \textcolor{gray}{-0.2}\\
+        & LoRA Positions: All Norm Layers & \textcolor{gray}{-0.1} & \textcolor{gray}{-0.4} & \textcolor{gray}{-0.4} & \textcolor{gray}{-1.1}\\
+        & LoRA Positions: All Linear Layers & \textcolor{gray}{-0.3} & \textcolor{gray}{-1.3} & \textcolor{gray}{-0.1} & \textcolor{gray}{-0.5}\\
+        
+        \midrule
+        \textit{AnomalyVFM} & LoRA Positions: QV and Proj & 94.1 & 87.6 & 96.9 & 44.3 \\
+        \bottomrule
+    \end{tabular}
+}
+\vspace{-0.3cm}
+\end{table*}
+
+To demonstrate that the diversity of the datasets is not problematic for VLM-based methods, we retrained them using the proposed synthetic dataset. The results can be seen in Table~\ref{tab:comp_syn_data}. While it does help for some methods, it does not significantly alter the results. This indicates that VLM methods do not suffer from the same problem of inadequate data diversity as VFMs. 
+
+
+\section{Synthetic Dataset Details}
+\label{a:syn_data}
+
+
+Here, we provide details about the synthetic dataset generated for training our model. High-level statistics can be seen in Table~\ref{tab:syn_data}. The generated dataset contains all of the possible objects and backgrounds. Additionally, it contains 204 different anomalies, significantly more than current datasets (e.g. MVTec AD~\cite{bergmann2019mvtec} contains 73 different anomaly types). The generated anomalies are, in general, relatively small (on average, they account for 2.52\% of the image). In contrast, in MVTec AD, they occupy 4.39\% of the image. A more detailed visualisation of the anomaly area distribution is depicted in Figure~\ref{fig:distr}.
+
+
+\section{Additional Ablation Studies}
+\label{a:abl}
+
+In this section, we present additional experiments that verify the design choices in AnomalyVFM. Most of the results are presented in Table~\ref{tab:abl_extra}
+
+\noindent \textbf{Filtering Threshold} To verify the impact of the threshold $T$ used during dataset filtering, we re-filtered the dataset using various values of $T$. On top of the performance metrics, we also measured the rejection rate (i.e., the percentage of images discarded). The results and the rejection rate can be seen in Figure~\ref{fig:filt_exp}. The results show that the image-level AUROC is quite robust to the set threshold, while the pixel-level AUROC is more reliant on a correct choice of a threshold. At the default setting, the rejection rate is approximately $30\%$, showcasing that prompt adherence is far from a solved problem in generative models.
+
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=1.0\columnwidth]{figures/area.pdf}
+    \caption{Anomalous Area Distribution in the generated synthetic dataset.
+    }
+    \label{fig:distr}
+\end{figure}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.32\textwidth]{figures/thr_img_with_rejection_rate.pdf}
+    \includegraphics[width=0.32\textwidth]{figures/thr_pix_with_rejection_rate.pdf}
+    \includegraphics[width=0.32\textwidth]{figures/rejection_rate.pdf}
+    \caption{Model performance and rejection rate in relation to filtering threshold $T$.
+    }
+    \label{fig:filt_exp}
+\end{figure*}
+
+\noindent \textbf{Number of $\texttt{[Object]}$ tags} To verify the importance of having a diverse dataset, we varied the number of $\texttt{[Object]}$ tags during the synthetic data generation phase. The results can be seen in Figure~\ref{fig:obj_num}. The results consistently rise with the number of $\texttt{[Object]}$ tags. The performance with 20 $\texttt{[Object]}$ tags is similar to the performance when AnomalyVFM is trained on MVTec AD~\cite{bergmann2019mvtec}, which has 15 different objects inside the dataset. We have not gone above 100 tags, as that is the list we initially generated with an LLM. In the future, we will increase this to see if the performance can be improved even further.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.35\textwidth]{figures/obj_num_img.pdf}
+    \includegraphics[width=0.35\textwidth]{figures/obj_num_pix.pdf}
+    \caption{Model performance in comparison to the number of $\texttt{[Object]}$ tags.
+    }
+    \label{fig:obj_num}
+\end{figure*}
+
+\noindent \textbf{Number of images} During all of our experiments, we used 10,000 generated images. To verify the importance of this, we have tried several different quantities: 100, 500, 1,000, and 10,000. The results are depicted in Figure~\ref{fig:img_num}. The performance increases steadily with each increment. We hypothesise that further scaling could improve performance even further. We have not done so to maintain a training set size similar to that of the related methods.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.35\textwidth]{figures/img_num.pdf}
+    \includegraphics[width=0.35\textwidth]{figures/img_num_pixel.pdf}
+    \caption{Model performance in comparison to the number of images in the training set.
+    }
+    \label{fig:img_num}
+\end{figure*}
+
+
+\noindent \textbf{LoRA Rank} To verify the robustness of the proposed method towards the rank of the LoRA adapters, we varied this parameter. More specifically, we decreased the rank to 32 and then increased it to 128.  Decreasing it leads to a decrease of $0.3$ p.\ p.\ in image-level AUROC and $0.3$ p.\ p.\ in pixel-level AUROC. Increasing the LoRA rank leads to no differences in image-level metrics, while the pixel-level AUROC decreases for $0.3$ p.\ p. This shows the robustness of the proposed method to this parameter.
+
+\noindent \textbf{LoRA Positions} In the implementation, LoRA is added to query, value and projection layers inside the attention mechanism. This was done based on the insights from the open-source community on how to efficiently adapt image generation models. To verify the importance of this choice, we performed experiments with more layouts. All of the layouts keep a similar performance, showcasing robustness to this choice. The largest dip in performance is observed when LoRA adaptors are added to all linear layers. We assume this is the case as the model cannot pass the information globally but rather only locally.
+
+\noindent \textbf{Model Size} RADIO has multiple model sizes. To verify the importance of this parameter, we exchanged it with a smaller (ViT-B) and larger (ViT-H) model. Using a smaller model leads to a decrease of $1.8$ p.\ p.\ in image-level AUROC and $1.2$ p.\ p.\ in pixel-level AUROC. A larger model leads to a decrease of $0.6$ p. p.\ in image-level AUROC and $1.2$ p.\ p.\ in pixel-level AUROC. This shows that ViT-L is the optimal choice. We also hypothesise that increasing the number of $\texttt{[Object]}$ tags and the total number of images would make ViT-H more optimal.
+
+\section{Additional Qualitative Examples}
+\label{a:qual}
+
+In this section, we add additional qualitative examples of anomaly segmentations produced by AnomalyVFM. The examples can be seen in Figure~\ref{fig:qual}. AnomalyVFM can detect anomalies across a wide range of objects.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=1.0\textwidth]{figures/supl_mask_comp.pdf}
+    \caption{Qualitative examples of anomaly segmentation masks produced by AnomalyVFM. In the first row, the image is shown. In the next row, the anomaly segmentation produced by AnomalyVFM is depicted, and in the last row, the ground truth mask is depicted.
+    }
+    \label{fig:qual}
+\end{figure*}
+
+\section{Image Generation Data}
+\label{a:gen_data}
+
+To enable reproducibility and to ensure transparency, we provide the list of $\texttt{[Object]}$, $\texttt{[Anomaly]}$ and $\texttt{[Texture]}$ used in the synthetic dataset generation. The lists of $\texttt{[Object]}$ and $\texttt{[Anomaly]}$ tags can be seen in Table~\ref{tab:obj_1} and Table~\ref{tab:obj_2}. The list of $\texttt{[Texture]}$ tags can be seen in Table~\ref{tab:bgs}.
+
+
+\begin{table*}[h]
+\centering
+\caption{\texttt{[Object]} and \texttt{[Anomaly]} data used for synthetic data generation. Here are listed objects from A to L.}
+% \resizebox{1.0\columnwidth}{!}{
+\label{tab:obj_1}
+\vspace{-8pt}
+\setlength{\tabcolsep}{1mm}
+\begin{tabular}{ll}
+\toprule
+\texttt{[Object]} & \texttt{[Anomaly]} \\ \midrule 
+\textbf{\texttt{apple}} & [\texttt{bruised}, \texttt{wrinkled}, \texttt{rotten}, \texttt{moldy}, \texttt{dented}, \texttt{discolored}, \texttt{soft spots}] \\ 
+\textbf{\texttt{apple slice}} & [\texttt{oxidized}, \texttt{bruised}, \texttt{dried out}] \\ 
+\textbf{\texttt{asphalt}} & [\texttt{cracked}, \texttt{pitted}, \texttt{faded}, \texttt{eroded}, \texttt{oil-stained}, \texttt{uneven}] \\ 
+\textbf{\texttt{ball}} & [\texttt{deflated}, \texttt{scuffed}, \texttt{punctured}, \texttt{faded}, \texttt{cracked surface}] \\ 
+\textbf{\texttt{banana}} & [\texttt{bruised}, \texttt{overripe}, \texttt{blackened}, \texttt{split peel}, \texttt{mushy}, \texttt{spotted}] \\ 
+\textbf{\texttt{battery}} & [\texttt{leaking}, \texttt{corroded}, \texttt{dented}, \texttt{faded label}] \\ 
+\textbf{\texttt{belt}} & [\texttt{cracked leather}, \texttt{frayed edges}, \texttt{worn holes}, \texttt{peeling finish}] \\ 
+\textbf{\texttt{bicycle}} & [\texttt{flat tire}, \texttt{rusty chain}, \texttt{scratched frame}, \texttt{worn seat}] \\ 
+\textbf{\texttt{board game}} & [\texttt{torn box}, \texttt{missing pieces}, \texttt{faded board}, \texttt{bent cards}] \\ 
+\textbf{\texttt{bread}} & [\texttt{stale}, \texttt{moldy}, \texttt{crumbling}, \texttt{burnt}, \texttt{hardened}, \texttt{soggy}] \\ 
+\textbf{\texttt{brushed aluminum}} & [\texttt{scratched}, \texttt{dented}, \texttt{stained}, \texttt{faded}, \texttt{oxidized}, \texttt{pitted}] \\ 
+\textbf{\texttt{butter}} & [\texttt{rancid}, \texttt{melted}, \texttt{discolored}, \texttt{greasy residue}, \texttt{hardened}] \\ 
+\textbf{\texttt{car tire}} & [\texttt{bald tread}, \texttt{cracked rubber}, \texttt{punctured}, \texttt{worn sidewall}] \\ 
+\textbf{\texttt{carbon fiber}} & [\texttt{frayed}, \texttt{chipped}, \texttt{cracked}, \texttt{delaminated}, \texttt{scratched}, \texttt{discolored}] \\ 
+\textbf{\texttt{carrot}} & [\texttt{softened}, \texttt{cracked}, \texttt{dehydrated}, \texttt{spotted}, \texttt{moldy}, \texttt{bent}] \\ 
+\textbf{\texttt{chair}} & [\texttt{scratched wood}, \texttt{stained cushion}, \texttt{wobbly leg}] \\ 
+\textbf{\texttt{chalkboard}} & [\texttt{scratched}, \texttt{smudged}, \texttt{cracked}, \texttt{chipped}, \texttt{stained}, \texttt{uneven}] \\ 
+\textbf{\texttt{cheese}} & [\texttt{moldy}, \texttt{dried out}, \texttt{cracked}, \texttt{discolored}, \texttt{sweating}, \texttt{crumbly}] \\ 
+\textbf{\texttt{chocolate bar}} & [\texttt{melted}, \texttt{bloomed}, \texttt{crumbled}, \texttt{discolored}] \\ 
+\textbf{\texttt{concrete}} & [\texttt{cracked}, \texttt{pitted}, \texttt{stained}, \texttt{eroded}, \texttt{chipped}, \texttt{weathered}] \\ 
+\textbf{\texttt{cookies}} & [\texttt{crumbled}, \texttt{stale}, \texttt{burnt}, \texttt{moldy}] \\ 
+\textbf{\texttt{cork}} & [\texttt{cracked}, \texttt{crumbled}, \texttt{stained}, \texttt{dried out}, \texttt{warped}, \texttt{pitted}] \\ 
+\textbf{\texttt{corrugated metal}} & [\texttt{dented}, \texttt{rusted}, \texttt{bent}, \texttt{scratched}, \texttt{corroded}, \texttt{pitted}] \\ 
+\textbf{\texttt{denim}} & [\texttt{frayed}, \texttt{torn}, \texttt{stained}, \texttt{faded}, \texttt{pilled}, \texttt{worn}] \\ 
+\textbf{\texttt{doll}} & [\texttt{torn clothing}, \texttt{missing eye}, \texttt{stained}, \texttt{frayed hair}, \texttt{loose limbs}] \\ 
+\textbf{\texttt{drill}} & [\texttt{worn chuck}, \texttt{scratched casing}, \texttt{broken switch}, \texttt{dented battery}] \\ 
+\textbf{\texttt{egg}} & [\texttt{cracked}, \texttt{leaking}, \texttt{discolored shell}, \texttt{dented}, \texttt{rotten}, \texttt{thin shell}] \\ 
+\textbf{\texttt{fabric}} & [\texttt{frayed}, \texttt{torn}, \texttt{stained}, \texttt{faded}, \texttt{pilled}, \texttt{snagged}] \\ 
+\textbf{\texttt{fur}} & [\texttt{matted}, \texttt{shedding}, \texttt{stained}, \texttt{torn}, \texttt{faded}, \texttt{dull}] \\ 
+\textbf{\texttt{garden hose}} & [\texttt{cracked}, \texttt{leaking}, \texttt{kinked}, \texttt{faded}] \\ 
+\textbf{\texttt{garlic}} & [\texttt{sprouted}, \texttt{dried out}, \texttt{moldy}] \\ 
+\textbf{\texttt{glasses}} & [\texttt{scratched lenses}, \texttt{bent frame}, \texttt{loose arms}, \texttt{cloudy lenses}] \\ 
+\textbf{\texttt{gloves}} & [\texttt{frayed fingers}, \texttt{stretched out}, \texttt{stained}] \\ 
+\textbf{\texttt{grape}} & [\texttt{wrinkled}, \texttt{moldy}, \texttt{shriveled}] \\ 
+\textbf{\texttt{grill}} & [\texttt{rusty grates}, \texttt{blackened residue}, \texttt{scratched body}] \\ 
+\textbf{\texttt{hammer}} & [\texttt{rusty}, \texttt{chipped}, \texttt{bent}, \texttt{dented}, \texttt{scratched}, \texttt{loose head}] \\ 
+\textbf{\texttt{hat}} & [\texttt{faded color}, \texttt{stretched}, \texttt{frayed edges}] \\ 
+\textbf{\texttt{headphones}} & [\texttt{frayed cable}, \texttt{scratched ear cups}, \texttt{loose padding}] \\ 
+\textbf{\texttt{helmet}} & [\texttt{scratched shell}, \texttt{cracked foam}, \texttt{loose straps}] \\ 
+\textbf{\texttt{hemp fabric}} & [\texttt{frayed}, \texttt{torn}, \texttt{faded}, \texttt{pilled}, \texttt{stained}, \texttt{snagged}] \\ 
+\textbf{\texttt{jacket}} & [\texttt{broken zipper}, \texttt{faded color}, \texttt{torn lining}] \\ 
+\textbf{\texttt{jeans}} & [\texttt{worn knees}, \texttt{frayed hem}, \texttt{ripped pocket}, \texttt{faded}] \\ 
+\textbf{\texttt{key}} & [\texttt{bent}, \texttt{worn teeth}, \texttt{rusty}, \texttt{scratched surface}] \\ 
+\textbf{\texttt{kite}} & [\texttt{torn fabric}, \texttt{bent frame}, \texttt{frayed string}, \texttt{missing tail}] \\ 
+\textbf{\texttt{laminate}} & [\texttt{scratched}, \texttt{chipped}, \texttt{peeled}, \texttt{bubbled}, \texttt{stained}, \texttt{warped}] \\ 
+\textbf{\texttt{lamp}} & [\texttt{flickering}, \texttt{scratched base}, \texttt{broken switch}] \\ 
+\textbf{\texttt{laptop}} & [\texttt{scratched casing}, \texttt{cracked hinge}, \texttt{faded keyboard keys}] \\ 
+\textbf{\texttt{lettuce}} & [\texttt{wilting}, \texttt{yellowing}, \texttt{rotting}] \\ 
+\textbf{\texttt{light bulb}} & [\texttt{burnt out}, \texttt{cracked}, \texttt{blackened}, \texttt{loose filament}] \\ 
+\textbf{\texttt{linen}} & [\texttt{wrinkled}, \texttt{stained}, \texttt{faded}, \texttt{torn}, \texttt{frayed}, \texttt{pilled}] \\
+\bottomrule
+\end{tabular}
+% }
+\end{table*}
+
+\begin{table*}[h]
+\centering
+\caption{\texttt{[Object]} and \texttt{[Anomaly]} data used for synthetic data generation. Here are listed objects from M to Z.}
+\setlength{\tabcolsep}{1mm}
+\label{tab:obj_2}
+\vspace{-8pt}
+\begin{tabular}{ll}
+\toprule
+\texttt{[Object]} & \texttt{[Anomaly]} \\ \midrule 
+ 
+\textbf{\texttt{mesh}} & [\texttt{frayed}, \texttt{torn}, \texttt{snagged}, \texttt{discolored}, \texttt{brittle}, \texttt{stretched}] \\ 
+\textbf{\texttt{milk carton}} & [\texttt{dented}, \texttt{leaking}, \texttt{stained}, \texttt{faded label}, \texttt{torn packaging}] \\ 
+\textbf{\texttt{mirror}} & [\texttt{scratched}, \texttt{chipped edge}, \texttt{cloudy}, \texttt{stained surface}] \\ 
+\textbf{\texttt{onion}} & [\texttt{sprouted}, \texttt{dried layers}, \texttt{rotting}] \\ 
+\textbf{\texttt{orange}} & [\texttt{dried skin}, \texttt{moldy}, \texttt{bruised}, \texttt{discolored}] \\ 
+\textbf{\texttt{paintbrush}} & [\texttt{frayed bristles}, \texttt{stiffened bristles}, \texttt{dried paint}] \\ 
+\textbf{\texttt{paper}} & [\texttt{torn}, \texttt{wrinkled}, \texttt{stained}, \texttt{yellowed}, \texttt{brittle}, \texttt{moldy}] \\ 
+\textbf{\texttt{parquet flooring}} & [\texttt{scratched}, \texttt{warped}, \texttt{faded}, \texttt{chipped}, \texttt{stained}, \texttt{dull}] \\ 
+\textbf{\texttt{phone}} & [\texttt{cracked screen}, \texttt{scratched back}, \texttt{worn buttons}] \\ 
+\textbf{\texttt{plastic}} & [\texttt{scratched}, \texttt{cracked}, \texttt{discolored}, \texttt{warped}, \texttt{brittle}, \texttt{faded}] \\ 
+\textbf{\texttt{pliers}} & [\texttt{rusty}, \texttt{loose grip}, \texttt{scratched}, \texttt{chipped}, \texttt{stiff joint}] \\ 
+\textbf{\texttt{plywood}} & [\texttt{warped}, \texttt{splintered}, \texttt{chipped}, \texttt{stained}, \texttt{delaminated}, \texttt{cracked}] \\ 
+\textbf{\texttt{potato}} & [\texttt{sprouted}, \texttt{rotting}, \texttt{green spots}, \texttt{wrinkled}, \texttt{moldy}, \texttt{soft spots}] \\ 
+\textbf{\texttt{rake}} & [\texttt{bent tines}, \texttt{rusty}, \texttt{loose handle}] \\ 
+\textbf{\texttt{rattan}} & [\texttt{splintered}, \texttt{frayed}, \texttt{cracked}, \texttt{stained}, \texttt{brittle}, \texttt{discolored}] \\ 
+\textbf{\texttt{rubber floor}} & [\texttt{cracked}, \texttt{brittle}, \texttt{discolored}, \texttt{stiffened}, \texttt{melted}, \texttt{torn}] \\ 
+\textbf{\texttt{saw}} & [\texttt{rusty blade}, \texttt{dull teeth}, \texttt{chipped handle}, \texttt{bent blade}] \\ 
+\textbf{\texttt{scarf}} & [\texttt{pilled fabric}, \texttt{snagged threads}, \texttt{stained}] \\ 
+\textbf{\texttt{screwdriver}} & [\texttt{worn tip}, \texttt{rusty}, \texttt{scratched}, \texttt{bent}, \texttt{cracked handle}] \\ 
+\textbf{\texttt{shoes}} & [\texttt{worn sole}, \texttt{scuffed leather}, \texttt{torn fabric}, \texttt{faded color}] \\ 
+\textbf{\texttt{shovel}} & [\texttt{rusty blade}, \texttt{dented handle}, \texttt{worn grip}] \\ 
+\textbf{\texttt{smooth ceramic tile}} & [\texttt{chipped}, \texttt{cracked}, \texttt{stained}, \texttt{crazed}, \texttt{dull}, \texttt{scratched}] \\ 
+\textbf{\texttt{smooth glass}} & [\texttt{scratched}, \texttt{cracked}, \texttt{chipped}, \texttt{foggy}, \texttt{stained}, \texttt{shattered}] \\ 
+\textbf{\texttt{smooth metal}} & [\texttt{rusted}, \texttt{scratched}, \texttt{dented}, \texttt{corroded}, \texttt{pitted}, \texttt{tarnished}] \\ 
+\textbf{\texttt{smooth wood plank}} & [\texttt{cracked}, \texttt{splintered}, \texttt{warped}, \texttt{knotted}, \texttt{rotten}, \texttt{scratched}, \texttt{stained}] \\ 
+\textbf{\texttt{socks}} & [\texttt{hole in toe}, \texttt{stretched elastic}, \texttt{faded}] \\ 
+\textbf{\texttt{stainless steel}} & [\texttt{scratched}, \texttt{dented}, \texttt{stained}, \texttt{scuffed}, \texttt{fingerprinted}, \texttt{corroded}] \\ 
+\textbf{\texttt{stone tile}} & [\texttt{chipped}, \texttt{cracked}, \texttt{eroded}, \texttt{stained}, \texttt{pitted}, \texttt{weathered}] \\ 
+\textbf{\texttt{strawberry}} & [\texttt{moldy}, \texttt{bruised}, \texttt{shrinking}] \\ 
+\textbf{\texttt{synthetic fiber}} & [\texttt{frayed}, \texttt{torn}, \texttt{stained}, \texttt{faded}, \texttt{pilled}, \texttt{melted}] \\ 
+\textbf{\texttt{table}} & [\texttt{scratched surface}, \texttt{dented corner}, \texttt{water stains}] \\ 
+\textbf{\texttt{tape measure}} & [\texttt{cracked casing}, \texttt{faded markings}, \texttt{stuck mechanism}] \\ 
+\textbf{\texttt{teddy bear}} & [\texttt{ripped seam}, \texttt{matted fur}, \texttt{faded color}, \texttt{stained}, \texttt{missing stuffing}] \\ 
+\textbf{\texttt{tent}} & [\texttt{torn fabric}, \texttt{bent poles}, \texttt{moldy spots}] \\ 
+\textbf{\texttt{tomato}} & [\texttt{soft spots}, \texttt{cracked skin}, \texttt{moldy}] \\ 
+\textbf{\texttt{toy car}} & [\texttt{scratched paint}, \texttt{missing wheel}, \texttt{cracked body}, \texttt{loose parts}] \\ 
+\textbf{\texttt{TV remote}} & [\texttt{worn-out buttons}, \texttt{cracked case}, \texttt{faded labels}] \\ 
+\textbf{\texttt{velvet}} & [\texttt{crushed}, \texttt{faded}, \texttt{stained}, \texttt{pilled}, \texttt{torn}, \texttt{frayed}] \\ 
+\textbf{\texttt{wallet}} & [\texttt{worn edges}, \texttt{cracked leather}, \texttt{faded color}, \texttt{frayed stitching}] \\ 
+\textbf{\texttt{wallpaper}} & [\texttt{peeled}, \texttt{torn}, \texttt{stained}, \texttt{faded}, \texttt{bubbled}, \texttt{wrinkled}] \\ 
+\textbf{\texttt{watch}} & [\texttt{scratched face}, \texttt{broken strap}, \texttt{faded markings}, \texttt{cracked casing}] \\ 
+\textbf{\texttt{whiteboard}} & [\texttt{scratched}, \texttt{stained}, \texttt{ghosting}, \texttt{cracked}, \texttt{faded}, \texttt{dented}] \\ 
+\textbf{\texttt{window}} & [\texttt{scratched glass}, \texttt{cracked}, \texttt{foggy}] \\ 
+\textbf{\texttt{woven mat}} & [\texttt{frayed}, \texttt{torn}, \texttt{faded}, \texttt{loose fibers}, \texttt{stained}, \texttt{worn}] \\ 
+\textbf{\texttt{wrench}} & [\texttt{rusty}, \texttt{scratched}, \texttt{dented}, \texttt{worn edges}, \texttt{corroded}] \\ 
+\textbf{\texttt{yo-yo}} & [\texttt{scratched}, \texttt{cracked}, \texttt{tangled string}, \texttt{chipped edge}] \\ 
+\bottomrule
+\end{tabular}
+% }
+\end{table*}
+
+\begin{table*}[h]
+\centering
+\setlength{\tabcolsep}{1mm}
+\caption{\texttt{[Texture]} data used for synthetic dataset generation.}
+\label{tab:bgs}
+\vspace{-8pt}
+\begin{tabular}{c}
+\toprule
+\texttt{[Texture]} \\ \midrule \textbf{\texttt{asphalt}}, \textbf{\texttt{bamboo}}, \textbf{\texttt{brick}}, \textbf{\texttt{brushed aluminum}}, \textbf{\texttt{canvas}} \\ \textbf{\texttt{carbon fiber}}, \textbf{\texttt{ceramic}}, \textbf{\texttt{chalkboard}}, \textbf{\texttt{clouds}}, \textbf{\texttt{concrete}} \\ \textbf{\texttt{cork}}, \textbf{\texttt{corrugated metal}}, \textbf{\texttt{denim}}, \textbf{\texttt{fabric}}, \textbf{\texttt{fleece}} \\ \textbf{\texttt{foam}}, \textbf{\texttt{fur}}, \textbf{\texttt{glass}}, \textbf{\texttt{granite}}, \textbf{\texttt{grass}} \\ \textbf{\texttt{gravel}}, \textbf{\texttt{hemp fabric}}, \textbf{\texttt{ice}}, \textbf{\texttt{laminate}}, \textbf{\texttt{linen}} \\ \textbf{\texttt{marble}}, \textbf{\texttt{mesh}}, \textbf{\texttt{metal}}, \textbf{\texttt{mirror}}, \textbf{\texttt{painted wall}} \\ \textbf{\texttt{paper}}, \textbf{\texttt{parquet flooring}}, \textbf{\texttt{pebbles}}, \textbf{\texttt{plastic}}, \textbf{\texttt{plywood}} \\ \textbf{\texttt{rattan}}, \textbf{\texttt{rubber}}, \textbf{\texttt{sand}}, \textbf{\texttt{snow}}, \textbf{\texttt{stainless steel}} \\ \textbf{\texttt{stone}}, \textbf{\texttt{synthetic fiber}}, \textbf{\texttt{tarpaulin}}, \textbf{\texttt{terrazzo}}, \textbf{\texttt{tile}} \\ \textbf{\texttt{velvet}}, \textbf{\texttt{wallpaper}}, \textbf{\texttt{whiteboard}}, \textbf{\texttt{wire mesh}}, \textbf{\texttt{woven mat}} \\\bottomrule
+\end{tabular}
+% }
+\end{table*}
+
+
+

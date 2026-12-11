@@ -1,0 +1,62 @@
+\section{Introduction}
+\label{sec:intro}
+
+Universal visual anomaly detection (AD) aims to identify anomaly images and segment anomaly pixels from novel or unseen visual objects after learning a single model on a base or seen dataset. This is a more challenging task as it requires strong generalization when facing cross-domain datasets. Meanwhile, it is a more practical topic as people are more interested in fast adaptability in real-world scenarios, especially in low data regimes (i.e., few-shot and even zero-shot). For example, in medical image diagnosis and industrial visual quality inspection, it is difficult to collect a large-scale dataset due to inherent scarcity and privacy protection. Recently, developing universal visual AD has attracted increasing attention because existing unsupervised ADs with either separated~\cite{cvpr2022patchcore,cvpr2022rd,cvpr2023simplenet} or unified models~\cite{neurips2022uniad, eccv2024onenip} perform poorly in unseen objects despite promising performance on seen objects.
+
+\begin{figure}[htbp]
+    \vspace{-8pt}
+    \centering
+    \begin{minipage}[b]{0.23\textwidth}
+        \centering
+        \setlength\tabcolsep{0.2pt}
+        \small
+        \vspace{-5pt}
+        \resizebox{\textwidth}{!}{%
+        \begin{tabular}{c cccc}
+            \toprule
+            Methods &\scriptsize{ZS} &\scriptsize{FS} &\scriptsize{OA} &\scriptsize{w/o FT} \\
+            \toprule
+            WinCLIP~\cite{cvpr2023winclip} & \red{\cmark} & \red{\cmark} & \red{\cmark} & \red{\cmark} \\
+            AdaCLIP~\cite{eccv24adaclip} & \red{\cmark} & \green{\xmark} & \green{\xmark} & \red{\cmark} \\
+            InCtrl~\cite{cvpr2024inctrl} & \green{\xmark} & \red{\cmark} & \red{\cmark} & \red{\cmark} \\
+            AnomalyCLIP~\cite{iclr2024anomalyclip} & \red{\cmark} & \green{\xmark} & \green{\xmark} & \red{\cmark} \\
+            PromptAD~\cite{cvpr2024promptad} & \green{\xmark} & \red{\cmark} & \red{\cmark} & \green{\xmark} \\
+            \rowcolor[HTML]{EFEFEF} \textbf{AdaptCLIP} & \red{\cmark} & \red{\cmark} & \red{\cmark} & \red{\cmark} \\
+            \bottomrule
+        \end{tabular}
+        }
+        \vspace{-5pt}   
+        \label{tab:subtable1}
+    \end{minipage}
+    \hspace{-5pt}   
+    \begin{minipage}[b]{0.24\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth, keepaspectratio]{figures/SOTA-AdaptCLIP.pdf}
+        \vspace{-20pt}  
+    \end{minipage}
+    \hspace{-8pt}
+    \caption{\small{Comparisons of state-of-the-arts and our \textbf{AdaptCLIP}. \red{\cmark}~means satisfied and \green{\xmark}~means not satisfied. Our method supports zero-/few-shot~(ZS and FS) visual AD across different domains without fine-tuning~(FT) on the target dataset. 
+    It only adds simple adapters at CLIP's input or output ends without complex token interactions, thus preserving CLIP’s original ability (OA).
+    The AdaptCLIP using only one normal image prompt achieves the best performance in image-level anomaly classification (I-AUROC) and pixel-level anomaly segmentation (P-AUPR) on 12 AD benchmarks from industrial and medical domains. Moreover, the zero-shot AdaptCLIP is also significantly better than existing zero-shot and even some one-shot approaches. The detailed results are reported in Tabs.~\ref{tab:sota_auroc} and ~\ref{tab:sota_aupr}. Best viewed in zoom.}}
+    \label{fig:comzerofewshot}
+\end{figure}
+
+To address this fragmentation, recent works have attempted to design universal models to recognize anomalies for unseen objects. They typically build on vision-language models (i.e., CLIP~\cite{icml2021clip}) benefiting from strong generalization. 
+WinCLIP~\cite{cvpr2023winclip} computes anomaly scores on dense patch windows. This brings large computational costs and memory burden, limiting high-resolution input or large pre-trained models. AnomalyCLIP~\cite{iclr2024anomalyclip} learns class-agnostic prompt embeddings to align patch-wise tokens thus avoiding dense window operations. It further refines vanilla CLIP by concatenating learnable tokens to intermediate layers of CLIP. AdaCLIP~\cite{eccv24adaclip} further integrates visual knowledge into textual prompt embeddings. However, they may destroy inherent representations of CLIP. Therefore, \emph{we want to explore whether we can achieve the same or even better AD performance while maintaining the original ability.}
+
+
+In contrast, humans perceive anomalies when an input significantly deviates from those normal patterns stored in our brains. There is evidence to support this point in neuroscience~\cite{predictivecoding}. PatchCore~\cite{cvpr2022patchcore} builds a memory bank storing normal features and PaDiM~\cite{icpr2021padim} learns a multivariate Gaussian distribution of normal features. At inference, anomalies are recognized by comparing input features with the memory bank or the learned distribution. However, these methods usually require a certain number of normal images and thus are limited in universal (i.e., open-world) scenarios. Two recent works, i.e., InCtrl~\cite{cvpr2024inctrl} and PromptAD~\cite{cvpr2024promptad}, have studied how to further improve performance with few-shot normal images. However, InCtrl only considers anomaly classification, while PromptAD needs to learn a new model for each class. Different from them, \emph{we want to comprehensively explore a universal AD model, aiming to detect any anomalies in image-level and pixel-level from cross-domains without any training on target domains.} 
+
+Toward this end, we propose a simple but effective universal visual anomaly detection framework, called AdaptCLIP. \emph{The philosophy of AdaptCLIP is that ``less and simpler could be better", and it contains three adapters designed by two key insights :} 
+First, adaptive visual and textual representations should be learned alternately rather than jointly. Second, comparative learning between query and the corresponding normal image prompt should incorporate both contextual and aligned residual features, rather than relying solely on residual features. Our contributions are summarized as follows.
+
+\squishlist 
+\item We propose a simple but effective universal visual anomaly detection framework based on visual-language CLIP models, which is capable of detecting any visual anomalies at image- and pixel-level from cross-domain datasets without any training on target domains.
+
+
+\item We propose visual and textual adapters, and find that they should alternately learn adaptive visual and textual representation guided by the powerful vision-language representations from CLIP models.
+
+\item We propose a prompt-query adapter that aims to capture meta-perceptual capabilities between query image and the corresponding normal image prompt, based on their joint distribution of contextual features of the query and the aligned residual features between prompt and query.
+
+\item AdaptCLIP outperforms zero- and few-shot AD methods on 8 industrial and 4 medical benchmarks, as shown in Fig.~\ref{fig:comzerofewshot}. Meanwhile, AdaptCLIP possesses simpler adapters, fewer parameters, and competitive efficiency.
+\squishend
