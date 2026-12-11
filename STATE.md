@@ -1,6 +1,6 @@
 # STATE (resume point; rewrite each session, <= 60 lines)
 
-Updated 2026-12-11 ~17:45 UTC (session 1, Mac; paused ~18:45 UTC at 87% of the 5-hour window, resets 20:10 UTC). Owner request 2026-12-11: combine all reproduction and enhancement
+Updated 2026-12-11 ~17:45 UTC (session 1, Mac; unification finished ~19:40 UTC). Owner request 2026-12-11: combine all reproduction and enhancement
 work into this one private repo, standardized and checked. Decisions: DECISIONS.md 2026-12-11. Rules: AGENTS.md.
 
 ## Done (all committed and pushed; `python3 tools/check_provenance.py` passes)
@@ -36,7 +36,11 @@ a. DONE: one README per method + enhancements/ + root README.md + docs/README.md
    repository" (no link to the separate research). AnomalyVFM: KSDD2 + DAGM were measured (P7-gpu8; REPORT C.4 predates).
 b. DONE: ledgers/NOTEBOOKS.csv (90 notebooks, incl. friends' accounts listed via the Kaggle API) and
    ledgers/DATASETS.csv (18 datasets; MRAD "sdd" = KolektorSDD = "ksdd").
-c. Final checks: all suites, check_provenance, secret scan, .gitignore block, push.
+c. DONE 12-11 ~19:40 UTC: all suites (tools 75; AnomalyVFM 278 + 1 skipped; AdaptCLIP 269; MRAD 34 + 1 skipped;
+   enhancements 287 + 3 skipped), provenance OK, 0 secrets in git, 0 research pointers (paper notes' sections 10-12
+   and reference READMEs trimmed). Consolidation decision: DECISIONS.md 2026-12-11.
+Next (owner): invite teammates (owner sends invitations); shared evaluator (fullmetrics.py 10 metrics + MRAD
+unified_metrics.py 14) re-scoring every method, adding columns and keeping recorded numbers.
 
 ## Open / flagged for the owner
 - KSDD2 is evaluated twice for SubspaceAD on different data copies (raw release in industrial_6datasets; 512-px

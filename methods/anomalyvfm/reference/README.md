@@ -2,8 +2,8 @@
 
 | File | What it is | Provenance |
 |---|---|---|
-| `anomalyvfm-2026_note.md` | Full structured reading note of the paper: method, protocol, every table, gaps, release audit | DefectLens `research/literature/notes/anomalyvfm-2026.md` (read 2026-10-15/16). Its §§10–12 are DefectLens-specific: ignore |
-| `paper_numbers.csv` | All 737 numbers printed in the paper (all methods, datasets, metrics) | Exported from DefectLens `research/ledgers/reported_results.csv` (checked against the paper's LaTeX) |
+| `anomalyvfm-2026_note.md` | Full structured reading note of the paper: method, protocol, every table, gaps, release audit | the owner's paper-reading notes (read 2026-10-15/16). Its sections 10–12 (specific to a separate project) were removed |
+| `paper_numbers.csv` | All 737 numbers printed in the paper (all methods, datasets, metrics) | Exported from the owner's ledger of reported numbers (checked against the paper's LaTeX) |
 | `anomalyvfm_issues_2026-11-29.txt` | The official repo's 3 GitHub issues with bodies (comments: only #1 has them, by the author) | `gh api`, 2026-11-29 |
 | `synthetic_zip_index.csv` | Every entry of the released synthetic `dataset.zip` (84,615): name, local-header offset, sizes, method, CRC-32 | Parsed from the zip's central directory, read over HTTP 2026-11-29 (raw bytes' SHA-256 in `ledgers/DATA.csv`) |
 | `paper/` (git-ignored) | arXiv v2 PDF, its text and the LaTeX source | Local reading copies only, never committed |

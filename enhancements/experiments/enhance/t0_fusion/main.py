@@ -1,4 +1,4 @@
-"""T0: does joining a zero-shot detector with a few-shot one beat both? (DefectLens, research/synthesis/ENHANCE.md E1, T0)
+"""T0: does joining a zero-shot detector with a few-shot one beat both? (enhancements/docs/ENHANCE.md E1, T0)
 
 Exploratory test on development data only (MPDD, VisA). Runs as one private Kaggle script on a T4 GPU.
 

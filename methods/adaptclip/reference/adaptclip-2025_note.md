@@ -21,9 +21,9 @@ confidence: "High for paper extraction and protocol identification; medium for r
 
 ## 1. Summary (plain words, 4–6 sentences)
 
-AdaptCLIP trains three small components around frozen CLIP encoders to detect and localize anomalies in previously unseen datasets. Its visual and textual adapters learn separately against fixed representations from the opposite modality, while a prompt-query adapter compares each query with reference images using both query context and aligned feature differences. After supervised training on another dataset’s normal and anomalous images, it supports zero-shot inference or inference with a few target reference images without target fine-tuning. Reported by AdaptCLIP, its few-shot results lead many aggregate comparisons across eight industrial and four medical benchmarks, although individual datasets, categories, and metrics have clear exceptions. Its strongest ablation supports retaining context alongside reference residuals; its principal risks for DefectLens are source-test training exposure, ambiguous reference sampling, incomplete statistical reporting, and differences between the paper’s simplified inference and the released code.
+AdaptCLIP trains three small components around frozen CLIP encoders to detect and localize anomalies in previously unseen datasets. Its visual and textual adapters learn separately against fixed representations from the opposite modality, while a prompt-query adapter compares each query with reference images using both query context and aligned feature differences. After supervised training on another dataset’s normal and anomalous images, it supports zero-shot inference or inference with a few target reference images without target fine-tuning. Reported by AdaptCLIP, its few-shot results lead many aggregate comparisons across eight industrial and four medical benchmarks, although individual datasets, categories, and metrics have clear exceptions. Its strongest ablation supports retaining context alongside reference residuals; its principal risks for a user are source-test training exposure, ambiguous reference sampling, incomplete statistical reporting, and differences between the paper’s simplified inference and the released code.
 
-All performance values below are **reported by AdaptCLIP**, with table references; none are DefectLens measurements. Arithmetic margins are labelled reader calculations. Scores use the paper’s percentage scale; differences between scores use percentage points. The paper version read is [2505.09926v2](https://arxiv.org/pdf/2505.09926v2); later repository material is identified separately.
+All performance values below are **reported by AdaptCLIP**, with table references; none are our measurements. Arithmetic margins are labelled reader calculations. Scores use the paper’s percentage scale; differences between scores use percentage points. The paper version read is [2505.09926v2](https://arxiv.org/pdf/2505.09926v2); later repository material is identified separately.
 
 This fixup checked the complete primary LaTeX, PDF text, supplied page images, inventory, grade, and reader instructions. Dated external observations from the original note are preserved as inherited evidence, not presented as fresh external checks or as statements from the paper.
 
@@ -592,73 +592,8 @@ Separately, the original reader recorded that the README’s 2025-12-15 news rep
 
 **Not verified:** checkpoint loading, dataset manifests, metric parity, historical dependency environment, GPU compatibility, output validity, numerical reproduction, or a paper-release commit pin. No installation, model experiment, repository edit, or git-state change was performed. External code, assets, issues, and licences were not fetched again during this fixup.
 
-## 10. Leakage and overlap risks for us
-
-| Source/target | Paper exposure | DefectLens implication |
-|---|---|---|
-| MVTec AD | Its **test split** trains the usual auxiliary checkpoint, including anomaly masks | That checkpoint cannot provide clean evidence on MVTec test images or reasoning datasets derived from them. |
-| VisA | Its **test split** trains the checkpoint used for MVTec evaluation | That checkpoint cannot cleanly evaluate VisA test images or VisA-derived reasoning data. |
-| MMAD/MMR-AD | Not evaluated in AdaptCLIP; our brief identifies reused MVTec/VisA source images | Audit each source group. Swapping checkpoints by dataset does not make a single checkpoint unseen on both. |
-| VisA-D&R | Not named in the paper | A VisA-test-trained detector risks direct source-image overlap; require manifests. |
-| MPDD/BTAD/DTD-Synthetic/KSDD/Real-IAD | Target benchmarks, not stated supervised auxiliary query datasets | No paper evidence of supervised training on these targets; derivatives and pretraining exposure remain unverified. |
-| DAGM/KSDD2/MVTec AD 2/LOCO | Not named experiments or auxiliary datasets | Absence of mention is not proof of clean lineage. Do not conflate KSDD with KSDD2. |
-| MVTec3D | RGB target benchmark | Source-group relation to other assets was not audited; no depth-specific leakage assessment supplied. |
-| Kvasir/Endo | Anomalous target references; inherited current-code observations can sample test data | Possible reference/query reuse; no explicit exclusion or independent reference split is described. |
-| CLIP pretraining | Foundation training exposure not audited | Neither paper nor inherited checkpoint listings establish benchmark non-exposure. |
-
-Inherited current-code observations also draw auxiliary normal references from the dataset’s normal training split, adding an exposure source beyond the supervised query test split. Record both pools rather than assuming the paper’s nominal counts identify either consumed pool.
-
-The paper **does not identify a supplied checkpoint excluding supervision from both MVTec and VisA test splits**. Its two training directions solve the stated cross-dataset evaluation protocol; they do not establish a single detector suitable for clean grounding across both source families. (§4.1; supplementary §§6–7; see §9.)
-
-No source-group-disjoint development, calibration, and final partition is described. Hyperparameter selection location is missing, and ablations use public benchmark results; this creates an **unresolved selection risk**, not proof of deliberate test-set tuning.
-
-For DefectLens, a detector trained on an image’s source dataset must not ground that image. Freeze configurations using disjoint development groups; keep calibration separate; exclude selected references and their derivatives from final queries. Those are project design requirements, not guarantees provided by AdaptCLIP.
-
-## 11. Facts that matter for our plan (confirms / contradicts / new; each with location in the paper)
-
-| Question/card item | Verdict | Evidence and implication |
-|---|---|---|
-| (a) Auxiliary training and exact protocol | **Confirms, with missing details** | MVTec test trains transfer to other sets; VisA test trains MVTec evaluation (§4.1). Supervised anomalies/masks; 1/2/4 per-category references; no target fine-tuning (§§3, 3.4). Historical reference pools, seeds/resampling repetitions, actual training consumption, duplicate/object screening, and uncertainty meaning are not stated. |
-| (a) Resolution/metrics | **Confirms** | ViT-L at 518²; smaller backbone 512²; main I-AUROC/P-AUPR; supplementary six metrics (§7; Tables 3, 6, 9–12). No paper AUPRO; formal weighting and precise pixel aggregation remain unspecified. |
-| (b) Architecture | **Confirms** | Three input/output adapters; frozen opposite-modality anchors; aligned context-plus-residual features; late fusion (Abstract; Figure 2; Equations 3–8). Intermediate-layer simplicity is a paper design claim with an inherited current-code qualification. |
-| (b) What matters | **Confirms experimentally within tested settings** | Table 5 independent adaptation beats joint; adding context gives MVTec +25.5 I-AUROC/+43.2 P-AUPR percentage points by reader subtraction. Other component contributions are not isolated. |
-| (c) Strong comparator on MVTec/VisA/other sets | **Confirms, qualified** | Tables 1–2 show strong few-shot means; zero-shot localization and several datasets lose. Full-shot OneNIP remains stronger on MVTec (Table 4). |
-| (c) Like-for-like AnomalyCLIP/AdaCLIP/WinCLIP comparisons | **Partly contradicts an unrestricted fairness claim** | Authors claim the same training/testing protocol and few-shot prompts but modify/retrain several baselines; WinCLIP unofficial; InCTRL one-shot checkpoint and pixel extension differ; resolutions differ (§7.1; Table 3). |
-| (c) MLLM comparator | **Not stated/not present** | No MLLM experimental row or reasoning benchmark. |
-| (d) Language-model training and generation | **Not present** | No autoregressive language decoder, instruction SFT, RL/GRPO, reasoning traces, or generated explanations. Training is anomaly classification/segmentation supervision for CLIP adapters (Figure 2; §3.4; supplementary §7). |
-| (d) Reasoning/grounding/explanation evaluation | **Not present** | No reasoning accuracy, MMAD QA, explanation faithfulness, region-language accuracy, or human/judge validation of explanations. No severity/action evaluation (§4.1; supplementary §8; Tables 1–22). |
-| Calibration and decision guarantees | **Not present** | No calibrated accept/reject policy, conformal guarantee, controlled error-rate evaluation, or severity/action policy (§§3–4; supplementary §8). F1max is not an independently validated deployment policy. |
-| (e) Source overlap | **Confirms a substantial risk** | Auxiliary training uses source test images (§4.1); other listed reasoning datasets are not audited. No supplied checkpoint unseen on both MVTec/VisA test supervision is identified. See §10. |
-| (f) Code/weights | **Confirms a paper release promise and inherited external listings only** | Abstract promises code/model release; later official repository and adapter-file observations are external; gated loading untested (§9). |
-| (f) Licences | **New inherited external finding; paper incomplete** | Repository/model card reported GPL-2.0; paper does not state code/weight licences, dataset redistribution terms, or foundation-weight licences (§9). |
-| (f) Compute | **Partly confirms** | One V100; 15 epochs; Table 3 parameters/timing. V100 memory capacity, training wall time, peak memory, and cost not stated. |
-| (g) Open problems | **Confirms unresolved reference and localization problems** | Conclusion; supplementary §6; Tables 13–22. No explicit future-work programme or controlled reference-contamination/quality study. |
-| Abstract card: role “method”; family “zs-clip”; CLIP backbone | **Supported** | §§2–3; it is a detector, not a reasoner. |
-| Abstract card: setting “zero-shot” only | **Incomplete** | Both zero-shot and few-shot reference inference are central. |
-| Abstract card: datasets “none” | **Contradicted** | Twelve named benchmarks and two auxiliary-training protocols (§4.1; Table 7). |
-| Abstract card: prompt/token/fine-tuning problem | **Supported as motivation** | Introduction; not a measured indictment of every baseline. |
-| Abstract card: state of the art on twelve benchmarks | **Qualified support** | Leading selected aggregates and many cells, with explicit exceptions and unequal protocols. Figure 1’s all-benchmark best-one-shot wording is too broad (§5). |
-| Abstract card: alternate adaptation and context/aligned residual comparison | **Supported** | §§3.2–3.3; “alternate” should not imply a temporal schedule absent from the paper and qualified by inherited code/author evidence. |
-| W23: evidence for a 3D/RGB-D direction | **Not provided** | MVTec3D experiments are RGB. A depth encoder, depth/reference alignment, fusion, and actual 3D evaluation would be new work. |
-
-## 12. Ideas and opportunities for DefectLens
-
-All expected effects below are **design hypotheses**, not measured DefectLens gains.
-
-| Idea | Mechanism | Evidence/location | Expected effect on us | Cost | Risk | Regime |
-|---|---|---|---|---|---|---|
-| Independent text/visual adaptation | Train each branch against fixed opposite-modality features | Table 5 rows 3–4; §3.2 | More stable auxiliary transfer than unconstrained joint adaptation | Two small adapters; auxiliary training | Backbone exposure; benefit may depend on source/task | Z/R |
-| Context-preserving reference comparison | Add query features to aligned absolute residuals | Equation 6; Table 5 rows 5–6 | Reduce failures caused by losing object context | Reference encoding; matching; small decoder | Pose mismatch and abnormal references | R |
-| Train with one reference; evaluate several | Learn a reusable comparison function | §3.3; inherited author issues #16–17 | Avoid separate models for each shot count | One auxiliary training configuration | Sampling and pooling must be specified; not guaranteed optimal | R |
-| Benchmark a smaller backbone | Keep adapter design but use ViT-B | Tables 3 and 6 | Cheaper candidate baseline with competitive MVTec localization | New reproduction/benchmark runs | VisA losses; only two datasets tested for small backbone | Z/R |
-| Evaluate precision-sensitive localization | Report AUPR beside AUROC and AUPRO | §4.1; Tables 14 and 17 | Expose broad-map errors hidden by high AUROC | Metric validation | AUPR/AP conventions and class imbalance | Z/R/A |
-| Validate reference quality and pose | Test clean/abnormal/mismatched references on development groups | Conclusion; supplementary §6; Tables 17, 21–22 | Identify when reference evidence should receive less weight | Controlled reference experiments | Choosing fusion on final data would leak | R |
-| Make fusion policy dataset-independent or development-selected | Compare fixed fusion with a policy trained on disjoint development data | Tables 21–22 show reference regressions; **new design proposal** | Avoid assuming every extra reference helps | Policy ablation and held-out confirmation | Additional tuning complexity | Z/R |
-| Use comparative features as VLM evidence | Provide localized maps/regions to the reasoner | Equations 5–7; Figure 2; **speculation for language grounding** | Potentially supply explicit deviation evidence | Region extraction and separate grounding evaluation | Map correctness does not prove explanation fidelity | R + reasoning |
-| Add independent calibration | Calibrate image scores on held-out normal groups | No calibration in paper; inherited issue #13; **speculation** | Produce operational accept/reject decisions | Calibration data and guarantee checks | F1max thresholds cannot substitute for calibration | C/R |
-| Explore depth/context residuals | Extend correspondence to depth/RGB-D features with controlled fusion | Equation 6 is transferable intuition; **speculation**, no 3D result | Test whether geometry resolves RGB ambiguities | New encoder/data/3D metrics | Registration, sensor noise, and source overlap | 3D/RGB-D candidate |
-
-The strongest supported transfer idea is context-plus-aligned-residual comparison. None of these proposals establishes novelty without comparison to neighbouring methods.
+## 10-12. (removed at import)
+Sections 10-12 were specific to a separate project (its leakage risks, plan and ideas) and were removed.
 
 ## 13. Connections (builds on / compares with / read next — with arXiv ids)
 
@@ -682,7 +617,7 @@ The paper also situates itself among CLIP, PatchCore, PaDiM, RegAD, SimpleNet, U
 3. Clarify reference sampling replacement, class/view accounting, seeds, reference-resampling repetitions, independently trained seed counts, and the meaning of every `±`.
 4. Resolve Table 2 versus Table 22 Kvasir P-AUPR uncertainties: **49.2±4.7 versus 49.2±3.8**, **49.0±4.1 versus 49.0±3.4**, **47.5±2.7 versus 47.5±2.2**. Both versions are preserved below.
 5. Explain the Table 5/6 one-shot means versus Tables 1–2 headline means.
-6. Establish historical AUPR integration, pixel pooling/aggregation, F1max threshold procedure, resizing, and formal category/domain weighting; verify AUPRO separately if used by DefectLens.
+6. Establish historical AUPR integration, pixel pooling/aggregation, F1max threshold procedure, resizing, and formal category/domain weighting; verify AUPRO separately if used.
 7. Test dependency resolution and loading before relying on inherited packaging observations. A closed issue is insufficient.
 8. Verify dataset/backbone licences, redistribution terms, exact foundation-pretraining provenance, and gated-weight access conditions from their primary sources.
 9. Measure reference preprocessing, cached-query inference, end-to-end latency, peak memory, and training time on the intended device; identify V100 capacity for any claimed historical reproduction.

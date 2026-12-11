@@ -20,3 +20,8 @@ methods/adaptclip/README.md,2026-12-11,"created: standard front page (docs/templ
 methods/mrad/README.md,2026-12-11,"created: standard front page (docs/templates/METHOD_README.md); numbers copied from the files it names"
 methods/subspacead/README.md,2026-12-11,"created: standard front page (docs/templates/METHOD_README.md); numbers copied from the files it names"
 enhancements/README.md,2026-12-11,"created: standard front page (docs/templates/METHOD_README.md); numbers copied from the files it names"
+methods/adaptclip/reference/adaptclip-2025_note.md,2026-12-11,"sections 10-12 (specific to the separate research project) removed (owner: no research content); paper content unchanged"
+methods/anomalyvfm/reference/anomalyvfm-2026_note.md,2026-12-11,"sections 10-12 (specific to the separate research project) removed (owner: no research content); paper content unchanged"
+methods/adaptclip/reference/README.md,2026-12-11,"source column no longer points at the separate research project (owner); content unchanged"
+methods/anomalyvfm/reference/README.md,2026-12-11,"source column no longer points at the separate research project (owner); content unchanged"
+enhancements/experiments/enhance/t0_fusion/main.py,2026-12-11,"first docstring line no longer points at the separate research project (owner); code unchanged"

@@ -166,7 +166,7 @@ No paper results are reported for **AP, AUPRO, any AUPRO FPR limit, calibration,
 
 ## 5. Reported results
 
-All performance numbers in this section are **reported by AnomalyVFM**, not measured by DefectLens. Values use the paper’s percentage scale. **I** means image level; **P** means pixel level. Within-dataset pooling/category averaging and run uncertainty are unspecified.
+All performance numbers in this section are **reported by AnomalyVFM**, not measured by us. Values use the paper’s percentage scale. **I** means image level; **P** means pixel level. Within-dataset pooling/category averaging and run uncertainty are unspecified.
 
 The headline comparison is against the **listed methods and their documented collective auxiliary-data route**, not an exhaustive contemporary leaderboard:
 
@@ -439,7 +439,7 @@ GPU memory, A100 memory capacity, numerical precision, software versions, infere
 
 ## 9. Reproducibility
 
-**Primary reading source:** supplied comment-stripped LaTeX, marked **2601.20524v2**, cross-checked with the supplied PDF text and page images. The [arXiv record](https://arxiv.org/abs/2601.20524v2) identifies the April 9 revision and CVPR acceptance. Local PDF: :codex-file-citation{path="/Users/ahmed/Downloads/Defect Detection/research/literature/pdf/2601.20524.pdf" purpose="source"}.
+**Primary reading source:** supplied comment-stripped LaTeX, marked **2601.20524v2**, cross-checked with the supplied PDF text and page images. The [arXiv record](https://arxiv.org/abs/2601.20524v2) identifies the April 9 revision and CVPR acceptance. Local PDF: the paper PDF (2601.20524.pdf).
 
 **Release audit, checked 2026-10-15:**
 
@@ -467,130 +467,8 @@ GPU memory, A100 memory capacity, numerical precision, software versions, infere
 - **External dataset-metadata recheck, 2026-10-16:** the [dataset file listing](https://huggingface.co/datasets/MaticFuc/AnomalyVFM_Synthetic_Dataset/tree/main) identifies **dataset.zip** itself as **93.8 GB** and labels the repository licence **MIT**. The archive was not downloaded; metadata does not verify its contents or identity with the paper’s training data.
 - **Separate paper and website licences, externally checked 2026-10-16:** the [arXiv record](https://arxiv.org/abs/2601.20524v2) links the paper to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the [project-page footer](https://maticfuc.github.io/anomaly_vfm/) declares **CC BY-SA 4.0** for the website. These declarations do not establish licences for the detector code or trained weights.
 
-## 10. Leakage and overlap risks for us
-
-| Data/model relationship | Paper evidence | DefectLens implication |
-|---|---|---|
-| Main AnomalyVFM auxiliary adaptation | Synthetic images only, §§3/5 | No declared direct adaptation on benchmark photographs; foundation-model exposure remains unknown |
-| Conventional auxiliary-trained baselines | VisA test for MVTec AD; MVTec AD test for other targets, §5.1 | Track checkpoint-specific source datasets; using a MVTec-trained checkpoint on MVTec-derived reasoning images would contaminate evaluation |
-| MVTec AD, VisA | Evaluation; also conventional auxiliary sources; few-shot normal adaptation | Distinguish zero-shot, target-adapted, and source-trained checkpoints |
-| MPDD, BTAD, DTD-Synthetic, DAGM, KSDD2, Real-IAD | Evaluation datasets | No declared direct training for default AnomalyVFM; no image-level pretraining overlap audit |
-| KSDD | Additional evaluation dataset | Same uncertainty; keep its poor P-F1-max visible |
-| MVTec AD 2, MVTec LOCO AD | Not evaluated or audited in the paper | No supported performance or non-overlap claim |
-| MMAD, VisA-D&R, MMR-AD | Not used or audited | Their source-image relationships require our own lineage checks |
-| IS-Net and DINOv2 filtering | Pretrained external models, §3 | Their training provenance must be audited before synthetic labels are treated as leakage-safe |
-| GPT-4o / FLUX / RADIO / DINO pretraining | Exact corpora and benchmark overlap not specified | Generated data is not automatically independent of benchmark source data |
-| Object-tag exclusion | Manual review asserted, Supplementary §B | A lexical exclusion policy does not establish semantic category disjointness or image deduplication |
-
-**Specific semantic-overlap concern:** the supplied object vocabulary includes **smooth ceramic tile, stone tile, smooth wood plank, plywood, fabric**, and related materials. These require comparison with target-category manifests; the authors’ tag-exclusion statement is not proof of semantic separation. Background tags deliberately retain concepts such as **tile**. No synonym audit, exclusion list, duplicate search, source-group identifiers, or generator memorization analysis is reported.
-
-- **Reader inference from the real-auxiliary protocol (§§5.1, 5.3):** a checkpoint trained on MVTec AD test images cannot support independent evaluation on those same images or their derivatives. The same restriction applies to a checkpoint trained on VisA test images when evaluating those VisA images or derivatives. Record the source dataset for each checkpoint; this warning concerns the real-auxiliary training route and does not assert such direct training for the default synthetic-only AnomalyVFM.
-
-## 11. Facts that matter for our plan
-
-### Requested plan questions
-
-| Question | Verdict and paper location |
-|---|---|
-| (a) Auxiliary data / exact zero-/few-shot protocol | **Confirms** synthetic-only default detector adaptation and single-image inference, §§3–5. **Confirms** conventional cross-dataset test-split auxiliary training and 50-iteration normal-target adaptation, §§5.1/5.5. **Not stated:** exact splits/counts, shot selection, and few-shot objective. |
-| (b) Architecture / ablations | **Confirms** internal Q/V/projection LoRA, decoder, separate image head, confidence loss, §4. Tables 1/5 and Supplementary Table 3 show effects; filtering and foreground placement dominate tested component removals. |
-| (c) Headline results / fairness | **Confirms** headline average AUROC gains, Table 2. **Contradicts** universal per-dataset or per-metric superiority. Comparisons are not established as matched in resolution, auxiliary information, tuning, or compute. No MLLM comparison table. |
-| (d) Reasoning / SFT / RL | **Not stated / not evaluated.** GPT-4o generates tag lists; there is no anomaly-reasoning model, SFT/RL pipeline, explanation evaluation, grounding metric, or validated judge. |
-| (e) Leakage | **Confirms** manual object-tag screening and synthetic adaptation, Supplementary §B. **Does not establish** pretraining/source-image independence or safety on derived reasoning datasets. |
-| (f) Release / licences / compute | **Confirms** reported A100 timings and parameter counts, §6. Official artifacts exist as of the external check; current code differs from the paper and code/weight licences remain unresolved. See §9. |
-| (g) Gaps / future work | **Confirms** unresolved label/realism/filtering issues, medical generation failures, and proposed depth/few-/full-shot extensions, §7 and Supplementary §§A/B/E. |
-
-**Abstract-card audit:** the backbone and synthetic-data/adaptation idea are supported. The card’s “datasets: none” is incomplete: the paper evaluates **nine industrial and nine medical datasets**. The **94.1 / +3.3** claim applies to the **nine-industrial-dataset image-AUROC average**, not medical averages or every dataset. “Vision-only” describes detector operation; it does not establish language-free upstream pretraining.
-
-### Stated / not-stated checklist
-
-- **Stated:** generated auxiliary data and conventional baseline source route (§§3, 5.1–5.3).
-- **Stated:** single-image zero-shot inputs and direct score/map outputs (§4).
-- **Stated:** 1/2/4 normal shots and 50 adaptation iterations (§5.5); **not stated:** selection and objective.
-- **Stated:** 1024² generation, RADIO 768² input, rectangle ranges, \(T\), LoRA rank, losses, optimizer/batch/iterations (§§3–5).
-- **Stated:** AUROC/F1-max at image/pixel levels (§5.1); **not stated:** precise aggregation and threshold conventions.
-- **Not stated:** paper seeds, run count, variance, statistical tests, and independent tuning data (checked §§5–6, all result tables, Supplementary §E).
-- **Stated:** A100 time and parameter summaries (§6); **not stated:** memory/precision and detailed timing controls.
-- **Not stated in paper:** code/weight/data licences and a reproducible release commit; current external evidence is separately recorded in §9.
-
-### Exhaustive missing-details register
-
-Each line concerns the **paper**, unless it explicitly concerns a release.
-
-- not stated: complete pretraining corpora and benchmark-image exposure for all foundation models (checked: §§2–5; Supplementary A–G).
-- not stated: upstream dataset provenance and licences inherited by generators, backbones, and foreground/filtering models (checked: §§2–5; references; Supplementary A–G).
-- not stated: exact FLUX variant/checkpoint used for paper experiments (checked: §§3, 5.2, 6; Supplementary A/E).
-- not stated: generation steps, guidance, scheduler, RePaint schedule, and per-example generation seeds (checked: §3; Supplementary G).
-- not stated: GPT-4o version, vocabulary-generation instructions, sampling parameters, and generated-list revision history (checked: §3; Supplementary B/G).
-- not stated: selection data or search process for the normal/anomalous prompt templates (checked: §3; Supplementary B/G).
-- not stated: sampling probabilities over objects, anomalies, backgrounds, or combinations (checked: §3; Supplementary D/G).
-- not stated: exact removed object tags, synonym rules, reviewers, or exclusion audit records (checked: Supplementary B/G; Tables S4–S6).
-- not stated: why 100 object tags and 50 backgrounds were chosen beyond the initially generated list (checked: §3; Supplementary E/G).
-- not stated: reconciliation of 96 listed objects / 198 literal anomaly strings with reported 100 / 204 (checked: Tables S2/S4/S5; Supplementary D/G).
-- not stated: whether 10,000 counts pairs, individual images, attempted generations, or retained examples (checked: §5.2; Table S2; Supplementary D/E).
-- not stated: attempted and accepted generation counts, including counts for each filtering ablation (checked: §6; Supplementary D/E; Figure S3).
-- not stated: per-object, per-anomaly, or per-background retained sample counts (checked: Table S2; Supplementary D/G).
-- not stated: training/development/validation/final manifest identifiers and sizes (checked: §§5.1–5.5; Supplementary A–G).
-- not stated: any separate dataset used to select thresholds, prompts, architectures, or checkpoints (checked: §§5–6; Supplementary E).
-- not stated: exact benchmark subset/category inclusion and Real-IAD view handling (checked: §5.1; Tables 2–3).
-- not stated: human annotation/review process for synthetic masks, reviewer count, or agreement (checked: §3; Supplementary B/D/G).
-- not stated: mask IoU, annotation error rate, accepted-failure rate, or filtering precision/recall against human labels (checked: §6; Supplementary B/E; Figure S1).
-- not stated: DINOv2 filtering checkpoint, feature layer, input resolution, spatial matching, or mask upsampling (checked: §3; Supplementary E).
-- not stated: IS-Net checkpoint, training-source overlap, threshold, or empty-foreground handling (checked: §3; Supplementary G).
-- not stated: rectangle clipping, boundary handling, aspect-ratio controls, or full foreground containment (checked: §3, Equation 2).
-- not stated: how the 50–350 rectangle limits were selected and on which data (checked: §§3/5.2; Supplementary E).
-- not stated: how \(T=0.3\) was originally selected or whether its sweep used held-out development data (checked: §5.2; Supplementary E; Figure S3).
-- not stated: how learning rate, batch size, and 500 iterations were selected (checked: §5.2; Supplementary E).
-- not stated: AdamW betas/epsilon/weight decay, scheduler, clipping, and mixed precision for paper runs (checked: §5.2).
-- not stated: LoRA scaling, dropout, initialization, bias training, and exact frozen/trainable parameter allocation (checked: §§4/5.2; Supplementary E).
-- not stated: exact DINOv2/DINOv3 backbone sizes, checkpoints, and backbone-specific paper input transforms (checked: §§5.2/5.3; Table 1).
-- not stated: decoder channel widths, normalization groups, upsampling factors, and precise output-mask shape (checked: §4; Figure 4).
-- not stated: focal-loss parameters, pixelwise reductions, label balance, and normal/anomalous batch sampling (checked: §4; Equations 3–4; §5.2).
-- not stated: selection data and tuning process for \(\alpha=0.1\) and \(\beta=5\) (checked: §§4/5.2; Supplementary E).
-- not stated: detailed image normalization, augmentation, crop policy, and paper map postprocessing (checked: §§4–5).
-- not stated: CLS-token aggregation and exact image-head implementation for each backbone (checked: §4; Figure 4).
-- not stated: operational binary thresholds or a calibration split independent of F1-max evaluation (checked: §§4–6; Tables 2–4).
-- not stated: category-mean versus pooled metric computation within each dataset (checked: §5.1; all results tables).
-- not stated: whether normal-image pixels enter pixel metrics and at what evaluation resolution (checked: §5.1; Tables 2–3).
-- not stated: paper seeds, number of runs, shot resamplings, standard deviations, or confidence intervals (checked: §§5–6; all results tables; Supplementary E).
-- not stated: statistical hypothesis tests supporting “significant” improvements (checked: abstract; §§1/5–7; Supplementary C/E).
-- not stated: matched accepted-data size and compute controls for every data-generation ablation (checked: §6; Table 5; Supplementary E).
-- not stated: an isolated control separating LoRA from every decoder/loss change in Table 1’s FA factor (checked: §§4/5.3; Table 1).
-- not stated: which main-table baseline scores were rerun versus copied, and each exact checkpoint/configuration (checked: §5.1; Tables 2–4).
-- not stated: baseline-specific resolutions, prompts, training duration, tuning budgets, and preprocessing parity (checked: §§5–6; Tables 2–4).
-- not stated: full retraining configurations for the synthetic CLIP controls (checked: Supplementary C; Table S1).
-- not stated: few-shot source split, per-category shot definition, sampling rule, and shared samples across methods (checked: §5.5; Table 4).
-- not stated: few-shot optimizer, losses, regularization, frozen layers, and protection against all-normal adaptation collapse (checked: §5.5).
-- not stated: few-shot localization results or uncertainty across support sets (checked: §5.5; Table 4).
-- not stated: matched full-shot results substantiating the “close to full-shot” statement (checked: §5.4; Tables 2–4; §7).
-- not stated: performance evidence for arbitrary non-transformer VFMs or all future backbone families (checked: abstract; §§1/5.3/7; Table 1).
-- not stated: quantitative human validation of synthetic realism, object-appropriate defects, and claimed defect relevance (checked: §§1/3/7; Supplementary B/G).
-- not stated: a systematic explanation of KSDD’s high P-AUROC / low P-F1-max or other dataset regressions (checked: §5.4; Table 2; Supplementary F).
-- not stated: measured confidence calibration, epistemic uncertainty, or decision-risk guarantees (checked: §4; Equations 3–4; §§5–6).
-- not stated: SFT/RL data, rewards, reasoning/grounding/explanation metrics, or human-validated judges (checked: §§1–7; Supplementary A–G).
-- not stated: tested RGB-D architecture, depth-quality controls, multi-sensor alignment, or 3D evaluation protocol (checked: §7; Supplementary A–G).
-- not stated: VRAM/RAM, software versions, precision, detailed timing controls, and generation-stage time breakdown (checked: §6; Table 6; Supplementary A).
-- not stated: monetary cost, GPT-4o usage, energy, or paper dataset storage/transfer cost (checked: §§3/6; Supplementary A/D).
-- not stated: paper-linked code commit, checkpoint hashes, or code/weights/data licence terms (checked: abstract/project link; §§1–7; Supplementary A–G).
-- not stated: quantitative evidence for scaling beyond 100 tags/10,000 images or larger data making ViT-H preferable (checked: Supplementary E; Figures S4–S5).
-- not stated: source-image/derivative overlap audits for MMAD, MMR-AD, VisA-D&R, MVTec AD 2, or LOCO AD (checked: §§3/5; Supplementary B/G).
-
-## 12. Ideas and opportunities for DefectLens
-
-All expected effects below are **design proposals**, not our measured gains.
-
-| Idea | Mechanism | Paper evidence | Expected effect on us | Cost | Risk | Regime |
-|---|---|---|---|---|---|---|
-| Add a vision-only detector baseline | Synthetic auxiliary adaptation of RADIO/DINO | Table 2: 94.1 I-AUROC / 96.9 P-AUROC industrial means | Tests whether a CLIP-centered design misses a stronger detector | GPU reproduction and artifact audit | Current release differs; unknown overlap/licences | Z |
-| Prioritize synthesis verification | Compare normal/anomalous features before accepting labels | Table 5: no filtering −3.8 I / −14.6 P AUROC | Potentially improves auxiliary-label quality | Feature extraction plus manual audit | Feature change can be non-anomalous; filter bias | Z |
-| Constrain synthetic defect placement | Foreground-centered inpainting | Table 5: no foreground −1.4 I / −5.8 P AUROC | Reduces background shortcuts | Foreground model and provenance checks | Misses background/logical defects | Z |
-| Test internal adaptation explicitly | Q/V/output adapters with fixed decoder/data controls | Table 1: FA improves all three backbones’ AUROC | Separates representation limitations from head limitations | Moderate adapter training | Original factor is partly bundled | Z/A |
-| Treat noisy-mask weighting as an ablation | Compare Equation 4 with fixed weighting and audited masks | Table 5: no confidence −2.0 P-AUROC / −6.3 P-F1 | Could improve noisy synthetic supervision | Small extra head; validation | \(C>1\); no calibrated uncertainty evidence | Z/A |
-| Evaluate maps with region/threshold metrics | Add AUPRO/AP and frozen operating points | Table 2: KSDD 99.0 P-AUROC / 10.1 P-F1 | Exposes deployment failures hidden by ranking metrics | Evaluation work | No AUPRO evidence in this paper | All |
-| Explore target-normal adaptation carefully | Adapt synthetic-pretrained detector on limited normals | Table 4: MVTec AD 97.2/97.9/98.2 I-AUROC | Candidate few-shot path | Extra adaptation; support-set repeats | Objective and shot sampling unspecified | Target-adapted few-shot |
-| Explore depth augmentation | Add monocular depth, with real-depth controls | §7 proposes Marigold; no reported result | **Speculation:** may expose geometric defects | Additional model and 3D data | Estimated depth may invent structure | Z/RGB-D |
-| Ground explanations with detector evidence | Feed verified maps/regions to our reasoner | §4 supplies maps; no reasoning experiment | **Speculation:** alternative perception source | Reasoner integration/evaluation | Detector masks do not validate explanations | Reasoning |
-| Calibrate scores independently | Separate decision calibration from learned loss confidence | No decision-calibration results; Equation 4 is training weighting | **Speculation:** controlled accept/reject behavior | Calibration data | Domain shift and dependent samples | C |
+## 10-12. (removed at import)
+Sections 10-12 were specific to a separate project (its leakage risks, plan and ideas) and were removed.
 
 ## 13. Connections
 
@@ -750,7 +628,7 @@ These are **source-provided labels**, not a validated defect taxonomy. The compl
 
 ## 15. Extracts
 
-The results block contains **737 numeric records** generated from the LaTeX result tables, including printed improvement annotations. Every number is **reported by AnomalyVFM**; no DefectLens performance or reader-computed average is included. Approximate plot readings and current-release README results are excluded.
+The results block contains **737 numeric records** generated from the LaTeX result tables, including printed improvement annotations. Every number is **reported by AnomalyVFM**; no measured performance of ours or reader-computed average is included. Approximate plot readings and current-release README results are excluded.
 
 **Controlled vocabulary for complete compact records:**
 
