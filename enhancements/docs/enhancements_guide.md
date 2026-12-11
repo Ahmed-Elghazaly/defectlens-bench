@@ -322,7 +322,7 @@ training; W1b: trained on the synthetic pairs it learned wrong-sign weights). We
 from each other added +0.07 to +0.13. A bake-off of other papers' scorers (SubspaceAD, LocalSubspaceAD, ANoCo) found plain
 nearest match as good as any once added to V1. Best exploratory numbers so far (4 good photos): MVTec AD 98.73, VisA 96.28,
 BTAD 96.77, MPDD 91.24.
-Source: ENHANCE.md §9 "Probe result", "W1b result", "Step 2 result", "Step 2b result"; DECISIONS 2026-12-09 "Probe result".
+Source: ENHANCE.md §9 "Probe result", "W1b result", "Step 2 result", "Step 2b result".
 
 ---
 

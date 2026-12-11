@@ -1,0 +1,45 @@
+dataset,shots,rank,method,image_auroc,class,source,protocol,checked
+MVTec AD,1,1,VerdictAD + AnomalyDINO,98.1,with 9B judge,arXiv 2611.02654 Table 1,"training-free; frozen 9B decision model (Clef-Flash) refines a DINOv2 detector; mean of seeds; authors exclude the '+' rows from their own ranking",paper text 2026-12-10
+MVTec AD,1,2,VerdictAD + SubspaceAD,98.0,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+MVTec AD,1,3,ANoCo,97.9,vision only,arXiv 2605.28428 Table 1 (CVPR 2026),"training-free; DINOv3-L/16 layer 18; seeds not stated in the main text",paper text 2026-12-10
+MVTec AD,1,4,Flownomaly,97.8,vision only,arXiv 2610.32964 Table (few_shot_mvtec_visa),"DINOv2-g/14-reg at 672 px; 3 seeds; 30 rotations per support photo",paper text 2026-12-10
+MVTec AD,1,5,VerdictAD (default detector),97.5,with 9B judge,arXiv 2611.02654 Table 1,DINOv2-L layer 18 at 672 px + judge,paper text 2026-12-10
+MVTec AD,1,6,LocalSubspaceAD (DINOv2),97.33,vision only,arXiv 2611.32424 Table 1,"10 seeds; ViT-g/14 with registers; its re-runs: SubspaceAD 96.04, UniVAD 96.06",paper text 2026-12-10
+MVTec AD,1,7,SubspaceAD,97.1,vision only,arXiv 2602.23013 Table main_comparison,"5 seeds, 672 px, DINOv2-G; the 98.1 in our ledger is the tau ablation table, excluded; team re-run 95.84, ours 95.67",paper text 2026-12-10
+MVTec AD,2,1,VerdictAD + AnomalyDINO / + SubspaceAD,98.6,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+MVTec AD,2,2,Flownomaly,98.4,vision only,arXiv 2610.32964,as above,paper text 2026-12-10
+MVTec AD,2,2,ANoCo,98.4,vision only,arXiv 2605.28428 Table 1,as above,paper text 2026-12-10
+MVTec AD,2,4,LocalSubspaceAD (DINOv2),98.00,vision only,arXiv 2611.32424 Table 1,as above,paper text 2026-12-10
+MVTec AD,2,5,DictAS,97.4,vision-language (CLIP),arXiv 2508.13560 Table E2,"CLIP ViT-L/14-336 at 336 px; trained on all VisA normal photos (MVTec AD for the VisA test); 5 seeds",paper text 2026-12-10
+MVTec AD,4,1,VerdictAD + AnomalyDINO,98.9,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+MVTec AD,4,2,DictAS,98.8,vision-language (CLIP),arXiv 2508.13560 Table E3,as above,paper text 2026-12-10
+MVTec AD,4,2,VerdictAD + SubspaceAD,98.8,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+MVTec AD,4,4,ANoCo,98.7,vision only,arXiv 2605.28428 Table 1,as above,paper text 2026-12-10
+MVTec AD,4,4,VerdictAD (default detector),98.7,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+MVTec AD,4,6,LocalSubspaceAD (DINOv2),98.58,vision only,arXiv 2611.32424 Table 1,as above,paper text 2026-12-10
+MVTec AD,4,7,Flownomaly,98.5,vision only,arXiv 2610.32964,as above,paper text 2026-12-10
+VisA,1,1,VerdictAD + SubspaceAD,95.9,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+VisA,1,2,VerdictAD (default detector),95.7,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+VisA,1,3,Flownomaly,95.3,vision only,arXiv 2610.32964,as above,paper text 2026-12-10
+VisA,1,4,LocalSubspaceAD (DINOv2),94.00,vision only,arXiv 2611.32424 Table 1,as above,paper text 2026-12-10
+VisA,1,5,DPLM-AD,93.71,vision only,arXiv 2611.35541 Table I,"5 seeds; DINOv3-L/16 at 512 px",paper text 2026-12-10
+VisA,1,6,SubspaceAD,93.2,vision only,arXiv 2602.23013 Table main_comparison,"team re-run 92.74, ours 92.56",paper text 2026-12-10
+VisA,2,1,VerdictAD (default detector),96.5,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+VisA,2,2,Flownomaly,96.1,vision only,arXiv 2610.32964,as above,paper text 2026-12-10
+VisA,2,3,LocalSubspaceAD (DINOv2),95.20,vision only,arXiv 2611.32424 Table 1,as above,paper text 2026-12-10
+VisA,2,4,INP-Former,94.6,vision only,arXiv 2503.02424 Table 2-shot,trained per class on the k photos (ViT-B),paper text 2026-12-10
+VisA,4,1,VerdictAD (default detector),96.9,with 9B judge,arXiv 2611.02654 Table 1,as above,paper text 2026-12-10
+VisA,4,2,INP-Former,96.4,vision only,arXiv 2503.02424 Table few-shot-main-performance,as above,paper text 2026-12-10
+VisA,4,3,Flownomaly,96.3,vision only,arXiv 2610.32964,as above,paper text 2026-12-10
+VisA,4,4,LocalSubspaceAD (DINOv2),96.21,vision only,arXiv 2611.32424 Table 1,as above,paper text 2026-12-10
+MPDD,1,1,GraphCore,84.7,vision only,"arXiv 2504.06740 appendix MPDD table, quoting GraphCore (ICLR 2023)",GraphCore's own paper not opened,MultiADS text 2026-12-10
+MPDD,1,2,April-GAN,84.6,vision-language (CLIP),arXiv 2504.06740 appendix MPDD table,trained on MVTec AD,paper text 2026-12-10
+MPDD,1,3,DictAS,81.3,vision-language (CLIP),arXiv 2508.13560 Table E1,as above,paper text 2026-12-10
+MPDD,2,1,MultiADS,86.6,vision-language (CLIP),arXiv 2504.06740 appendix MPDD table,trained on MVTec AD,paper text 2026-12-10
+MPDD,2,2,GraphCore,85.4,vision only,arXiv 2504.06740 (quoted),as above,MultiADS text 2026-12-10
+MPDD,4,1,PromptAD,88.0,vision-language (CLIP),"arXiv 2508.13560 Table E3 (DictAS's re-run of PromptAD, fine-tuned per class)",per-class prompt tuning,paper text 2026-12-10
+MPDD,4,2,DictAS,87.3,vision-language (CLIP),arXiv 2508.13560 Table E3,as above,paper text 2026-12-10
+MPDD,4,3,MultiADS-F,86.2,vision-language (CLIP),arXiv 2504.06740 appendix MPDD table,as above,paper text 2026-12-10
+BTAD,1,1,DictAS,96.2,vision-language (CLIP),arXiv 2508.13560 Table E1,as above,paper text 2026-12-10
+BTAD,2,1,DictAS,95.6,vision-language (CLIP),arXiv 2508.13560 Table E2,as above,paper text 2026-12-10
+BTAD,4,1,DictAS,96.5,vision-language (CLIP),arXiv 2508.13560 Table E3,as above,paper text 2026-12-10

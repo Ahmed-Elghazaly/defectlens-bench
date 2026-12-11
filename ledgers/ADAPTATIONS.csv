@@ -8,3 +8,4 @@ methods/mrad/requirements_v2.txt,2026-12-11,"tabulate added (imported by src/tes
 enhancements/tests/enhance/test_v1_w1_analyse.py,2026-12-11,"the two real-output tests also skip when the score files (*.npz, on Hugging Face) are not fetched; with them fetched they run and pass"
 methods/anomalyvfm/.gitignore,2026-12-11,"!reference/paper/ appended: the original kept paper files out of git (copyright, public repo); this private repo keeps them on the owner's request (PDFs on Hugging Face)"
 methods/adaptclip/.gitignore,2026-12-11,"!reference/paper/ appended: the original kept paper files out of git (copyright, public repo); this private repo keeps them on the owner's request (PDFs on Hugging Face)"
+enhancements/docs/enhancements_guide.md,2026-12-11,"one pointer to a decision log outside this repo removed (owner: no references to the separate research)"
