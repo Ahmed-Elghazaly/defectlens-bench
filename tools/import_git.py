@@ -1,26 +1,34 @@
-"""Import the committed files of a source git repository into a folder of this repo, with a provenance row per file.
+"""Import files from a source (git commit, git working tree, or plain folder) into this repo, with a record per file.
 
-What: copies every file tracked at one commit of a source repository (its committed bytes, read with `git cat-file`,
-never the working tree) into a destination folder here, applies prefix renames and exclusions, keeps the executable bit,
-and appends one row per file to ledgers/PROVENANCE.csv (destination path, source id and URL, commit, source path,
-SHA-256, bytes). Submodules (gitlinks) are not copied: they are returned so the caller adds them at the same pinned
-commit. A destination file that already exists is an error (nothing is overwritten).
+What: copies each source file into a destination folder here (prefix renames and exclusions applied; executable bit
+kept) and decides where it lives:
+  - git (text-sized files): written into the repo; one row in ledgers/PROVENANCE.csv
+    (destination path, source id and URL, commit, source path, SHA-256, bytes, transform);
+  - artifact (weights, arrays, archives, office documents, PDFs, images over 1 MB, any file over 5 MB, notebooks
+    over 2 MB): written into the staging folder (outside git, uploaded later to Hugging Face); one row in
+    ledgers/ARTIFACTS.csv. A notebook that becomes an artifact also gets a copy with its outputs stripped in git
+    (PROVENANCE row with transform 'strip-outputs'), so the code stays readable in the repo.
+Sources: `import_repo` reads committed bytes at one commit (`git cat-file`, never the working tree) and returns
+submodules (gitlinks) for the caller to add at the same pin; `import_untracked` takes files that exist only in a
+repo's working tree; `import_dir` takes a plain folder (e.g. a teammate's Drive export). Nothing is ever overwritten.
 
-Why: one repo now holds four projects' code; each file must be traceable to the exact commit it came from, and the
-originals stay untouched (they are only read).
+Why: one repo now holds four projects; every file must be traceable to where it came from, big files must stay out of
+git (AGENTS.md section 4), and the sources stay untouched (they are only read).
 
-Usage:
-  python tools/import_git.py --src ~/Downloads/AnomalyVFM-Repro --source-id avfm_repro \
+Usage (git source):
+  python tools/import_git.py --src ~/Downloads/AnomalyVFM-Repro --source-id avfm_repo \
       --source-url https://github.com/Ahmed-Elghazaly/anomalyvfm-repro --dest methods/anomalyvfm \
-      --exclude '.claude/**' --exclude 'tests/hooks/**' --rename AGENTS.md=docs/history/AGENTS.md
+      --exclude '.claude/**' --rename AGENTS.md=docs/history/AGENTS.md
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import datetime
 import fnmatch
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -29,7 +37,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROVENANCE = ROOT / "ledgers" / "PROVENANCE.csv"
-FIELDS = ["dest_path", "source_id", "source_url", "commit", "source_path", "sha256", "bytes"]
+ARTIFACTS = ROOT / "ledgers" / "ARTIFACTS.csv"
+STAGING = ROOT.parent / "defectlens-bench-artifacts"  # outside git; mirrors repo paths; uploaded to Hugging Face
+FIELDS = ["dest_path", "source_id", "source_url", "commit", "source_path", "sha256", "bytes", "transform"]
+ARTIFACT_FIELDS = ["dest_path", "sha256", "bytes", "source_id", "source_url", "commit", "source_path", "hf_repo",
+                   "uploaded"]
+HF_REPO = "NanoPhotonic/defectlens-bench-artifacts"
+
+ALWAYS_ARTIFACT = {".pth", ".pt", ".ckpt", ".safetensors", ".bin", ".npz", ".npy", ".parquet", ".pkl", ".h5",
+                   ".zip", ".tar", ".gz", ".tgz", ".xz", ".7z", ".pptx", ".ppt", ".docx", ".doc", ".xlsx", ".xls",
+                   ".pdf", ".mp4"}
+IMAGES = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp"}
+IMAGE_LIMIT = 1_000_000  # bytes: small figures stay in git so READMEs can show them
+NOTEBOOK_LIMIT = 2_000_000  # bytes: bigger executed notebooks go whole to HF, a stripped copy to git
+SIZE_LIMIT = 5_000_000  # bytes: anything bigger is an artifact
 
 
 @dataclass(frozen=True)
@@ -62,7 +83,7 @@ def excluded(path: str, patterns: list[str]) -> bool:
 
 
 def renamed(path: str, renames: dict[str, str]) -> str:
-    """Longest matching prefix rename (exact file or folder prefix ending in '/')."""
+    """Longest matching prefix rename (exact file, or folder prefix ending in '/'; '' as NEW drops the prefix)."""
     for old in sorted(renames, key=len, reverse=True):
         new = renames[old]
         if path == old:
@@ -72,67 +93,146 @@ def renamed(path: str, renames: dict[str, str]) -> str:
     return path
 
 
+def is_artifact(name: str, size: int) -> bool:
+    ext = Path(name).suffix.lower()
+    if ext in ALWAYS_ARTIFACT or size > SIZE_LIMIT:
+        return True
+    if ext in IMAGES:
+        return size > IMAGE_LIMIT
+    if ext == ".ipynb":
+        return size > NOTEBOOK_LIMIT
+    return False
+
+
+def strip_notebook(data: bytes) -> bytes:
+    """The notebook without outputs, execution counts or widget state (cells, sources and other metadata kept)."""
+    nb = json.loads(data.decode("utf-8-sig"))
+    for cell in nb.get("cells", []):
+        if cell.get("cell_type") == "code":
+            cell["outputs"] = []
+            cell["execution_count"] = None
+    nb.get("metadata", {}).pop("widgets", None)
+    return (json.dumps(nb, indent=1, ensure_ascii=False) + "\n").encode()
+
+
+def rel_to_root(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+
+
+def place(data: bytes, dest_rel: str, executable: bool, meta: dict, dest: Path, staging: Path) -> tuple[list, list]:
+    """Write one file where it belongs; returns (provenance rows, artifact rows)."""
+    target = dest / dest_rel
+    prov, arts = [], []
+    if is_artifact(dest_rel, len(data)):
+        staged = staging / rel_to_root(target) if target.is_relative_to(ROOT) else staging / dest_rel
+        if staged.exists() or target.exists():
+            raise FileExistsError(f"{staged if staged.exists() else target} exists; nothing is overwritten")
+        staged.parent.mkdir(parents=True, exist_ok=True)
+        staged.write_bytes(data)
+        arts.append({"dest_path": rel_to_root(target), "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
+                     **meta, "hf_repo": HF_REPO, "uploaded": ""})
+        if dest_rel.lower().endswith(".ipynb"):
+            try:
+                stripped = strip_notebook(data)
+            except (ValueError, UnicodeDecodeError):
+                return prov, arts  # not a readable notebook: the artifact alone keeps it
+            stripped_target = target.with_name(target.stem + ".stripped.ipynb")
+            prov += write_file(stripped, stripped_target, False, meta, f"strip-outputs of {rel_to_root(target)}")
+        return prov, arts
+    return write_file(data, target, executable, meta, ""), arts
+
+
+def write_file(data: bytes, target: Path, executable: bool, meta: dict, transform: str) -> list[dict]:
+    if target.exists():
+        raise FileExistsError(f"{target} exists; nothing is overwritten")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    if executable:
+        target.chmod(target.stat().st_mode | 0o111)
+    return [{"dest_path": rel_to_root(target), **meta, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
+             "transform": transform}]
+
+
 def import_repo(src: Path, dest: Path, source_id: str, source_url: str, commit: str = "HEAD",
                 exclude: list[str] | None = None, renames: dict[str, str] | None = None,
-                provenance: Path = PROVENANCE) -> tuple[list[dict], list[Entry]]:
-    """Copy the files tracked at commit into dest. Returns (provenance rows written, submodule entries skipped)."""
+                provenance: Path = PROVENANCE, artifacts: Path = ARTIFACTS, staging: Path = STAGING
+                ) -> tuple[list[dict], list[Entry]]:
+    """Copy the files tracked at commit into dest. Returns (provenance + artifact rows written, submodules skipped)."""
     full = git(src, "rev-parse", commit).decode().strip()
-    rows, subs = [], []
+    prov, arts, subs = [], [], []
     for e in entries(src, full):
         if excluded(e.path, exclude or []):
             continue
         if e.mode == "160000":
             subs.append(e)
             continue
-        target = dest / renamed(e.path, renames or {})
-        if target.exists():
-            raise FileExistsError(f"{target} exists; nothing is overwritten")
-        data = git(src, "cat-file", "blob", e.oid)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-        if e.mode == "100755":
-            target.chmod(target.stat().st_mode | 0o111)
-        rows.append({"dest_path": target.relative_to(ROOT).as_posix() if target.is_relative_to(ROOT) else str(target),
-                     "source_id": source_id, "source_url": source_url, "commit": full, "source_path": e.path,
-                     "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
-    write_rows(provenance, rows)
-    return rows, subs
+        meta = {"source_id": source_id, "source_url": source_url, "commit": full, "source_path": e.path}
+        p, a = place(git(src, "cat-file", "blob", e.oid), renamed(e.path, renames or {}), e.mode == "100755", meta,
+                     dest, staging)
+        prov += p
+        arts += a
+    write_rows(provenance, prov, FIELDS)
+    write_rows(artifacts, arts, ARTIFACT_FIELDS)
+    return prov + arts, subs
+
+
+def mtime_utc(path: Path) -> str:
+    return datetime.datetime.fromtimestamp(path.stat().st_mtime, datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def import_untracked(src: Path, paths: list[str], dest: Path, source_id: str, source_url: str,
-                     provenance: Path = PROVENANCE) -> list[dict]:
+                     provenance: Path = PROVENANCE, artifacts: Path = ARTIFACTS, staging: Path = STAGING) -> list[dict]:
     """Copy files that exist only in the source's working tree (never committed there, e.g. hidden by a too-broad
-    .gitignore) into dest at the same relative paths; the provenance commit field reads 'working-tree <mtime UTC>'.
-    Refuses tracked files (they must come from import_repo, i.e. from a commit) and never overwrites."""
-    import datetime
-
-    rows = []
+    .gitignore) into dest at the same relative paths; commit field 'working-tree <mtime UTC>'. Refuses tracked files
+    (they must come from import_repo, i.e. from a commit)."""
+    prov, arts = [], []
     for rel in paths:
         if git(src, "ls-files", "--", rel).strip():
             raise ValueError(f"{rel} is tracked in {src}; import it from a commit with import_repo")
         source = src / rel
-        data = source.read_bytes()
-        target = dest / rel
-        if target.exists():
-            raise FileExistsError(f"{target} exists; nothing is overwritten")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(data)
-        mtime = datetime.datetime.fromtimestamp(source.stat().st_mtime, datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-        rows.append({"dest_path": target.relative_to(ROOT).as_posix() if target.is_relative_to(ROOT) else str(target),
-                     "source_id": source_id, "source_url": source_url, "commit": f"working-tree {mtime}",
-                     "source_path": rel, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)})
-    write_rows(provenance, rows)
-    return rows
+        meta = {"source_id": source_id, "source_url": source_url, "commit": f"working-tree {mtime_utc(source)}",
+                "source_path": rel}
+        p, a = place(source.read_bytes(), rel, os.access(source, os.X_OK), meta, dest, staging)
+        prov += p
+        arts += a
+    write_rows(provenance, prov, FIELDS)
+    write_rows(artifacts, arts, ARTIFACT_FIELDS)
+    return prov + arts
 
 
-def write_rows(path: Path, rows: list[dict]) -> None:
-    """Append rows to the provenance CSV (header written once)."""
+def import_dir(src: Path, dest: Path, source_id: str, source_url: str, exclude: list[str] | None = None,
+               renames: dict[str, str] | None = None, only: set[str] | None = None,
+               provenance: Path = PROVENANCE, artifacts: Path = ARTIFACTS, staging: Path = STAGING) -> list[dict]:
+    """Copy a plain folder (no git; '.DS_Store' skipped); commit field 'folder-copy <mtime UTC>'. only: if given, the
+    source-relative paths to take (everything else skipped)."""
+    prov, arts = [], []
+    for path in sorted(p for p in src.rglob("*") if p.is_file() and p.name != ".DS_Store"):
+        rel = path.relative_to(src).as_posix()
+        if excluded(rel, exclude or []) or (only is not None and rel not in only):
+            continue
+        meta = {"source_id": source_id, "source_url": source_url, "commit": f"folder-copy {mtime_utc(path)}",
+                "source_path": rel}
+        p, a = place(path.read_bytes(), renamed(rel, renames or {}), os.access(path, os.X_OK), meta, dest, staging)
+        prov += p
+        arts += a
+    write_rows(provenance, prov, FIELDS)
+    write_rows(artifacts, arts, ARTIFACT_FIELDS)
+    return prov + arts
+
+
+def write_rows(path: Path, rows: list[dict], fields: list[str]) -> None:
+    """Append rows to a ledger CSV (header written once; an existing header must match)."""
     if not rows:
         return
+    if path.exists():
+        with open(path, newline="") as f:
+            header = next(csv.reader(f), None)
+        if header != fields:
+            raise ValueError(f"{path} header {header} differs from {fields}")
     new = not path.exists()
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w = csv.DictWriter(f, fieldnames=fields)
         if new:
             w.writeheader()
         w.writerows(rows)
@@ -151,7 +251,7 @@ def main(argv: list[str]) -> None:
     renames = dict(r.split("=", 1) for r in a.rename)
     rows, subs = import_repo(Path(os.path.expanduser(a.src)), ROOT / a.dest, a.source_id, a.source_url, a.commit,
                              a.exclude, renames)
-    print(f"{len(rows)} files imported into {a.dest} ({sum(r['bytes'] for r in rows) / 1e6:.1f} MB)")
+    print(f"{len(rows)} files imported into {a.dest} ({sum(int(r['bytes']) for r in rows) / 1e6:.1f} MB)")
     for s in subs:
         print(f"submodule (add separately): {s.path} @ {s.oid}")
 
