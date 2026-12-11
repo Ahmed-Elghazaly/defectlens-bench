@@ -1,0 +1,7 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "liver_ct": {}
+  }
+}

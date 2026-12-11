@@ -1,0 +1,46 @@
+26-11-30 00:05:53.074 - INFO: CLIP backbone frozen explicitly: 427,944,193 parameters (requires_grad=False, eval mode)
+26-11-30 00:05:55.008 - INFO: Parameter audit [mrad-clip]: architectural=14,214,400 | paper_table4=9,491,968 | expected_active=3,979,776 | dead_mlp=4,722,432 | dead_cpp=5,512,192
+26-11-30 00:05:55.012 - INFO: Training from scratch (seed=111, paper_exact=True, lr=0.0005, cls_loss=bce)
+26-11-30 00:09:56.579 - INFO: epoch [1/6] [FT] step 50/271 | loss=1.7635 | lr=0.000500 | elapsed=241.6s
+26-11-30 00:13:56.656 - INFO: epoch [1/6] [FT] step 100/271 | loss=1.6376 | lr=0.000500 | elapsed=481.6s
+26-11-30 00:17:56.728 - INFO: epoch [1/6] [FT] step 150/271 | loss=1.5164 | lr=0.000500 | elapsed=721.7s
+26-11-30 00:21:56.967 - INFO: epoch [1/6] [FT] step 200/271 | loss=1.2918 | lr=0.000500 | elapsed=962.0s
+26-11-30 00:25:57.296 - INFO: epoch [1/6] [FT] step 250/271 | loss=0.9500 | lr=0.000500 | elapsed=1202.3s
+26-11-30 00:27:34.394 - INFO: epoch [1/6] [FT] step 271/271 | loss=0.8239 | lr=0.000500 | elapsed=1299.4s
+26-11-30 00:27:34.468 - INFO: EPOCH DONE [1/6] [FT Stage] seg_loss=0.7916 image_loss=0.6496 total_loss=1.4411 lr=0.000500 time=1299.4s vram=5237.3MB
+26-11-30 00:31:41.363 - INFO: epoch [2/6] [CLIP] step 50/271 | loss=0.9211 | lr=0.000500 | elapsed=246.2s
+26-11-30 00:35:47.339 - INFO: epoch [2/6] [CLIP] step 100/271 | loss=1.0022 | lr=0.000500 | elapsed=492.2s
+26-11-30 00:39:52.116 - INFO: epoch [2/6] [CLIP] step 150/271 | loss=0.9596 | lr=0.000500 | elapsed=736.9s
+26-11-30 00:43:57.974 - INFO: epoch [2/6] [CLIP] step 200/271 | loss=0.9871 | lr=0.000500 | elapsed=982.8s
+26-11-30 00:48:03.498 - INFO: epoch [2/6] [CLIP] step 250/271 | loss=1.0034 | lr=0.000500 | elapsed=1228.3s
+26-11-30 00:49:43.140 - INFO: epoch [2/6] [CLIP] step 271/271 | loss=0.9933 | lr=0.000500 | elapsed=1328.0s
+26-11-30 00:49:43.182 - INFO: EPOCH DONE [2/6] [CLIP Stage] clip_loss=0.9775 lr=0.000500 time=1328.0s vram=5410.2MB
+26-11-30 00:53:50.405 - INFO: epoch [3/6] [CLIP] step 50/271 | loss=1.0001 | lr=0.000500 | elapsed=246.5s
+26-11-30 00:57:56.294 - INFO: epoch [3/6] [CLIP] step 100/271 | loss=0.9581 | lr=0.000500 | elapsed=492.3s
+26-11-30 01:02:02.737 - INFO: epoch [3/6] [CLIP] step 150/271 | loss=0.8800 | lr=0.000500 | elapsed=738.8s
+26-11-30 01:06:08.823 - INFO: epoch [3/6] [CLIP] step 200/271 | loss=0.9683 | lr=0.000500 | elapsed=984.9s
+26-11-30 01:10:15.443 - INFO: epoch [3/6] [CLIP] step 250/271 | loss=0.9163 | lr=0.000500 | elapsed=1231.5s
+26-11-30 01:11:54.856 - INFO: epoch [3/6] [CLIP] step 271/271 | loss=1.0020 | lr=0.000500 | elapsed=1330.9s
+26-11-30 01:11:54.903 - INFO: EPOCH DONE [3/6] [CLIP Stage] clip_loss=0.9466 lr=0.000500 time=1331.0s vram=5410.0MB
+26-11-30 01:16:02.124 - INFO: epoch [4/6] [CLIP] step 50/271 | loss=0.9969 | lr=0.000500 | elapsed=246.5s
+26-11-30 01:20:08.099 - INFO: epoch [4/6] [CLIP] step 100/271 | loss=0.9312 | lr=0.000500 | elapsed=492.4s
+26-11-30 01:24:14.215 - INFO: epoch [4/6] [CLIP] step 150/271 | loss=1.0015 | lr=0.000500 | elapsed=738.6s
+26-11-30 01:28:20.005 - INFO: epoch [4/6] [CLIP] step 200/271 | loss=0.9887 | lr=0.000500 | elapsed=984.3s
+26-11-30 01:32:26.914 - INFO: epoch [4/6] [CLIP] step 250/271 | loss=0.9862 | lr=0.000500 | elapsed=1231.2s
+26-11-30 01:34:06.562 - INFO: epoch [4/6] [CLIP] step 271/271 | loss=0.8585 | lr=0.000500 | elapsed=1330.9s
+26-11-30 01:34:06.604 - INFO: EPOCH DONE [4/6] [CLIP Stage] clip_loss=0.9382 lr=0.000500 time=1330.9s vram=5409.9MB
+26-11-30 01:38:14.157 - INFO: epoch [5/6] [CLIP] step 50/271 | loss=0.8913 | lr=0.000500 | elapsed=246.8s
+26-11-30 01:42:20.396 - INFO: epoch [5/6] [CLIP] step 100/271 | loss=0.9795 | lr=0.000500 | elapsed=493.0s
+26-11-30 01:46:26.176 - INFO: epoch [5/6] [CLIP] step 150/271 | loss=0.8934 | lr=0.000500 | elapsed=738.8s
+26-11-30 01:50:32.360 - INFO: epoch [5/6] [CLIP] step 200/271 | loss=0.9770 | lr=0.000500 | elapsed=985.0s
+26-11-30 01:54:38.436 - INFO: epoch [5/6] [CLIP] step 250/271 | loss=0.9416 | lr=0.000500 | elapsed=1231.1s
+26-11-30 01:56:18.018 - INFO: epoch [5/6] [CLIP] step 271/271 | loss=1.0033 | lr=0.000500 | elapsed=1330.7s
+26-11-30 01:56:18.067 - INFO: EPOCH DONE [5/6] [CLIP Stage] clip_loss=0.9316 lr=0.000500 time=1330.7s vram=5409.6MB
+26-11-30 02:00:24.791 - INFO: epoch [6/6] [CLIP] step 50/271 | loss=0.9350 | lr=0.000500 | elapsed=246.0s
+26-11-30 02:04:31.109 - INFO: epoch [6/6] [CLIP] step 100/271 | loss=0.9575 | lr=0.000500 | elapsed=492.3s
+26-11-30 02:08:36.947 - INFO: epoch [6/6] [CLIP] step 150/271 | loss=0.9274 | lr=0.000500 | elapsed=738.1s
+26-11-30 02:12:42.923 - INFO: epoch [6/6] [CLIP] step 200/271 | loss=0.9174 | lr=0.000500 | elapsed=984.1s
+26-11-30 02:16:49.313 - INFO: epoch [6/6] [CLIP] step 250/271 | loss=0.8859 | lr=0.000500 | elapsed=1230.5s
+26-11-30 02:18:29.094 - INFO: epoch [6/6] [CLIP] step 271/271 | loss=1.0203 | lr=0.000500 | elapsed=1330.3s
+26-11-30 02:18:29.139 - INFO: EPOCH DONE [6/6] [CLIP Stage] clip_loss=0.9272 lr=0.000500 time=1330.3s vram=5410.4MB
+26-11-30 02:18:30.287 - INFO: MRAD-CLIP final model saved atomically with full metadata -> /kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth

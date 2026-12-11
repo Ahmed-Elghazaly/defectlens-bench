@@ -1,0 +1,769 @@
+{
+  "schema_version": "mrad_heatmap_pack_v1",
+  "generated_at_utc": "2026-12-10T08:38:19+00:00",
+  "dataset": "dtd_synthetic",
+  "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+  "ranking_note": "hard_fn, hard_fp, and best_tp were selected by EXACT full-dataset ranking over all 1304 test samples using mrad-clip; additional per-category best/hardest anomalies fill up to max_total_samples=24.",
+  "total_dataset_samples": 1304,
+  "heads_included": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "primary_rank_head": "mrad-clip",
+  "pack_size": 256,
+  "true_rgb_guaranteed": true,
+  "total_saved_samples": 24,
+  "total_pack_bytes": 8616853,
+  "samples": [
+    {
+      "pack_index": 0,
+      "sample_id": "dtd_synthetic:test:Mesh_114:bad:002",
+      "cls_name": "Mesh_114",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Mesh_114/test/bad/002.png",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:Mesh_114"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.19123,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.23873,
+          "y_cls": 0.477191,
+          "topk_mean": 0.00027,
+          "map_min": 2.9e-05,
+          "map_max": 0.000583
+        },
+        "mrad-clip": {
+          "fused_score": 0.19123,
+          "y_cls": 0.367459,
+          "topk_mean": 0.015002,
+          "map_min": 0.003298,
+          "map_max": 0.022136
+        }
+      },
+      "npz_relpath": "samples/00_Mesh_114_dtd_synthetic_test_Mesh_114_bad_.npz",
+      "npz_bytes": 362713,
+      "npz_sha256": "4562c4e508060e301c30db9eac4b0ddb0b1c2f9dd3927d98fc80d749f8967a2c"
+    },
+    {
+      "pack_index": 1,
+      "sample_id": "dtd_synthetic:test:Mesh_114:bad:079",
+      "cls_name": "Mesh_114",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Mesh_114/test/bad/079.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.191341,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.237422,
+          "y_cls": 0.47394,
+          "topk_mean": 0.000904,
+          "map_min": 2.7e-05,
+          "map_max": 0.001652
+        },
+        "mrad-clip": {
+          "fused_score": 0.191341,
+          "y_cls": 0.362548,
+          "topk_mean": 0.020133,
+          "map_min": 0.002372,
+          "map_max": 0.028473
+        }
+      },
+      "npz_relpath": "samples/01_Mesh_114_dtd_synthetic_test_Mesh_114_bad_.npz",
+      "npz_bytes": 379553,
+      "npz_sha256": "694c81d4dd423417a40aaf02abfdf4474422332cb4c9f791e4d4d371357eb32e"
+    },
+    {
+      "pack_index": 2,
+      "sample_id": "dtd_synthetic:test:Mesh_114:bad:060",
+      "cls_name": "Mesh_114",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Mesh_114/test/bad/060.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.191806,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.238676,
+          "y_cls": 0.476379,
+          "topk_mean": 0.000974,
+          "map_min": 3.1e-05,
+          "map_max": 0.002167
+        },
+        "mrad-clip": {
+          "fused_score": 0.191806,
+          "y_cls": 0.368508,
+          "topk_mean": 0.015104,
+          "map_min": 0.002721,
+          "map_max": 0.022831
+        }
+      },
+      "npz_relpath": "samples/02_Mesh_114_dtd_synthetic_test_Mesh_114_bad_.npz",
+      "npz_bytes": 373415,
+      "npz_sha256": "772b2d1d926bfa35424ec9f12e9ec88f410fe8109a475551556d70f73f6a57e6"
+    },
+    {
+      "pack_index": 3,
+      "sample_id": "dtd_synthetic:test:Woven_068:bad:067",
+      "cls_name": "Woven_068",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Woven_068/test/bad/067.png",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:Woven_068"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.192057,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.233069,
+          "y_cls": 0.464529,
+          "topk_mean": 0.001609,
+          "map_min": 2.7e-05,
+          "map_max": 0.003589
+        },
+        "mrad-clip": {
+          "fused_score": 0.192057,
+          "y_cls": 0.330625,
+          "topk_mean": 0.05349,
+          "map_min": 0.003081,
+          "map_max": 0.086217
+        }
+      },
+      "npz_relpath": "samples/03_Woven_068_dtd_synthetic_test_Woven_068_bad.npz",
+      "npz_bytes": 392951,
+      "npz_sha256": "828422b4e47a943fe55a3f23849ea37e50ebd7c7c526fa8b796b254df91a993c"
+    },
+    {
+      "pack_index": 4,
+      "sample_id": "dtd_synthetic:test:Matted_069:good:004",
+      "cls_name": "Matted_069",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Matted_069/test/good/004.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.382487,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.290416,
+          "y_cls": 0.539641,
+          "topk_mean": 0.041191,
+          "map_min": 0.000102,
+          "map_max": 0.080533
+        },
+        "mrad-clip": {
+          "fused_score": 0.382487,
+          "y_cls": 0.610449,
+          "topk_mean": 0.154526,
+          "map_min": 0.010135,
+          "map_max": 0.190906
+        }
+      },
+      "npz_relpath": "samples/04_Matted_069_dtd_synthetic_test_Matted_069_go.npz",
+      "npz_bytes": 380077,
+      "npz_sha256": "b937f04958fa4ffdc42ff4ee251441a4b6ae229849b81518740dd855d63a1ee8"
+    },
+    {
+      "pack_index": 5,
+      "sample_id": "dtd_synthetic:test:Blotchy_099:good:004",
+      "cls_name": "Blotchy_099",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Blotchy_099/test/good/004.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.371822,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.504834,
+          "y_cls": 0.516146,
+          "topk_mean": 0.493522,
+          "map_min": 3e-05,
+          "map_max": 0.688178
+        },
+        "mrad-clip": {
+          "fused_score": 0.371822,
+          "y_cls": 0.492144,
+          "topk_mean": 0.251499,
+          "map_min": 0.003677,
+          "map_max": 0.298802
+        }
+      },
+      "npz_relpath": "samples/05_Blotchy_099_dtd_synthetic_test_Blotchy_099_g.npz",
+      "npz_bytes": 336795,
+      "npz_sha256": "b65592ca20387e48cb72b164b31005a14958b65030999a1ce9de692a9a2667a1"
+    },
+    {
+      "pack_index": 6,
+      "sample_id": "dtd_synthetic:test:Blotchy_099:good:007",
+      "cls_name": "Blotchy_099",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Blotchy_099/test/good/007.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.371469,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.376502,
+          "y_cls": 0.539104,
+          "topk_mean": 0.213901,
+          "map_min": 4.9e-05,
+          "map_max": 0.337948
+        },
+        "mrad-clip": {
+          "fused_score": 0.371469,
+          "y_cls": 0.59671,
+          "topk_mean": 0.146228,
+          "map_min": 0.005082,
+          "map_max": 0.175893
+        }
+      },
+      "npz_relpath": "samples/06_Blotchy_099_dtd_synthetic_test_Blotchy_099_g.npz",
+      "npz_bytes": 332371,
+      "npz_sha256": "345bf5058871bbb779008efed5665875c024193ced6c9fc0a91c95213b6be2ef"
+    },
+    {
+      "pack_index": 7,
+      "sample_id": "dtd_synthetic:test:Fibrous_183:good:017",
+      "cls_name": "Fibrous_183",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Fibrous_183/test/good/017.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.360128,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.293655,
+          "y_cls": 0.524741,
+          "topk_mean": 0.062569,
+          "map_min": 0.000109,
+          "map_max": 0.128326
+        },
+        "mrad-clip": {
+          "fused_score": 0.360128,
+          "y_cls": 0.440639,
+          "topk_mean": 0.279616,
+          "map_min": 0.019723,
+          "map_max": 0.36699
+        }
+      },
+      "npz_relpath": "samples/07_Fibrous_183_dtd_synthetic_test_Fibrous_183_g.npz",
+      "npz_bytes": 397163,
+      "npz_sha256": "752e09e0faa147662c53c8f270b0fc750c1decc1d8cc5ea4c1255ddd53567621"
+    },
+    {
+      "pack_index": 8,
+      "sample_id": "dtd_synthetic:test:Woven_104:bad:044",
+      "cls_name": "Woven_104",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Woven_104/test/bad/044.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:Woven_104"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.903778,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.867221,
+          "y_cls": 0.736224,
+          "topk_mean": 0.998219,
+          "map_min": 4.6e-05,
+          "map_max": 0.999567
+        },
+        "mrad-clip": {
+          "fused_score": 0.903778,
+          "y_cls": 0.909283,
+          "topk_mean": 0.898274,
+          "map_min": 0.00138,
+          "map_max": 0.939816
+        }
+      },
+      "npz_relpath": "samples/08_Woven_104_dtd_synthetic_test_Woven_104_bad.npz",
+      "npz_bytes": 391616,
+      "npz_sha256": "ffc15ac949a496cad390b97d5519e0b7b19f2d0824c42b9bf68bf1ff7d9e1b5c"
+    },
+    {
+      "pack_index": 9,
+      "sample_id": "dtd_synthetic:test:Woven_068:bad:052",
+      "cls_name": "Woven_068",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Woven_068/test/bad/052.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:Woven_068"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.865447,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.825955,
+          "y_cls": 0.657365,
+          "topk_mean": 0.994545,
+          "map_min": 1e-05,
+          "map_max": 0.998086
+        },
+        "mrad-clip": {
+          "fused_score": 0.865447,
+          "y_cls": 0.824734,
+          "topk_mean": 0.906161,
+          "map_min": 0.000507,
+          "map_max": 0.938173
+        }
+      },
+      "npz_relpath": "samples/09_Woven_068_dtd_synthetic_test_Woven_068_bad.npz",
+      "npz_bytes": 384366,
+      "npz_sha256": "14cbca21bc37c05bce6fe76885e8c53e27caf8d4c27a4b3159febe2ff0466fac"
+    },
+    {
+      "pack_index": 10,
+      "sample_id": "dtd_synthetic:test:Woven_001:bad:039",
+      "cls_name": "Woven_001",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Woven_001/test/bad/039.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:Woven_001"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.854587,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.802087,
+          "y_cls": 0.608065,
+          "topk_mean": 0.996109,
+          "map_min": 1.2e-05,
+          "map_max": 0.99952
+        },
+        "mrad-clip": {
+          "fused_score": 0.854587,
+          "y_cls": 0.785684,
+          "topk_mean": 0.92349,
+          "map_min": 0.000217,
+          "map_max": 0.963163
+        }
+      },
+      "npz_relpath": "samples/10_Woven_001_dtd_synthetic_test_Woven_001_bad.npz",
+      "npz_bytes": 362649,
+      "npz_sha256": "a1af9c462eed86f1f1c0b6f5a75b3e4ce258c187cae44fb55902855c902ea085"
+    },
+    {
+      "pack_index": 11,
+      "sample_id": "dtd_synthetic:test:Blotchy_099:bad:072",
+      "cls_name": "Blotchy_099",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Blotchy_099/test/bad/072.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:Blotchy_099"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.848179,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.865281,
+          "y_cls": 0.742939,
+          "topk_mean": 0.987623,
+          "map_min": 3.1e-05,
+          "map_max": 0.99515
+        },
+        "mrad-clip": {
+          "fused_score": 0.848179,
+          "y_cls": 0.924594,
+          "topk_mean": 0.771764,
+          "map_min": 0.001129,
+          "map_max": 0.848188
+        }
+      },
+      "npz_relpath": "samples/11_Blotchy_099_dtd_synthetic_test_Blotchy_099_b.npz",
+      "npz_bytes": 344550,
+      "npz_sha256": "3c9ccb8656184fade516a4d9aba5483ed4993c0b3965e1d2327b9af862af367a"
+    },
+    {
+      "pack_index": 12,
+      "sample_id": "dtd_synthetic:test:Fibrous_183:bad:077",
+      "cls_name": "Fibrous_183",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Fibrous_183/test/bad/077.png",
+      "buckets": [
+        "cat_best_tp:Fibrous_183"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.788745,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.791243,
+          "y_cls": 0.645511,
+          "topk_mean": 0.936974,
+          "map_min": 6.6e-05,
+          "map_max": 0.991938
+        },
+        "mrad-clip": {
+          "fused_score": 0.788745,
+          "y_cls": 0.744129,
+          "topk_mean": 0.833362,
+          "map_min": 0.002682,
+          "map_max": 0.914574
+        }
+      },
+      "npz_relpath": "samples/12_Fibrous_183_dtd_synthetic_test_Fibrous_183_b.npz",
+      "npz_bytes": 394223,
+      "npz_sha256": "3abaa44a90e1829de24d92065b0f0b6dda65ac30a8a98988cad0efe84ca915c4"
+    },
+    {
+      "pack_index": 13,
+      "sample_id": "dtd_synthetic:test:Marbled_078:bad:006",
+      "cls_name": "Marbled_078",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Marbled_078/test/bad/006.png",
+      "buckets": [
+        "cat_best_tp:Marbled_078"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.839121,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.812204,
+          "y_cls": 0.638904,
+          "topk_mean": 0.985503,
+          "map_min": 3.1e-05,
+          "map_max": 0.998912
+        },
+        "mrad-clip": {
+          "fused_score": 0.839121,
+          "y_cls": 0.840788,
+          "topk_mean": 0.837454,
+          "map_min": 0.001154,
+          "map_max": 0.915831
+        }
+      },
+      "npz_relpath": "samples/13_Marbled_078_dtd_synthetic_test_Marbled_078_b.npz",
+      "npz_bytes": 341761,
+      "npz_sha256": "5307ada5e0ca1d1166e8fc591125c2816c5fdb1bbcfb70dfc74170cdd854694c"
+    },
+    {
+      "pack_index": 14,
+      "sample_id": "dtd_synthetic:test:Matted_069:bad:048",
+      "cls_name": "Matted_069",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Matted_069/test/bad/048.png",
+      "buckets": [
+        "cat_best_tp:Matted_069"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.764818,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.712422,
+          "y_cls": 0.619975,
+          "topk_mean": 0.80487,
+          "map_min": 7.9e-05,
+          "map_max": 0.871299
+        },
+        "mrad-clip": {
+          "fused_score": 0.764818,
+          "y_cls": 0.78103,
+          "topk_mean": 0.748605,
+          "map_min": 0.009482,
+          "map_max": 0.785479
+        }
+      },
+      "npz_relpath": "samples/14_Matted_069_dtd_synthetic_test_Matted_069_ba.npz",
+      "npz_bytes": 385337,
+      "npz_sha256": "e5e1e34ac2452cce6a74fa2576015c0327d67b17aa8562fff4591a1f15352187"
+    },
+    {
+      "pack_index": 15,
+      "sample_id": "dtd_synthetic:test:Mesh_114:bad:021",
+      "cls_name": "Mesh_114",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Mesh_114/test/bad/021.png",
+      "buckets": [
+        "cat_best_tp:Mesh_114"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.786446,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.841185,
+          "y_cls": 0.700657,
+          "topk_mean": 0.981712,
+          "map_min": 1.7e-05,
+          "map_max": 0.999779
+        },
+        "mrad-clip": {
+          "fused_score": 0.786446,
+          "y_cls": 0.872364,
+          "topk_mean": 0.700527,
+          "map_min": 0.000373,
+          "map_max": 0.843132
+        }
+      },
+      "npz_relpath": "samples/15_Mesh_114_dtd_synthetic_test_Mesh_114_bad_.npz",
+      "npz_bytes": 371030,
+      "npz_sha256": "1d57ac5c2629575bdefa59f8fecf09d21ed7ee53b2ff458587501a4d21ccce64"
+    },
+    {
+      "pack_index": 16,
+      "sample_id": "dtd_synthetic:test:Perforated_037:bad:010",
+      "cls_name": "Perforated_037",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Perforated_037/test/bad/010.png",
+      "buckets": [
+        "cat_best_tp:Perforated_037"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.713346,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.771976,
+          "y_cls": 0.592712,
+          "topk_mean": 0.95124,
+          "map_min": 1e-05,
+          "map_max": 0.99668
+        },
+        "mrad-clip": {
+          "fused_score": 0.713346,
+          "y_cls": 0.719268,
+          "topk_mean": 0.707423,
+          "map_min": 0.000409,
+          "map_max": 0.872892
+        }
+      },
+      "npz_relpath": "samples/16_Perforated_037_dtd_synthetic_test_Perforated_03.npz",
+      "npz_bytes": 278734,
+      "npz_sha256": "dea68eed6d8c63ec35bd49b866022909d92eee74fb3c3340e388019b4c3222d5"
+    },
+    {
+      "pack_index": 17,
+      "sample_id": "dtd_synthetic:test:Stratified_154:bad:073",
+      "cls_name": "Stratified_154",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Stratified_154/test/bad/073.png",
+      "buckets": [
+        "cat_best_tp:Stratified_154"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.788244,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.795865,
+          "y_cls": 0.595589,
+          "topk_mean": 0.99614,
+          "map_min": 7e-06,
+          "map_max": 0.997285
+        },
+        "mrad-clip": {
+          "fused_score": 0.788244,
+          "y_cls": 0.764496,
+          "topk_mean": 0.811992,
+          "map_min": 0.000771,
+          "map_max": 0.838993
+        }
+      },
+      "npz_relpath": "samples/17_Stratified_154_dtd_synthetic_test_Stratified_15.npz",
+      "npz_bytes": 267332,
+      "npz_sha256": "75cc2bf2b851b2832cbf4244dbcbc660ae63f1b68d1ed6e6b005c0482daaaf29"
+    },
+    {
+      "pack_index": 18,
+      "sample_id": "dtd_synthetic:test:Woven_125:bad:020",
+      "cls_name": "Woven_125",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Woven_125/test/bad/020.png",
+      "buckets": [
+        "cat_best_tp:Woven_125"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.838275,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.826094,
+          "y_cls": 0.660112,
+          "topk_mean": 0.992076,
+          "map_min": 1e-05,
+          "map_max": 0.995813
+        },
+        "mrad-clip": {
+          "fused_score": 0.838275,
+          "y_cls": 0.867439,
+          "topk_mean": 0.809111,
+          "map_min": 0.000516,
+          "map_max": 0.855818
+        }
+      },
+      "npz_relpath": "samples/18_Woven_125_dtd_synthetic_test_Woven_125_bad.npz",
+      "npz_bytes": 281618,
+      "npz_sha256": "2265f1c025cffbe70fefa7412c0ae76778f54cbb094fad61ce1f14d1945f0c4c"
+    },
+    {
+      "pack_index": 19,
+      "sample_id": "dtd_synthetic:test:Woven_127:bad:027",
+      "cls_name": "Woven_127",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Woven_127/test/bad/027.png",
+      "buckets": [
+        "cat_best_tp:Woven_127"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.710735,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.761321,
+          "y_cls": 0.56338,
+          "topk_mean": 0.959262,
+          "map_min": 3.8e-05,
+          "map_max": 0.999685
+        },
+        "mrad-clip": {
+          "fused_score": 0.710735,
+          "y_cls": 0.646239,
+          "topk_mean": 0.775231,
+          "map_min": 0.000531,
+          "map_max": 0.922699
+        }
+      },
+      "npz_relpath": "samples/19_Woven_127_dtd_synthetic_test_Woven_127_bad.npz",
+      "npz_bytes": 401872,
+      "npz_sha256": "72fbc278931311e0a42b852395b5ee8d7b7d0e2e0ec4fcc15cf19bd4309dcadb"
+    },
+    {
+      "pack_index": 20,
+      "sample_id": "dtd_synthetic:test:Blotchy_099:bad:052",
+      "cls_name": "Blotchy_099",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Blotchy_099/test/bad/052.png",
+      "buckets": [
+        "cat_hard_fn:Blotchy_099"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.328129,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.353112,
+          "y_cls": 0.504274,
+          "topk_mean": 0.20195,
+          "map_min": 2.7e-05,
+          "map_max": 0.40001
+        },
+        "mrad-clip": {
+          "fused_score": 0.328129,
+          "y_cls": 0.46146,
+          "topk_mean": 0.194797,
+          "map_min": 0.00382,
+          "map_max": 0.244929
+        }
+      },
+      "npz_relpath": "samples/20_Blotchy_099_dtd_synthetic_test_Blotchy_099_b.npz",
+      "npz_bytes": 345010,
+      "npz_sha256": "8a6a580515a732b92a796b8d4dfc193e3589dfb7c28ff49a4a3dd621ce36723c"
+    },
+    {
+      "pack_index": 21,
+      "sample_id": "dtd_synthetic:test:Fibrous_183:bad:022",
+      "cls_name": "Fibrous_183",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Fibrous_183/test/bad/022.png",
+      "buckets": [
+        "cat_hard_fn:Fibrous_183"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.335323,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.284845,
+          "y_cls": 0.504583,
+          "topk_mean": 0.065107,
+          "map_min": 5.5e-05,
+          "map_max": 0.103896
+        },
+        "mrad-clip": {
+          "fused_score": 0.335323,
+          "y_cls": 0.430686,
+          "topk_mean": 0.23996,
+          "map_min": 0.013513,
+          "map_max": 0.281459
+        }
+      },
+      "npz_relpath": "samples/21_Fibrous_183_dtd_synthetic_test_Fibrous_183_b.npz",
+      "npz_bytes": 389713,
+      "npz_sha256": "89049386990e0f5e111621c6e0704794f60bb7fa3f4025ff9db6715291717c1d"
+    },
+    {
+      "pack_index": 22,
+      "sample_id": "dtd_synthetic:test:Marbled_078:bad:025",
+      "cls_name": "Marbled_078",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Marbled_078/test/bad/025.png",
+      "buckets": [
+        "cat_hard_fn:Marbled_078"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.243573,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.247801,
+          "y_cls": 0.488725,
+          "topk_mean": 0.006876,
+          "map_min": 4e-05,
+          "map_max": 0.011485
+        },
+        "mrad-clip": {
+          "fused_score": 0.243573,
+          "y_cls": 0.416271,
+          "topk_mean": 0.070875,
+          "map_min": 0.007388,
+          "map_max": 0.092581
+        }
+      },
+      "npz_relpath": "samples/22_Marbled_078_dtd_synthetic_test_Marbled_078_b.npz",
+      "npz_bytes": 346139,
+      "npz_sha256": "8db825ef24604663eb28f1a84cf0ec8ef93901831752b5ca56f22d78dc62c9b1"
+    },
+    {
+      "pack_index": 23,
+      "sample_id": "dtd_synthetic:test:Matted_069:bad:038",
+      "cls_name": "Matted_069",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dtd_synthetic/Matted_069/test/bad/038.png",
+      "buckets": [
+        "cat_hard_fn:Matted_069"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.235379,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.24956,
+          "y_cls": 0.491473,
+          "topk_mean": 0.007646,
+          "map_min": 4.4e-05,
+          "map_max": 0.021713
+        },
+        "mrad-clip": {
+          "fused_score": 0.235379,
+          "y_cls": 0.402149,
+          "topk_mean": 0.068609,
+          "map_min": 0.005903,
+          "map_max": 0.103807
+        }
+      },
+      "npz_relpath": "samples/23_Matted_069_dtd_synthetic_test_Matted_069_ba.npz",
+      "npz_bytes": 375865,
+      "npz_sha256": "2a830d7b96f26fdffdd177d036fa2bf6ddb479d3fdb473a6f1a5d0a679798dd9"
+    }
+  ]
+}

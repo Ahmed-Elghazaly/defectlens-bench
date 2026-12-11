@@ -1,0 +1,95 @@
+{
+  "caption": "Group B Per-Category Results on KSDD2 (Zero-Shot, VisA Auxiliary Memory Bank)",
+  "columns": [
+    "Dataset",
+    "Category",
+    "Model",
+    "P-AUROC",
+    "PRO",
+    "I-AUROC",
+    "I-AP"
+  ],
+  "rows": [
+    {
+      "Dataset": "KSDD2",
+      "Category": "electrical commutators",
+      "Model": "MRAD-TF",
+      "P-AUROC": "94.87",
+      "PRO": "87.13",
+      "I-AUROC": "90.40",
+      "I-AP": "82.64"
+    },
+    {
+      "Dataset": "KSDD2",
+      "Category": "electrical commutators",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.19",
+      "PRO": "68.91",
+      "I-AUROC": "93.01",
+      "I-AP": "86.16"
+    },
+    {
+      "Dataset": "KSDD2",
+      "Category": "electrical commutators",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "97.93",
+      "PRO": "93.04",
+      "I-AUROC": "92.32",
+      "I-AP": "85.60"
+    },
+    {
+      "Dataset": "KSDD2",
+      "Category": "MEAN",
+      "Model": "MRAD-TF",
+      "P-AUROC": "94.87",
+      "PRO": "87.13",
+      "I-AUROC": "90.40",
+      "I-AP": "82.64"
+    },
+    {
+      "Dataset": "KSDD2",
+      "Category": "MEAN",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.19",
+      "PRO": "68.91",
+      "I-AUROC": "93.01",
+      "I-AP": "86.16"
+    },
+    {
+      "Dataset": "KSDD2",
+      "Category": "MEAN",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "97.93",
+      "PRO": "93.04",
+      "I-AUROC": "92.32",
+      "I-AP": "85.60"
+    },
+    {
+      "Dataset": "KSDD2",
+      "Category": "STD",
+      "Model": "MRAD-TF",
+      "P-AUROC": "0.00",
+      "PRO": "0.00",
+      "I-AUROC": "0.00",
+      "I-AP": "0.00"
+    },
+    {
+      "Dataset": "KSDD2",
+      "Category": "STD",
+      "Model": "MRAD-FT",
+      "P-AUROC": "0.00",
+      "PRO": "0.00",
+      "I-AUROC": "0.00",
+      "I-AP": "0.00"
+    },
+    {
+      "Dataset": "KSDD2",
+      "Category": "STD",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "0.00",
+      "PRO": "0.00",
+      "I-AUROC": "0.00",
+      "I-AP": "0.00"
+    }
+  ]
+}

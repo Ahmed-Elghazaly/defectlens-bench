@@ -1,0 +1,90 @@
+{
+  "generated_at_utc": "2026-12-10T11:16:53+00:00",
+  "execution_mode": "CPU_DRY_RUN (DRY_RUN=True on temp copy; zero GPU execution)",
+  "notebooks": {
+    "MRAD_v2_backfill_cpu": {
+      "status": "CPU_DRY_RUN_PASSED",
+      "elapsed_s": 9.88,
+      "shipped_DRY_RUN": false,
+      "shipped_RUN_DIAGNOSTICS": false,
+      "verified_evals_count": 1,
+      "table_cells_updated": 6,
+      "cells_executed": 5,
+      "errors": []
+    },
+    "MRAD_v2_eval_all_heads_gpu": {
+      "status": "CPU_DRY_RUN_PASSED",
+      "elapsed_s": 12.9,
+      "shipped_DRY_RUN": false,
+      "shipped_RUN_DIAGNOSTICS": false,
+      "gate_status": "PASS",
+      "gate_max_feature_abs_diff": 0.0,
+      "gate_per_head": {
+        "mrad-tf": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        },
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        }
+      },
+      "completed_newly": [
+        "headct",
+        "sdd"
+      ],
+      "cells_executed": 5,
+      "errors": []
+    },
+    "MRAD_v2_improved_gpu": {
+      "status": "CPU_DRY_RUN_PASSED",
+      "elapsed_s": 28.17,
+      "shipped_DRY_RUN": false,
+      "shipped_RUN_DIAGNOSTICS": false,
+      "gate_status": "PASS",
+      "gate_active_heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "gate_max_feature_abs_diff": 0.0,
+      "mrad_tf_skipped": true,
+      "completed_newly": [
+        "mpdd"
+      ],
+      "heatmap_pack_samples": 8,
+      "cells_executed": 4,
+      "errors": []
+    },
+    "MRAD_v2_master_export_cpu": {
+      "status": "CPU_DRY_RUN_PASSED",
+      "elapsed_s": 19.96,
+      "shipped_DRY_RUN": false,
+      "shipped_RUN_DIAGNOSTICS": false,
+      "figures_count": 5,
+      "heatmaps_count": 9,
+      "zip_entries": 53,
+      "cells_executed": 4,
+      "errors": []
+    },
+    "MRAD_v2_eval_all_heads_gpu_colab_mode": {
+      "status": "CPU_DRY_RUN_PASSED",
+      "elapsed_s": 11.7,
+      "detected_runtime_colab": true,
+      "printed_credential_instructions": true,
+      "errors": []
+    }
+  }
+}

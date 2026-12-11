@@ -10,3 +10,6 @@
 [submodule "methods/adaptclip/third_party/AdaptCLIP"]
 	path = methods/adaptclip/third_party/AdaptCLIP
 	url = https://github.com/gaobb/AdaptCLIP.git
+[submodule "methods/mrad/ref_repo_1fedf0e"]
+	path = methods/mrad/ref_repo_1fedf0e
+	url = https://github.com/CROVO1026/MRAD.git

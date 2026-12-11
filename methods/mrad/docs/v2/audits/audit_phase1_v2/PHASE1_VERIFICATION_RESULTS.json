@@ -1,0 +1,237 @@
+{
+  "schema_version": "mrad_phase1_verification_v2",
+  "generated_at_utc": "2026-12-07T11:50:08+00:00",
+  "environment_compatibility": {
+    "local_python": "3.14.3",
+    "local_torch": "2.15.0+cpu",
+    "local_cuda_available": false,
+    "target_python_compat": "3.11-3.13 (ast.parse feature_version=(3, 11) + PEP 701 guard passed across all .py and extracted notebook cells)",
+    "target_torch_compat": "2.4-2.11 (version-guarded torch_load_compat / deterministic_algorithms)"
+  },
+  "numerical_equivalence_cpu_measured": {
+    "cal_pro_prelabeled_vs_official_ref_max_abs_diff": 0.0,
+    "async_process_vs_sequential_official_pro_abs_diff": 0.0,
+    "async_process_vs_sequential_aupro30_abs_diff": 0.0,
+    "continuous_aupro30_analytical_10x10_abs_err": 1.4210854715202004e-14,
+    "continuous_aupro5_analytical_10x10_abs_err": 1.4210854715202004e-14
+  },
+  "pytest_summary": {
+    "status": "CPU_TESTED",
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Synthetic unit/integration tests, AST 3.11 checks, 18 dataset adapter tests, Sec 4.3 backfill tests, 8-image shared-backbone synthetic equivalence & perturbation hard-stop"
+  },
+  "nbclient_dryrun": {
+    "generated_at_utc": "2026-12-07T11:49:20+00:00",
+    "execution_mode": "CPU_DRY_RUN (DRY_RUN=True on temp copy; zero GPU execution)",
+    "notebooks": {
+      "MRAD_v2_backfill_cpu": {
+        "status": "CPU_DRY_RUN_PASSED",
+        "elapsed_s": 9.17,
+        "shipped_DRY_RUN": false,
+        "shipped_RUN_DIAGNOSTICS": false,
+        "verified_evals_count": 1,
+        "table_cells_updated": 6,
+        "cells_executed": 5,
+        "errors": []
+      },
+      "MRAD_v2_eval_all_heads_gpu": {
+        "status": "CPU_DRY_RUN_PASSED",
+        "elapsed_s": 11.36,
+        "shipped_DRY_RUN": false,
+        "shipped_RUN_DIAGNOSTICS": false,
+        "gate_status": "PASS",
+        "gate_max_feature_abs_diff": 0.0,
+        "gate_per_head": {
+          "mrad-tf": {
+            "max_map_abs_diff": 0.0,
+            "max_fused_score_abs_diff": 0.0,
+            "max_y_cls_abs_diff": 0.0,
+            "max_topk_mean_abs_diff": 0.0,
+            "official_pro_canary_abs_diff": null
+          },
+          "mrad-ft": {
+            "max_map_abs_diff": 0.0,
+            "max_fused_score_abs_diff": 0.0,
+            "max_y_cls_abs_diff": 0.0,
+            "max_topk_mean_abs_diff": 0.0,
+            "official_pro_canary_abs_diff": null
+          },
+          "mrad-clip": {
+            "max_map_abs_diff": 0.0,
+            "max_fused_score_abs_diff": 0.0,
+            "max_y_cls_abs_diff": 0.0,
+            "max_topk_mean_abs_diff": 0.0,
+            "official_pro_canary_abs_diff": null
+          }
+        },
+        "completed_newly": [
+          "headct",
+          "sdd"
+        ],
+        "cells_executed": 5,
+        "errors": []
+      },
+      "MRAD_v2_eval_all_heads_gpu_colab_mode": {
+        "status": "CPU_DRY_RUN_PASSED",
+        "elapsed_s": 13.21,
+        "detected_runtime_colab": true,
+        "printed_credential_instructions": true,
+        "errors": []
+      }
+    }
+  },
+  "gpu_real_checkpoint_verification": {
+    "status": "NOT_RUN",
+    "reason": "Local machine has 0 GPUs (torch.cuda.is_available() == False). Real ViT-L/14@336px weights, real Kaggle/Colab checkpoints, and 8-real-image GPU gate execution occur only when the user runs KAGGLE_READY_V2 notebooks on Kaggle/Colab."
+  },
+  "immutability_audit": {
+    "immutable_files_checked": 336,
+    "immutable_file_diffs": [],
+    "ref_repo_head": "1fedf0e613343bdfa525889c800454c41b0394f7",
+    "ref_repo_status_porcelain": "",
+    "status": "VERIFIED"
+  },
+  "phase1_artifacts_count": 26,
+  "phase1_artifacts": [
+    {
+      "path": "KAGGLE_READY_V2/MRAD_v2_backfill_cpu.ipynb",
+      "size_bytes": 106761,
+      "sha256": "6e683f4aa0b54bb9051b6383e1fc5ced5bef499ea8faeb955bb186336d5ea8e1"
+    },
+    {
+      "path": "KAGGLE_READY_V2/MRAD_v2_eval_all_heads_gpu.ipynb",
+      "size_bytes": 1986067,
+      "sha256": "677daa0b0982da47498c507b03775cbeec86c5431e58789af75f3e7ff78bddc5"
+    },
+    {
+      "path": "METRICS.md",
+      "size_bytes": 9645,
+      "sha256": "d08da906d6f8cfcfb8001712500f35c8846528a6ceafd48a73d6fc095c138f9d"
+    },
+    {
+      "path": "audit_phase1_v2/NBCLIENT_DRYRUN_REPORT.json",
+      "size_bytes": 1764,
+      "sha256": "9311f6979070844e0d0f6e264e49e084ba22bbc2d6f8bd39fc584e1f9c05e44c"
+    },
+    {
+      "path": "audit_phase1_v2/PHASE1_APPROVAL.md",
+      "size_bytes": 4151,
+      "sha256": "a6eacc25e30cc6a5a041edb0c8056f20b40c79c0acafefb9d48fa004f59913f2"
+    },
+    {
+      "path": "audit_phase1_v2/TABLE_FILL_MATRIX_PHASE1_READY.csv",
+      "size_bytes": 356055,
+      "sha256": "c97c1b2cb23696bd652f882a78edc5121934ee2aa5a2f1d5d50f0756c3766a8d"
+    },
+    {
+      "path": "src_v2/__init__.py",
+      "size_bytes": 278,
+      "sha256": "c9d3564925756f74b596faf92ccd6c42cea51085007a15cdd0c0609594cadfe6"
+    },
+    {
+      "path": "src_v2/async_pro.py",
+      "size_bytes": 8755,
+      "sha256": "7a9b225ed2b07889eec0db34886fe85a9e8251390c5a389e1224569737be0a11"
+    },
+    {
+      "path": "src_v2/backfill_cpu.py",
+      "size_bytes": 24195,
+      "sha256": "ec13d7dce1e6cf0b92531cb9f792b942b8b3ff9f02a58b1ca4063bb4f112bb38"
+    },
+    {
+      "path": "src_v2/datasets/__init__.py",
+      "size_bytes": 1341,
+      "sha256": "2e22455ce5ce20833a63a1cfb33b25563c5e298409be1f3dc0f98d0b9cf94853"
+    },
+    {
+      "path": "src_v2/datasets/adapters.py",
+      "size_bytes": 63362,
+      "sha256": "64f5477900ee0412b446181c725e1c7d2907681a531b314830c4a69f275d10f0"
+    },
+    {
+      "path": "src_v2/datasets/base.py",
+      "size_bytes": 25855,
+      "sha256": "5cf48245a813e11c1116874df08a017801ccc32b5063992f47e0060802093f05"
+    },
+    {
+      "path": "src_v2/env_utils.py",
+      "size_bytes": 19894,
+      "sha256": "8042ad45f4111304982ff35902f6a428be3b9868df9cc0a9ca0e03e26fcc2636"
+    },
+    {
+      "path": "src_v2/eval_all_heads.py",
+      "size_bytes": 34338,
+      "sha256": "db9e13f15a10798a8a893d0dea4e6ae39195e1dbe031fbe569327e94cdb9827f"
+    },
+    {
+      "path": "src_v2/notebook_builder.py",
+      "size_bytes": 38754,
+      "sha256": "2a7eec2ffcdee87c364a1b03f757912944d040e6c5903e70eaad64fea57a1087"
+    },
+    {
+      "path": "src_v2/shared_backbone_gate.py",
+      "size_bytes": 26995,
+      "sha256": "c7919745f5cbb530ecb97ec329f9296487a146e61f09171d6a8df1bdc3ec6ec1"
+    },
+    {
+      "path": "src_v2/unified_metrics.py",
+      "size_bytes": 29866,
+      "sha256": "10b937a044c1e2c79731efb8137b9c32663ae5ea7c0c89790d3cc6ff75fd0b6d"
+    },
+    {
+      "path": "tests_v2/conftest.py",
+      "size_bytes": 2270,
+      "sha256": "d307c72dabdd1f33ee9797cf2ef6b8707892770f1098ed46cd7dbdc69391ba13"
+    },
+    {
+      "path": "tests_v2/paper_reference.json",
+      "size_bytes": 69530,
+      "sha256": "1456403cd802a1ac1b156cc7af8a390c5956f858f1cbf4dcc66ee0d926aeb139"
+    },
+    {
+      "path": "tests_v2/run_nbclient_dryrun.py",
+      "size_bytes": 8249,
+      "sha256": "442a979393d6b5042c696832a2c1c4d90b27add3c2de9896c5ac5fb34e0ea3c9"
+    },
+    {
+      "path": "tests_v2/test_adapters_and_splits.py",
+      "size_bytes": 10870,
+      "sha256": "cba1d7b6608a2ed3dc9e39591bd84c0c8f1a6c22e20f0d268c3323dff08c7a62"
+    },
+    {
+      "path": "tests_v2/test_async_pro.py",
+      "size_bytes": 4193,
+      "sha256": "72cb0d172d168697858351fa5151fb4e7d28972bc7220b195c91c8899e451343"
+    },
+    {
+      "path": "tests_v2/test_backfill_and_completeness.py",
+      "size_bytes": 6794,
+      "sha256": "db175b7c8137c22ca6767f2e760195b7f420a5e91574affb8b9c3a1b4574bc57"
+    },
+    {
+      "path": "tests_v2/test_py311_compat_and_immutability.py",
+      "size_bytes": 7905,
+      "sha256": "f57049607ce9b7ff7166a34095f75aa5250c819769053abd683edae42d3a59ef"
+    },
+    {
+      "path": "tests_v2/test_shared_backbone_gate_and_eval.py",
+      "size_bytes": 14968,
+      "sha256": "0a8c492352186435afa2045d0b7f9bf6bf8043605d2ff5b60b3238a18616d035"
+    },
+    {
+      "path": "tests_v2/test_unified_metrics_and_equivalence.py",
+      "size_bytes": 9984,
+      "sha256": "0e2ec756ab5a42643e4825b8c55129e95fcef228a6810edaa9926a9408198ca6"
+    }
+  ],
+  "table_fill_matrix_phase1_ready_rows": 756,
+  "table_fill_phase1_route_counts": {
+    "SESSION_1_GPU_SMALL": 222,
+    "NOT_APPLICABLE": 204,
+    "SESSION_1_GPU_MEDIUM": 114,
+    "SESSION_0_CPU_BACKFILL_OR_GPU_EVAL": 108,
+    "SESSION_1_GPU_LARGE": 108
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "status": "COMPLETE",
+  "name": "clip_bundle_repo_default",
+  "model_type": "mrad-clip",
+  "category": "PROTOCOL_BUNDLE_COMPARISON",
+  "aux_dataset": "mvtec",
+  "config": {
+    "name": "clip_bundle_repo_default",
+    "model_type": "mrad-clip",
+    "category": "PROTOCOL_BUNDLE_COMPARISON",
+    "protocol": "repo_default",
+    "learning_rate": 0.0004,
+    "cls_loss": "ce",
+    "use_ft_scheduler": false,
+    "use_clip_scheduler": false,
+    "use_ema": false,
+    "top_m_train": null,
+    "top_m_infer": null,
+    "use_hflip_tta": false,
+    "top_percentiles": [
+      0.01
+    ],
+    "percentile_weights": [
+      1.0
+    ],
+    "k": 0.7,
+    "seed": 111,
+    "num_changed_factors": 3,
+    "reuse_ckpt_from": null,
+    "cpu_rescore_from": null,
+    "aux_dataset": "mvtec"
+  },
+  "checkpoint_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/mvtec/clip_bundle_repo_default/ckpt/mrad_clip_plus_final.pth",
+  "checkpoint_sha256": "cfac692f951011693a7fa3779eecab8a2f4e3337b463426c9705f72a46440a6a",
+  "metrics_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/mvtec/clip_bundle_repo_default/val_eval/metrics_14_mrad_clip.json",
+  "scores_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/mvtec/clip_bundle_repo_default/val_eval/scores_mrad_clip.json",
+  "macro_mean": {
+    "Image AUROC": 99.4958,
+    "Image F1-max": 98.5862,
+    "Image AP": 99.8307,
+    "Image AUPR": 99.8294,
+    "Pixel AUROC": 98.2482,
+    "Pixel F1-max": 61.0452,
+    "Pixel AP": 59.0702,
+    "Pixel PR area (adeval)": 59.06,
+    "Pixel AUPR": 59.07,
+    "AUPRO @30%": 95.0363,
+    "PRO @30% (MRAD grid)": 94.7994,
+    "AUPRO @5%": 81.3675,
+    "Image TPR @1% FPR": 94.3841,
+    "Image TPR @5% FPR": 96.1429
+  },
+  "mean_200grid_fpr_coverage_pct": 91.34,
+  "inference_cost_multiplier": 1.0,
+  "num_changed_factors": 3
+}

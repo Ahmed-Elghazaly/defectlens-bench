@@ -1,0 +1,392 @@
+{
+  "caption": "Group B Per-Category Results on DTD-Synthetic (Zero-Shot, VisA Auxiliary Memory Bank)",
+  "columns": [
+    "Dataset",
+    "Category",
+    "Model",
+    "P-AUROC",
+    "PRO",
+    "I-AUROC",
+    "I-AP"
+  ],
+  "rows": [
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Blotchy_099",
+      "Model": "MRAD-TF",
+      "P-AUROC": "99.34",
+      "PRO": "94.93",
+      "I-AUROC": "97.00",
+      "I-AP": "99.28"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Blotchy_099",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.27",
+      "PRO": "89.13",
+      "I-AUROC": "95.12",
+      "I-AP": "98.82"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Blotchy_099",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "99.43",
+      "PRO": "96.35",
+      "I-AUROC": "99.31",
+      "I-AP": "99.83"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Fibrous_183",
+      "Model": "MRAD-TF",
+      "P-AUROC": "95.32",
+      "PRO": "83.61",
+      "I-AUROC": "63.69",
+      "I-AP": "88.31"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Fibrous_183",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.51",
+      "PRO": "88.37",
+      "I-AUROC": "99.75",
+      "I-AP": "99.94"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Fibrous_183",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "99.57",
+      "PRO": "98.35",
+      "I-AUROC": "99.44",
+      "I-AP": "99.87"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Marbled_078",
+      "Model": "MRAD-TF",
+      "P-AUROC": "98.29",
+      "PRO": "94.82",
+      "I-AUROC": "94.81",
+      "I-AP": "98.82"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Marbled_078",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.14",
+      "PRO": "82.44",
+      "I-AUROC": "98.81",
+      "I-AP": "99.73"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Marbled_078",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "99.28",
+      "PRO": "97.58",
+      "I-AUROC": "99.12",
+      "I-AP": "99.81"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Matted_069",
+      "Model": "MRAD-TF",
+      "P-AUROC": "96.82",
+      "PRO": "76.90",
+      "I-AUROC": "81.08",
+      "I-AP": "94.96"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Matted_069",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.41",
+      "PRO": "75.99",
+      "I-AUROC": "94.68",
+      "I-AP": "98.70"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Matted_069",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "99.47",
+      "PRO": "83.16",
+      "I-AUROC": "95.89",
+      "I-AP": "99.04"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Mesh_114",
+      "Model": "MRAD-TF",
+      "P-AUROC": "80.40",
+      "PRO": "44.38",
+      "I-AUROC": "61.22",
+      "I-AP": "81.47"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Mesh_114",
+      "Model": "MRAD-FT",
+      "P-AUROC": "95.65",
+      "PRO": "40.33",
+      "I-AUROC": "79.44",
+      "I-AP": "91.76"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Mesh_114",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "96.80",
+      "PRO": "71.45",
+      "I-AUROC": "81.22",
+      "I-AP": "92.45"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Perforated_037",
+      "Model": "MRAD-TF",
+      "P-AUROC": "74.20",
+      "PRO": "38.55",
+      "I-AUROC": "78.75",
+      "I-AP": "93.60"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Perforated_037",
+      "Model": "MRAD-FT",
+      "P-AUROC": "93.98",
+      "PRO": "36.09",
+      "I-AUROC": "91.56",
+      "I-AP": "97.95"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Perforated_037",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "95.99",
+      "PRO": "72.53",
+      "I-AUROC": "91.94",
+      "I-AP": "98.06"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Stratified_154",
+      "Model": "MRAD-TF",
+      "P-AUROC": "98.92",
+      "PRO": "93.98",
+      "I-AUROC": "96.31",
+      "I-AP": "99.12"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Stratified_154",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.67",
+      "PRO": "71.89",
+      "I-AUROC": "99.12",
+      "I-AP": "99.79"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Stratified_154",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "99.62",
+      "PRO": "96.70",
+      "I-AUROC": "98.94",
+      "I-AP": "99.75"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_001",
+      "Model": "MRAD-TF",
+      "P-AUROC": "99.00",
+      "PRO": "91.93",
+      "I-AUROC": "88.57",
+      "I-AP": "95.84"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_001",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.76",
+      "PRO": "75.12",
+      "I-AUROC": "100.00",
+      "I-AP": "100.00"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_001",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "99.75",
+      "PRO": "88.18",
+      "I-AUROC": "100.00",
+      "I-AP": "100.00"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_068",
+      "Model": "MRAD-TF",
+      "P-AUROC": "91.18",
+      "PRO": "71.69",
+      "I-AUROC": "64.94",
+      "I-AP": "77.98"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_068",
+      "Model": "MRAD-FT",
+      "P-AUROC": "98.72",
+      "PRO": "64.12",
+      "I-AUROC": "89.72",
+      "I-AP": "94.08"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_068",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "98.77",
+      "PRO": "89.10",
+      "I-AUROC": "93.37",
+      "I-AP": "96.42"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_104",
+      "Model": "MRAD-TF",
+      "P-AUROC": "83.54",
+      "PRO": "62.14",
+      "I-AUROC": "79.62",
+      "I-AP": "93.82"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_104",
+      "Model": "MRAD-FT",
+      "P-AUROC": "96.44",
+      "PRO": "83.33",
+      "I-AUROC": "97.44",
+      "I-AP": "99.41"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_104",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "97.45",
+      "PRO": "91.44",
+      "I-AUROC": "97.56",
+      "I-AP": "99.47"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_125",
+      "Model": "MRAD-TF",
+      "P-AUROC": "98.33",
+      "PRO": "93.90",
+      "I-AUROC": "94.24",
+      "I-AP": "98.69"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_125",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.39",
+      "PRO": "73.32",
+      "I-AUROC": "99.81",
+      "I-AP": "99.95"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_125",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "99.51",
+      "PRO": "96.47",
+      "I-AUROC": "100.00",
+      "I-AP": "100.00"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_127",
+      "Model": "MRAD-TF",
+      "P-AUROC": "73.44",
+      "PRO": "38.66",
+      "I-AUROC": "49.03",
+      "I-AP": "53.09"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_127",
+      "Model": "MRAD-FT",
+      "P-AUROC": "94.27",
+      "PRO": "67.74",
+      "I-AUROC": "88.94",
+      "I-AP": "91.95"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "Woven_127",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "95.32",
+      "PRO": "91.20",
+      "I-AUROC": "92.81",
+      "I-AP": "94.47"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "MEAN",
+      "Model": "MRAD-TF",
+      "P-AUROC": "90.73",
+      "PRO": "73.79",
+      "I-AUROC": "79.11",
+      "I-AP": "89.58"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "MEAN",
+      "Model": "MRAD-FT",
+      "P-AUROC": "97.93",
+      "PRO": "70.65",
+      "I-AUROC": "94.53",
+      "I-AP": "97.67"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "MEAN",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "98.41",
+      "PRO": "89.38",
+      "I-AUROC": "95.80",
+      "I-AP": "98.26"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "STD",
+      "Model": "MRAD-TF",
+      "P-AUROC": "9.63",
+      "PRO": "21.64",
+      "I-AUROC": "15.41",
+      "I-AP": "12.87"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "STD",
+      "Model": "MRAD-FT",
+      "P-AUROC": "2.11",
+      "PRO": "16.27",
+      "I-AUROC": "5.94",
+      "I-AP": "3.04"
+    },
+    {
+      "Dataset": "DTD-Synthetic",
+      "Category": "STD",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "1.52",
+      "PRO": "8.91",
+      "I-AUROC": "5.22",
+      "I-AP": "2.40"
+    }
+  ]
+}

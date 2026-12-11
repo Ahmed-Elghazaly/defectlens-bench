@@ -1,0 +1,69 @@
+{
+  "caption": "Model Complexity, Memory-Bank Footprint, Training Time, Peak VRAM, and Latency Summary (Paper Table 4 Format)",
+  "columns": [
+    "Model",
+    "ArchParams",
+    "ActiveGradParams",
+    "FrozenCLIPParams",
+    "BankEntries",
+    "BankMB",
+    "TrainTime_s",
+    "TrainPeakVRAM_MB",
+    "InferPeakVRAM_MB",
+    "FwdLatency_ms",
+    "FwdFPS",
+    "EvalInf_s",
+    "EvalPRO_s",
+    "EvalTotal_s"
+  ],
+  "rows": [
+    {
+      "Model": "MRAD-TF",
+      "ArchParams": "0",
+      "ActiveGradParams": "0",
+      "FrozenCLIPParams": "428,756,225",
+      "BankEntries": "2162/3093",
+      "BankMB": "18.46",
+      "TrainTime_s": "--",
+      "TrainPeakVRAM_MB": "--",
+      "InferPeakVRAM_MB": 2053.56,
+      "FwdLatency_ms": 567.042,
+      "FwdFPS": 1.764,
+      "EvalInf_s": 1041.159,
+      "EvalPRO_s": 1366.791,
+      "EvalTotal_s": 2560.676
+    },
+    {
+      "Model": "MRAD-FT",
+      "ArchParams": "2,755,584",
+      "ActiveGradParams": "2,755,584",
+      "FrozenCLIPParams": "428,756,225",
+      "BankEntries": "2162/3093",
+      "BankMB": "18.46",
+      "TrainTime_s": "1297.2",
+      "TrainPeakVRAM_MB": "5192.4",
+      "InferPeakVRAM_MB": 2063.45,
+      "FwdLatency_ms": 517.33,
+      "FwdFPS": 1.933,
+      "EvalInf_s": 1027.487,
+      "EvalPRO_s": 1397.208,
+      "EvalTotal_s": 2600.745
+    },
+    {
+      "Model": "MRAD-CLIP",
+      "ArchParams": "14,214,400",
+      "ActiveGradParams": "3,979,776",
+      "FrozenCLIPParams": "428,756,225",
+      "BankEntries": "2162/3093",
+      "BankMB": "18.46",
+      "TrainTime_s": "7950.3",
+      "TrainPeakVRAM_MB": "5410.4",
+      "InferPeakVRAM_MB": 2110.48,
+      "FwdLatency_ms": 532.841,
+      "FwdFPS": 1.877,
+      "EvalInf_s": 1057.617,
+      "EvalPRO_s": 1397.722,
+      "EvalTotal_s": 2622.695
+    }
+  ]
+}

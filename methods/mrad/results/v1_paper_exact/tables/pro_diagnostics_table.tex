@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{PRO Threshold Discretization Diagnostics on MVTEC (Official 200 Linear vs. 1000 Linear vs. Negative-Pixel Quantile PRO@0.30)}
+\label{tab:pro_diagnostics}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+Model & Category & N\_Maps & Dtype & Frac\_lt\_0.01 & p50 & max & P-AUROC & PRO\_Official\_200 & Fmax\_200 & PRO\_Diag\_1000 & PRO\_Diag\_NegQ & PRO\_TrueDiv0.3 & Cliff \\
+\midrule
+MRAD-TF & capsule & 132 & float32 & 0.0\% & 0.2652 & 0.3099 & 90.127 & 57.759 & 0.298555 & 57.935 & 57.841 & 57.96 & False \\
+MRAD-TF & carpet & 117 & float32 & 0.0\% & 0.2744 & 0.3082 & 97.009 & 89.877 & 0.296463 & 89.94 & 89.955 & 89.951 & False \\
+MRAD-TF & grid & 78 & float32 & 0.0\% & 0.2814 & 0.3067 & 93.048 & 78.486 & 0.298678 & 78.49 & 78.523 & 78.546 & False \\
+MRAD-TF & zipper & 151 & float32 & 0.0\% & 0.2744 & 0.3096 & 86.94 & 52.576 & 0.2955 & 53.054 & 53.059 & 53.172 & False \\
+MRAD-FT & capsule & 132 & float32 & 98.0\% & 0.0000 & 0.9999 & 96.989 & 56.64 & 0.02126 & 70.643 & 93.627 & 93.62 & True \\
+MRAD-FT & carpet & 117 & float32 & 95.9\% & 0.0000 & 0.9999 & 99.386 & 81.843 & 0.030048 & 86.003 & 98.088 & 98.065 & True \\
+MRAD-FT & grid & 78 & float32 & 96.8\% & 0.0000 & 0.9992 & 98.136 & 58.484 & 0.030991 & 65.039 & 92.427 & 92.42 & True \\
+MRAD-FT & zipper & 151 & float32 & 97.0\% & 0.0000 & 1.0000 & 96.777 & 60.566 & 0.039651 & 79.683 & 88.306 & 88.315 & True \\
+MRAD-CLIP & capsule & 132 & float32 & 77.6\% & 0.0042 & 0.9797 & 97.725 & 93.599 & 0.21595 & 95.313 & 95.406 & 95.392 & False \\
+MRAD-CLIP & carpet & 117 & float32 & 94.5\% & 0.0014 & 0.9792 & 99.33 & 92.403 & 0.075568 & 97.025 & 98.024 & 97.999 & True \\
+MRAD-CLIP & grid & 78 & float32 & 94.7\% & 0.0013 & 0.9311 & 98.441 & 81.553 & 0.08895 & 90.476 & 94.199 & 94.187 & True \\
+MRAD-CLIP & zipper & 151 & float32 & 76.4\% & 0.0036 & 0.9874 & 96.426 & 84.736 & 0.217011 & 87.944 & 88.596 & 88.602 & False \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,60 @@
+{
+  "status": "COMPLETE",
+  "name": "clip_ablation_d_multiperc_k05",
+  "model_type": "mrad-clip",
+  "category": "ONE_FACTOR_D_MULTI_PERCENTILE",
+  "aux_dataset": "visa",
+  "config": {
+    "name": "clip_ablation_d_multiperc_k05",
+    "model_type": "mrad-clip",
+    "category": "ONE_FACTOR_D_MULTI_PERCENTILE",
+    "protocol": "paper_exact",
+    "learning_rate": 0.0005,
+    "cls_loss": "bce",
+    "use_ft_scheduler": false,
+    "use_clip_scheduler": false,
+    "use_ema": false,
+    "top_m_train": null,
+    "top_m_infer": null,
+    "use_hflip_tta": false,
+    "top_percentiles": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "percentile_weights": [
+      0.3333333333,
+      0.3333333333,
+      0.3333333333
+    ],
+    "k": 0.5,
+    "seed": 111,
+    "num_changed_factors": 1,
+    "reuse_ckpt_from": "clip_ctrl_paper_exact",
+    "cpu_rescore_from": "clip_ctrl_paper_exact",
+    "aux_dataset": "visa"
+  },
+  "checkpoint_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/visa/clip_ctrl_paper_exact/ckpt/mrad_clip_plus_final.pth",
+  "checkpoint_sha256": "d12c215e737c632fd088d4a22f512892d89a448c0add26549a15c6352268f064",
+  "metrics_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/visa/clip_ablation_d_multiperc_k05/metrics_14_mrad_clip.json",
+  "scores_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/visa/clip_ctrl_paper_exact/val_eval/scores_mrad_clip.json",
+  "macro_mean": {
+    "Image AUROC": 77.2737,
+    "Image F1-max": 75.6998,
+    "Image AP": 79.1128,
+    "Image AUPR": 78.9707,
+    "Pixel AUROC": 91.5738,
+    "Pixel F1-max": 19.2897,
+    "Pixel AP": 12.4293,
+    "Pixel PR area (adeval)": 12.429,
+    "Pixel AUPR": 12.429,
+    "AUPRO @30%": 79.12,
+    "PRO @30% (MRAD grid)": 76.4428,
+    "AUPRO @5%": 49.2501,
+    "Image TPR @1% FPR": 31.75,
+    "Image TPR @5% FPR": 41.75
+  },
+  "mean_200grid_fpr_coverage_pct": 87.25,
+  "inference_cost_multiplier": 1.0,
+  "num_changed_factors": 1
+}

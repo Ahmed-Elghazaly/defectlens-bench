@@ -1,0 +1,135 @@
+{
+  "caption": "Group A \u2014 Paper Benchmark Reproduction (MVTEC) with Automated Delta = Ours - Paper",
+  "columns": [
+    "Dataset",
+    "Model",
+    "Metric",
+    "Paper",
+    "Ours",
+    "Delta",
+    "PctDiff",
+    "Flag"
+  ],
+  "rows": [
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-TF",
+      "Metric": "P-AUROC",
+      "Paper": 86.7,
+      "Ours": 86.74,
+      "Delta": "+0.04",
+      "PctDiff": "+0.05%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-TF",
+      "Metric": "PRO",
+      "Paper": 63.5,
+      "Ours": 63.49,
+      "Delta": "-0.01",
+      "PctDiff": "-0.01%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-TF",
+      "Metric": "I-AUROC",
+      "Paper": 79.0,
+      "Ours": 79.0,
+      "Delta": "-0.00",
+      "PctDiff": "-0.00%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-TF",
+      "Metric": "I-AP",
+      "Paper": 90.0,
+      "Ours": 90.01,
+      "Delta": "+0.01",
+      "PctDiff": "+0.01%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-FT",
+      "Metric": "P-AUROC",
+      "Paper": 92.2,
+      "Ours": 92.47,
+      "Delta": "+0.27",
+      "PctDiff": "+0.29%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-FT",
+      "Metric": "PRO",
+      "Paper": 85.4,
+      "Ours": 73.42,
+      "Delta": "-11.98",
+      "PctDiff": "-14.03%",
+      "Flag": "REGRESSION_MAJOR"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-FT",
+      "Metric": "I-AUROC",
+      "Paper": 92.3,
+      "Ours": 92.42,
+      "Delta": "+0.12",
+      "PctDiff": "+0.13%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-FT",
+      "Metric": "I-AP",
+      "Paper": 96.6,
+      "Ours": 96.69,
+      "Delta": "+0.09",
+      "PctDiff": "+0.09%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-CLIP",
+      "Metric": "P-AUROC",
+      "Paper": 93.0,
+      "Ours": 92.04,
+      "Delta": "-0.96",
+      "PctDiff": "-1.03%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-CLIP",
+      "Metric": "PRO",
+      "Paper": 86.8,
+      "Ours": 84.3,
+      "Delta": "-2.50",
+      "PctDiff": "-2.88%",
+      "Flag": "REGRESSION_MAJOR"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AUROC",
+      "Paper": 94.0,
+      "Ours": 92.33,
+      "Delta": "-1.68",
+      "PctDiff": "-1.78%",
+      "Flag": "REGRESSION_MINOR"
+    },
+    {
+      "Dataset": "mvtec",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AP",
+      "Paper": 97.4,
+      "Ours": 96.57,
+      "Delta": "-0.83",
+      "PctDiff": "-0.85%",
+      "Flag": "WITHIN_1PT"
+    }
+  ]
+}

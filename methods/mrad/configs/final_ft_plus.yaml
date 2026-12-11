@@ -1,0 +1,107 @@
+schema_version: mrad_phase2_final_config_v1
+model_type: mrad-ft
+status: FROZEN_FOR_TARGET_EVAL
+frozen_at_utc: '2026-12-10T02:43:41+00:00'
+industrial_scope:
+- mpdd
+- sdd
+- btad
+- ksdd2
+- dtd_synthetic
+- mvtec
+- visa
+- dagm
+selection_rule:
+  schema_version: mrad_phase2_selection_rule_v1
+  metrics:
+  - Pixel AUROC
+  - Image AUROC
+  - Image AP
+  - AUPRO @30%
+  - PRO @30% (MRAD grid)
+  guardrail_max_drop_core_pts: 0.5
+  guardrail_max_drop_official_pro_pts: 2.0
+  official_pro_grid_coverage_exemption_pct: 75.0
+  min_meaningful_mean_gain_pts: 0.15
+  ranking_formula: mean((cand[m] - base[m]) for m in SELECTION_METRICS)
+  tie_breakers:
+  - 1. Higher (delta_Image_AUROC + delta_Pixel_AUROC)
+  - 2. Higher delta_AUPRO_30
+  - 3. Lower inference_cost_multiplier (1.0 preferred over 2.0 TTA)
+  - 4. Fewer modified hyperparameters (simplicity / baseline preference when |mean_5_delta|
+    < 0.15)
+  reporting_mandate: Report ALL 5 metrics (including official PRO @30% MRAD grid)
+    plus AUPRO @5% and F2 coverage diagnostics for every candidate run, including
+    disqualified, failed, and inconclusive runs.
+selection_provenance:
+  wave1_sessions:
+    2A_visa_ft:
+      gpu: NVIDIA L4 (22.03 GB)
+      completed: 16
+      raw_winner: ft_ablation_d_single_k07 (+0.4685)
+      runner_up_tta: ft_ablation_c_hflip_tta (+0.4473, all 5+)
+    2A_visa_clip:
+      gpu: NVIDIA A100-SXM4-80GB
+      completed: 9
+      raw_winner: clip_ablation_c_hflip_tta (+0.5714, all 5+)
+    2B_mvtec_all:
+      gpu: NVIDIA A100-SXM4-80GB
+      completed: 25
+      ft_winner: ft_ablation_c_hflip_tta (+0.2348, all 5+)
+      clip_winner: clip_ablation_c_hflip_tta (+0.1508, all 5+)
+  clip_plus_decision: 'UNANIMOUS winner across both VisA-aux (+0.5714, all 5 metrics
+    +) and MVTec-aux (+0.1508, all 5 metrics +): clip_ablation_c_hflip_tta (PAPER_EXACT
+    + 2x H-Flip TTA).'
+  ft_plus_cross_aux_reconciliation: 'Reconciled ft_ablation_d_single_k07 (VisA #1
+    +0.4685, MVTec #5 +0.0161 < 0.15 threshold, 0.00 pixel gain on both, cross-aux
+    mean +0.2423) vs ft_ablation_c_hflip_tta (VisA #3 +0.4473 within 0.0212 of #1,
+    MVTec #1 +0.2348, ONLY candidate improving all 5 metrics + AUPRO@5 and clearing
+    >=0.15 on BOTH aux splits, cross-aux mean +0.3411). Selected unified ft_ablation_c_hflip_tta
+    (PAPER_EXACT + 2x H-Flip TTA) for both aux directions: +0.0988 higher cross-aux
+    mean, improves pixel+image localization jointly, and adds ~0% extra backbone time
+    when paired with shared-backbone CLIP+ H-Flip TTA. No untested pairs combined.'
+  report_path: audit_phase2_v2/WAVE1_SCREENING_DECISION_REPORT.md
+per_aux:
+  visa:
+    protocol: paper_exact
+    learning_rate: 0.0005
+    cls_loss: bce
+    ft_epochs: 1
+    use_ft_scheduler: true
+    use_ema: false
+    ema_decay_min: 0.9
+    ema_decay_max: 0.995
+    ema_warmup_steps: 100
+    top_m_train: null
+    top_m_infer: null
+    use_hflip_tta: true
+    inference_cost_multiplier: 2.0
+    top_percentiles: &id001
+    - 0.01
+    percentile_weights: &id002
+    - 1.0
+    k: 0.5
+    seeds: &id003
+    - 111
+    - 222
+    - 333
+    selected_wave1_experiment: ft_ablation_c_hflip_tta
+  mvtec:
+    protocol: paper_exact
+    learning_rate: 0.0005
+    cls_loss: bce
+    ft_epochs: 1
+    use_ft_scheduler: true
+    use_ema: false
+    ema_decay_min: 0.9
+    ema_decay_max: 0.995
+    ema_warmup_steps: 100
+    top_m_train: null
+    top_m_infer: null
+    use_hflip_tta: true
+    inference_cost_multiplier: 2.0
+    top_percentiles: *id001
+    percentile_weights: *id002
+    k: 0.5
+    seeds: *id003
+    selected_wave1_experiment: ft_ablation_c_hflip_tta

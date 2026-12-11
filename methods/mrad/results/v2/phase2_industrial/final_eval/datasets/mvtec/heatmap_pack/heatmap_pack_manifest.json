@@ -1,0 +1,766 @@
+{
+  "schema_version": "mrad_heatmap_pack_v1",
+  "generated_at_utc": "2026-12-10T09:05:40+00:00",
+  "dataset": "mvtec",
+  "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+  "ranking_note": "hard_fn, hard_fp, and best_tp were selected by EXACT full-dataset ranking over all 1725 test samples using mrad-clip; additional per-category best/hardest anomalies fill up to max_total_samples=24.",
+  "total_dataset_samples": 1725,
+  "heads_included": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "primary_rank_head": "mrad-clip",
+  "pack_size": 256,
+  "true_rgb_guaranteed": true,
+  "total_saved_samples": 24,
+  "total_pack_bytes": 7374827,
+  "samples": [
+    {
+      "pack_index": 0,
+      "sample_id": "mvtec:test:zipper:fabric_interior:007",
+      "cls_name": "zipper",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/zipper/test/fabric_interior/007.png",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:zipper"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.179298,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.235064,
+          "y_cls": 0.466073,
+          "topk_mean": 0.004055,
+          "map_min": 7e-06,
+          "map_max": 0.005805
+        },
+        "mrad-clip": {
+          "fused_score": 0.179298,
+          "y_cls": 0.321593,
+          "topk_mean": 0.037003,
+          "map_min": 0.001368,
+          "map_max": 0.047165
+        }
+      },
+      "npz_relpath": "samples/00_zipper_mvtec_test_zipper_fabric_interio.npz",
+      "npz_bytes": 260403,
+      "npz_sha256": "61bf54c8ad4429e4279c4912aad373d41b63de97b4b38ae399d5f23109e1f998"
+    },
+    {
+      "pack_index": 1,
+      "sample_id": "mvtec:test:zipper:squeezed_teeth:007",
+      "cls_name": "zipper",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/zipper/test/squeezed_teeth/007.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.183012,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.235741,
+          "y_cls": 0.466373,
+          "topk_mean": 0.005109,
+          "map_min": 7e-06,
+          "map_max": 0.007585
+        },
+        "mrad-clip": {
+          "fused_score": 0.183012,
+          "y_cls": 0.330154,
+          "topk_mean": 0.03587,
+          "map_min": 0.001432,
+          "map_max": 0.040365
+        }
+      },
+      "npz_relpath": "samples/01_zipper_mvtec_test_zipper_squeezed_teeth.npz",
+      "npz_bytes": 262071,
+      "npz_sha256": "7eb89774698a4bb2b73caaa014c525c6a2b2c5ce704219429fa0b8e233e6ab16"
+    },
+    {
+      "pack_index": 2,
+      "sample_id": "mvtec:test:zipper:squeezed_teeth:008",
+      "cls_name": "zipper",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/zipper/test/squeezed_teeth/008.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.186334,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.23704,
+          "y_cls": 0.468689,
+          "topk_mean": 0.005391,
+          "map_min": 7e-06,
+          "map_max": 0.006937
+        },
+        "mrad-clip": {
+          "fused_score": 0.186334,
+          "y_cls": 0.336983,
+          "topk_mean": 0.035685,
+          "map_min": 0.001385,
+          "map_max": 0.044294
+        }
+      },
+      "npz_relpath": "samples/02_zipper_mvtec_test_zipper_squeezed_teeth.npz",
+      "npz_bytes": 259744,
+      "npz_sha256": "09472a7b880956c0475b211d0df46383b164c34598ae183310b677fd816635a3"
+    },
+    {
+      "pack_index": 3,
+      "sample_id": "mvtec:test:zipper:split_teeth:014",
+      "cls_name": "zipper",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/zipper/test/split_teeth/014.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.189647,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.237899,
+          "y_cls": 0.465738,
+          "topk_mean": 0.010061,
+          "map_min": 8e-06,
+          "map_max": 0.012909
+        },
+        "mrad-clip": {
+          "fused_score": 0.189647,
+          "y_cls": 0.32481,
+          "topk_mean": 0.054484,
+          "map_min": 0.001403,
+          "map_max": 0.063983
+        }
+      },
+      "npz_relpath": "samples/03_zipper_mvtec_test_zipper_split_teeth_01.npz",
+      "npz_bytes": 262437,
+      "npz_sha256": "64b0c7195a59166dfacf101b3762ed7a27d5c0669c0713b2079012f9abf7676d"
+    },
+    {
+      "pack_index": 4,
+      "sample_id": "mvtec:test:hazelnut:good:005",
+      "cls_name": "hazelnut",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/hazelnut/test/good/005.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.883252,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.84557,
+          "y_cls": 0.739017,
+          "topk_mean": 0.952123,
+          "map_min": 1.2e-05,
+          "map_max": 0.972734
+        },
+        "mrad-clip": {
+          "fused_score": 0.883252,
+          "y_cls": 0.888945,
+          "topk_mean": 0.877559,
+          "map_min": 0.005886,
+          "map_max": 0.919931
+        }
+      },
+      "npz_relpath": "samples/04_hazelnut_mvtec_test_hazelnut_good_005.npz",
+      "npz_bytes": 294670,
+      "npz_sha256": "edddec76c8837e4acf8f76088858b06f937acb4aadcff338a530836452e1eaa1"
+    },
+    {
+      "pack_index": 5,
+      "sample_id": "mvtec:test:hazelnut:good:020",
+      "cls_name": "hazelnut",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/hazelnut/test/good/020.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.873923,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.845586,
+          "y_cls": 0.745851,
+          "topk_mean": 0.945322,
+          "map_min": 1.2e-05,
+          "map_max": 0.970811
+        },
+        "mrad-clip": {
+          "fused_score": 0.873923,
+          "y_cls": 0.898332,
+          "topk_mean": 0.849515,
+          "map_min": 0.005897,
+          "map_max": 0.883663
+        }
+      },
+      "npz_relpath": "samples/05_hazelnut_mvtec_test_hazelnut_good_020.npz",
+      "npz_bytes": 297026,
+      "npz_sha256": "c433948cac932ab8c7d822ea60764f178c0f5624b8e49ec143e5957b74e922fe"
+    },
+    {
+      "pack_index": 6,
+      "sample_id": "mvtec:test:hazelnut:good:013",
+      "cls_name": "hazelnut",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/hazelnut/test/good/013.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.856227,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.846224,
+          "y_cls": 0.750815,
+          "topk_mean": 0.941632,
+          "map_min": 1.2e-05,
+          "map_max": 0.978783
+        },
+        "mrad-clip": {
+          "fused_score": 0.856227,
+          "y_cls": 0.904341,
+          "topk_mean": 0.808113,
+          "map_min": 0.004009,
+          "map_max": 0.875785
+        }
+      },
+      "npz_relpath": "samples/06_hazelnut_mvtec_test_hazelnut_good_013.npz",
+      "npz_bytes": 290815,
+      "npz_sha256": "fc4f0bdccee9d1b6eae96410041a7125f01c4478830def5bb65008e0f31f29cb"
+    },
+    {
+      "pack_index": 7,
+      "sample_id": "mvtec:test:metal_nut:good:012",
+      "cls_name": "metal_nut",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/metal_nut/test/good/012.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.852564,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.829371,
+          "y_cls": 0.720206,
+          "topk_mean": 0.938536,
+          "map_min": 1.9e-05,
+          "map_max": 0.973059
+        },
+        "mrad-clip": {
+          "fused_score": 0.852564,
+          "y_cls": 0.855851,
+          "topk_mean": 0.849277,
+          "map_min": 0.012398,
+          "map_max": 0.89356
+        }
+      },
+      "npz_relpath": "samples/07_metal_nut_mvtec_test_metal_nut_good_012.npz",
+      "npz_bytes": 344794,
+      "npz_sha256": "c947ac60103ecd6208e03be61ca107eaf303d568c3f31a29c4d0471fc6ed06e2"
+    },
+    {
+      "pack_index": 8,
+      "sample_id": "mvtec:test:bottle:broken_small:008",
+      "cls_name": "bottle",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/bottle/test/broken_small/008.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:bottle"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.971312,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.892383,
+          "y_cls": 0.784829,
+          "topk_mean": 0.999937,
+          "map_min": 1e-05,
+          "map_max": 0.999993
+        },
+        "mrad-clip": {
+          "fused_score": 0.971312,
+          "y_cls": 0.956158,
+          "topk_mean": 0.986465,
+          "map_min": 0.000921,
+          "map_max": 0.99163
+        }
+      },
+      "npz_relpath": "samples/08_bottle_mvtec_test_bottle_broken_small_0.npz",
+      "npz_bytes": 317203,
+      "npz_sha256": "f324e09aa543679680e6d7411cdc6b35a3980f0ae8c2638ef25c45ba9ffc1b08"
+    },
+    {
+      "pack_index": 9,
+      "sample_id": "mvtec:test:bottle:broken_small:010",
+      "cls_name": "bottle",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/bottle/test/broken_small/010.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.968726,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.893175,
+          "y_cls": 0.786411,
+          "topk_mean": 0.999938,
+          "map_min": 5e-06,
+          "map_max": 0.999998
+        },
+        "mrad-clip": {
+          "fused_score": 0.968726,
+          "y_cls": 0.959086,
+          "topk_mean": 0.978366,
+          "map_min": 0.00046,
+          "map_max": 0.991736
+        }
+      },
+      "npz_relpath": "samples/09_bottle_mvtec_test_bottle_broken_small_0.npz",
+      "npz_bytes": 313323,
+      "npz_sha256": "44bbc4dcdf9d62fe1b0dba9d6e99de780a4dcdd72aa026a7832b1d64b7c9ebab"
+    },
+    {
+      "pack_index": 10,
+      "sample_id": "mvtec:test:bottle:broken_small:017",
+      "cls_name": "bottle",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/bottle/test/broken_small/017.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.962708,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.890158,
+          "y_cls": 0.780551,
+          "topk_mean": 0.999765,
+          "map_min": 7e-06,
+          "map_max": 0.999996
+        },
+        "mrad-clip": {
+          "fused_score": 0.962708,
+          "y_cls": 0.956286,
+          "topk_mean": 0.96913,
+          "map_min": 0.000531,
+          "map_max": 0.985286
+        }
+      },
+      "npz_relpath": "samples/10_bottle_mvtec_test_bottle_broken_small_0.npz",
+      "npz_bytes": 319339,
+      "npz_sha256": "4b5eec98c5f6708574410653fecebc6420e129861d661e86497bd77e3ff9b7fa"
+    },
+    {
+      "pack_index": 11,
+      "sample_id": "mvtec:test:hazelnut:hole:014",
+      "cls_name": "hazelnut",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/hazelnut/test/hole/014.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:hazelnut"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.961927,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.903483,
+          "y_cls": 0.808675,
+          "topk_mean": 0.998291,
+          "map_min": 8e-06,
+          "map_max": 0.999404
+        },
+        "mrad-clip": {
+          "fused_score": 0.961927,
+          "y_cls": 0.957529,
+          "topk_mean": 0.966325,
+          "map_min": 0.001226,
+          "map_max": 0.975307
+        }
+      },
+      "npz_relpath": "samples/11_hazelnut_mvtec_test_hazelnut_hole_014.npz",
+      "npz_bytes": 289087,
+      "npz_sha256": "9534e5a5b16343a3c127a85dd739201fcf27476131d2f8b9952553281c13db97"
+    },
+    {
+      "pack_index": 12,
+      "sample_id": "mvtec:test:cable:cut_outer_insulation:000",
+      "cls_name": "cable",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/cable/test/cut_outer_insulation/000.png",
+      "buckets": [
+        "cat_best_tp:cable"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.935437,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.76606,
+          "y_cls": 0.748099,
+          "topk_mean": 0.784021,
+          "map_min": 2.7e-05,
+          "map_max": 0.904691
+        },
+        "mrad-clip": {
+          "fused_score": 0.935437,
+          "y_cls": 0.937656,
+          "topk_mean": 0.933218,
+          "map_min": 0.007946,
+          "map_max": 0.965483
+        }
+      },
+      "npz_relpath": "samples/12_cable_mvtec_test_cable_cut_outer_insul.npz",
+      "npz_bytes": 386403,
+      "npz_sha256": "f1e49020d7c75f46c93616e280c9ed17edaccf4f27f269663105c6b76dbf2266"
+    },
+    {
+      "pack_index": 13,
+      "sample_id": "mvtec:test:capsule:crack:001",
+      "cls_name": "capsule",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/capsule/test/crack/001.png",
+      "buckets": [
+        "cat_best_tp:capsule"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.871349,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.864865,
+          "y_cls": 0.748971,
+          "topk_mean": 0.980759,
+          "map_min": 1.2e-05,
+          "map_max": 0.997455
+        },
+        "mrad-clip": {
+          "fused_score": 0.871349,
+          "y_cls": 0.8971,
+          "topk_mean": 0.845599,
+          "map_min": 0.000901,
+          "map_max": 0.931179
+        }
+      },
+      "npz_relpath": "samples/13_capsule_mvtec_test_capsule_crack_001.npz",
+      "npz_bytes": 309346,
+      "npz_sha256": "0c2724eb906e51d0e5573ec844603e2e59fe8c8d62e72cc67fbfe7561fbe080d"
+    },
+    {
+      "pack_index": 14,
+      "sample_id": "mvtec:test:carpet:cut:012",
+      "cls_name": "carpet",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/carpet/test/cut/012.png",
+      "buckets": [
+        "cat_best_tp:carpet"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.859544,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.812288,
+          "y_cls": 0.626252,
+          "topk_mean": 0.998324,
+          "map_min": 1.8e-05,
+          "map_max": 0.999864
+        },
+        "mrad-clip": {
+          "fused_score": 0.859544,
+          "y_cls": 0.831864,
+          "topk_mean": 0.887224,
+          "map_min": 0.000486,
+          "map_max": 0.960668
+        }
+      },
+      "npz_relpath": "samples/14_carpet_mvtec_test_carpet_cut_012.npz",
+      "npz_bytes": 361178,
+      "npz_sha256": "bef678269fb8e93809cd8aa1184db433dedc62f2664f8ff37004605c81e6287e"
+    },
+    {
+      "pack_index": 15,
+      "sample_id": "mvtec:test:grid:thread:005",
+      "cls_name": "grid",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/grid/test/thread/005.png",
+      "buckets": [
+        "cat_best_tp:grid"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.832001,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.837143,
+          "y_cls": 0.677307,
+          "topk_mean": 0.996978,
+          "map_min": 1.1e-05,
+          "map_max": 0.999297
+        },
+        "mrad-clip": {
+          "fused_score": 0.832001,
+          "y_cls": 0.843286,
+          "topk_mean": 0.820717,
+          "map_min": 0.000252,
+          "map_max": 0.882685
+        }
+      },
+      "npz_relpath": "samples/15_grid_mvtec_test_grid_thread_005.npz",
+      "npz_bytes": 266799,
+      "npz_sha256": "d15a25795c5f2e7a870ce6819f5c386c6c2ddc623d6143a1f008a6ba07b5f78d"
+    },
+    {
+      "pack_index": 16,
+      "sample_id": "mvtec:test:leather:cut:018",
+      "cls_name": "leather",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/leather/test/cut/018.png",
+      "buckets": [
+        "cat_best_tp:leather"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.961085,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.905535,
+          "y_cls": 0.811121,
+          "topk_mean": 0.999949,
+          "map_min": 7e-06,
+          "map_max": 0.99999
+        },
+        "mrad-clip": {
+          "fused_score": 0.961085,
+          "y_cls": 0.970415,
+          "topk_mean": 0.951755,
+          "map_min": 0.000303,
+          "map_max": 0.970684
+        }
+      },
+      "npz_relpath": "samples/16_leather_mvtec_test_leather_cut_018.npz",
+      "npz_bytes": 302478,
+      "npz_sha256": "f51dcda549cafe0a83d3c05c99da8b9e8d8c92b51ad4de5963baf7dcdaf2baf2"
+    },
+    {
+      "pack_index": 17,
+      "sample_id": "mvtec:test:metal_nut:bent:018",
+      "cls_name": "metal_nut",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/metal_nut/test/bent/018.png",
+      "buckets": [
+        "cat_best_tp:metal_nut"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.957592,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.892627,
+          "y_cls": 0.786665,
+          "topk_mean": 0.99859,
+          "map_min": 1.8e-05,
+          "map_max": 0.999668
+        },
+        "mrad-clip": {
+          "fused_score": 0.957592,
+          "y_cls": 0.948617,
+          "topk_mean": 0.966567,
+          "map_min": 0.006388,
+          "map_max": 0.979002
+        }
+      },
+      "npz_relpath": "samples/17_metal_nut_mvtec_test_metal_nut_bent_018.npz",
+      "npz_bytes": 346227,
+      "npz_sha256": "215fe2968b8553b48071954643d665c665fb40600a43c530681e67a8b0001505"
+    },
+    {
+      "pack_index": 18,
+      "sample_id": "mvtec:test:pill:scratch:021",
+      "cls_name": "pill",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/pill/test/scratch/021.png",
+      "buckets": [
+        "cat_best_tp:pill"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.909087,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.849743,
+          "y_cls": 0.719795,
+          "topk_mean": 0.979691,
+          "map_min": 1e-05,
+          "map_max": 0.998486
+        },
+        "mrad-clip": {
+          "fused_score": 0.909087,
+          "y_cls": 0.853621,
+          "topk_mean": 0.964554,
+          "map_min": 0.001579,
+          "map_max": 0.988444
+        }
+      },
+      "npz_relpath": "samples/18_pill_mvtec_test_pill_scratch_021.npz",
+      "npz_bytes": 296137,
+      "npz_sha256": "452209cce59477d1c185d3b1f7768e98c1a3f6f8d4226522a093e28b00ddb652"
+    },
+    {
+      "pack_index": 19,
+      "sample_id": "mvtec:test:screw:thread_top:006",
+      "cls_name": "screw",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/screw/test/thread_top/006.png",
+      "buckets": [
+        "cat_best_tp:screw"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.874045,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.746361,
+          "y_cls": 0.722183,
+          "topk_mean": 0.770539,
+          "map_min": 6e-06,
+          "map_max": 0.968805
+        },
+        "mrad-clip": {
+          "fused_score": 0.874045,
+          "y_cls": 0.928626,
+          "topk_mean": 0.819463,
+          "map_min": 0.002592,
+          "map_max": 0.92525
+        }
+      },
+      "npz_relpath": "samples/19_screw_mvtec_test_screw_thread_top_006.npz",
+      "npz_bytes": 223001,
+      "npz_sha256": "a34272c57427d236be7d7e5b1a3e4ab669cc1b296ee6f08ab6d225b681819c12"
+    },
+    {
+      "pack_index": 20,
+      "sample_id": "mvtec:test:tile:gray_stroke:007",
+      "cls_name": "tile",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/tile/test/gray_stroke/007.png",
+      "buckets": [
+        "cat_best_tp:tile"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.929754,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.899917,
+          "y_cls": 0.801336,
+          "topk_mean": 0.998498,
+          "map_min": 1.3e-05,
+          "map_max": 0.998963
+        },
+        "mrad-clip": {
+          "fused_score": 0.929754,
+          "y_cls": 0.948695,
+          "topk_mean": 0.910813,
+          "map_min": 0.000982,
+          "map_max": 0.927257
+        }
+      },
+      "npz_relpath": "samples/20_tile_mvtec_test_tile_gray_stroke_007.npz",
+      "npz_bytes": 354732,
+      "npz_sha256": "5fcdddd8ef1fad7e26e253495af8501ebe2efa61412ee010793ea5ea7b9dfa67"
+    },
+    {
+      "pack_index": 21,
+      "sample_id": "mvtec:test:toothbrush:defective:023",
+      "cls_name": "toothbrush",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/toothbrush/test/defective/023.png",
+      "buckets": [
+        "cat_best_tp:toothbrush"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.849598,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.776903,
+          "y_cls": 0.712494,
+          "topk_mean": 0.841313,
+          "map_min": 8e-06,
+          "map_max": 0.902718
+        },
+        "mrad-clip": {
+          "fused_score": 0.849598,
+          "y_cls": 0.855519,
+          "topk_mean": 0.843677,
+          "map_min": 0.007334,
+          "map_max": 0.86934
+        }
+      },
+      "npz_relpath": "samples/21_toothbrush_mvtec_test_toothbrush_defective_.npz",
+      "npz_bytes": 294212,
+      "npz_sha256": "2ba64642de92ad3800878d12cc05c1aa4ca664ed00b3b94734c4029601e00472"
+    },
+    {
+      "pack_index": 22,
+      "sample_id": "mvtec:test:transistor:damaged_case:009",
+      "cls_name": "transistor",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/transistor/test/damaged_case/009.png",
+      "buckets": [
+        "cat_best_tp:transistor"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.916944,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.838122,
+          "y_cls": 0.677348,
+          "topk_mean": 0.998896,
+          "map_min": 3.2e-05,
+          "map_max": 0.999749
+        },
+        "mrad-clip": {
+          "fused_score": 0.916944,
+          "y_cls": 0.885681,
+          "topk_mean": 0.948207,
+          "map_min": 0.0007,
+          "map_max": 0.970759
+        }
+      },
+      "npz_relpath": "samples/22_transistor_mvtec_test_transistor_damaged_ca.npz",
+      "npz_bytes": 353312,
+      "npz_sha256": "867e0cac9f8dc700a580a32547c0780609f953388c190b929349f470a8af2c25"
+    },
+    {
+      "pack_index": 23,
+      "sample_id": "mvtec:test:wood:color:004",
+      "cls_name": "wood",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mvtec/wood/test/color/004.png",
+      "buckets": [
+        "cat_best_tp:wood"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.952476,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.896239,
+          "y_cls": 0.794767,
+          "topk_mean": 0.997712,
+          "map_min": 1.8e-05,
+          "map_max": 0.999173
+        },
+        "mrad-clip": {
+          "fused_score": 0.952476,
+          "y_cls": 0.963996,
+          "topk_mean": 0.940955,
+          "map_min": 0.000794,
+          "map_max": 0.96284
+        }
+      },
+      "npz_relpath": "samples/23_wood_mvtec_test_wood_color_004.npz",
+      "npz_bytes": 370090,
+      "npz_sha256": "fc43f7e255d8531638aa9481bd7ab92269b7ef7d573b84b3a13a778ea84b0c1e"
+    }
+  ]
+}

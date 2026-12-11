@@ -1,0 +1,32 @@
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Jupyter & OS artifacts
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Archives & large binary artifacts / datasets / checkpoints
+*.zip
+*.tar*
+*.tgz
+*.7z
+*.rar
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npz
+*.npy
+/cache/
+/checkpoints/
+/data/
+/tmp/
+
+# Nested upstream reference clone & external SubspaceAD reference inputs
+# ref_repo_1fedf0e/ is a pinned submodule in defectlens-bench (not ignored)
+_subspacead_ref/

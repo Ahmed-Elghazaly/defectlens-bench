@@ -1,0 +1,3 @@
+﻿https://huggingface.co/Ahmed03Ayman/mrad-clip-v2
+https://huggingface.co/ezzkeleg/mrad-visa-to-mvtec
+

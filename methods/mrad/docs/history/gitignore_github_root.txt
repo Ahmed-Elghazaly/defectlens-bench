@@ -1,0 +1,17 @@
+﻿__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.npz
+*.npy
+*.zip
+*.tar*
+ref_repo_1fedf0e/
+.env
+kaggle.json

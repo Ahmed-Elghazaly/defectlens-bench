@@ -1,0 +1,30 @@
+{
+  "schema_version": "mrad_phase2_target_batch_v1",
+  "completed_at_utc": "2026-12-10T09:41:02+00:00",
+  "exp_tag": "phase2_industrial_v2",
+  "batch_profile": "industrial_non_dagm",
+  "hardware_profile": "colab_l4",
+  "async_pro_config": {
+    "async_workers": 2,
+    "async_inflight": 2,
+    "executor_kind": "thread",
+    "profile_note": "Colab High-RAM default (2 thread workers / 2 inflight; safe to scale up to 4 on A100/L4 High-RAM)"
+  },
+  "mrad_tf_skipped": true,
+  "save_heatmap_pack": true,
+  "restored_from_backup": [],
+  "completed_newly": [
+    "mpdd",
+    "sdd",
+    "btad",
+    "ksdd2",
+    "dtd_synthetic",
+    "mvtec",
+    "visa"
+  ],
+  "resumed_cached": [],
+  "skipped_not_attached": [],
+  "budget_stopped_remaining": [],
+  "elapsed_session_hours": 2.521,
+  "manifest_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/phase2_target_batch_summary.json"
+}

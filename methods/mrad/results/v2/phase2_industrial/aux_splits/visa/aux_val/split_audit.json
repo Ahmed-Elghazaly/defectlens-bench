@@ -1,0 +1,33 @@
+{
+  "dataset": "visa",
+  "role": "aux_val",
+  "split_name": "visa_aux_8train_4pcb_val",
+  "categories": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "excluded_categories": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pipe_fryum"
+  ],
+  "counts": {
+    "normal": 402,
+    "anomaly": 400,
+    "total": 802
+  },
+  "sample_ids_sha256": "b1ccaa2301df4f3fc9dff426c5408c4b0f91a2c436a73b7d738ed113e867a1a9",
+  "dataset_manifest_hash": "4965e8f00d0ec3bfb898b39c9698427c4b34d8e40a30a81dec87af12da9f49fa",
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "paper_comparable": false,
+  "comparability_note": "family-level held-out auxiliary validation fold (Phase 2 selection)",
+  "split_comparison_status": "AUX_VAL_FOLD"
+}

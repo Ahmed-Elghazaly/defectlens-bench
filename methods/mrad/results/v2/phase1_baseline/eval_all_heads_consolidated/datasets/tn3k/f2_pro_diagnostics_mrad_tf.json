@@ -1,0 +1,53 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "thyroid": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 37.76458281838732,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 99,
+        "fpr_min": 2.1180001714186716e-06,
+        "fpr_max": 0.2974995990778952,
+        "fpr_coverage_ratio": 0.9916653302596506,
+        "n_regions": 4139
+      },
+      "distribution_stats": {
+        "min": 0.2600525915622711,
+        "p01": 0.262771874666214,
+        "p05": 0.26474103331565857,
+        "p25": 0.2715792655944824,
+        "p50": 0.27915871143341064,
+        "p75": 0.2868156433105469,
+        "p90": 0.292753666639328,
+        "p95": 0.2957485020160675,
+        "p99": 0.30043309926986694,
+        "p999": 0.30440974429249756,
+        "max": 0.30911412835121155,
+        "n_pixels": 164750936,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.0,
+        "frac_lt_0p01": 0.0,
+        "frac_0p05_to_0p95": 1.0,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 101,
+        "fpr_min": 2.069230430629426e-06,
+        "fpr_max": 0.29286053076164636,
+        "fpr_coverage_ratio": 0.976201769205488,
+        "n_regions": 4139
+      }
+    }
+  }
+}

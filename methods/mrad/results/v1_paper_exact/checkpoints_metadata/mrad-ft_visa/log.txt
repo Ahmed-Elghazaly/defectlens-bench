@@ -1,0 +1,11 @@
+26-11-29 23:43:58.429 - INFO: CLIP backbone frozen explicitly: 427,944,193 parameters (requires_grad=False, eval mode)
+26-11-29 23:43:58.549 - INFO: Parameter audit [mrad-ft]: architectural=2,755,584 | paper_table4=2,755,584 | expected_active=2,755,584 | dead_mlp=0 | dead_cpp=0
+26-11-29 23:43:58.554 - INFO: Training from scratch (seed=111, paper_exact=True, lr=0.0005, cls_loss=bce)
+26-11-29 23:47:59.223 - INFO: epoch [1/1] [FT] step 50/271 | loss=1.7628 | lr=0.000459 | elapsed=240.7s
+26-11-29 23:51:59.369 - INFO: epoch [1/1] [FT] step 100/271 | loss=1.6492 | lr=0.000350 | elapsed=480.8s
+26-11-29 23:55:59.751 - INFO: epoch [1/1] [FT] step 150/271 | loss=1.6784 | lr=0.000209 | elapsed=721.2s
+26-11-29 23:59:59.180 - INFO: epoch [1/1] [FT] step 200/271 | loss=1.5702 | lr=0.000081 | elapsed=960.6s
+26-11-30 00:03:58.187 - INFO: epoch [1/1] [FT] step 250/271 | loss=1.6449 | lr=0.000008 | elapsed=1199.6s
+26-11-30 00:05:35.700 - INFO: epoch [1/1] [FT] step 271/271 | loss=1.5002 | lr=0.000001 | elapsed=1297.1s
+26-11-30 00:05:35.748 - INFO: EPOCH DONE [1/1] [FT Stage] seg_loss=0.9470 image_loss=0.6591 total_loss=1.6060 lr=0.000001 time=1297.2s vram=5192.4MB
+26-11-30 00:05:36.011 - INFO: MRAD-FT final model saved atomically with full metadata -> /kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth

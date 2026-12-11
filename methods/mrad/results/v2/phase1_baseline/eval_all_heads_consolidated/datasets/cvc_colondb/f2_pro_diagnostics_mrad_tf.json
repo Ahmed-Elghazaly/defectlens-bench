@@ -1,0 +1,53 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "colon": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 59.594239814970415,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 94,
+        "fpr_min": 0.0,
+        "fpr_max": 0.2948666324395466,
+        "fpr_coverage_ratio": 0.9828887747984887,
+        "n_regions": 396
+      },
+      "distribution_stats": {
+        "min": 0.2589392364025116,
+        "p01": 0.2627404034137726,
+        "p05": 0.26610299944877625,
+        "p25": 0.27369651198387146,
+        "p50": 0.28241994976997375,
+        "p75": 0.2914549708366394,
+        "p90": 0.29784977436065674,
+        "p95": 0.3010548949241638,
+        "p99": 0.3065299093723297,
+        "p999": 0.3111277485191821,
+        "max": 0.3161320686340332,
+        "n_pixels": 101963120,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.0,
+        "frac_lt_0p01": 0.0,
+        "frac_0p05_to_0p95": 1.0,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 96,
+        "fpr_min": 0.0,
+        "fpr_max": 0.29520741654903543,
+        "fpr_coverage_ratio": 0.9840247218301181,
+        "n_regions": 396
+      }
+    }
+  }
+}

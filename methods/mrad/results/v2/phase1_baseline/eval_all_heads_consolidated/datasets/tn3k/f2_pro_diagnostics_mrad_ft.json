@@ -1,0 +1,53 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "thyroid": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 55.26508529842553,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 148,
+        "fpr_min": 1.741776456758776e-07,
+        "fpr_max": 0.2925241658594229,
+        "fpr_coverage_ratio": 0.9750805528647432,
+        "n_regions": 4139
+      },
+      "distribution_stats": {
+        "min": 4.316962986194994e-06,
+        "p01": 1.0627520805428502e-05,
+        "p05": 1.6973357560345903e-05,
+        "p25": 5.999931727274088e-05,
+        "p50": 0.00027139534358866513,
+        "p75": 0.0029633758240379393,
+        "p90": 0.04995528236031532,
+        "p95": 0.21793609857559204,
+        "p99": 0.8110176920890808,
+        "p999": 0.9804914075136182,
+        "max": 0.9996970295906067,
+        "n_pixels": 164750936,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.7850446263928965,
+        "frac_lt_0p01": 0.8255695919081152,
+        "frac_0p05_to_0p95": 0.09698347328357515,
+        "frac_gt_0p99": 0.0004357365229172355
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 199,
+        "fpr_min": 2.4231594066428092e-05,
+        "fpr_max": 0.15441740775422994,
+        "fpr_coverage_ratio": 0.5147246925140998,
+        "n_regions": 4139
+      }
+    }
+  }
+}

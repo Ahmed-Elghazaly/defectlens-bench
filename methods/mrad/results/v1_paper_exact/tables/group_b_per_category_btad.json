@@ -1,0 +1,149 @@
+{
+  "caption": "Group B Per-Category Results on BTAD (Zero-Shot, VisA Auxiliary Memory Bank)",
+  "columns": [
+    "Dataset",
+    "Category",
+    "Model",
+    "P-AUROC",
+    "PRO",
+    "I-AUROC",
+    "I-AP"
+  ],
+  "rows": [
+    {
+      "Dataset": "BTAD",
+      "Category": "01",
+      "Model": "MRAD-TF",
+      "P-AUROC": "79.49",
+      "PRO": "32.40",
+      "I-AUROC": "89.89",
+      "I-AP": "96.02"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "01",
+      "Model": "MRAD-FT",
+      "P-AUROC": "95.62",
+      "PRO": "26.18",
+      "I-AUROC": "87.07",
+      "I-AP": "95.46"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "01",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "94.77",
+      "PRO": "63.05",
+      "I-AUROC": "88.63",
+      "I-AP": "95.93"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "02",
+      "Model": "MRAD-TF",
+      "P-AUROC": "81.75",
+      "PRO": "44.13",
+      "I-AUROC": "72.35",
+      "I-AP": "95.04"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "02",
+      "Model": "MRAD-FT",
+      "P-AUROC": "94.89",
+      "PRO": "49.14",
+      "I-AUROC": "91.87",
+      "I-AP": "98.76"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "02",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "93.82",
+      "PRO": "59.23",
+      "I-AUROC": "90.73",
+      "I-AP": "98.57"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "03",
+      "Model": "MRAD-TF",
+      "P-AUROC": "80.22",
+      "PRO": "32.45",
+      "I-AUROC": "96.66",
+      "I-AP": "79.97"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "03",
+      "Model": "MRAD-FT",
+      "P-AUROC": "97.17",
+      "PRO": "91.45",
+      "I-AUROC": "99.03",
+      "I-AP": "94.28"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "03",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "96.75",
+      "PRO": "91.44",
+      "I-AUROC": "97.29",
+      "I-AP": "89.45"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "MEAN",
+      "Model": "MRAD-TF",
+      "P-AUROC": "80.48",
+      "PRO": "36.33",
+      "I-AUROC": "86.30",
+      "I-AP": "90.34"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "MEAN",
+      "Model": "MRAD-FT",
+      "P-AUROC": "95.89",
+      "PRO": "55.59",
+      "I-AUROC": "92.66",
+      "I-AP": "96.17"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "MEAN",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "95.11",
+      "PRO": "71.24",
+      "I-AUROC": "92.22",
+      "I-AP": "94.65"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "STD",
+      "Model": "MRAD-TF",
+      "P-AUROC": "0.94",
+      "PRO": "5.52",
+      "I-AUROC": "10.24",
+      "I-AP": "7.34"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "STD",
+      "Model": "MRAD-FT",
+      "P-AUROC": "0.95",
+      "PRO": "27.04",
+      "I-AUROC": "4.91",
+      "I-AP": "1.90"
+    },
+    {
+      "Dataset": "BTAD",
+      "Category": "STD",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "1.22",
+      "PRO": "14.37",
+      "I-AUROC": "3.69",
+      "I-AP": "3.83"
+    }
+  ]
+}

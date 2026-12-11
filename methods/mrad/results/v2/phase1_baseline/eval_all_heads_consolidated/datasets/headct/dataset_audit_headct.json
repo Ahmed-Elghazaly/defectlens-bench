@@ -1,0 +1,82 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-07T21:16:07+00:00",
+  "dataset": "headct",
+  "display_name": "HeadCT",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "visa",
+  "kaggle_slug_status": "UNVERIFIED",
+  "root": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/work_data/headct",
+  "dataset_manifest_hash": "af7c34a871cde56fc2a1018c85ff8a28f682105fc2143be4351f012a8c06f4ce",
+  "status": "PASS",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": false,
+  "splits": {
+    "train": {
+      "num_categories": 1,
+      "normal": 0,
+      "anomaly": 0,
+      "total": 0,
+      "per_category": {
+        "brain": {
+          "normal": 0,
+          "anomaly": 0,
+          "total": 0
+        }
+      }
+    },
+    "test": {
+      "num_categories": 1,
+      "normal": 100,
+      "anomaly": 100,
+      "total": 200,
+      "per_category": {
+        "brain": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 0
+  },
+  "exclusions": [],
+  "warnings": [],
+  "errors": [],
+  "descriptor": {
+    "name": "headct",
+    "display_name": "HeadCT",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "visa",
+    "domain": "medical (brain CT, image-only)",
+    "license": "Verify upstream source",
+    "categories": [
+      "brain"
+    ],
+    "expected_test_counts": [
+      100,
+      100
+    ],
+    "expected_test_total": 200,
+    "has_image_labels": true,
+    "has_pixel_masks": false,
+    "kaggle_slug_status": "UNVERIFIED",
+    "batch_profile": "small",
+    "protocol_notes": "Paper Table 3: test 100 normal + 100 hemorrhage = 200 (image-only).",
+    "leakage_notes": "No pixel GT masks; pixel metrics n/a."
+  }
+}

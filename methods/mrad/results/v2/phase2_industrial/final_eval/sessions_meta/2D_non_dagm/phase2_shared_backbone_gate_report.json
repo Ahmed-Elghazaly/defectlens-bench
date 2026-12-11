@@ -1,0 +1,105 @@
+{
+  "schema_version": "mrad_phase2_shared_backbone_gate_v1",
+  "checked_at_utc": "2026-12-10T07:09:47+00:00",
+  "status": "PASS",
+  "active_heads": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "selected_8_images": [
+    {
+      "dataset_index": 0,
+      "cls_name": "bracket_black",
+      "anomaly": 0,
+      "img_path": "bracket_black/test/good/000.png",
+      "sample_id": "mpdd:test:bracket_black:good:000"
+    },
+    {
+      "dataset_index": 32,
+      "cls_name": "bracket_black",
+      "anomaly": 1,
+      "img_path": "bracket_black/test/hole/000.png",
+      "sample_id": "mpdd:test:bracket_black:hole:000"
+    },
+    {
+      "dataset_index": 96,
+      "cls_name": "bracket_brown",
+      "anomaly": 0,
+      "img_path": "bracket_brown/test/good/000.png",
+      "sample_id": "mpdd:test:bracket_brown:good:000"
+    },
+    {
+      "dataset_index": 79,
+      "cls_name": "bracket_brown",
+      "anomaly": 1,
+      "img_path": "bracket_brown/test/bend_and_parts_mismatch/000.png",
+      "sample_id": "mpdd:test:bracket_brown:bend_and_parts_mismatch:000"
+    },
+    {
+      "dataset_index": 169,
+      "cls_name": "bracket_white",
+      "anomaly": 0,
+      "img_path": "bracket_white/test/good/000.png",
+      "sample_id": "mpdd:test:bracket_white:good:000"
+    },
+    {
+      "dataset_index": 156,
+      "cls_name": "bracket_white",
+      "anomaly": 1,
+      "img_path": "bracket_white/test/defective_painting/000.png",
+      "sample_id": "mpdd:test:bracket_white:defective_painting:000"
+    },
+    {
+      "dataset_index": 216,
+      "cls_name": "connector",
+      "anomaly": 0,
+      "img_path": "connector/test/good/000.png",
+      "sample_id": "mpdd:test:connector:good:000"
+    },
+    {
+      "dataset_index": 246,
+      "cls_name": "connector",
+      "anomaly": 1,
+      "img_path": "connector/test/parts_mismatch/000.png",
+      "sample_id": "mpdd:test:connector:parts_mismatch:000"
+    }
+  ],
+  "max_feature_abs_diff": 0.0,
+  "per_head": {
+    "mrad-ft": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": 0.0,
+      "inference_config": {
+        "k": 0.5,
+        "top_m": null,
+        "use_hflip_tta": true,
+        "top_percentiles": [
+          0.01
+        ],
+        "percentile_weights": [
+          1.0
+        ]
+      }
+    },
+    "mrad-clip": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": 0.0,
+      "inference_config": {
+        "k": 0.5,
+        "top_m": null,
+        "use_hflip_tta": true,
+        "top_percentiles": [
+          0.01
+        ],
+        "percentile_weights": [
+          1.0
+        ]
+      }
+    }
+  },
+  "failures": []
+}

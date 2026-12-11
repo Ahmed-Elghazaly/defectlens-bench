@@ -1,0 +1,84 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-08T00:15:42+00:00",
+  "dataset": "cvc_clinicdb",
+  "display_name": "CVC-ClinicDB",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "visa",
+  "kaggle_slug_status": "UNVERIFIED",
+  "root": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/work_data/cvc_clinicdb",
+  "dataset_manifest_hash": "c8eb55cd8177e55b752f5ceccc517550a0272b5ce171582f253f4991af85f0d9",
+  "status": "PASS",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": false,
+  "observed_has_pixel_masks": true,
+  "splits": {
+    "train": {
+      "num_categories": 1,
+      "normal": 0,
+      "anomaly": 0,
+      "total": 0,
+      "per_category": {
+        "colon": {
+          "normal": 0,
+          "anomaly": 0,
+          "total": 0
+        }
+      }
+    },
+    "test": {
+      "num_categories": 1,
+      "normal": 0,
+      "anomaly": 612,
+      "total": 612,
+      "per_category": {
+        "colon": {
+          "normal": 0,
+          "anomaly": 612,
+          "total": 612
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 138
+  },
+  "exclusions": [],
+  "warnings": [
+    "138 masks had grayscale values outside {0,1,255} (binarized via >0)."
+  ],
+  "errors": [],
+  "descriptor": {
+    "name": "cvc_clinicdb",
+    "display_name": "CVC-ClinicDB",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "visa",
+    "domain": "medical (colon polyp, pixel-only)",
+    "license": "Academic research",
+    "categories": [
+      "colon"
+    ],
+    "expected_test_counts": [
+      0,
+      612
+    ],
+    "expected_test_total": 612,
+    "has_image_labels": false,
+    "has_pixel_masks": true,
+    "kaggle_slug_status": "UNVERIFIED",
+    "batch_profile": "small",
+    "protocol_notes": "Paper Table 3: 0 normal + 612 polyp images (fixes upstream clinicDB.py CVC300 bug; 300-image mirror logs DIFFERS_FROM_PAPER).",
+    "leakage_notes": "Pixel-only: 0 normal test images -> 6 image metrics n/a."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "MRAD-TF": {
+    "P-AUROC": 86.7,
+    "PRO": 63.5,
+    "I-AUROC": 79.0,
+    "I-AP": 90.0
+  },
+  "MRAD-FT": {
+    "P-AUROC": 92.5,
+    "PRO": 73.3,
+    "I-AUROC": 92.4,
+    "I-AP": 96.7
+  },
+  "MRAD-CLIP": {
+    "P-AUROC": 92.4,
+    "PRO": 85.7,
+    "I-AUROC": 92.4,
+    "I-AP": 96.8
+  }
+}

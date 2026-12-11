@@ -1,0 +1,94 @@
+{
+  "schema_version": "mrad_phase3_export_summary_v1",
+  "exported_at_utc": "2026-12-10T11:14:54+00:00",
+  "export_dir": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export",
+  "tables": {
+    "expanded_18": {
+      "csv": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_expanded_team_table.csv",
+      "xlsx": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_expanded_team_table.xlsx",
+      "md": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_expanded_team_table.md",
+      "tex": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_expanded_team_table.tex"
+    },
+    "industrial_p1_vs_p2": {
+      "csv": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_paper_vs_old_vs_improved.csv",
+      "xlsx": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_paper_vs_old_vs_improved.xlsx",
+      "md": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_paper_vs_old_vs_improved.md",
+      "tex": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_paper_vs_old_vs_improved.tex"
+    },
+    "wave1_screening": {
+      "csv": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_wave1_screening_ablations.csv",
+      "xlsx": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_wave1_screening_ablations.xlsx",
+      "md": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_wave1_screening_ablations.md",
+      "tex": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\mrad_wave1_screening_ablations.tex"
+    },
+    "master_xlsx": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\tables\\MRAD_V2_MASTER_THESIS_TABLES.xlsx"
+  },
+  "figures_220dpi": {
+    "fig01_industrial_bars": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\figures\\fig01_industrial_phase1_vs_phase2_bars.png",
+    "fig02_delta_heatmap": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\figures\\fig02_phase2_delta_heatmap.png",
+    "fig03_f2_f4_causal": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\figures\\fig03_f2_f4_causal_pro_vs_aupro.png",
+    "fig04_wave1_leaderboards": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\figures\\fig04_wave1_ablation_leaderboard.png",
+    "fig05_full_18_overview": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\figures\\fig05_full_18_benchmark_overview.png"
+  },
+  "heatmaps_220dpi_count": 9,
+  "heatmap_index": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\heatmaps\\HEATMAP_INDEX.json",
+  "provenance_csv": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\RESULTS_PROVENANCE.csv",
+  "inventory_json": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\CHECKPOINT_AND_OUTPUT_INVENTORY.json",
+  "submission_zip": {
+    "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\MRAD_V2_THESIS_DELIVERABLES.zip",
+    "size_bytes": 59544754,
+    "size_mb": 56.79,
+    "sha256": "17d55230561148c6c6fe7757a7d3cc6a75df43555083c692ffc8d7e1494a7d05",
+    "entries_count": 83
+  },
+  "executed_notebook": {
+    "path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\MRAD_v2_master_export_cpu_executed.ipynb",
+    "size_bytes": 191597,
+    "sha256": "91f6c59858cc178790d413de1f13f6dd2a5cb378fc131f886d6d6f88e33e3a0f",
+    "nbclient_elapsed_s": 52.4
+  },
+  "docs_deliverables": [
+    {
+      "file": "Anomaly_Detection_Benchmark_Complete_MRAD_v2.csv",
+      "docs_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\docs\\Anomaly_Detection_Benchmark_Complete_MRAD_v2.csv",
+      "mirror_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\docs\\Anomaly_Detection_Benchmark_Complete_MRAD_v2.csv",
+      "size_bytes": 21118,
+      "sha256": "30b98d1c655a47bd828b28672fad80e6ffb9f47b27e680ace37f96ac8fb19b18"
+    },
+    {
+      "file": "Anomaly_Detection_Benchmark_Complete_MRAD_v2.pdf",
+      "docs_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\docs\\Anomaly_Detection_Benchmark_Complete_MRAD_v2.pdf",
+      "mirror_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\docs\\Anomaly_Detection_Benchmark_Complete_MRAD_v2.pdf",
+      "size_bytes": 43597,
+      "sha256": "41cb9375fc770dfd907fc6bc8908e1ac76ce7f766dc3c583702d28bcb890a67c"
+    },
+    {
+      "file": "Anomaly_Detection_Benchmark_Complete_MRAD_v2.xlsx",
+      "docs_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\docs\\Anomaly_Detection_Benchmark_Complete_MRAD_v2.xlsx",
+      "mirror_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\docs\\Anomaly_Detection_Benchmark_Complete_MRAD_v2.xlsx",
+      "size_bytes": 26762,
+      "sha256": "f8377b612eedca435ccb69c3f13da90366fae87abeb763456b8192501313515b"
+    },
+    {
+      "file": "MRAD_v2_Week12_Gaps_and_Extensions_Report.pdf",
+      "docs_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\docs\\MRAD_v2_Week12_Gaps_and_Extensions_Report.pdf",
+      "mirror_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\docs\\MRAD_v2_Week12_Gaps_and_Extensions_Report.pdf",
+      "size_bytes": 84650,
+      "sha256": "93bda5f1e3a549d4a72422ba817e30f91fb3318a64e0086d4281d86ead390b93"
+    },
+    {
+      "file": "MRAD_v2_Week12_Presentation.pdf",
+      "docs_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\docs\\MRAD_v2_Week12_Presentation.pdf",
+      "mirror_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\docs\\MRAD_v2_Week12_Presentation.pdf",
+      "size_bytes": 4666023,
+      "sha256": "2672b71ea3dec3148fadb969219f2ba0192b0d1f38fe94cb7fa70c0fa8372b91"
+    },
+    {
+      "file": "MRAD_v2_Week12_Presentation.pptx",
+      "docs_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\docs\\MRAD_v2_Week12_Presentation.pptx",
+      "mirror_path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase3_master_export\\docs\\MRAD_v2_Week12_Presentation.pptx",
+      "size_bytes": 15379905,
+      "sha256": "3211706c6db4bea53136229dd76906f1ce1e714dca1cc43e47cad99e316bd628"
+    }
+  ]
+}

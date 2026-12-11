@@ -1,0 +1,71 @@
+{
+  "checkpoint_file": "mrad_ft_plus_final.pth",
+  "checkpoint_sha256": "005381906c613eb232e0f387336f3053278660e157ffe85c180e0d854d9d5629",
+  "size_bytes": 11027213,
+  "meta": {
+    "schema_version": "mrad_phase2_ckpt_v1",
+    "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+    "exp_tag": "phase2_industrial_v2_ft_plus_mvtec_s333",
+    "model_type": "mrad-ft",
+    "aux_dataset": "mvtec",
+    "split_kind": "full_aux_official",
+    "seed": 333,
+    "protocol": "paper_exact",
+    "learning_rate": 0.0005,
+    "cls_loss": "bce",
+    "ft_epochs": 1,
+    "clip_epochs": 0,
+    "batch_size": 8,
+    "image_size": 518,
+    "features_list": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "feature_map_layer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "n_ctx": 12,
+    "depth": 9,
+    "t_n_ctx": 4,
+    "use_ft_scheduler": true,
+    "use_clip_scheduler": false,
+    "use_ema": false,
+    "ema_cfg": null,
+    "top_m_train": null,
+    "amp": false,
+    "memory_bank_hashes": {
+      "image_bank_sha256": "d8868f67bd17b897b328f31e8b2622252eb03a8bb4f583bac8d282f2d0d2f23f",
+      "patch_bank_sha256": "eeada47a1d740062a13404745ed1e482075cc2aab5ab73ec4099fa5b24a42526",
+      "bank_sample_ids_sha256": "380fef1a01e51fa296e8e2f8eed61ca9f61d026eb8025e818b32b9e880e21213"
+    },
+    "bank_included_categories": [
+      "bottle",
+      "cable",
+      "capsule",
+      "carpet",
+      "grid",
+      "hazelnut",
+      "leather",
+      "metal_nut",
+      "pill",
+      "screw",
+      "tile",
+      "toothbrush",
+      "transistor",
+      "wood",
+      "zipper"
+    ],
+    "bank_excluded_categories": [],
+    "dataset_manifest_hash": "49ab5a412f8082bc172c9e7a02b6512b4be5df0454ecfba9a4f53c38a57f92d1",
+    "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+    "checkpoint_kind": "final",
+    "epoch": 1,
+    "total_train_time_s": 282.617,
+    "saved_at_utc": "2026-12-10T05:11:05+00:00"
+  }
+}

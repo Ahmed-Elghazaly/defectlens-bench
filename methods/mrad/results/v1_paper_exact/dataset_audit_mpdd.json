@@ -1,0 +1,138 @@
+{
+  "audited_at_utc": "2026-12-01T03:28:29+00:00",
+  "dataset": "mpdd",
+  "root": "/kaggle/working/data/MPDD",
+  "dataset_manifest_hash": "c1e707c0e2376f7846636114f0e8365ee1b4da454738cd7e419ed3219fca39c9",
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "num_categories": 6,
+      "normal": 888,
+      "anomaly": 0,
+      "total": 888,
+      "per_category": {
+        "bracket_black": {
+          "normal": 289,
+          "anomaly": 0,
+          "total": 289
+        },
+        "bracket_brown": {
+          "normal": 185,
+          "anomaly": 0,
+          "total": 185
+        },
+        "bracket_white": {
+          "normal": 110,
+          "anomaly": 0,
+          "total": 110
+        },
+        "connector": {
+          "normal": 128,
+          "anomaly": 0,
+          "total": 128
+        },
+        "metal_plate": {
+          "normal": 54,
+          "anomaly": 0,
+          "total": 54
+        },
+        "tubes": {
+          "normal": 122,
+          "anomaly": 0,
+          "total": 122
+        }
+      }
+    },
+    "test": {
+      "num_categories": 6,
+      "normal": 176,
+      "anomaly": 282,
+      "total": 458,
+      "per_category": {
+        "bracket_black": {
+          "normal": 32,
+          "anomaly": 47,
+          "total": 79
+        },
+        "bracket_brown": {
+          "normal": 26,
+          "anomaly": 51,
+          "total": 77
+        },
+        "bracket_white": {
+          "normal": 30,
+          "anomaly": 30,
+          "total": 60
+        },
+        "connector": {
+          "normal": 30,
+          "anomaly": 14,
+          "total": 44
+        },
+        "metal_plate": {
+          "normal": 26,
+          "anomaly": 71,
+          "total": 97
+        },
+        "tubes": {
+          "normal": 32,
+          "anomaly": 69,
+          "total": 101
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 7,
+    "duplicate_hashes_within_split_count": 0,
+    "duplicate_hashes_cross_split_count": 0,
+    "empty_categories": []
+  },
+  "exclusions": [],
+  "warnings": [
+    "7 masks had grayscale values outside {0,1,255} (binarized via >0 in Dataset)."
+  ],
+  "errors": [],
+  "sample_issues": {
+    "missing_images": [],
+    "missing_masks": [],
+    "unreadable_files": [],
+    "dim_mismatches": [],
+    "duplicate_hashes_cross_split": []
+  },
+  "descriptor": {
+    "name": "mpdd",
+    "display_name": "MPDD",
+    "benchmark_group": "Group B \u2014 Extended Cross-Domain Benchmark",
+    "domain": "industrial (6 metal-part categories)",
+    "license": "CC BY-NC-SA 4.0",
+    "categories": [
+      "bracket_black",
+      "bracket_brown",
+      "bracket_white",
+      "connector",
+      "metal_plate",
+      "tubes"
+    ],
+    "expected_test_counts": [
+      176,
+      282
+    ],
+    "has_pixel_masks": true,
+    "protocol_notes": "Standard release: train 888 normal; test 458 = 176 normal + 282 anomalous. Zero-shot eval using VisA auxiliary memory bank.",
+    "limitations_and_caveats": "Real manufacturing metal parts with non-square aspect ratios and variable lighting."
+  },
+  "mask_coverage": {
+    "has_pixel_masks": true,
+    "test_anomalous_total": 282,
+    "test_anomalous_with_mask": 282,
+    "coverage_ratio": 1.0,
+    "recommended_eval_metrics_mode": "image-pixel-level"
+  }
+}

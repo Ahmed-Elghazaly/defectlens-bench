@@ -1,0 +1,39 @@
+{
+  "schema_version": "mrad_phase2_dataset_completion_v1",
+  "completed_at_utc": "2026-12-10T00:13:43+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "p2_aux_mvtec_ft_ablation_e_matched_topm_128",
+  "dataset": "mvtec_aux_val",
+  "heads": [
+    "mrad-ft"
+  ],
+  "dataset_manifest_hash": "418477b487a9bee0fd169a920756f48e6ceb34329042f0340100c8029a1e0901",
+  "split_comparison_status": "AUX_VAL_FOLD",
+  "paper_comparable": false,
+  "comparability_note": "family-level held-out auxiliary validation fold (Phase 2 selection)",
+  "head_inference_configs": {
+    "mrad-ft": {
+      "k": 0.5,
+      "top_m": 128,
+      "use_hflip_tta": false,
+      "top_percentiles": [
+        0.01
+      ],
+      "percentile_weights": [
+        1.0
+      ]
+    }
+  },
+  "checkpoint_shas": {
+    "mrad-ft": "4f6e2f33664a496b0de0924d350799d1138ecb8f2f18250ec177e4d881643650"
+  },
+  "head_metric_files": {
+    "mrad-ft": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/mvtec/ft_ablation_e_matched_topm_128/val_eval/metrics_14_mrad_ft.json"
+  },
+  "heatmap_pack_samples": 0,
+  "heatmap_pack_bytes": 0,
+  "shared_wall_time_s": 128.897,
+  "peak_vram_mb": 2098.16,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02"
+}

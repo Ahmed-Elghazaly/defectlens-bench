@@ -1,0 +1,772 @@
+{
+  "schema_version": "mrad_phase1_consolidated_manifest_v2",
+  "consolidated_at_utc": "2026-12-09T11:29:58+00:00",
+  "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+  "total_datasets": 18,
+  "total_test_samples": 23974,
+  "total_score_records_across_3_heads": 71922,
+  "total_dataset_wall_s": 60253.319,
+  "total_dataset_wall_h": 16.737,
+  "kaggle_dataset_wall_h": 6.686,
+  "colab_l4_dataset_wall_h": 10.051,
+  "session_gates": {
+    "colab_l4_remaining_5": {
+      "status": "PASS",
+      "max_feature_abs_diff": 0.0,
+      "per_head": {
+        "mrad-tf": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        },
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        }
+      }
+    },
+    "kaggle_large_v1": {
+      "status": "PASS",
+      "max_feature_abs_diff": 0.0,
+      "per_head": {
+        "mrad-tf": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        },
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        }
+      }
+    },
+    "kaggle_large_v2": {
+      "status": "PASS",
+      "max_feature_abs_diff": 0.0,
+      "per_head": {
+        "mrad-tf": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        },
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        }
+      }
+    },
+    "kaggle_medium_v5": {
+      "status": "PASS",
+      "max_feature_abs_diff": 0.0,
+      "per_head": {
+        "mrad-tf": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        },
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        }
+      }
+    },
+    "kaggle_small_v5": {
+      "status": "PASS",
+      "max_feature_abs_diff": 0.0,
+      "per_head": {
+        "mrad-tf": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        },
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": null
+        }
+      }
+    },
+    "kaggle_small_v6": {
+      "status": "PASS",
+      "max_feature_abs_diff": 0.0,
+      "per_head": {
+        "mrad-tf": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 7.105427357601002e-15
+        },
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "max_y_cls_abs_diff": 0.0,
+          "max_topk_mean_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        }
+      }
+    }
+  },
+  "datasets": {
+    "br35h": {
+      "session": "kaggle_large_v2",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 1500,
+      "test_anomaly": 1500,
+      "test_total": 3000,
+      "dataset_manifest_hash": "7469dce79574713ab0478cbce80a37e0d68812ba385d97402488e51e2c76c8ca",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 2219.767,
+      "peak_vram_mb": 2227.54,
+      "file_shas": {
+        "br35h_completion.json": "2f883b57b04ccd24df02824baacd8f21f7014922c6a1c09230df727790370198",
+        "dataset_audit_br35h.json": "19baa5a1d527d6aed96727d9a657c664305d0211580ec0ace556869837be21ab",
+        "f2_pro_diagnostics_mrad_clip.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "f2_pro_diagnostics_mrad_ft.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "f2_pro_diagnostics_mrad_tf.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "metrics_14_mrad_clip.json": "8c799d8620c7ee0202180899fd0d75420a0eb4285950bc849c9a2321979a0150",
+        "metrics_14_mrad_ft.json": "7953cee931687d1f8f65a971014681ed46a57c5b2071795d116a61ae334253e5",
+        "metrics_14_mrad_tf.json": "f93bc4c3945fbf48f7fc7b368cae07e3ea83e68452f96cc6ee8bc48251e3d615",
+        "scores_mrad_clip.json": "bbe50133026abd94d43ef98964d282e6e02fac7ac00cb8ab02789430d219db92",
+        "scores_mrad_ft.json": "cb6f5038a6efcaa40cafafa7babd178366705297125b1e619db1620d0d214f6d",
+        "scores_mrad_tf.json": "1e261f2f84005133cf2f31bfa2b01a79e612007dc5c7d9a7a2b1ca4f553f458f"
+      }
+    },
+    "brainmri": {
+      "session": "kaggle_small_v5",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 98,
+      "test_anomaly": 155,
+      "test_total": 253,
+      "dataset_manifest_hash": "7032feac27181f9cd749043ba656faba862c6f11fd7ecbea5f5e3c4390438b1b",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 176.085,
+      "peak_vram_mb": 2143.7,
+      "file_shas": {
+        "brainmri_completion.json": "73d18377e2682a3516b78b9f18227921b750123f7e5b8295a60f748592171d6e",
+        "dataset_audit_brainmri.json": "cfc1925089c4fa3e58e37fdd4b625fd3acf0011888f7548fe4883c96181eced9",
+        "f2_pro_diagnostics_mrad_clip.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "f2_pro_diagnostics_mrad_ft.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "f2_pro_diagnostics_mrad_tf.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "metrics_14_mrad_clip.json": "29e87b14b7ba2465aa1fdf3a06e6272e9326334e6a365853133ebfd2079fabcb",
+        "metrics_14_mrad_ft.json": "df70959dad6e54bc5641ad76229301f16b12b932f5a30acd7fa21f1b6ca4768e",
+        "metrics_14_mrad_tf.json": "d4167bff42223d06efd9998baa156b28caec1efdcf1f0597d75355c887aada7a",
+        "scores_mrad_clip.json": "f9ecd51cbdc8cd7611394603772bc2178955c03ad0ff76f249d9f95328a28240",
+        "scores_mrad_ft.json": "bc0dd3e8b0ac7d7da77898822737cbc5a53dc053730796b70ac1483597e7ca79",
+        "scores_mrad_tf.json": "d77a5963e67b6df26c25e2dba347eec66ee33a7d445c2045abc4b5fbcf2879d0"
+      }
+    },
+    "btad": {
+      "session": "kaggle_medium_v5",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 451,
+      "test_anomaly": 290,
+      "test_total": 741,
+      "dataset_manifest_hash": "6b391838dc26a165038327474d9aff322aec51c9b6e5617f33a1b12336386f2c",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 2374.286,
+      "peak_vram_mb": 2145.05,
+      "file_shas": {
+        "btad_completion.json": "2d9825a1ea6d8ad1db42ad16804fdc8d7932da29aef272bc14d8a4eeb3fcfb68",
+        "dataset_audit_btad.json": "d39b2e7f1f373e54456b3d60b74e6dc20d08443e000c31c5cb535fc74b3fe0ac",
+        "f2_pro_diagnostics_mrad_clip.json": "c2f214bdbb6d207bd33d0801f9f119d4fe28e0bac2147c94409c76445014fc00",
+        "f2_pro_diagnostics_mrad_ft.json": "cc5f044bf85a062589cde90e1b00d280e4a859fba2bf6060b0315edf32a3bfb0",
+        "f2_pro_diagnostics_mrad_tf.json": "693b72ec7c828ea371570d150b3f927cdff0e33536365a497efb38cc5991c61a",
+        "metrics_14_mrad_clip.json": "15490cac40acdff82b4a084bd8ca6d351149e03883f75880e7f87fd7bb7ef38d",
+        "metrics_14_mrad_ft.json": "5c0c70734b879ad3af43cdf3dd0f5741068125789463a7c184632454c14892df",
+        "metrics_14_mrad_tf.json": "9855dbeafe6c349af25df461e4b11c7819f59b65ae48396357d3c3f7e9011dc6",
+        "scores_mrad_clip.json": "991b791104c2b1c764b6b8980ebee9982c97f5049db12fa429f19731bc4c94cb",
+        "scores_mrad_ft.json": "0f21a9e63645045764f9807b63f3184a90e2f0c43c3aa6a270d0e642af358bbd",
+        "scores_mrad_tf.json": "1c50ded6ac1cea7b63e0c7be6b7008c2a3141b90edee30d56eb78f788e2eb06d"
+      }
+    },
+    "cvc_clinicdb": {
+      "session": "kaggle_small_v6",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 0,
+      "test_anomaly": 612,
+      "test_total": 612,
+      "dataset_manifest_hash": "c8eb55cd8177e55b752f5ceccc517550a0272b5ce171582f253f4991af85f0d9",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 2443.25,
+      "peak_vram_mb": 2145.05,
+      "file_shas": {
+        "cvc_clinicdb_completion.json": "0c598758a565e290b51214aabe3d0c92550d5d6c0479167b4a4ca5492d8b4320",
+        "dataset_audit_cvc_clinicdb.json": "2e2e4dedbc9476d5af67117e72b99d286b13201c5c24424d6d0cde2b9ca98b65",
+        "f2_pro_diagnostics_mrad_clip.json": "187437c3727bfab7c856363086acff6abefa595409a2e3aa25fee592340a23b9",
+        "f2_pro_diagnostics_mrad_ft.json": "78a2349ff7d826674f46fd5debc60f5dc9d5499b18eb26a82819801bc363ebb0",
+        "f2_pro_diagnostics_mrad_tf.json": "d55235e93c5404c76d5899c188fffe16eb919d013ae6acdcf2034b90377201d7",
+        "metrics_14_mrad_clip.json": "9d62b4b1711c897926d7090d604951ccbfe1c58e07c5b2493c95d67e21d7fdf6",
+        "metrics_14_mrad_ft.json": "420f76bdacd452acfbd20d1213500dbb55d935e8c14afdc32f9f74591a969b51",
+        "metrics_14_mrad_tf.json": "0890f5083273c238b44601271cc180e43a1b5efe3665574fa67683256cdf40c8",
+        "scores_mrad_clip.json": "ceed13b0bc9ba774ec5a534a11f8209f3bdec2f78d7a87ade84af796dc47605f",
+        "scores_mrad_ft.json": "dc21393667409c3c6768c9cf5f3b0544472fd0f6193204d0fc6617128a8a4f86",
+        "scores_mrad_tf.json": "619af32942f460039a8f520bbc1acb4f1e07fcd564781249df5de88836d55f62"
+      }
+    },
+    "cvc_colondb": {
+      "session": "kaggle_small_v5",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 0,
+      "test_anomaly": 380,
+      "test_total": 380,
+      "dataset_manifest_hash": "8bfb6faccabd6a8e87f15c2def71e23f8548126850498856c6f3668168ea56a0",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 973.276,
+      "peak_vram_mb": 2143.49,
+      "file_shas": {
+        "cvc_colondb_completion.json": "bb4d5257eb98b30b00bc8fb9dc78fd3987d5858bfad5625bedae37c36687637e",
+        "dataset_audit_cvc_colondb.json": "39747dcac55f2c28c944dc49444a56f48ba4eed356cbaf6af8315edc720cd105",
+        "f2_pro_diagnostics_mrad_clip.json": "838e77e9c23895e31651ed663518a5f7a879288a223f1a3da2fd76407921a1a1",
+        "f2_pro_diagnostics_mrad_ft.json": "55746cb7eabe9daeeea93ccbedd811a9f3d6953e77ed5a4009c2e82039f63c71",
+        "f2_pro_diagnostics_mrad_tf.json": "2b90490cca0ddf7895c1b7a21041e5ec8200976e8556ea1a892b0d47b820d00f",
+        "metrics_14_mrad_clip.json": "fc45f272799710df3f0753446613060f55aac3c65c2366d1d25e67a4fea9ae98",
+        "metrics_14_mrad_ft.json": "4bc9e95d66cbf2e65b52188227948e3ac80eaacc5041d751355c554a82634ea1",
+        "metrics_14_mrad_tf.json": "db2fa663d0d4255cdab6d51581cb941d725b4c6a342311d353b1e980416c0d69",
+        "scores_mrad_clip.json": "9e8b12b12e6c66fb0cb321c7f9a01679368828eafd9f20514782c20e40b1c9b3",
+        "scores_mrad_ft.json": "9417014997663dac170e551ab692763f8b534b8d0200b0b0c19b615c7620511d",
+        "scores_mrad_tf.json": "ce6bbaadde6bb2f28762ed90afbfc7bb9c28b442caa21621fe2f803ad45b8060"
+      }
+    },
+    "dagm": {
+      "session": "colab_l4_remaining_5",
+      "gpu": "NVIDIA L4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "DIFFERS_FROM_PAPER (\u0394_norm=+4996, \u0394_anom=-946, \u0394_total=+4050; got=(6996,1054), paper=(2000,2000))",
+      "paper_comparable": false,
+      "comparability_note": "team split, not paper-comparable",
+      "test_normal": 6996,
+      "test_anomaly": 1054,
+      "test_total": 8050,
+      "dataset_manifest_hash": "dbe3266697667234bef318c66fb9bec7aa53301ee0c4856ae4fdf2db6c5dcc9f",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 20913.174,
+      "peak_vram_mb": 2142.12,
+      "file_shas": {
+        "dagm_completion.json": "adaed410afe3e2e47c275fdebb63c030a3c1c89c0b6cbf356c8743d143950544",
+        "dataset_audit_dagm.json": "b61cf323e7a3537d9c2f73bfa9d9a91c72d7ca86ad3840fc94cd17794c9e0d81",
+        "f2_pro_diagnostics_mrad_clip.json": "4ca043a5c61bf7bc023aba72d83c9579d99c0667fd9c732d57151cefa3970d6c",
+        "f2_pro_diagnostics_mrad_ft.json": "1255913961ae49147cd58605a7d2831f53e0ff8d36ddcd0bd4d3e1c7b059ebaf",
+        "f2_pro_diagnostics_mrad_tf.json": "8b75e1bfd44f84d28babd85f2205e0671ac2fabea7efc4fca82a1d79b54b0a50",
+        "metrics_14_mrad_clip.json": "babd3986d644a22bdc19d74d3a3e61dfa2d175367150440cc41abb8d667bb926",
+        "metrics_14_mrad_ft.json": "692625687f5f2699a131caa7857ae1473e12f46713806dde265f3dfbcfe0a321",
+        "metrics_14_mrad_tf.json": "7306d9f8f9b0e5b87042476b6551c133f56b1caf73c643b4f0193fd87775bb3e",
+        "scores_mrad_clip.json": "55ffd0094961b872408b953e6152456229911c451ab93b587d0b85e3e42f72d4",
+        "scores_mrad_ft.json": "2e2737ce8665984ea2b8e07ba032b3d0119b8ee97621ffa91f898861ffdef1c5",
+        "scores_mrad_tf.json": "eaa74bb3cec0dfa65adf619d7c3da6355f4fc9626bfd9018c4813af876c4610f"
+      }
+    },
+    "dtd_synthetic": {
+      "session": "colab_l4_remaining_5",
+      "gpu": "NVIDIA L4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 357,
+      "test_anomaly": 947,
+      "test_total": 1304,
+      "dataset_manifest_hash": "8f8036237341bbf9d910e40baceedf2be0d9d0c9005f5eb6154f7500694b8b2c",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 3117.043,
+      "peak_vram_mb": 2142.12,
+      "file_shas": {
+        "dataset_audit_dtd_synthetic.json": "7dacaf0a4ad8ac819c084ec9304163eb2f8d23782530dbbc9875696a44682faf",
+        "dtd_synthetic_completion.json": "f19f8548767fb3ba25cf69bd5e8fa3a389586f5850434ef60f876b5068f195a8",
+        "f2_pro_diagnostics_mrad_clip.json": "8c0942ebfa7ea0d74d2b91a6a0ac80f67663e25ab060f7e253ea447f68de4f06",
+        "f2_pro_diagnostics_mrad_ft.json": "a0ef80a53e23318a17e1af273dece59293ad32cf0007698207f10fac29a5c7e6",
+        "f2_pro_diagnostics_mrad_tf.json": "f304ea9ebc52f83fa3fa9fd766d123bc05607537e39dcacfa1b8df8f7bf00753",
+        "metrics_14_mrad_clip.json": "4a81838c83e93108fe06d85d4bb3312abc528687416cb5b96f3b1ad5f2df8991",
+        "metrics_14_mrad_ft.json": "e9f2713d22c30138078b8b59bc0a7cc039f5300ac8718d42bda624c4f0437f77",
+        "metrics_14_mrad_tf.json": "bba17e7446214e8395b190a648b0c042a45c299ac37db00375736288ea973474",
+        "scores_mrad_clip.json": "3cf28af64be5f0d45de204ba13789f534e4ee34a8582a34ab6c08094d1ec985e",
+        "scores_mrad_ft.json": "3ab075a29f90be80ca3f4de00e8d76d24db370e8936739f5e807e76633ba1350",
+        "scores_mrad_tf.json": "027d87270b7df69e486bd5ddd6dde137e17b8974c6658aa728455ec68a03559e"
+      }
+    },
+    "endo": {
+      "session": "kaggle_small_v5",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 0,
+      "test_anomaly": 200,
+      "test_total": 200,
+      "dataset_manifest_hash": "aaf43c77ec60b22103450fb2fffa59562be3b38374540f93591c60adc78e5f08",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 496.68,
+      "peak_vram_mb": 2143.7,
+      "file_shas": {
+        "dataset_audit_endo.json": "fe52a6f4158abfbf7c62b4a5399aa758823dd422c3f82d52e58383ab22c9d8b7",
+        "endo_completion.json": "99a082bb17e0f556dc982db86e5f8ef250cf5be4915a59797333d629500d786e",
+        "f2_pro_diagnostics_mrad_clip.json": "6b178c48f13a1a7c157ec7a59855158b43dcbeb9c418b9d0ddbbb5b9b692636a",
+        "f2_pro_diagnostics_mrad_ft.json": "913f0f300970feef1aec60dbaad6df385da01f8a8bb63a813590221c6fc20bfd",
+        "f2_pro_diagnostics_mrad_tf.json": "bbf7cb9d7ff350868617785bb96e642c207852a38c0fae5f81775ecf81f2c32e",
+        "metrics_14_mrad_clip.json": "335bad58f3e46112224eb3fa14a97899a26e2cb121ee35bee99f90eadc1a6ec9",
+        "metrics_14_mrad_ft.json": "ed4b4b2344a159e4a5af664a130ce1cb318641b2fd478b7a7eb50b6544e304c1",
+        "metrics_14_mrad_tf.json": "3a41885c7ff3fef5fc1cf556704681a08941046d058cb31d89dd52526a9615e9",
+        "scores_mrad_clip.json": "84d6f92e5a77bc825b102c13688e0d8ebadc013aecde904e9b67ec44d937fe7b",
+        "scores_mrad_ft.json": "aed0742dc9d7f51fede61ae02efa25993fe87f5b2661795615295e71e44a773e",
+        "scores_mrad_tf.json": "68ca28c0a3a59c8248d559e87369b3f716d3e4248549b758c67d13d3aa42f1c2"
+      }
+    },
+    "headct": {
+      "session": "kaggle_small_v5",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 100,
+      "test_anomaly": 100,
+      "test_total": 200,
+      "dataset_manifest_hash": "af7c34a871cde56fc2a1018c85ff8a28f682105fc2143be4351f012a8c06f4ce",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 135.334,
+      "peak_vram_mb": 2143.7,
+      "file_shas": {
+        "dataset_audit_headct.json": "1ad3300eac7f21bc709aa321ac36ec2482847ed66e5d348c7bc60abc2ec1bf28",
+        "f2_pro_diagnostics_mrad_clip.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "f2_pro_diagnostics_mrad_ft.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "f2_pro_diagnostics_mrad_tf.json": "6d50644ffc8a9f2eabbeb408658bc55a286bded4a256f70807dbd4126aea3549",
+        "headct_completion.json": "d786a8d1702b6634aba8efa7642df52f51f6b75741e8c9d61e06c64978199dd3",
+        "metrics_14_mrad_clip.json": "d53036d95f1bb702fb0d52e9386751029923f317b46c7094224095d6707f1727",
+        "metrics_14_mrad_ft.json": "d79813e3f0432ef8219c3454681b48742a80e3dcd6147ede94808c83b3259e79",
+        "metrics_14_mrad_tf.json": "266b74abab91222fa923bcac97f61d95402bf98b9a29a443ce8be2fe3413aec4",
+        "scores_mrad_clip.json": "4c76487e3e2265296bbaaa50b5f32c6c2002d836c0209d1d5d093dd3f4f0296d",
+        "scores_mrad_ft.json": "76020e6779a484deabd5ddede5352d427a055dc7f1037258459d147b0d811369",
+        "scores_mrad_tf.json": "f5b2ace7a9dac9f53349c0f8ba2d27a4ed095feff42e0ff8f0b355916a7ec4d8"
+      }
+    },
+    "isic": {
+      "session": "kaggle_small_v5",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 0,
+      "test_anomaly": 379,
+      "test_total": 379,
+      "dataset_manifest_hash": "0bc018c8cab76e12dce91dcf3cb0b2d8d67cebda35a81825eeac9dde06aac7c6",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 1027.171,
+      "peak_vram_mb": 2143.49,
+      "file_shas": {
+        "dataset_audit_isic.json": "e6d5740e168df8ca875c38f1db8697b587e3acb19477a6d9838bb61c761f3bf4",
+        "f2_pro_diagnostics_mrad_clip.json": "586cc434599d1498b8b94bbc2ea87094dea0d2848739cdd4056f777f40dac823",
+        "f2_pro_diagnostics_mrad_ft.json": "bea4b297b04b5c3bde9bdaa023b302c3ae13837038c1f52782c410523232083d",
+        "f2_pro_diagnostics_mrad_tf.json": "f5bc1bb0172c848b14b9aefc689ab80f568e8c91459a25a0200a362280ea2670",
+        "isic_completion.json": "02171c02dba30ffd2ef5877c77aa99078d9d7fe8a46aaa3dda5040660e031883",
+        "metrics_14_mrad_clip.json": "f7d839e7cb803c93c024be7dbb44835921dfc6146a084565cd0e340935a4ca0e",
+        "metrics_14_mrad_ft.json": "834202c486b6a0330c3bfa05490a7c5fd4908c49ea4056f3ecc07e409d69a547",
+        "metrics_14_mrad_tf.json": "b5454daf862f59ef12e01544900e153593a250770d21141867e61a4d16f695b0",
+        "scores_mrad_clip.json": "0291b18b6fcf75f357cfa0b638493ebf2374132b82eaf9e507d22b5609ec75a4",
+        "scores_mrad_ft.json": "7048a0989dfc479b2e9ed9fd28ed29aa5ede833f6497f8eec186d7b146f454b1",
+        "scores_mrad_tf.json": "10f404bbcf32b9e9e87ecc0e46403c24afe6343406a7b89ca0078d2c9e35043c"
+      }
+    },
+    "ksdd2": {
+      "session": "colab_l4_remaining_5",
+      "gpu": "NVIDIA L4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 894,
+      "test_anomaly": 110,
+      "test_total": 1004,
+      "dataset_manifest_hash": "24d0984859a374504dcdd6800c4c26526e4e08b379ed9e4622eee501b25b4545",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 3556.874,
+      "peak_vram_mb": 2142.12,
+      "file_shas": {
+        "dataset_audit_ksdd2.json": "091b808220c487788dc06ee87566773b3b8a70f02e42e0f98138a5d889ec6f14",
+        "f2_pro_diagnostics_mrad_clip.json": "3e2d80f5b08baa6c93a41e35d18076929357c13ab1123b98d8580bbf3c0eb133",
+        "f2_pro_diagnostics_mrad_ft.json": "2ef6a70dcd961bffd7888efaf6a9cecedb4ee6c758d4ed82d965080680fd0619",
+        "f2_pro_diagnostics_mrad_tf.json": "65f237421864aeb1d1dde975d0a45625114a9624e944d44b8c050f47fef43b8f",
+        "ksdd2_completion.json": "2c1a5ba39348bdb35986b17a9b938c25887184ad2a5581a3505677e5d60af020",
+        "metrics_14_mrad_clip.json": "1b7d044375cb34f77781b6407b4af56aa7d32a01c7c6d1fe7e1985b10b8a6268",
+        "metrics_14_mrad_ft.json": "8cdd8b9468e19ee613cbd3b78839509c578331c73b757e70a2b190d5c21a911e",
+        "metrics_14_mrad_tf.json": "370829dc817dc23dbfa7d7247e38000eca61552143d0fb8964c00cc4805afc07",
+        "scores_mrad_clip.json": "70fe724a2097768f57770e0f4f9692f4d0fae2b6714f5e4d4f57df224827497a",
+        "scores_mrad_ft.json": "3178921b18c7adff37a2a1998263cc4b486d5d56e25a8acafade2dc63a75f39f",
+        "scores_mrad_tf.json": "9346a6b2e0eba3095da46297b84885132ac241e6e086a6f198380503d927383a"
+      }
+    },
+    "kvasir": {
+      "session": "colab_l4_remaining_5",
+      "gpu": "NVIDIA L4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 0,
+      "test_anomaly": 1000,
+      "test_total": 1000,
+      "dataset_manifest_hash": "06a4c45db110c79445ce0e9ebbe04e1e6033a27a5a39cab05f9282ab9bc10672",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 7968.918,
+      "peak_vram_mb": 2142.12,
+      "file_shas": {
+        "dataset_audit_kvasir.json": "6fb9c94ca49545f2edfde372475e0ebb0fb0019eb187ed6bda74ee6a630b192f",
+        "f2_pro_diagnostics_mrad_clip.json": "cd18fd7d1d5dd2f2c9c7b1a1d4a78cfecc724d3d35b78db71568ddbb05c38506",
+        "f2_pro_diagnostics_mrad_ft.json": "5992773fd98280e9e237b2f553a2cda7bf63265aa3bf3e83a3130454b86589fa",
+        "f2_pro_diagnostics_mrad_tf.json": "36cd93eee1ebe2d4521582746db5d4949b46a23b6935e2c281f5bfd974b871a6",
+        "kvasir_completion.json": "73b3f49aba51153d1c6067725a6264eae3e54fbcce7c16461c751cfc0225093a",
+        "metrics_14_mrad_clip.json": "c712134cbd2d40ed85b29c90f74e0fa99657f4f8a8592c40448cd5192123f347",
+        "metrics_14_mrad_ft.json": "1fe6c934ee4305301536de3e8fbdd5f20e54e97ec6d3d7be02e727805e516cc3",
+        "metrics_14_mrad_tf.json": "72e106607c649da301121d874b83e3257a6d62a65189918492c737f88a092bd1",
+        "scores_mrad_clip.json": "6fa9107f427ade89bfcf46fb2dc7e6dc7956e5c372ad8c7af005d70b14e5fb07",
+        "scores_mrad_ft.json": "e267e51c44b4731f2ef3cbb4150fcdc00e2724a1f92e337721f9d6d5ef56ddd0",
+        "scores_mrad_tf.json": "2ba86a689fd4d2a023f2f034c25d98636d9a7e572727c191b8e16c86085e8d4b"
+      }
+    },
+    "liver_ct": {
+      "session": "colab_l4_remaining_5",
+      "gpu": "NVIDIA L4",
+      "benchmark_tier": "OFFICIAL_PAPER_APPENDIX_C6",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 833,
+      "test_anomaly": 660,
+      "test_total": 1493,
+      "dataset_manifest_hash": "241049c7de17d779ad3cc4b4b247d1f7039861813cb95089f7e00aab1a08f370",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 627.763,
+      "peak_vram_mb": 2142.89,
+      "file_shas": {
+        "dataset_audit_liver_ct.json": "4be91bb83285e91cebd2729930a4dcd8ebcd64b54661bcf5799ecd9909a952f9",
+        "f2_pro_diagnostics_mrad_clip.json": "83c6cde5f69c8d7183ca0b85aa399ebb9bdb94fc130ff4e00e096cd9c7ff1939",
+        "f2_pro_diagnostics_mrad_ft.json": "83c6cde5f69c8d7183ca0b85aa399ebb9bdb94fc130ff4e00e096cd9c7ff1939",
+        "f2_pro_diagnostics_mrad_tf.json": "83c6cde5f69c8d7183ca0b85aa399ebb9bdb94fc130ff4e00e096cd9c7ff1939",
+        "liver_ct_completion.json": "1767ebee317e5b3ae32479a289355d575791350756f4833a3b0592b8d6b384a2",
+        "metrics_14_mrad_clip.json": "83a87b5cd46966dbea0e40c1620ecc6bc4c7cddb856cc48e3db3d50d5398ef71",
+        "metrics_14_mrad_ft.json": "076c5f084dec900502b8f728c9cc25a6cd8940bb4139151dd114aac55983c5bb",
+        "metrics_14_mrad_tf.json": "a55c6feb97df41a5936ab16af905297fdaab2e14abce80cca6ee60feca7dedc0",
+        "scores_mrad_clip.json": "3568e2db58e5ae962b1ba913d89c1acd8ab1861fcf96268f65dfc58709d916be",
+        "scores_mrad_ft.json": "35c515c5e68ad00b647d92d5d9d3cddc229ade5726b88203631bbae7dd641f2c",
+        "scores_mrad_tf.json": "ede425560beb242644ea9c3675dae77b7d56936ef9dc50b92410f70a8e985e53"
+      }
+    },
+    "mpdd": {
+      "session": "kaggle_small_v5",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 176,
+      "test_anomaly": 282,
+      "test_total": 458,
+      "dataset_manifest_hash": "840f72a34c99a73f8dfe23b10843f76d10a69e9769f744b20f7f9134e12360e0",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 786.924,
+      "peak_vram_mb": 2143.49,
+      "file_shas": {
+        "dataset_audit_mpdd.json": "b66059d84cdf806707a724458c19955c417721fb2ae9be0993f982fa157eb25b",
+        "f2_pro_diagnostics_mrad_clip.json": "ae061ce3788f9b81e55bc50b831a824e99bdfe53690bff04f981c9d3eb9768f3",
+        "f2_pro_diagnostics_mrad_ft.json": "72e86ef926073f63eccd00f59ed86aa71dcbfb0805d8c3f91c6f0ca9d53a7feb",
+        "f2_pro_diagnostics_mrad_tf.json": "b632137f8a9dbf891744791afc2865ae3c4d0e03e4ce7c877eb909d7f0185ca1",
+        "metrics_14_mrad_clip.json": "3850a42edabd150ee3bf89f5d6130869f6c5ecbfd455e78f88ef0e0b563bb435",
+        "metrics_14_mrad_ft.json": "30599df3bd315dc9461559b777acbcbc5d4fdd85899614ea1454edd6be382ea7",
+        "metrics_14_mrad_tf.json": "3231918f485f9d97472eb1e5bd6b036eb863f599a540792e1cf298866f5e734a",
+        "mpdd_completion.json": "c58fdce72ad6938f2d4bee6cb47c5c15879be6416fb9c1769ad965b0914a913b",
+        "scores_mrad_clip.json": "f048de4b1d342d3001a6c24b070b3b10e36b6a47f28eafab9a2fa27472f826b8",
+        "scores_mrad_ft.json": "f3b2325ec570b402ab0e50b1a8d739ec11185115c9b1e40ec636ecd3f389f7c8",
+        "scores_mrad_tf.json": "549c66fc089275ab6460a61be84653b5613431b42f7adae13f82813bc3099857"
+      }
+    },
+    "mvtec": {
+      "session": "kaggle_large_v1",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 467,
+      "test_anomaly": 1258,
+      "test_total": 1725,
+      "dataset_manifest_hash": "49ab5a412f8082bc172c9e7a02b6512b4be5df0454ecfba9a4f53c38a57f92d1",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 4240.812,
+      "peak_vram_mb": 2228.1,
+      "file_shas": {
+        "dataset_audit_mvtec.json": "ad96ddf767b8565e6053b08686b9a423c79d1481c3bd321fa1a4dd39e2bf15f0",
+        "f2_pro_diagnostics_mrad_clip.json": "fce4002e503998d663d9d7ccba867176bf4b8b3d41ca88e9c1087502aef0035b",
+        "f2_pro_diagnostics_mrad_ft.json": "5ebb5f73f12343cdac416bda1501465f6029a8fbf58f0d0e36286427a6287b71",
+        "f2_pro_diagnostics_mrad_tf.json": "4924c7f8bb0a5ef4b4f3fae065daf666797a04abaa61b940162a760ef8c19378",
+        "metrics_14_mrad_clip.json": "6d2e7d721ce7e44e3e93e17e99c1b09ae343fb2f42782e627d4bef38e52fdef6",
+        "metrics_14_mrad_ft.json": "a882df85ed90d8047c712aec0172178033aac1dbe05b1f445b8323a680d66b20",
+        "metrics_14_mrad_tf.json": "da31d589797907a8abc7c008a69161b5fc1ac3b6071fdea8426e3d956288addc",
+        "mvtec_completion.json": "65ac4fa41c1c800fa76c831c89db78c0d31f3c8861953605f31482aeeb422a0a",
+        "scores_mrad_clip.json": "b3f91594cf49b2176a345b8c7e8e00996a5a46fd314743f159cd037e4f385c5b",
+        "scores_mrad_ft.json": "8fba4f0cc4c834002b6e21d5cba4a0c563b11366872589a727c5fb3521a9eeca",
+        "scores_mrad_tf.json": "30e0136a5a8c146f80da1e3e89360d7d5d6c394f58020f93b99988c53d330f0d"
+      }
+    },
+    "sdd": {
+      "session": "kaggle_small_v5",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "visa",
+      "split_comparison_status": "DIFFERS_FROM_PAPER (\u0394_norm=+166, \u0394_anom=-22, \u0394_total=+144; got=(347,52), paper=(181,74))",
+      "paper_comparable": false,
+      "comparability_note": "team split, not paper-comparable",
+      "test_normal": 347,
+      "test_anomaly": 52,
+      "test_total": 399,
+      "dataset_manifest_hash": "51de51c0b04e013d8f3b7996331ae23d9bd2f5d1d8bd7b778ab96ffbe25db628",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 998.688,
+      "peak_vram_mb": 2145.05,
+      "file_shas": {
+        "dataset_audit_sdd.json": "cfd3e4d17bb4c261da3e55011f4e34cda172d59741109c91d7051e42e01e2c76",
+        "f2_pro_diagnostics_mrad_clip.json": "91e0c946da9f1ed56fe6465e6a3f49a394c17c4975e160942d99bf560986d162",
+        "f2_pro_diagnostics_mrad_ft.json": "f09f0fec899c222597f45f9dfaf6b011504ced509f6d370174924d6df478e1c0",
+        "f2_pro_diagnostics_mrad_tf.json": "e3fab5dbc41b6da8442ceba93716644f2810ac6ee14911b54c38ff228c2d7a7f",
+        "metrics_14_mrad_clip.json": "6e67ff12cf5481920bec99f5abaf51ddd618dd9452d6059ba8b39e1f689fb2b1",
+        "metrics_14_mrad_ft.json": "9c1f57ac518f7b34b4804ab35fff0c4712afd89b54bb9973ac6d8fbf4d3aa336",
+        "metrics_14_mrad_tf.json": "856d9046b83d47f927856268c2bff32c4e2f28f240589a4fb71f1c4797fcfaf3",
+        "scores_mrad_clip.json": "a52cbae028155b8f1e79df6f1100617b32514beeea61cbf3f2fe7c8fe2234cfc",
+        "scores_mrad_ft.json": "866a03c91fb932a29d153c50e42f1ac053ab92867cf81fd1dc30f9da99a145ef",
+        "scores_mrad_tf.json": "3294605d7db20957f409cbc07053fa99857b4f477064aab39f34d47c7b2abcf5",
+        "sdd_completion.json": "ab2d98e21e0d15062fea96a18f0c29ee6a1cb4f5f07416a742dc2c65481387dc"
+      }
+    },
+    "tn3k": {
+      "session": "kaggle_small_v6",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "EXPLORATORY_TEAM_PDF",
+      "aux_dataset": "visa",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": false,
+      "comparability_note": "exploratory dataset (N/R in MRAD paper)",
+      "test_normal": 0,
+      "test_anomaly": 614,
+      "test_total": 614,
+      "dataset_manifest_hash": "284604f7675a0edcf29c8cd1f2b0be3cc6b52d5538aaeac1d0b92dc31f167e68",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+      },
+      "shared_wall_time_s": 2724.379,
+      "peak_vram_mb": 2143.49,
+      "file_shas": {
+        "dataset_audit_tn3k.json": "2f0a897ed4d01e4f4aee0670d758b4ae837672808c4c8b70221680a8e7ed2f52",
+        "f2_pro_diagnostics_mrad_clip.json": "788165ea515609c48313058439e58393114b3eb803cfa0d13e9ef9f4f711ffa7",
+        "f2_pro_diagnostics_mrad_ft.json": "3ac77b50e89ea2b28fb898e71744a8a1849c3dcd2ca58d012d10440ad93db8cd",
+        "f2_pro_diagnostics_mrad_tf.json": "0756f4bcb6d5b785092b1334b43bcd496722f94c62ba53684786daf3831fdccc",
+        "metrics_14_mrad_clip.json": "88e91630a3dfdd701e79d238e97e9085c63cfb331b0d0969c688481ccb019015",
+        "metrics_14_mrad_ft.json": "21ebdc4f5b5aea806ce45f4b57b66a4a2a0941d0621411f646a11a94097c9a55",
+        "metrics_14_mrad_tf.json": "fe5fef4935096bc4ad90325f0387c9a7ef178bb96006d840a46e5c42daf6a880",
+        "scores_mrad_clip.json": "35f457d360a5d27d581f40488273ed94f518c288770ea7db74b7204f141cdc25",
+        "scores_mrad_ft.json": "56127e28e214a154903a240dfeaeef89a5caa621aa1637627f2a85e6f56d9d21",
+        "scores_mrad_tf.json": "e5a65e2e8e3e1833860cecc23dd752c1dc79f2ea59e02b7ab7d2879d05e45906",
+        "tn3k_completion.json": "8fc6260ae16183e0c4fd2ce4e737f8432e20acf247aa8526d679ef2c83257ae1"
+      }
+    },
+    "visa": {
+      "session": "kaggle_large_v2",
+      "gpu": "Tesla T4",
+      "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+      "aux_dataset": "mvtec",
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "comparability_note": "",
+      "test_normal": 962,
+      "test_anomaly": 1200,
+      "test_total": 2162,
+      "dataset_manifest_hash": "5121a99b82d02e7e0a1f49f975e1c78e25c41c10c152f5621288c920d14f9285",
+      "checkpoint_shas": {
+        "mrad-tf": null,
+        "mrad-ft": "ab65cdcf776434d9ddf72a1ae12351c9552d4aa6cf7591072d64e7640707f47b",
+        "mrad-clip": "4556f014aba09324c377a94aae6203e88a7da8c96d77e22f810ba23e0f3c8b1f"
+      },
+      "shared_wall_time_s": 5472.895,
+      "peak_vram_mb": 2228.1,
+      "file_shas": {
+        "dataset_audit_visa.json": "0c53c138b6d89235824bb16be1bc7a263028bae6ca18460b9471ecb89eb7eb2a",
+        "f2_pro_diagnostics_mrad_clip.json": "da911534b74a0be6e2451b4b85eba9fc3c9077b2065f9a2cee225bc8977bff25",
+        "f2_pro_diagnostics_mrad_ft.json": "fc20e4c0ff136c0a9e84c0f8c0adf7f194e4f19e4f1614652890d3b62861bf52",
+        "f2_pro_diagnostics_mrad_tf.json": "df5f6950540608679dff7ce55cb305626ff9e1f83fe0c3b5a916f62538ce1b18",
+        "metrics_14_mrad_clip.json": "04205da86985d7f15d1242f47406a40753e2981fe5d679895115d936bc722a30",
+        "metrics_14_mrad_ft.json": "558c64f1e4ac00ab65d15181b57779402a9da2ded2bc28cee41662542ec1c4a0",
+        "metrics_14_mrad_tf.json": "0b2ecc54b5e4de456dcb96100a9037138cad401c00103370b81bc6a1a782f1c7",
+        "scores_mrad_clip.json": "54a77d7774b1f7612467d321a17651d2c6dafcb1081e4f3f02f95f629059c730",
+        "scores_mrad_ft.json": "42c78164cc778213d7ab2248603d9856f4c0062ae5fb232eec2e6b730c90f816",
+        "scores_mrad_tf.json": "d10df9eecc6867d52e1e930a1a4cc9e639c6e13ebab8b54c402cf280b359348d",
+        "visa_completion.json": "cb425e0a75564fa5df85c57dd4e7e519f458216fd5f8203acc0868f8e6daae13"
+      }
+    }
+  }
+}

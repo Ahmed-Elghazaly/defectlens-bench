@@ -1,0 +1,97 @@
+{
+  "schema_version": "mrad_shared_backbone_gate_v2",
+  "checked_at_utc": "2026-12-08T00:15:39+00:00",
+  "status": "PASS",
+  "selected_8_images": [
+    {
+      "dataset_index": 0,
+      "cls_name": "colon",
+      "anomaly": 1,
+      "img_path": "CVC-ClinicDB/images/1.png",
+      "sample_id": "cvc_clinicdb:test:colon:1"
+    },
+    {
+      "dataset_index": 1,
+      "cls_name": "colon",
+      "anomaly": 1,
+      "img_path": "CVC-ClinicDB/images/10.png",
+      "sample_id": "cvc_clinicdb:test:colon:10"
+    },
+    {
+      "dataset_index": 2,
+      "cls_name": "colon",
+      "anomaly": 1,
+      "img_path": "CVC-ClinicDB/images/100.png",
+      "sample_id": "cvc_clinicdb:test:colon:100"
+    },
+    {
+      "dataset_index": 3,
+      "cls_name": "colon",
+      "anomaly": 1,
+      "img_path": "CVC-ClinicDB/images/101.png",
+      "sample_id": "cvc_clinicdb:test:colon:101"
+    },
+    {
+      "dataset_index": 4,
+      "cls_name": "colon",
+      "anomaly": 1,
+      "img_path": "CVC-ClinicDB/images/102.png",
+      "sample_id": "cvc_clinicdb:test:colon:102"
+    },
+    {
+      "dataset_index": 206,
+      "cls_name": "colon",
+      "anomaly": 1,
+      "img_path": "CVC-ClinicDB/images/285.png",
+      "sample_id": "cvc_clinicdb:test:colon:285"
+    },
+    {
+      "dataset_index": 408,
+      "cls_name": "colon",
+      "anomaly": 1,
+      "img_path": "CVC-ClinicDB/images/467.png",
+      "sample_id": "cvc_clinicdb:test:colon:467"
+    },
+    {
+      "dataset_index": 611,
+      "cls_name": "colon",
+      "anomaly": 1,
+      "img_path": "CVC-ClinicDB/images/99.png",
+      "sample_id": "cvc_clinicdb:test:colon:99"
+    }
+  ],
+  "tolerances": {
+    "preprocess_tol": 0.0,
+    "feature_tol": 1e-06,
+    "map_tol": 1e-05,
+    "score_tol": 1e-05,
+    "pro_tol": 1e-12
+  },
+  "max_img_abs_diff": 0.0,
+  "max_mask_abs_diff": 0.0,
+  "max_feature_abs_diff": 0.0,
+  "per_head": {
+    "mrad-tf": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "max_topk_mean_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": 7.105427357601002e-15
+    },
+    "mrad-ft": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "max_topk_mean_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": 0.0
+    },
+    "mrad-clip": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "max_topk_mean_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": 0.0
+    }
+  },
+  "failures": []
+}

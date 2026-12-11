@@ -1,0 +1,3269 @@
+{
+  "schema_version": "mrad_run_manifest_v2",
+  "generated_at_utc": "2026-11-30T04:29:11+00:00",
+  "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "git_dirty": true,
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "config": {
+    "AUX": "visa",
+    "TARGET": "mvtec",
+    "SEED": 111,
+    "PAPER_EXACT": true,
+    "LR": 0.0005,
+    "CLS_LOSS": "bce",
+    "TEST_K": 0.5,
+    "BATCH_SIZE": 8,
+    "IMAGE_SIZE": 518,
+    "FT_EPOCHS": 1,
+    "CLIP_EPOCHS": 5,
+    "NUM_WORKERS": 2,
+    "HEAT_STRIDE": 12,
+    "FULL_DUMP_CATEGORIES": [
+      "carpet",
+      "grid",
+      "capsule",
+      "zipper"
+    ],
+    "COMPUTE_PIXEL_AUPRO": true,
+    "CLIP_EPOCHS_TO_TEST": [
+      "final"
+    ],
+    "USE_AMP": false
+  },
+  "env_info": {
+    "timestamp": "2026-11-29T23:15:10+00:00",
+    "runtime": "kaggle",
+    "os": {
+      "system": "Linux",
+      "release": "6.18.55+",
+      "version": "#1 SMP Thu Oct 22 16:37:21 UTC 2026",
+      "machine": "x86_64",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39"
+    },
+    "python_version": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "pytorch_version": "2.11.0+cu130",
+    "cuda_available": true,
+    "cuda_runtime_version": "13.0",
+    "cudnn_version": 92700,
+    "nvidia_smi": "580.178.04, Tesla T4, 15360 MiB\n580.178.04, Tesla T4, 15360 MiB",
+    "gpus": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "total_vram_gb": 14.562,
+        "capability": "7.5"
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "total_vram_gb": 14.562,
+        "capability": "7.5"
+      }
+    ],
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "numpy": "2.1.3",
+      "scipy": "1.16.3",
+      "sklearn": "1.6.1",
+      "skimage": "0.25.2",
+      "PIL": "13.0.0",
+      "timm": "1.0.30",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.0",
+      "tabulate": "0.9.0",
+      "tqdm": "4.67.3",
+      "ftfy": "6.3.1",
+      "regex": "2025.11.3",
+      "thop": "0.1.1",
+      "cv2": "4.14.0",
+      "packaging": "26.3"
+    },
+    "git": {
+      "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+      "git_dirty": true,
+      "git_dirty_files": [
+        "M AnomalyCLIP_lib/model_load.py",
+        " M models/prompt_learner.py",
+        " M mrad.py",
+        " M test.py",
+        " M utils/dataset.py",
+        " M utils/logger.py",
+        " M utils/loss.py"
+      ]
+    },
+    "pinned_commit_expected": "1fedf0e613343bdfa525889c800454c41b0394f7"
+  },
+  "dataset_audits": {
+    "mvtec": {
+      "audited_at_utc": "2026-11-29T23:18:27+00:00",
+      "dataset": "mvtec",
+      "root": "/kaggle/working/data/MVTEC",
+      "dataset_manifest_hash": "64f698f09052f421bc0797aa9ff52e815189d16374c227a06400d9924dfc7a04",
+      "status": "PASS",
+      "splits": {
+        "train": {
+          "num_categories": 15,
+          "normal": 3629,
+          "anomaly": 0,
+          "total": 3629,
+          "per_category": {
+            "bottle": {
+              "normal": 209,
+              "anomaly": 0,
+              "total": 209
+            },
+            "cable": {
+              "normal": 224,
+              "anomaly": 0,
+              "total": 224
+            },
+            "capsule": {
+              "normal": 219,
+              "anomaly": 0,
+              "total": 219
+            },
+            "carpet": {
+              "normal": 280,
+              "anomaly": 0,
+              "total": 280
+            },
+            "grid": {
+              "normal": 264,
+              "anomaly": 0,
+              "total": 264
+            },
+            "hazelnut": {
+              "normal": 391,
+              "anomaly": 0,
+              "total": 391
+            },
+            "leather": {
+              "normal": 245,
+              "anomaly": 0,
+              "total": 245
+            },
+            "metal_nut": {
+              "normal": 220,
+              "anomaly": 0,
+              "total": 220
+            },
+            "pill": {
+              "normal": 267,
+              "anomaly": 0,
+              "total": 267
+            },
+            "screw": {
+              "normal": 320,
+              "anomaly": 0,
+              "total": 320
+            },
+            "tile": {
+              "normal": 230,
+              "anomaly": 0,
+              "total": 230
+            },
+            "toothbrush": {
+              "normal": 60,
+              "anomaly": 0,
+              "total": 60
+            },
+            "transistor": {
+              "normal": 213,
+              "anomaly": 0,
+              "total": 213
+            },
+            "wood": {
+              "normal": 247,
+              "anomaly": 0,
+              "total": 247
+            },
+            "zipper": {
+              "normal": 240,
+              "anomaly": 0,
+              "total": 240
+            }
+          }
+        },
+        "test": {
+          "num_categories": 15,
+          "normal": 467,
+          "anomaly": 1258,
+          "total": 1725,
+          "per_category": {
+            "bottle": {
+              "normal": 20,
+              "anomaly": 63,
+              "total": 83
+            },
+            "cable": {
+              "normal": 58,
+              "anomaly": 92,
+              "total": 150
+            },
+            "capsule": {
+              "normal": 23,
+              "anomaly": 109,
+              "total": 132
+            },
+            "carpet": {
+              "normal": 28,
+              "anomaly": 89,
+              "total": 117
+            },
+            "grid": {
+              "normal": 21,
+              "anomaly": 57,
+              "total": 78
+            },
+            "hazelnut": {
+              "normal": 40,
+              "anomaly": 70,
+              "total": 110
+            },
+            "leather": {
+              "normal": 32,
+              "anomaly": 92,
+              "total": 124
+            },
+            "metal_nut": {
+              "normal": 22,
+              "anomaly": 93,
+              "total": 115
+            },
+            "pill": {
+              "normal": 26,
+              "anomaly": 141,
+              "total": 167
+            },
+            "screw": {
+              "normal": 41,
+              "anomaly": 119,
+              "total": 160
+            },
+            "tile": {
+              "normal": 33,
+              "anomaly": 84,
+              "total": 117
+            },
+            "toothbrush": {
+              "normal": 12,
+              "anomaly": 30,
+              "total": 42
+            },
+            "transistor": {
+              "normal": 60,
+              "anomaly": 40,
+              "total": 100
+            },
+            "wood": {
+              "normal": 19,
+              "anomaly": 60,
+              "total": 79
+            },
+            "zipper": {
+              "normal": 32,
+              "anomaly": 119,
+              "total": 151
+            }
+          }
+        }
+      },
+      "integrity_checks": {
+        "missing_images_count": 0,
+        "missing_masks_count": 0,
+        "unreadable_files_count": 0,
+        "duplicate_paths_count": 0,
+        "dim_mismatches_count": 0,
+        "empty_anomaly_masks_count": 0,
+        "non_binary_raw_masks_count": 0,
+        "duplicate_hashes_within_split_count": 0,
+        "duplicate_hashes_cross_split_count": 0,
+        "empty_categories": []
+      },
+      "exclusions": [],
+      "warnings": [],
+      "errors": [],
+      "sample_issues": {
+        "missing_images": [],
+        "missing_masks": [],
+        "unreadable_files": [],
+        "dim_mismatches": [],
+        "duplicate_hashes_cross_split": []
+      }
+    },
+    "visa": {
+      "audited_at_utc": "2026-11-29T23:22:32+00:00",
+      "dataset": "visa",
+      "root": "/kaggle/working/data/VISA",
+      "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+      "status": "PASS",
+      "splits": {
+        "train": {
+          "num_categories": 12,
+          "normal": 8659,
+          "anomaly": 0,
+          "total": 8659,
+          "per_category": {
+            "candle": {
+              "normal": 900,
+              "anomaly": 0,
+              "total": 900
+            },
+            "capsules": {
+              "normal": 542,
+              "anomaly": 0,
+              "total": 542
+            },
+            "cashew": {
+              "normal": 450,
+              "anomaly": 0,
+              "total": 450
+            },
+            "chewinggum": {
+              "normal": 453,
+              "anomaly": 0,
+              "total": 453
+            },
+            "fryum": {
+              "normal": 450,
+              "anomaly": 0,
+              "total": 450
+            },
+            "macaroni1": {
+              "normal": 900,
+              "anomaly": 0,
+              "total": 900
+            },
+            "macaroni2": {
+              "normal": 900,
+              "anomaly": 0,
+              "total": 900
+            },
+            "pcb1": {
+              "normal": 904,
+              "anomaly": 0,
+              "total": 904
+            },
+            "pcb2": {
+              "normal": 901,
+              "anomaly": 0,
+              "total": 901
+            },
+            "pcb3": {
+              "normal": 905,
+              "anomaly": 0,
+              "total": 905
+            },
+            "pcb4": {
+              "normal": 904,
+              "anomaly": 0,
+              "total": 904
+            },
+            "pipe_fryum": {
+              "normal": 450,
+              "anomaly": 0,
+              "total": 450
+            }
+          }
+        },
+        "test": {
+          "num_categories": 12,
+          "normal": 962,
+          "anomaly": 1200,
+          "total": 2162,
+          "per_category": {
+            "candle": {
+              "normal": 100,
+              "anomaly": 100,
+              "total": 200
+            },
+            "capsules": {
+              "normal": 60,
+              "anomaly": 100,
+              "total": 160
+            },
+            "cashew": {
+              "normal": 50,
+              "anomaly": 100,
+              "total": 150
+            },
+            "chewinggum": {
+              "normal": 50,
+              "anomaly": 100,
+              "total": 150
+            },
+            "fryum": {
+              "normal": 50,
+              "anomaly": 100,
+              "total": 150
+            },
+            "macaroni1": {
+              "normal": 100,
+              "anomaly": 100,
+              "total": 200
+            },
+            "macaroni2": {
+              "normal": 100,
+              "anomaly": 100,
+              "total": 200
+            },
+            "pcb1": {
+              "normal": 100,
+              "anomaly": 100,
+              "total": 200
+            },
+            "pcb2": {
+              "normal": 100,
+              "anomaly": 100,
+              "total": 200
+            },
+            "pcb3": {
+              "normal": 101,
+              "anomaly": 100,
+              "total": 201
+            },
+            "pcb4": {
+              "normal": 101,
+              "anomaly": 100,
+              "total": 201
+            },
+            "pipe_fryum": {
+              "normal": 50,
+              "anomaly": 100,
+              "total": 150
+            }
+          }
+        }
+      },
+      "integrity_checks": {
+        "missing_images_count": 0,
+        "missing_masks_count": 0,
+        "unreadable_files_count": 0,
+        "duplicate_paths_count": 0,
+        "dim_mismatches_count": 0,
+        "empty_anomaly_masks_count": 0,
+        "non_binary_raw_masks_count": 1043,
+        "duplicate_hashes_within_split_count": 0,
+        "duplicate_hashes_cross_split_count": 0,
+        "empty_categories": []
+      },
+      "exclusions": [],
+      "warnings": [
+        "1043 masks had grayscale values outside {0,1,255} (binarized via >0 in Dataset)."
+      ],
+      "errors": [],
+      "sample_issues": {
+        "missing_images": [],
+        "missing_masks": [],
+        "unreadable_files": [],
+        "dim_mismatches": [],
+        "duplicate_hashes_cross_split": []
+      }
+    },
+    "ksdd2": {
+      "audited_at_utc": "2026-12-01T17:32:45+00:00",
+      "dataset": "ksdd2",
+      "root": "/content/mrad_work/data/KSDD2",
+      "dataset_manifest_hash": "450d724e57a3d0bc8bffecb62e1084d101a89fdd7a65bf42bc0642f1dc7c39bf",
+      "status": "PASS",
+      "splits": {
+        "train": {
+          "num_categories": 1,
+          "normal": 2085,
+          "anomaly": 246,
+          "total": 2331,
+          "per_category": {
+            "electrical commutators": {
+              "normal": 2085,
+              "anomaly": 246,
+              "total": 2331
+            }
+          }
+        },
+        "test": {
+          "num_categories": 1,
+          "normal": 894,
+          "anomaly": 110,
+          "total": 1004,
+          "per_category": {
+            "electrical commutators": {
+              "normal": 894,
+              "anomaly": 110,
+              "total": 1004
+            }
+          }
+        }
+      },
+      "integrity_checks": {
+        "missing_images_count": 0,
+        "missing_masks_count": 0,
+        "unreadable_files_count": 0,
+        "duplicate_paths_count": 0,
+        "dim_mismatches_count": 0,
+        "empty_anomaly_masks_count": 0,
+        "non_binary_raw_masks_count": 0,
+        "duplicate_hashes_within_split_count": 0,
+        "duplicate_hashes_cross_split_count": 0,
+        "empty_categories": []
+      },
+      "exclusions": [
+        {
+          "context": "ksdd2/train",
+          "file": "10301 (copy).png",
+          "reason": "unpaired_image_in_unused_train_split"
+        },
+        {
+          "context": "ksdd2/train",
+          "file": "10301_GT (copy).png",
+          "reason": "unpaired_image_in_unused_train_split"
+        }
+      ],
+      "warnings": [],
+      "errors": [],
+      "sample_issues": {
+        "missing_images": [],
+        "missing_masks": [],
+        "unreadable_files": [],
+        "dim_mismatches": [],
+        "duplicate_hashes_cross_split": []
+      },
+      "descriptor": {
+        "name": "ksdd2",
+        "display_name": "KSDD2 (KolektorSDD2)",
+        "benchmark_group": "Group B \u2014 Extended Cross-Domain Benchmark",
+        "domain": "industrial surface inspection (1 class: electrical commutators)",
+        "license": "CC BY-NC-SA 4.0",
+        "categories": [
+          "electrical commutators"
+        ],
+        "expected_test_counts": [
+          894,
+          110
+        ],
+        "has_pixel_masks": true,
+        "protocol_notes": "Official split: train 2,331 (2,085 normal + 246 defective); test 1,004 (894 normal + 110 defective). Supports native ViCoS flat train/test + *_GT.png layout (deriving binary anomaly label strictly from non-zero GT mask pixels) and MVTec-converted layout.",
+        "limitations_and_caveats": "Single category (1 class) with tall non-square images (~230x630) and small surface defects; aspect-ratio warping to 518x518 applies."
+      },
+      "mask_coverage": {
+        "has_pixel_masks": true,
+        "test_anomalous_total": 110,
+        "test_anomalous_with_mask": 110,
+        "coverage_ratio": 1.0,
+        "recommended_eval_metrics_mode": "image-pixel-level"
+      }
+    },
+    "mpdd": {
+      "audited_at_utc": "2026-12-01T03:28:29+00:00",
+      "dataset": "mpdd",
+      "root": "/kaggle/working/data/MPDD",
+      "dataset_manifest_hash": "c1e707c0e2376f7846636114f0e8365ee1b4da454738cd7e419ed3219fca39c9",
+      "status": "PASS",
+      "splits": {
+        "train": {
+          "num_categories": 6,
+          "normal": 888,
+          "anomaly": 0,
+          "total": 888,
+          "per_category": {
+            "bracket_black": {
+              "normal": 289,
+              "anomaly": 0,
+              "total": 289
+            },
+            "bracket_brown": {
+              "normal": 185,
+              "anomaly": 0,
+              "total": 185
+            },
+            "bracket_white": {
+              "normal": 110,
+              "anomaly": 0,
+              "total": 110
+            },
+            "connector": {
+              "normal": 128,
+              "anomaly": 0,
+              "total": 128
+            },
+            "metal_plate": {
+              "normal": 54,
+              "anomaly": 0,
+              "total": 54
+            },
+            "tubes": {
+              "normal": 122,
+              "anomaly": 0,
+              "total": 122
+            }
+          }
+        },
+        "test": {
+          "num_categories": 6,
+          "normal": 176,
+          "anomaly": 282,
+          "total": 458,
+          "per_category": {
+            "bracket_black": {
+              "normal": 32,
+              "anomaly": 47,
+              "total": 79
+            },
+            "bracket_brown": {
+              "normal": 26,
+              "anomaly": 51,
+              "total": 77
+            },
+            "bracket_white": {
+              "normal": 30,
+              "anomaly": 30,
+              "total": 60
+            },
+            "connector": {
+              "normal": 30,
+              "anomaly": 14,
+              "total": 44
+            },
+            "metal_plate": {
+              "normal": 26,
+              "anomaly": 71,
+              "total": 97
+            },
+            "tubes": {
+              "normal": 32,
+              "anomaly": 69,
+              "total": 101
+            }
+          }
+        }
+      },
+      "integrity_checks": {
+        "missing_images_count": 0,
+        "missing_masks_count": 0,
+        "unreadable_files_count": 0,
+        "duplicate_paths_count": 0,
+        "dim_mismatches_count": 0,
+        "empty_anomaly_masks_count": 0,
+        "non_binary_raw_masks_count": 7,
+        "duplicate_hashes_within_split_count": 0,
+        "duplicate_hashes_cross_split_count": 0,
+        "empty_categories": []
+      },
+      "exclusions": [],
+      "warnings": [
+        "7 masks had grayscale values outside {0,1,255} (binarized via >0 in Dataset)."
+      ],
+      "errors": [],
+      "sample_issues": {
+        "missing_images": [],
+        "missing_masks": [],
+        "unreadable_files": [],
+        "dim_mismatches": [],
+        "duplicate_hashes_cross_split": []
+      },
+      "descriptor": {
+        "name": "mpdd",
+        "display_name": "MPDD",
+        "benchmark_group": "Group B \u2014 Extended Cross-Domain Benchmark",
+        "domain": "industrial (6 metal-part categories)",
+        "license": "CC BY-NC-SA 4.0",
+        "categories": [
+          "bracket_black",
+          "bracket_brown",
+          "bracket_white",
+          "connector",
+          "metal_plate",
+          "tubes"
+        ],
+        "expected_test_counts": [
+          176,
+          282
+        ],
+        "has_pixel_masks": true,
+        "protocol_notes": "Standard release: train 888 normal; test 458 = 176 normal + 282 anomalous. Zero-shot eval using VisA auxiliary memory bank.",
+        "limitations_and_caveats": "Real manufacturing metal parts with non-square aspect ratios and variable lighting."
+      },
+      "mask_coverage": {
+        "has_pixel_masks": true,
+        "test_anomalous_total": 282,
+        "test_anomalous_with_mask": 282,
+        "coverage_ratio": 1.0,
+        "recommended_eval_metrics_mode": "image-pixel-level"
+      }
+    },
+    "btad": {
+      "audited_at_utc": "2026-12-01T04:10:33+00:00",
+      "dataset": "btad",
+      "root": "/kaggle/working/data/BTAD",
+      "dataset_manifest_hash": "03da2b62d8fbf898090b2c7708616e815b87008ffd317acc8ace1b7dbff7108e",
+      "status": "PASS",
+      "splits": {
+        "train": {
+          "num_categories": 3,
+          "normal": 1799,
+          "anomaly": 0,
+          "total": 1799,
+          "per_category": {
+            "01": {
+              "normal": 400,
+              "anomaly": 0,
+              "total": 400
+            },
+            "02": {
+              "normal": 399,
+              "anomaly": 0,
+              "total": 399
+            },
+            "03": {
+              "normal": 1000,
+              "anomaly": 0,
+              "total": 1000
+            }
+          }
+        },
+        "test": {
+          "num_categories": 3,
+          "normal": 451,
+          "anomaly": 290,
+          "total": 741,
+          "per_category": {
+            "01": {
+              "normal": 21,
+              "anomaly": 49,
+              "total": 70
+            },
+            "02": {
+              "normal": 30,
+              "anomaly": 200,
+              "total": 230
+            },
+            "03": {
+              "normal": 400,
+              "anomaly": 41,
+              "total": 441
+            }
+          }
+        }
+      },
+      "integrity_checks": {
+        "missing_images_count": 0,
+        "missing_masks_count": 0,
+        "unreadable_files_count": 0,
+        "duplicate_paths_count": 0,
+        "dim_mismatches_count": 0,
+        "empty_anomaly_masks_count": 11,
+        "non_binary_raw_masks_count": 0,
+        "duplicate_hashes_within_split_count": 0,
+        "duplicate_hashes_cross_split_count": 0,
+        "empty_categories": []
+      },
+      "exclusions": [],
+      "warnings": [
+        "11 anomalous masks have 0 positive pixels: ['02/ground_truth/ko/0145.png', '03/ground_truth/ko/0028.bmp', '03/ground_truth/ko/0029.bmp', '03/ground_truth/ko/0030.bmp', '03/ground_truth/ko/0031.bmp']"
+      ],
+      "errors": [],
+      "sample_issues": {
+        "missing_images": [],
+        "missing_masks": [],
+        "unreadable_files": [],
+        "dim_mismatches": [],
+        "duplicate_hashes_cross_split": []
+      },
+      "descriptor": {
+        "name": "btad",
+        "display_name": "BTAD (BeanTech Anomaly Detection)",
+        "benchmark_group": "Group B \u2014 Extended Cross-Domain Benchmark",
+        "domain": "industrial (3 RGB product categories)",
+        "license": "CC BY-SA (author VT-ADL repo states CC-BY-SA; secondary docs list CC BY-SA 4.0)",
+        "categories": [
+          "01",
+          "02",
+          "03"
+        ],
+        "expected_test_counts": [
+          451,
+          290
+        ],
+        "has_pixel_masks": true,
+        "protocol_notes": "2,540 RGB samples total: train 1,799 normal-only; test 741 = 451 normal ('ok') + 290 anomalous ('ko'). Extension-aware stem matching handles mixed .bmp/.png files across categories 01/02/03.",
+        "limitations_and_caveats": "Documented counting ambiguity: literature often quotes 2,830 by double-counting the 290 ground-truth mask files alongside the 2,540 RGB samples. Our audit tracks exact RGB sample counts (2,540 total; 741 test)."
+      },
+      "mask_coverage": {
+        "has_pixel_masks": true,
+        "test_anomalous_total": 290,
+        "test_anomalous_with_mask": 290,
+        "coverage_ratio": 1.0,
+        "recommended_eval_metrics_mode": "image-pixel-level"
+      }
+    },
+    "dtd_synthetic": {
+      "audited_at_utc": "2026-12-01T05:11:52+00:00",
+      "dataset": "dtd_synthetic",
+      "root": "/kaggle/working/data/DTD_SYNTHETIC",
+      "dataset_manifest_hash": "aeb27ac5e46fb600076cd17fe96e95f3bd4bb78fb2b09a8067c462cf66f912e8",
+      "status": "PASS",
+      "splits": {
+        "train": {
+          "num_categories": 12,
+          "normal": 1200,
+          "anomaly": 0,
+          "total": 1200,
+          "per_category": {
+            "Blotchy_099": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Fibrous_183": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Marbled_078": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Matted_069": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Mesh_114": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Perforated_037": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Stratified_154": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Woven_001": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Woven_068": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Woven_104": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Woven_125": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            },
+            "Woven_127": {
+              "normal": 100,
+              "anomaly": 0,
+              "total": 100
+            }
+          }
+        },
+        "test": {
+          "num_categories": 12,
+          "normal": 357,
+          "anomaly": 947,
+          "total": 1304,
+          "per_category": {
+            "Blotchy_099": {
+              "normal": 20,
+              "anomaly": 80,
+              "total": 100
+            },
+            "Fibrous_183": {
+              "normal": 20,
+              "anomaly": 80,
+              "total": 100
+            },
+            "Marbled_078": {
+              "normal": 20,
+              "anomaly": 80,
+              "total": 100
+            },
+            "Matted_069": {
+              "normal": 20,
+              "anomaly": 79,
+              "total": 99
+            },
+            "Mesh_114": {
+              "normal": 36,
+              "anomaly": 80,
+              "total": 116
+            },
+            "Perforated_037": {
+              "normal": 20,
+              "anomaly": 80,
+              "total": 100
+            },
+            "Stratified_154": {
+              "normal": 20,
+              "anomaly": 80,
+              "total": 100
+            },
+            "Woven_001": {
+              "normal": 30,
+              "anomaly": 70,
+              "total": 100
+            },
+            "Woven_068": {
+              "normal": 51,
+              "anomaly": 79,
+              "total": 130
+            },
+            "Woven_104": {
+              "normal": 20,
+              "anomaly": 80,
+              "total": 100
+            },
+            "Woven_125": {
+              "normal": 20,
+              "anomaly": 79,
+              "total": 99
+            },
+            "Woven_127": {
+              "normal": 80,
+              "anomaly": 80,
+              "total": 160
+            }
+          }
+        }
+      },
+      "integrity_checks": {
+        "missing_images_count": 0,
+        "missing_masks_count": 0,
+        "unreadable_files_count": 0,
+        "duplicate_paths_count": 0,
+        "dim_mismatches_count": 0,
+        "empty_anomaly_masks_count": 0,
+        "non_binary_raw_masks_count": 3,
+        "duplicate_hashes_within_split_count": 0,
+        "duplicate_hashes_cross_split_count": 0,
+        "empty_categories": []
+      },
+      "exclusions": [],
+      "warnings": [
+        "3 masks had grayscale values outside {0,1,255} (binarized via >0 in Dataset)."
+      ],
+      "errors": [],
+      "sample_issues": {
+        "missing_images": [],
+        "missing_masks": [],
+        "unreadable_files": [],
+        "dim_mismatches": [],
+        "duplicate_hashes_cross_split": []
+      },
+      "descriptor": {
+        "name": "dtd_synthetic",
+        "display_name": "DTD-Synthetic",
+        "benchmark_group": "Group B \u2014 Extended Cross-Domain Benchmark",
+        "domain": "textures with synthetic defects (12 classes)",
+        "license": "UNRESOLVED UPSTREAM \u2014 treat as research-only (no standalone DTD-Synthetic redistribution license found; underlying DTD web images are research-only)",
+        "categories": [
+          "Woven_001",
+          "Woven_127",
+          "Woven_104",
+          "Stratified_154",
+          "Blotchy_099",
+          "Woven_068",
+          "Woven_125",
+          "Marbled_078",
+          "Perforated_037",
+          "Mesh_114",
+          "Fibrous_183",
+          "Matted_069"
+        ],
+        "expected_test_counts": [
+          357,
+          947
+        ],
+        "has_pixel_masks": true,
+        "protocol_notes": "2,504 total = 1,200 normal train (100/class) + 1,304 test (357 normal + 947 anomalous) with binary pixel masks.",
+        "limitations_and_caveats": "Synthetic texture defects rather than real factory defects; redistribution licence remains explicitly unresolved upstream (research-only)."
+      },
+      "mask_coverage": {
+        "has_pixel_masks": true,
+        "test_anomalous_total": 947,
+        "test_anomalous_with_mask": 947,
+        "coverage_ratio": 1.0,
+        "recommended_eval_metrics_mode": "image-pixel-level"
+      }
+    }
+  },
+  "memory_bank_manifests": {
+    "visa": {
+      "schema_version": "mrad_cache_v2",
+      "built_at_utc": "2026-11-29T23:43:23+00:00",
+      "dataset": "visa",
+      "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+      "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+      "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+      "image_size": 518,
+      "batch_size": 8,
+      "seed": 111,
+      "features_list": [
+        6,
+        12,
+        18,
+        24
+      ],
+      "image": [
+        2162,
+        768
+      ],
+      "patch": [
+        3093,
+        1024
+      ],
+      "image_bank": {
+        "shape_keys": [
+          2162,
+          768
+        ],
+        "shape_values": [
+          2162,
+          2
+        ],
+        "dtype_keys": "torch.float32",
+        "dtype_values": "torch.float32",
+        "entries": 2162,
+        "normal_count": 962,
+        "anomaly_count": 1200,
+        "row_l2_norm_min": 1.0,
+        "row_l2_norm_max": 1.0,
+        "nan_or_inf": false,
+        "file": "cache_model_visa.pt",
+        "size_bytes": 6660709,
+        "sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0"
+      },
+      "patch_bank": {
+        "shape_keys": [
+          3093,
+          1024
+        ],
+        "shape_values": [
+          3093,
+          2
+        ],
+        "dtype_keys": "torch.float32",
+        "dtype_values": "torch.float32",
+        "entries": 3093,
+        "normal_count": 2162,
+        "anomaly_count": 931,
+        "row_l2_norm_min": 1.0,
+        "row_l2_norm_max": 1.0,
+        "nan_or_inf": false,
+        "file": "cache_patch_model_visa.pt",
+        "size_bytes": 12695397,
+        "sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+      }
+    }
+  },
+  "parameter_audits": {
+    "mrad_clip_live": {
+      "model_type": "mrad-clip",
+      "modules": {
+        "clip_backbone": {
+          "total_params": 428756225,
+          "requires_grad_true": 0,
+          "frozen_params": 428756225,
+          "forward_used_params": 77968896,
+          "non_none_grad_params": 0,
+          "nonzero_grad_params": 0,
+          "pct_trainable_participating": 0.0
+        },
+        "patch_proj": {
+          "total_params": 1574400,
+          "requires_grad_true": 0,
+          "frozen_params": 1574400,
+          "forward_used_params": 0,
+          "non_none_grad_params": 0,
+          "nonzero_grad_params": 0,
+          "pct_trainable_participating": 0.0
+        },
+        "image_proj": {
+          "total_params": 1181184,
+          "requires_grad_true": 0,
+          "frozen_params": 1181184,
+          "forward_used_params": 0,
+          "non_none_grad_params": 0,
+          "nonzero_grad_params": 0,
+          "pct_trainable_participating": 0.0
+        },
+        "prompt_proj": {
+          "total_params": 1181184,
+          "requires_grad_true": 1181184,
+          "frozen_params": 0,
+          "forward_used_params": 1181184,
+          "non_none_grad_params": 1181184,
+          "nonzero_grad_params": 1181184,
+          "pct_trainable_participating": 100.0
+        },
+        "prompt_learner": {
+          "total_params": 10277632,
+          "requires_grad_true": 10277632,
+          "frozen_params": 0,
+          "forward_used_params": 18432,
+          "non_none_grad_params": 43008,
+          "nonzero_grad_params": 43008,
+          "pct_trainable_participating": 0.4185
+        },
+        "prompt_learner_submodules": {
+          "ctx_pos": {
+            "total_params": 9216,
+            "requires_grad_true": 9216,
+            "frozen_params": 0,
+            "forward_used_params": 9216,
+            "non_none_grad_params": 9216,
+            "nonzero_grad_params": 9216,
+            "pct_trainable_participating": 100.0
+          },
+          "ctx_neg": {
+            "total_params": 9216,
+            "requires_grad_true": 9216,
+            "frozen_params": 0,
+            "forward_used_params": 9216,
+            "non_none_grad_params": 9216,
+            "nonzero_grad_params": 9216,
+            "pct_trainable_participating": 100.0
+          },
+          "compound_prompts_text": {
+            "total_params": 24576,
+            "requires_grad_true": 24576,
+            "frozen_params": 0,
+            "forward_used_params": 0,
+            "non_none_grad_params": 24576,
+            "nonzero_grad_params": 24576,
+            "pct_trainable_participating": 100.0
+          },
+          "compound_prompt_projections": {
+            "total_params": 5512192,
+            "requires_grad_true": 5512192,
+            "frozen_params": 0,
+            "forward_used_params": 0,
+            "non_none_grad_params": 0,
+            "nonzero_grad_params": 0,
+            "pct_trainable_participating": 0.0
+          },
+          "mlp": {
+            "total_params": 4722432,
+            "requires_grad_true": 4722432,
+            "frozen_params": 0,
+            "forward_used_params": 0,
+            "non_none_grad_params": 0,
+            "nonzero_grad_params": 0,
+            "pct_trainable_participating": 0.0
+          }
+        }
+      },
+      "summary_excluding_clip_backbone": {
+        "architecturally_present_params": 14214400,
+        "requires_grad_true_params": 11458816,
+        "nonzero_grad_params_observed": 1224192,
+        "dead_prompt_learner_mlp_params": 4722432,
+        "dead_compound_prompt_projections_params": 5512192,
+        "expected_active_params_across_training": 3979776,
+        "paper_table4_reported_params": 9491968,
+        "arch_minus_paper_diff": 4722432,
+        "reconciled_with_paper_table4": true
+      }
+    }
+  },
+  "training_summaries": {
+    "MRAD-FT": {
+      "save_dir": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa",
+      "final_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth",
+      "final_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18"
+    },
+    "MRAD-CLIP": {
+      "save_dir": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa",
+      "final_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth",
+      "final_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+    }
+  },
+  "evaluation_summaries": {
+    "MRAD-TF": {
+      "schema_version": "mrad_metrics_v2",
+      "evaluated_at_utc": "2026-11-30T03:01:29+00:00",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "model_type": "mrad-tf",
+      "dataset": "mvtec",
+      "memory_dataset": "visa",
+      "metrics_backend": "official_skimage",
+      "mean": {
+        "P-AUROC": 86.7444,
+        "PRO": 63.4914,
+        "I-AUROC": 78.999,
+        "I-AP": 90.0111
+      },
+      "std": {
+        "P-AUROC": 9.4031,
+        "PRO": 21.3422,
+        "I-AUROC": 17.3073,
+        "I-AP": 9.4752
+      },
+      "per_category": {
+        "carpet": {
+          "P-AUROC": 97.0092,
+          "PRO": 89.8778,
+          "I-AUROC": 96.3483,
+          "I-AP": 98.8916
+        },
+        "bottle": {
+          "P-AUROC": 81.9477,
+          "PRO": 62.5225,
+          "I-AUROC": 81.5079,
+          "I-AP": 94.1367
+        },
+        "hazelnut": {
+          "P-AUROC": 90.063,
+          "PRO": 67.4942,
+          "I-AUROC": 65.6071,
+          "I-AP": 77.5286
+        },
+        "leather": {
+          "P-AUROC": 99.049,
+          "PRO": 97.2951,
+          "I-AUROC": 100.0,
+          "I-AP": 100.0
+        },
+        "cable": {
+          "P-AUROC": 70.1238,
+          "PRO": 24.6691,
+          "I-AUROC": 68.2346,
+          "I-AP": 80.4249
+        },
+        "capsule": {
+          "P-AUROC": 90.1265,
+          "PRO": 57.758,
+          "I-AUROC": 78.6199,
+          "I-AP": 94.0081
+        },
+        "grid": {
+          "P-AUROC": 93.0481,
+          "PRO": 78.482,
+          "I-AUROC": 92.0635,
+          "I-AP": 97.3266
+        },
+        "pill": {
+          "P-AUROC": 81.0439,
+          "PRO": 48.3318,
+          "I-AUROC": 69.0671,
+          "I-AP": 89.5305
+        },
+        "transistor": {
+          "P-AUROC": 67.0316,
+          "PRO": 43.9192,
+          "I-AUROC": 71.2083,
+          "I-AP": 70.5513
+        },
+        "metal_nut": {
+          "P-AUROC": 75.6425,
+          "PRO": 38.9051,
+          "I-AUROC": 33.9198,
+          "I-AP": 76.0034
+        },
+        "screw": {
+          "P-AUROC": 91.2832,
+          "PRO": 68.9389,
+          "I-AUROC": 64.5419,
+          "I-AP": 84.546
+        },
+        "toothbrush": {
+          "P-AUROC": 87.7255,
+          "PRO": 42.0425,
+          "I-AUROC": 79.4444,
+          "I-AP": 91.7916
+        },
+        "zipper": {
+          "P-AUROC": 86.9396,
+          "PRO": 52.5782,
+          "I-AUROC": 85.5567,
+          "I-AP": 95.8041
+        },
+        "tile": {
+          "P-AUROC": 93.7246,
+          "PRO": 88.4531,
+          "I-AUROC": 99.5671,
+          "I-AP": 99.8358
+        },
+        "wood": {
+          "P-AUROC": 96.4083,
+          "PRO": 91.1035,
+          "I-AUROC": 99.2982,
+          "I-AP": 99.787
+        }
+      },
+      "timings_and_resources": {
+        "n_test_images": 1725,
+        "inference_loop_time_s": 1041.159,
+        "metrics_total_time_s": 1519.517,
+        "pro_time_s": 1366.791,
+        "total_eval_time_s": 2560.676,
+        "warmed_forward_ms_per_img": 567.042,
+        "warmed_forward_fps": 1.764,
+        "end_to_end_ms_per_img": 603.57,
+        "peak_vram_mb": 2053.56,
+        "dumped_float32_maps_count": 589
+      },
+      "checkpoint_path": null,
+      "checkpoint_sha256": null,
+      "checkpoint_meta": null,
+      "memory_bank_hashes": {
+        "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+        "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+      },
+      "dataset_manifest_hash": "64f698f09052f421bc0797aa9ff52e815189d16374c227a06400d9924dfc7a04"
+    },
+    "MRAD-FT": {
+      "schema_version": "mrad_metrics_v2",
+      "evaluated_at_utc": "2026-11-30T03:45:07+00:00",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "model_type": "mrad-ft",
+      "dataset": "mvtec",
+      "memory_dataset": "visa",
+      "metrics_backend": "official_skimage",
+      "mean": {
+        "P-AUROC": 92.4719,
+        "PRO": 73.4204,
+        "I-AUROC": 92.4234,
+        "I-AP": 96.6866
+      },
+      "std": {
+        "P-AUROC": 9.2151,
+        "PRO": 11.5637,
+        "I-AUROC": 8.3224,
+        "I-AP": 4.7281
+      },
+      "per_category": {
+        "carpet": {
+          "P-AUROC": 99.3863,
+          "PRO": 81.8432,
+          "I-AUROC": 100.0,
+          "I-AP": 100.0
+        },
+        "bottle": {
+          "P-AUROC": 90.6248,
+          "PRO": 80.791,
+          "I-AUROC": 91.0317,
+          "I-AP": 97.5175
+        },
+        "hazelnut": {
+          "P-AUROC": 97.1568,
+          "PRO": 84.3756,
+          "I-AUROC": 93.0357,
+          "I-AP": 96.4548
+        },
+        "leather": {
+          "P-AUROC": 99.1487,
+          "PRO": 90.4836,
+          "I-AUROC": 100.0,
+          "I-AP": 100.0
+        },
+        "cable": {
+          "P-AUROC": 80.5296,
+          "PRO": 69.5862,
+          "I-AUROC": 90.4235,
+          "I-AP": 94.1587
+        },
+        "capsule": {
+          "P-AUROC": 96.9885,
+          "PRO": 56.6334,
+          "I-AUROC": 93.2589,
+          "I-AP": 98.5857
+        },
+        "grid": {
+          "P-AUROC": 98.1364,
+          "PRO": 58.4837,
+          "I-AUROC": 97.5773,
+          "I-AP": 99.2017
+        },
+        "pill": {
+          "P-AUROC": 94.1221,
+          "PRO": 72.2752,
+          "I-AUROC": 84.6154,
+          "I-AP": 96.86
+        },
+        "transistor": {
+          "P-AUROC": 72.5629,
+          "PRO": 53.0716,
+          "I-AUROC": 83.625,
+          "I-AP": 81.0689
+        },
+        "metal_nut": {
+          "P-AUROC": 71.5194,
+          "PRO": 69.4397,
+          "I-AUROC": 68.8172,
+          "I-AP": 92.8465
+        },
+        "screw": {
+          "P-AUROC": 98.2077,
+          "PRO": 80.8804,
+          "I-AUROC": 87.9688,
+          "I-AP": 95.087
+        },
+        "toothbrush": {
+          "P-AUROC": 96.5749,
+          "PRO": 88.291,
+          "I-AUROC": 97.7778,
+          "I-AP": 99.091
+        },
+        "zipper": {
+          "P-AUROC": 96.7772,
+          "PRO": 60.5661,
+          "I-AUROC": 99.6586,
+          "I-AP": 99.9078
+        },
+        "tile": {
+          "P-AUROC": 97.1801,
+          "PRO": 72.4702,
+          "I-AUROC": 99.3506,
+          "I-AP": 99.7592
+        },
+        "wood": {
+          "P-AUROC": 98.1623,
+          "PRO": 82.1147,
+          "I-AUROC": 99.2105,
+          "I-AP": 99.7602
+        }
+      },
+      "timings_and_resources": {
+        "n_test_images": 1725,
+        "inference_loop_time_s": 1027.487,
+        "metrics_total_time_s": 1573.257,
+        "pro_time_s": 1397.208,
+        "total_eval_time_s": 2600.745,
+        "warmed_forward_ms_per_img": 517.33,
+        "warmed_forward_fps": 1.933,
+        "end_to_end_ms_per_img": 595.645,
+        "peak_vram_mb": 2063.45,
+        "dumped_float32_maps_count": 589
+      },
+      "checkpoint_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth",
+      "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+      "checkpoint_meta": {
+        "schema_version": "mrad_ckpt_v2",
+        "saved_at_utc": "2026-11-30T00:05:35+00:00",
+        "checkpoint_kind": "final",
+        "epoch": 1,
+        "step": 271,
+        "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-ft",
+        "dataset": "visa",
+        "aux_dataset": "visa",
+        "seed": 111,
+        "paper_exact": true,
+        "learning_rate": 0.0005,
+        "cls_loss": "bce",
+        "ft_epochs": 1,
+        "clip_epochs": 5,
+        "batch_size": 8,
+        "image_size": 518,
+        "features_list": [
+          6,
+          12,
+          18,
+          24
+        ],
+        "feature_map_layer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n_ctx": 12,
+        "depth": 9,
+        "t_n_ctx": 4,
+        "scheduler_cfg": {
+          "stage1_scheduler": {
+            "type": "CosineAnnealingLR",
+            "T_max": 271,
+            "eta_min": 1e-06
+          },
+          "stage2_scheduler": null
+        },
+        "optimizer_cfg": {
+          "type": "Adam",
+          "lr": 0.0005,
+          "betas": [
+            0.5,
+            0.999
+          ]
+        },
+        "trainable_param_report": {
+          "architecturally_present_params": 2755584,
+          "requires_grad_true_params": 2755584,
+          "nonzero_grad_params_observed": 0,
+          "dead_prompt_learner_mlp_params": 0,
+          "dead_compound_prompt_projections_params": 0,
+          "expected_active_params_across_training": 2755584,
+          "paper_table4_reported_params": 2755584,
+          "arch_minus_paper_diff": 0,
+          "reconciled_with_paper_table4": true
+        },
+        "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+        "ablation_flags": {
+          "use_ft_scheduler": true,
+          "use_bg_dice_stage1": false,
+          "amp": false
+        }
+      },
+      "memory_bank_hashes": {
+        "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+        "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+      },
+      "dataset_manifest_hash": "64f698f09052f421bc0797aa9ff52e815189d16374c227a06400d9924dfc7a04"
+    },
+    "MRAD-CLIP": {
+      "schema_version": "mrad_metrics_v2",
+      "evaluated_at_utc": "2026-11-30T04:29:09+00:00",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "model_type": "mrad-clip",
+      "dataset": "mvtec",
+      "memory_dataset": "visa",
+      "metrics_backend": "official_skimage",
+      "mean": {
+        "P-AUROC": 92.0384,
+        "PRO": 84.2982,
+        "I-AUROC": 92.3254,
+        "I-AP": 96.5672
+      },
+      "std": {
+        "P-AUROC": 9.4764,
+        "PRO": 10.785,
+        "I-AUROC": 8.1212,
+        "I-AP": 4.7782
+      },
+      "per_category": {
+        "carpet": {
+          "P-AUROC": 99.3302,
+          "PRO": 92.4033,
+          "I-AUROC": 100.0,
+          "I-AP": 100.0
+        },
+        "bottle": {
+          "P-AUROC": 92.4065,
+          "PRO": 84.1965,
+          "I-AUROC": 93.6508,
+          "I-AP": 98.1558
+        },
+        "hazelnut": {
+          "P-AUROC": 97.1445,
+          "PRO": 90.9875,
+          "I-AUROC": 90.8571,
+          "I-AP": 95.3948
+        },
+        "leather": {
+          "P-AUROC": 99.1888,
+          "PRO": 95.2677,
+          "I-AUROC": 100.0,
+          "I-AP": 100.0
+        },
+        "cable": {
+          "P-AUROC": 78.0678,
+          "PRO": 65.0938,
+          "I-AUROC": 90.9858,
+          "I-AP": 95.4422
+        },
+        "capsule": {
+          "P-AUROC": 97.7245,
+          "PRO": 93.5993,
+          "I-AUROC": 95.2134,
+          "I-AP": 98.9891
+        },
+        "grid": {
+          "P-AUROC": 98.4411,
+          "PRO": 81.5529,
+          "I-AUROC": 98.0785,
+          "I-AP": 99.3535
+        },
+        "pill": {
+          "P-AUROC": 87.4384,
+          "PRO": 91.1753,
+          "I-AUROC": 86.443,
+          "I-AP": 96.9611
+        },
+        "transistor": {
+          "P-AUROC": 67.5452,
+          "PRO": 55.1775,
+          "I-AUROC": 83.2917,
+          "I-AP": 82.1529
+        },
+        "metal_nut": {
+          "P-AUROC": 77.9288,
+          "PRO": 76.6638,
+          "I-AUROC": 75.8553,
+          "I-AP": 94.5597
+        },
+        "screw": {
+          "P-AUROC": 97.4651,
+          "PRO": 87.9084,
+          "I-AUROC": 75.9377,
+          "I-AP": 89.3667
+        },
+        "toothbrush": {
+          "P-AUROC": 96.5899,
+          "PRO": 86.1554,
+          "I-AUROC": 96.1111,
+          "I-AP": 98.6241
+        },
+        "zipper": {
+          "P-AUROC": 96.4264,
+          "PRO": 84.7359,
+          "I-AUROC": 99.6586,
+          "I-AP": 99.9073
+        },
+        "tile": {
+          "P-AUROC": 97.2198,
+          "PRO": 86.5544,
+          "I-AUROC": 99.6753,
+          "I-AP": 99.8713
+        },
+        "wood": {
+          "P-AUROC": 97.6593,
+          "PRO": 93.0013,
+          "I-AUROC": 99.1228,
+          "I-AP": 99.729
+        }
+      },
+      "timings_and_resources": {
+        "n_test_images": 1725,
+        "inference_loop_time_s": 1057.617,
+        "metrics_total_time_s": 1565.078,
+        "pro_time_s": 1397.722,
+        "total_eval_time_s": 2622.695,
+        "warmed_forward_ms_per_img": 532.841,
+        "warmed_forward_fps": 1.877,
+        "end_to_end_ms_per_img": 613.111,
+        "peak_vram_mb": 2110.48,
+        "dumped_float32_maps_count": 589
+      },
+      "checkpoint_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth",
+      "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+      "checkpoint_meta": {
+        "schema_version": "mrad_ckpt_v2",
+        "saved_at_utc": "2026-11-30T02:18:29+00:00",
+        "checkpoint_kind": "final",
+        "epoch": 6,
+        "step": 271,
+        "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-clip",
+        "dataset": "visa",
+        "aux_dataset": "visa",
+        "seed": 111,
+        "paper_exact": true,
+        "learning_rate": 0.0005,
+        "cls_loss": "bce",
+        "ft_epochs": 1,
+        "clip_epochs": 5,
+        "batch_size": 8,
+        "image_size": 518,
+        "features_list": [
+          6,
+          12,
+          18,
+          24
+        ],
+        "feature_map_layer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n_ctx": 12,
+        "depth": 9,
+        "t_n_ctx": 4,
+        "scheduler_cfg": {
+          "stage1_scheduler": null,
+          "stage2_scheduler": null
+        },
+        "optimizer_cfg": {
+          "type": "Adam",
+          "lr": 0.0005,
+          "betas": [
+            0.5,
+            0.999
+          ]
+        },
+        "trainable_param_report": {
+          "architecturally_present_params": 14214400,
+          "requires_grad_true_params": 14214400,
+          "nonzero_grad_params_observed": 0,
+          "dead_prompt_learner_mlp_params": 4722432,
+          "dead_compound_prompt_projections_params": 5512192,
+          "expected_active_params_across_training": 3979776,
+          "paper_table4_reported_params": 9491968,
+          "arch_minus_paper_diff": 4722432,
+          "reconciled_with_paper_table4": true
+        },
+        "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+        "ablation_flags": {
+          "use_ft_scheduler": false,
+          "use_bg_dice_stage1": false,
+          "amp": false
+        }
+      },
+      "memory_bank_hashes": {
+        "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+        "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+      },
+      "dataset_manifest_hash": "64f698f09052f421bc0797aa9ff52e815189d16374c227a06400d9924dfc7a04"
+    }
+  },
+  "test_statuses": {
+    "static_post_patch": {
+      "compiled_count": 27,
+      "missing_symbols": [],
+      "dataset_hw_patch_verified": true,
+      "status": "PASS"
+    },
+    "resume_smoke_test": "SKIPPED_IN_NOTEBOOK"
+  },
+  "warnings": [
+    "MRAD-FT PRO: ours=73.42 vs paper=85.4 (delta=-11.98)",
+    "MRAD-CLIP PRO: ours=84.30 vs paper=86.8 (delta=-2.50)",
+    "MRAD-CLIP I-AUROC: ours=92.33 vs paper=94.0 (delta=-1.67)"
+  ],
+  "extra_dataset_results": {
+    "ksdd2": {
+      "MRAD-TF": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T17:49:04+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-tf",
+        "dataset": "ksdd2",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 94.8658,
+          "PRO": 87.133,
+          "I-AUROC": 90.4037,
+          "I-AP": 82.6449
+        },
+        "std": {
+          "P-AUROC": 0.0,
+          "PRO": 0.0,
+          "I-AUROC": 0.0,
+          "I-AP": 0.0
+        },
+        "per_category": {
+          "electrical commutators": {
+            "P-AUROC": 94.8658,
+            "PRO": 87.133,
+            "I-AUROC": 90.4037,
+            "I-AP": 82.6449
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 1004,
+          "inference_loop_time_s": 158.347,
+          "metrics_total_time_s": 804.838,
+          "pro_time_s": 683.722,
+          "total_eval_time_s": 963.186,
+          "warmed_forward_ms_per_img": 155.985,
+          "warmed_forward_fps": 6.411,
+          "end_to_end_ms_per_img": 157.717,
+          "peak_vram_mb": 2052.56,
+          "dumped_float32_maps_count": 38,
+          "dumped_float32_maps_bytes": 30763821,
+          "dumped_float32_maps_mb": 29.339,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "checkpoint_meta": null,
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "450d724e57a3d0bc8bffecb62e1084d101a89fdd7a65bf42bc0642f1dc7c39bf"
+      },
+      "MRAD-FT": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T18:05:28+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-ft",
+        "dataset": "ksdd2",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 99.1902,
+          "PRO": 68.9108,
+          "I-AUROC": 93.0079,
+          "I-AP": 86.1646
+        },
+        "std": {
+          "P-AUROC": 0.0,
+          "PRO": 0.0,
+          "I-AUROC": 0.0,
+          "I-AP": 0.0
+        },
+        "per_category": {
+          "electrical commutators": {
+            "P-AUROC": 99.1902,
+            "PRO": 68.9108,
+            "I-AUROC": 93.0079,
+            "I-AP": 86.1646
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 1004,
+          "inference_loop_time_s": 158.024,
+          "metrics_total_time_s": 807.164,
+          "pro_time_s": 677.505,
+          "total_eval_time_s": 965.188,
+          "warmed_forward_ms_per_img": 157.362,
+          "warmed_forward_fps": 6.355,
+          "end_to_end_ms_per_img": 157.395,
+          "peak_vram_mb": 2062.45,
+          "dumped_float32_maps_count": 38,
+          "dumped_float32_maps_bytes": 36651144,
+          "dumped_float32_maps_mb": 34.953,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": "/content/mrad_work/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth",
+        "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "checkpoint_meta": {
+          "schema_version": "mrad_ckpt_v2",
+          "saved_at_utc": "2026-11-30T00:05:35+00:00",
+          "checkpoint_kind": "final",
+          "epoch": 1,
+          "step": 271,
+          "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+          "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+          "model_type": "mrad-ft",
+          "dataset": "visa",
+          "aux_dataset": "visa",
+          "seed": 111,
+          "paper_exact": true,
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "ft_epochs": 1,
+          "clip_epochs": 5,
+          "batch_size": 8,
+          "image_size": 518,
+          "features_list": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "feature_map_layer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx": 12,
+          "depth": 9,
+          "t_n_ctx": 4,
+          "scheduler_cfg": {
+            "stage1_scheduler": {
+              "type": "CosineAnnealingLR",
+              "T_max": 271,
+              "eta_min": 1e-06
+            },
+            "stage2_scheduler": null
+          },
+          "optimizer_cfg": {
+            "type": "Adam",
+            "lr": 0.0005,
+            "betas": [
+              0.5,
+              0.999
+            ]
+          },
+          "trainable_param_report": {
+            "architecturally_present_params": 2755584,
+            "requires_grad_true_params": 2755584,
+            "nonzero_grad_params_observed": 0,
+            "dead_prompt_learner_mlp_params": 0,
+            "dead_compound_prompt_projections_params": 0,
+            "expected_active_params_across_training": 2755584,
+            "paper_table4_reported_params": 2755584,
+            "arch_minus_paper_diff": 0,
+            "reconciled_with_paper_table4": true
+          },
+          "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+          "memory_bank_hashes": {
+            "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+            "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+          },
+          "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+          "ablation_flags": {
+            "use_ft_scheduler": true,
+            "use_bg_dice_stage1": false,
+            "amp": false
+          }
+        },
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "450d724e57a3d0bc8bffecb62e1084d101a89fdd7a65bf42bc0642f1dc7c39bf"
+      },
+      "MRAD-CLIP": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T18:22:03+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-clip",
+        "dataset": "ksdd2",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 97.9329,
+          "PRO": 93.0424,
+          "I-AUROC": 92.3154,
+          "I-AP": 85.6015
+        },
+        "std": {
+          "P-AUROC": 0.0,
+          "PRO": 0.0,
+          "I-AUROC": 0.0,
+          "I-AP": 0.0
+        },
+        "per_category": {
+          "electrical commutators": {
+            "P-AUROC": 97.9329,
+            "PRO": 93.0424,
+            "I-AUROC": 92.3154,
+            "I-AP": 85.6015
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 1004,
+          "inference_loop_time_s": 168.55,
+          "metrics_total_time_s": 808.244,
+          "pro_time_s": 682.994,
+          "total_eval_time_s": 976.794,
+          "warmed_forward_ms_per_img": 166.964,
+          "warmed_forward_fps": 5.989,
+          "end_to_end_ms_per_img": 167.878,
+          "peak_vram_mb": 2109.48,
+          "dumped_float32_maps_count": 38,
+          "dumped_float32_maps_bytes": 35958306,
+          "dumped_float32_maps_mb": 34.293,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": "/content/mrad_work/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth",
+        "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+        "checkpoint_meta": {
+          "schema_version": "mrad_ckpt_v2",
+          "saved_at_utc": "2026-11-30T02:18:29+00:00",
+          "checkpoint_kind": "final",
+          "epoch": 6,
+          "step": 271,
+          "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+          "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+          "model_type": "mrad-clip",
+          "dataset": "visa",
+          "aux_dataset": "visa",
+          "seed": 111,
+          "paper_exact": true,
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "ft_epochs": 1,
+          "clip_epochs": 5,
+          "batch_size": 8,
+          "image_size": 518,
+          "features_list": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "feature_map_layer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx": 12,
+          "depth": 9,
+          "t_n_ctx": 4,
+          "scheduler_cfg": {
+            "stage1_scheduler": null,
+            "stage2_scheduler": null
+          },
+          "optimizer_cfg": {
+            "type": "Adam",
+            "lr": 0.0005,
+            "betas": [
+              0.5,
+              0.999
+            ]
+          },
+          "trainable_param_report": {
+            "architecturally_present_params": 14214400,
+            "requires_grad_true_params": 14214400,
+            "nonzero_grad_params_observed": 0,
+            "dead_prompt_learner_mlp_params": 4722432,
+            "dead_compound_prompt_projections_params": 5512192,
+            "expected_active_params_across_training": 3979776,
+            "paper_table4_reported_params": 9491968,
+            "arch_minus_paper_diff": 4722432,
+            "reconciled_with_paper_table4": true
+          },
+          "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+          "memory_bank_hashes": {
+            "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+            "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+          },
+          "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+          "ablation_flags": {
+            "use_ft_scheduler": false,
+            "use_bg_dice_stage1": false,
+            "amp": false
+          }
+        },
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "450d724e57a3d0bc8bffecb62e1084d101a89fdd7a65bf42bc0642f1dc7c39bf"
+      }
+    },
+    "mpdd": {
+      "MRAD-TF": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T03:40:34+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-tf",
+        "dataset": "mpdd",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 92.6878,
+          "PRO": 76.2261,
+          "I-AUROC": 67.8848,
+          "I-AP": 73.7769
+        },
+        "std": {
+          "P-AUROC": 1.2722,
+          "PRO": 5.4456,
+          "I-AUROC": 14.7709,
+          "I-AP": 13.2366
+        },
+        "per_category": {
+          "bracket_black": {
+            "P-AUROC": 92.7821,
+            "PRO": 72.2398,
+            "I-AUROC": 68.617,
+            "I-AP": 75.7163
+          },
+          "bracket_brown": {
+            "P-AUROC": 91.7086,
+            "PRO": 72.4165,
+            "I-AUROC": 60.6335,
+            "I-AP": 69.7314
+          },
+          "bracket_white": {
+            "P-AUROC": 93.832,
+            "PRO": 82.6534,
+            "I-AUROC": 66.6667,
+            "I-AP": 73.0693
+          },
+          "connector": {
+            "P-AUROC": 94.781,
+            "PRO": 83.1672,
+            "I-AUROC": 64.0476,
+            "I-AP": 54.6033
+          },
+          "metal_plate": {
+            "P-AUROC": 91.889,
+            "PRO": 78.05,
+            "I-AUROC": 97.8873,
+            "I-AP": 99.2837
+          },
+          "tubes": {
+            "P-AUROC": 91.134,
+            "PRO": 68.8297,
+            "I-AUROC": 49.4565,
+            "I-AP": 70.2575
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 458,
+          "inference_loop_time_s": 263.258,
+          "metrics_total_time_s": 444.014,
+          "pro_time_s": 400.894,
+          "total_eval_time_s": 707.272,
+          "warmed_forward_ms_per_img": 510.011,
+          "warmed_forward_fps": 1.961,
+          "end_to_end_ms_per_img": 574.799,
+          "peak_vram_mb": 2053.56,
+          "dumped_float32_maps_count": 119,
+          "dumped_float32_maps_bytes": 97625500,
+          "dumped_float32_maps_mb": 93.103,
+          "npz_dump_capped": false
+        },
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "checkpoint_meta": null,
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "c1e707c0e2376f7846636114f0e8365ee1b4da454738cd7e419ed3219fca39c9"
+      },
+      "MRAD-FT": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T03:52:43+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-ft",
+        "dataset": "mpdd",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 97.8073,
+          "PRO": 63.0197,
+          "I-AUROC": 80.4277,
+          "I-AP": 82.9264
+        },
+        "std": {
+          "P-AUROC": 1.2506,
+          "PRO": 11.0671,
+          "I-AUROC": 13.1432,
+          "I-AP": 12.3192
+        },
+        "per_category": {
+          "bracket_black": {
+            "P-AUROC": 98.1559,
+            "PRO": 62.9581,
+            "I-AUROC": 66.7553,
+            "I-AP": 80.4012
+          },
+          "bracket_brown": {
+            "P-AUROC": 95.7719,
+            "PRO": 55.0414,
+            "I-AUROC": 62.8959,
+            "I-AP": 79.9173
+          },
+          "bracket_white": {
+            "P-AUROC": 99.6238,
+            "PRO": 60.7149,
+            "I-AUROC": 80.0,
+            "I-AP": 76.1574
+          },
+          "connector": {
+            "P-AUROC": 96.7346,
+            "PRO": 49.0355,
+            "I-AUROC": 79.2857,
+            "I-AP": 63.9675
+          },
+          "metal_plate": {
+            "P-AUROC": 97.9439,
+            "PRO": 84.5226,
+            "I-AUROC": 98.1582,
+            "I-AP": 99.3402
+          },
+          "tubes": {
+            "P-AUROC": 98.6135,
+            "PRO": 65.8456,
+            "I-AUROC": 95.471,
+            "I-AP": 97.7747
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 458,
+          "inference_loop_time_s": 263.962,
+          "metrics_total_time_s": 437.847,
+          "pro_time_s": 390.79,
+          "total_eval_time_s": 701.809,
+          "warmed_forward_ms_per_img": 542.811,
+          "warmed_forward_fps": 1.842,
+          "end_to_end_ms_per_img": 576.337,
+          "peak_vram_mb": 2063.45,
+          "dumped_float32_maps_count": 119,
+          "dumped_float32_maps_bytes": 114892765,
+          "dumped_float32_maps_mb": 109.57,
+          "npz_dump_capped": false
+        },
+        "checkpoint_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth",
+        "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "checkpoint_meta": {
+          "schema_version": "mrad_ckpt_v2",
+          "saved_at_utc": "2026-11-30T00:05:35+00:00",
+          "checkpoint_kind": "final",
+          "epoch": 1,
+          "step": 271,
+          "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+          "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+          "model_type": "mrad-ft",
+          "dataset": "visa",
+          "aux_dataset": "visa",
+          "seed": 111,
+          "paper_exact": true,
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "ft_epochs": 1,
+          "clip_epochs": 5,
+          "batch_size": 8,
+          "image_size": 518,
+          "features_list": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "feature_map_layer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx": 12,
+          "depth": 9,
+          "t_n_ctx": 4,
+          "scheduler_cfg": {
+            "stage1_scheduler": {
+              "type": "CosineAnnealingLR",
+              "T_max": 271,
+              "eta_min": 1e-06
+            },
+            "stage2_scheduler": null
+          },
+          "optimizer_cfg": {
+            "type": "Adam",
+            "lr": 0.0005,
+            "betas": [
+              0.5,
+              0.999
+            ]
+          },
+          "trainable_param_report": {
+            "architecturally_present_params": 2755584,
+            "requires_grad_true_params": 2755584,
+            "nonzero_grad_params_observed": 0,
+            "dead_prompt_learner_mlp_params": 0,
+            "dead_compound_prompt_projections_params": 0,
+            "expected_active_params_across_training": 2755584,
+            "paper_table4_reported_params": 2755584,
+            "arch_minus_paper_diff": 0,
+            "reconciled_with_paper_table4": true
+          },
+          "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+          "memory_bank_hashes": {
+            "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+            "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+          },
+          "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+          "ablation_flags": {
+            "use_ft_scheduler": true,
+            "use_bg_dice_stage1": false,
+            "amp": false
+          }
+        },
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "c1e707c0e2376f7846636114f0e8365ee1b4da454738cd7e419ed3219fca39c9"
+      },
+      "MRAD-CLIP": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T04:05:02+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-clip",
+        "dataset": "mpdd",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 97.5473,
+          "PRO": 89.7618,
+          "I-AUROC": 79.8948,
+          "I-AP": 81.4148
+        },
+        "std": {
+          "P-AUROC": 1.151,
+          "PRO": 7.1928,
+          "I-AUROC": 13.2228,
+          "I-AP": 12.8806
+        },
+        "per_category": {
+          "bracket_black": {
+            "P-AUROC": 97.3586,
+            "PRO": 91.4013,
+            "I-AUROC": 64.4282,
+            "I-AP": 77.5674
+          },
+          "bracket_brown": {
+            "P-AUROC": 95.6099,
+            "PRO": 74.9291,
+            "I-AUROC": 63.6501,
+            "I-AP": 78.4184
+          },
+          "bracket_white": {
+            "P-AUROC": 99.4842,
+            "PRO": 98.0021,
+            "I-AUROC": 78.4444,
+            "I-AP": 66.6547
+          },
+          "connector": {
+            "P-AUROC": 97.1021,
+            "PRO": 89.1623,
+            "I-AUROC": 80.2381,
+            "I-AP": 68.6518
+          },
+          "metal_plate": {
+            "P-AUROC": 97.7989,
+            "PRO": 93.9599,
+            "I-AUROC": 94.6912,
+            "I-AP": 98.1558
+          },
+          "tubes": {
+            "P-AUROC": 97.9304,
+            "PRO": 91.1159,
+            "I-AUROC": 97.9167,
+            "I-AP": 99.0405
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 458,
+          "inference_loop_time_s": 270.835,
+          "metrics_total_time_s": 448.68,
+          "pro_time_s": 402.491,
+          "total_eval_time_s": 719.516,
+          "warmed_forward_ms_per_img": 576.078,
+          "warmed_forward_fps": 1.736,
+          "end_to_end_ms_per_img": 591.343,
+          "peak_vram_mb": 2110.48,
+          "dumped_float32_maps_count": 119,
+          "dumped_float32_maps_bytes": 113474234,
+          "dumped_float32_maps_mb": 108.217,
+          "npz_dump_capped": false
+        },
+        "checkpoint_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth",
+        "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+        "checkpoint_meta": {
+          "schema_version": "mrad_ckpt_v2",
+          "saved_at_utc": "2026-11-30T02:18:29+00:00",
+          "checkpoint_kind": "final",
+          "epoch": 6,
+          "step": 271,
+          "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+          "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+          "model_type": "mrad-clip",
+          "dataset": "visa",
+          "aux_dataset": "visa",
+          "seed": 111,
+          "paper_exact": true,
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "ft_epochs": 1,
+          "clip_epochs": 5,
+          "batch_size": 8,
+          "image_size": 518,
+          "features_list": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "feature_map_layer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx": 12,
+          "depth": 9,
+          "t_n_ctx": 4,
+          "scheduler_cfg": {
+            "stage1_scheduler": null,
+            "stage2_scheduler": null
+          },
+          "optimizer_cfg": {
+            "type": "Adam",
+            "lr": 0.0005,
+            "betas": [
+              0.5,
+              0.999
+            ]
+          },
+          "trainable_param_report": {
+            "architecturally_present_params": 14214400,
+            "requires_grad_true_params": 14214400,
+            "nonzero_grad_params_observed": 0,
+            "dead_prompt_learner_mlp_params": 4722432,
+            "dead_compound_prompt_projections_params": 5512192,
+            "expected_active_params_across_training": 3979776,
+            "paper_table4_reported_params": 9491968,
+            "arch_minus_paper_diff": 4722432,
+            "reconciled_with_paper_table4": true
+          },
+          "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+          "memory_bank_hashes": {
+            "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+            "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+          },
+          "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+          "ablation_flags": {
+            "use_ft_scheduler": false,
+            "use_bg_dice_stage1": false,
+            "amp": false
+          }
+        },
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "c1e707c0e2376f7846636114f0e8365ee1b4da454738cd7e419ed3219fca39c9"
+      }
+    },
+    "btad": {
+      "MRAD-TF": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T04:29:24+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-tf",
+        "dataset": "btad",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 80.4849,
+          "PRO": 36.3251,
+          "I-AUROC": 86.3005,
+          "I-AP": 90.341
+        },
+        "std": {
+          "P-AUROC": 0.94,
+          "PRO": 5.5175,
+          "I-AUROC": 10.2439,
+          "I-AP": 7.3435
+        },
+        "per_category": {
+          "01": {
+            "P-AUROC": 79.4898,
+            "PRO": 32.3986,
+            "I-AUROC": 89.8931,
+            "I-AP": 96.0158
+          },
+          "02": {
+            "P-AUROC": 81.7458,
+            "PRO": 44.128,
+            "I-AUROC": 72.35,
+            "I-AP": 95.0361
+          },
+          "03": {
+            "P-AUROC": 80.219,
+            "PRO": 32.4487,
+            "I-AUROC": 96.6585,
+            "I-AP": 79.9712
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 741,
+          "inference_loop_time_s": 417.585,
+          "metrics_total_time_s": 696.845,
+          "pro_time_s": 618.422,
+          "total_eval_time_s": 1114.43,
+          "warmed_forward_ms_per_img": 552.709,
+          "warmed_forward_fps": 1.809,
+          "end_to_end_ms_per_img": 563.543,
+          "peak_vram_mb": 2053.56,
+          "dumped_float32_maps_count": 78,
+          "dumped_float32_maps_bytes": 65024625,
+          "dumped_float32_maps_mb": 62.012,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "checkpoint_meta": null,
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "03da2b62d8fbf898090b2c7708616e815b87008ffd317acc8ace1b7dbff7108e"
+      },
+      "MRAD-FT": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T04:48:07+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-ft",
+        "dataset": "btad",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 95.8916,
+          "PRO": 55.5907,
+          "I-AUROC": 92.6573,
+          "I-AP": 96.1701
+        },
+        "std": {
+          "P-AUROC": 0.9507,
+          "PRO": 27.0375,
+          "I-AUROC": 4.9128,
+          "I-AP": 1.8965
+        },
+        "per_category": {
+          "01": {
+            "P-AUROC": 95.623,
+            "PRO": 26.1757,
+            "I-AUROC": 87.0748,
+            "I-AP": 95.4649
+          },
+          "02": {
+            "P-AUROC": 94.8851,
+            "PRO": 49.1414,
+            "I-AUROC": 91.8667,
+            "I-AP": 98.7636
+          },
+          "03": {
+            "P-AUROC": 97.1668,
+            "PRO": 91.455,
+            "I-AUROC": 99.0305,
+            "I-AP": 94.2816
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 741,
+          "inference_loop_time_s": 418.346,
+          "metrics_total_time_s": 685.849,
+          "pro_time_s": 598.995,
+          "total_eval_time_s": 1104.195,
+          "warmed_forward_ms_per_img": 555.818,
+          "warmed_forward_fps": 1.799,
+          "end_to_end_ms_per_img": 564.569,
+          "peak_vram_mb": 2063.45,
+          "dumped_float32_maps_count": 78,
+          "dumped_float32_maps_bytes": 76466043,
+          "dumped_float32_maps_mb": 72.924,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth",
+        "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "checkpoint_meta": {
+          "schema_version": "mrad_ckpt_v2",
+          "saved_at_utc": "2026-11-30T00:05:35+00:00",
+          "checkpoint_kind": "final",
+          "epoch": 1,
+          "step": 271,
+          "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+          "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+          "model_type": "mrad-ft",
+          "dataset": "visa",
+          "aux_dataset": "visa",
+          "seed": 111,
+          "paper_exact": true,
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "ft_epochs": 1,
+          "clip_epochs": 5,
+          "batch_size": 8,
+          "image_size": 518,
+          "features_list": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "feature_map_layer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx": 12,
+          "depth": 9,
+          "t_n_ctx": 4,
+          "scheduler_cfg": {
+            "stage1_scheduler": {
+              "type": "CosineAnnealingLR",
+              "T_max": 271,
+              "eta_min": 1e-06
+            },
+            "stage2_scheduler": null
+          },
+          "optimizer_cfg": {
+            "type": "Adam",
+            "lr": 0.0005,
+            "betas": [
+              0.5,
+              0.999
+            ]
+          },
+          "trainable_param_report": {
+            "architecturally_present_params": 2755584,
+            "requires_grad_true_params": 2755584,
+            "nonzero_grad_params_observed": 0,
+            "dead_prompt_learner_mlp_params": 0,
+            "dead_compound_prompt_projections_params": 0,
+            "expected_active_params_across_training": 2755584,
+            "paper_table4_reported_params": 2755584,
+            "arch_minus_paper_diff": 0,
+            "reconciled_with_paper_table4": true
+          },
+          "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+          "memory_bank_hashes": {
+            "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+            "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+          },
+          "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+          "ablation_flags": {
+            "use_ft_scheduler": true,
+            "use_bg_dice_stage1": false,
+            "amp": false
+          }
+        },
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "03da2b62d8fbf898090b2c7708616e815b87008ffd317acc8ace1b7dbff7108e"
+      },
+      "MRAD-CLIP": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T05:07:36+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-clip",
+        "dataset": "btad",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 95.1123,
+          "PRO": 71.2411,
+          "I-AUROC": 92.2186,
+          "I-AP": 94.651
+        },
+        "std": {
+          "P-AUROC": 1.2192,
+          "PRO": 14.3665,
+          "I-AUROC": 3.6893,
+          "I-AP": 3.8316
+        },
+        "per_category": {
+          "01": {
+            "P-AUROC": 94.7714,
+            "PRO": 63.0505,
+            "I-AUROC": 88.6297,
+            "I-AP": 95.9283
+          },
+          "02": {
+            "P-AUROC": 93.819,
+            "PRO": 59.2342,
+            "I-AUROC": 90.7333,
+            "I-AP": 98.5728
+          },
+          "03": {
+            "P-AUROC": 96.7465,
+            "PRO": 91.4385,
+            "I-AUROC": 97.2927,
+            "I-AP": 89.4519
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 741,
+          "inference_loop_time_s": 429.953,
+          "metrics_total_time_s": 719.761,
+          "pro_time_s": 636.472,
+          "total_eval_time_s": 1149.714,
+          "warmed_forward_ms_per_img": 572.275,
+          "warmed_forward_fps": 1.747,
+          "end_to_end_ms_per_img": 580.233,
+          "peak_vram_mb": 2110.48,
+          "dumped_float32_maps_count": 78,
+          "dumped_float32_maps_bytes": 74589783,
+          "dumped_float32_maps_mb": 71.134,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth",
+        "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+        "checkpoint_meta": {
+          "schema_version": "mrad_ckpt_v2",
+          "saved_at_utc": "2026-11-30T02:18:29+00:00",
+          "checkpoint_kind": "final",
+          "epoch": 6,
+          "step": 271,
+          "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+          "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+          "model_type": "mrad-clip",
+          "dataset": "visa",
+          "aux_dataset": "visa",
+          "seed": 111,
+          "paper_exact": true,
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "ft_epochs": 1,
+          "clip_epochs": 5,
+          "batch_size": 8,
+          "image_size": 518,
+          "features_list": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "feature_map_layer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx": 12,
+          "depth": 9,
+          "t_n_ctx": 4,
+          "scheduler_cfg": {
+            "stage1_scheduler": null,
+            "stage2_scheduler": null
+          },
+          "optimizer_cfg": {
+            "type": "Adam",
+            "lr": 0.0005,
+            "betas": [
+              0.5,
+              0.999
+            ]
+          },
+          "trainable_param_report": {
+            "architecturally_present_params": 14214400,
+            "requires_grad_true_params": 14214400,
+            "nonzero_grad_params_observed": 0,
+            "dead_prompt_learner_mlp_params": 4722432,
+            "dead_compound_prompt_projections_params": 5512192,
+            "expected_active_params_across_training": 3979776,
+            "paper_table4_reported_params": 9491968,
+            "arch_minus_paper_diff": 4722432,
+            "reconciled_with_paper_table4": true
+          },
+          "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+          "memory_bank_hashes": {
+            "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+            "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+          },
+          "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+          "ablation_flags": {
+            "use_ft_scheduler": false,
+            "use_bg_dice_stage1": false,
+            "amp": false
+          }
+        },
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "03da2b62d8fbf898090b2c7708616e815b87008ffd317acc8ace1b7dbff7108e"
+      }
+    },
+    "dtd_synthetic": {
+      "MRAD-TF": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T05:44:49+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-tf",
+        "dataset": "dtd_synthetic",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 90.7322,
+          "PRO": 73.7906,
+          "I-AUROC": 79.1053,
+          "I-AP": 89.581
+        },
+        "std": {
+          "P-AUROC": 9.632,
+          "PRO": 21.6363,
+          "I-AUROC": 15.4078,
+          "I-AP": 12.8736
+        },
+        "per_category": {
+          "Woven_001": {
+            "P-AUROC": 98.9997,
+            "PRO": 91.9328,
+            "I-AUROC": 88.5714,
+            "I-AP": 95.8396
+          },
+          "Woven_127": {
+            "P-AUROC": 73.4431,
+            "PRO": 38.6641,
+            "I-AUROC": 49.0312,
+            "I-AP": 53.094
+          },
+          "Woven_104": {
+            "P-AUROC": 83.5416,
+            "PRO": 62.1396,
+            "I-AUROC": 79.625,
+            "I-AP": 93.8228
+          },
+          "Stratified_154": {
+            "P-AUROC": 98.9212,
+            "PRO": 93.9791,
+            "I-AUROC": 96.3125,
+            "I-AP": 99.1204
+          },
+          "Blotchy_099": {
+            "P-AUROC": 99.3439,
+            "PRO": 94.9252,
+            "I-AUROC": 97.0,
+            "I-AP": 99.2776
+          },
+          "Woven_068": {
+            "P-AUROC": 91.177,
+            "PRO": 71.6928,
+            "I-AUROC": 64.9417,
+            "I-AP": 77.983
+          },
+          "Woven_125": {
+            "P-AUROC": 98.3263,
+            "PRO": 93.9049,
+            "I-AUROC": 94.2405,
+            "I-AP": 98.6867
+          },
+          "Marbled_078": {
+            "P-AUROC": 98.2866,
+            "PRO": 94.8162,
+            "I-AUROC": 94.8125,
+            "I-AP": 98.8154
+          },
+          "Perforated_037": {
+            "P-AUROC": 74.2035,
+            "PRO": 38.5455,
+            "I-AUROC": 78.75,
+            "I-AP": 93.6039
+          },
+          "Mesh_114": {
+            "P-AUROC": 80.3979,
+            "PRO": 44.3764,
+            "I-AUROC": 61.2153,
+            "I-AP": 81.4658
+          },
+          "Fibrous_183": {
+            "P-AUROC": 95.3214,
+            "PRO": 83.6085,
+            "I-AUROC": 63.6875,
+            "I-AP": 88.3061
+          },
+          "Matted_069": {
+            "P-AUROC": 96.8242,
+            "PRO": 76.9018,
+            "I-AUROC": 81.0759,
+            "I-AP": 94.9566
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 1304,
+          "inference_loop_time_s": 751.922,
+          "metrics_total_time_s": 1205.771,
+          "pro_time_s": 1072.081,
+          "total_eval_time_s": 1957.693,
+          "warmed_forward_ms_per_img": 540.466,
+          "warmed_forward_fps": 1.85,
+          "end_to_end_ms_per_img": 576.627,
+          "peak_vram_mb": 2053.56,
+          "dumped_float32_maps_count": 315,
+          "dumped_float32_maps_bytes": 257358180,
+          "dumped_float32_maps_mb": 245.436,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": null,
+        "checkpoint_sha256": null,
+        "checkpoint_meta": null,
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "aeb27ac5e46fb600076cd17fe96e95f3bd4bb78fb2b09a8067c462cf66f912e8"
+      },
+      "MRAD-FT": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T06:17:02+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-ft",
+        "dataset": "dtd_synthetic",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 97.9337,
+          "PRO": 70.6548,
+          "I-AUROC": 94.5344,
+          "I-AP": 97.6744
+        },
+        "std": {
+          "P-AUROC": 2.1123,
+          "PRO": 16.2732,
+          "I-AUROC": 5.9448,
+          "I-AP": 3.0353
+        },
+        "per_category": {
+          "Woven_001": {
+            "P-AUROC": 99.7591,
+            "PRO": 75.1177,
+            "I-AUROC": 100.0,
+            "I-AP": 100.0
+          },
+          "Woven_127": {
+            "P-AUROC": 94.2662,
+            "PRO": 67.738,
+            "I-AUROC": 88.9375,
+            "I-AP": 91.9545
+          },
+          "Woven_104": {
+            "P-AUROC": 96.4428,
+            "PRO": 83.3268,
+            "I-AUROC": 97.4375,
+            "I-AP": 99.4099
+          },
+          "Stratified_154": {
+            "P-AUROC": 99.6745,
+            "PRO": 71.8927,
+            "I-AUROC": 99.125,
+            "I-AP": 99.7949
+          },
+          "Blotchy_099": {
+            "P-AUROC": 99.2668,
+            "PRO": 89.1324,
+            "I-AUROC": 95.125,
+            "I-AP": 98.8245
+          },
+          "Woven_068": {
+            "P-AUROC": 98.7231,
+            "PRO": 64.119,
+            "I-AUROC": 89.7245,
+            "I-AP": 94.0768
+          },
+          "Woven_125": {
+            "P-AUROC": 99.3894,
+            "PRO": 73.3169,
+            "I-AUROC": 99.8101,
+            "I-AP": 99.9537
+          },
+          "Marbled_078": {
+            "P-AUROC": 99.1375,
+            "PRO": 82.4402,
+            "I-AUROC": 98.8125,
+            "I-AP": 99.7309
+          },
+          "Perforated_037": {
+            "P-AUROC": 93.9762,
+            "PRO": 36.086,
+            "I-AUROC": 91.5625,
+            "I-AP": 97.9466
+          },
+          "Mesh_114": {
+            "P-AUROC": 95.6498,
+            "PRO": 40.3259,
+            "I-AUROC": 79.4444,
+            "I-AP": 91.7604
+          },
+          "Fibrous_183": {
+            "P-AUROC": 99.5107,
+            "PRO": 88.369,
+            "I-AUROC": 99.75,
+            "I-AP": 99.9392
+          },
+          "Matted_069": {
+            "P-AUROC": 99.4078,
+            "PRO": 75.9936,
+            "I-AUROC": 94.6835,
+            "I-AP": 98.7017
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 1304,
+          "inference_loop_time_s": 746.133,
+          "metrics_total_time_s": 1167.102,
+          "pro_time_s": 1026.335,
+          "total_eval_time_s": 1913.235,
+          "warmed_forward_ms_per_img": 544.032,
+          "warmed_forward_fps": 1.838,
+          "end_to_end_ms_per_img": 572.188,
+          "peak_vram_mb": 2063.45,
+          "dumped_float32_maps_count": 315,
+          "dumped_float32_maps_bytes": 302503713,
+          "dumped_float32_maps_mb": 288.49,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth",
+        "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "checkpoint_meta": {
+          "schema_version": "mrad_ckpt_v2",
+          "saved_at_utc": "2026-11-30T00:05:35+00:00",
+          "checkpoint_kind": "final",
+          "epoch": 1,
+          "step": 271,
+          "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+          "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+          "model_type": "mrad-ft",
+          "dataset": "visa",
+          "aux_dataset": "visa",
+          "seed": 111,
+          "paper_exact": true,
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "ft_epochs": 1,
+          "clip_epochs": 5,
+          "batch_size": 8,
+          "image_size": 518,
+          "features_list": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "feature_map_layer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx": 12,
+          "depth": 9,
+          "t_n_ctx": 4,
+          "scheduler_cfg": {
+            "stage1_scheduler": {
+              "type": "CosineAnnealingLR",
+              "T_max": 271,
+              "eta_min": 1e-06
+            },
+            "stage2_scheduler": null
+          },
+          "optimizer_cfg": {
+            "type": "Adam",
+            "lr": 0.0005,
+            "betas": [
+              0.5,
+              0.999
+            ]
+          },
+          "trainable_param_report": {
+            "architecturally_present_params": 2755584,
+            "requires_grad_true_params": 2755584,
+            "nonzero_grad_params_observed": 0,
+            "dead_prompt_learner_mlp_params": 0,
+            "dead_compound_prompt_projections_params": 0,
+            "expected_active_params_across_training": 2755584,
+            "paper_table4_reported_params": 2755584,
+            "arch_minus_paper_diff": 0,
+            "reconciled_with_paper_table4": true
+          },
+          "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+          "memory_bank_hashes": {
+            "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+            "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+          },
+          "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+          "ablation_flags": {
+            "use_ft_scheduler": true,
+            "use_bg_dice_stage1": false,
+            "amp": false
+          }
+        },
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "aeb27ac5e46fb600076cd17fe96e95f3bd4bb78fb2b09a8067c462cf66f912e8"
+      },
+      "MRAD-CLIP": {
+        "schema_version": "mrad_metrics_v2",
+        "evaluated_at_utc": "2026-12-01T06:48:26+00:00",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "model_type": "mrad-clip",
+        "dataset": "dtd_synthetic",
+        "memory_dataset": "visa",
+        "metrics_backend": "official_skimage",
+        "mean": {
+          "P-AUROC": 98.4131,
+          "PRO": 89.3766,
+          "I-AUROC": 95.7999,
+          "I-AP": 98.2636
+        },
+        "std": {
+          "P-AUROC": 1.5209,
+          "PRO": 8.9119,
+          "I-AUROC": 5.2226,
+          "I-AP": 2.4024
+        },
+        "per_category": {
+          "Woven_001": {
+            "P-AUROC": 99.7511,
+            "PRO": 88.1772,
+            "I-AUROC": 100.0,
+            "I-AP": 100.0
+          },
+          "Woven_127": {
+            "P-AUROC": 95.3248,
+            "PRO": 91.2008,
+            "I-AUROC": 92.8125,
+            "I-AP": 94.4683
+          },
+          "Woven_104": {
+            "P-AUROC": 97.4473,
+            "PRO": 91.4449,
+            "I-AUROC": 97.5625,
+            "I-AP": 99.4673
+          },
+          "Stratified_154": {
+            "P-AUROC": 99.6185,
+            "PRO": 96.7041,
+            "I-AUROC": 98.9375,
+            "I-AP": 99.751
+          },
+          "Blotchy_099": {
+            "P-AUROC": 99.4302,
+            "PRO": 96.3458,
+            "I-AUROC": 99.3125,
+            "I-AP": 99.8259
+          },
+          "Woven_068": {
+            "P-AUROC": 98.768,
+            "PRO": 89.1028,
+            "I-AUROC": 93.373,
+            "I-AP": 96.4238
+          },
+          "Woven_125": {
+            "P-AUROC": 99.5076,
+            "PRO": 96.4688,
+            "I-AUROC": 100.0,
+            "I-AP": 100.0
+          },
+          "Marbled_078": {
+            "P-AUROC": 99.2776,
+            "PRO": 97.5794,
+            "I-AUROC": 99.125,
+            "I-AP": 99.8096
+          },
+          "Perforated_037": {
+            "P-AUROC": 95.9868,
+            "PRO": 72.5346,
+            "I-AUROC": 91.9375,
+            "I-AP": 98.0601
+          },
+          "Mesh_114": {
+            "P-AUROC": 96.8029,
+            "PRO": 71.4536,
+            "I-AUROC": 81.2153,
+            "I-AP": 92.4548
+          },
+          "Fibrous_183": {
+            "P-AUROC": 99.5734,
+            "PRO": 98.3501,
+            "I-AUROC": 99.4375,
+            "I-AP": 99.8662
+          },
+          "Matted_069": {
+            "P-AUROC": 99.4685,
+            "PRO": 83.1568,
+            "I-AUROC": 95.8861,
+            "I-AP": 99.0363
+          }
+        },
+        "timings_and_resources": {
+          "n_test_images": 1304,
+          "inference_loop_time_s": 763.678,
+          "metrics_total_time_s": 1101.604,
+          "pro_time_s": 973.23,
+          "total_eval_time_s": 1865.281,
+          "warmed_forward_ms_per_img": 571.59,
+          "warmed_forward_fps": 1.75,
+          "end_to_end_ms_per_img": 585.642,
+          "peak_vram_mb": 2110.48,
+          "dumped_float32_maps_count": 315,
+          "dumped_float32_maps_bytes": 296540507,
+          "dumped_float32_maps_mb": 282.803,
+          "npz_dump_capped": true
+        },
+        "checkpoint_path": "/kaggle/working/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth",
+        "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+        "checkpoint_meta": {
+          "schema_version": "mrad_ckpt_v2",
+          "saved_at_utc": "2026-11-30T02:18:29+00:00",
+          "checkpoint_kind": "final",
+          "epoch": 6,
+          "step": 271,
+          "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+          "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+          "model_type": "mrad-clip",
+          "dataset": "visa",
+          "aux_dataset": "visa",
+          "seed": 111,
+          "paper_exact": true,
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "ft_epochs": 1,
+          "clip_epochs": 5,
+          "batch_size": 8,
+          "image_size": 518,
+          "features_list": [
+            6,
+            12,
+            18,
+            24
+          ],
+          "feature_map_layer": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "n_ctx": 12,
+          "depth": 9,
+          "t_n_ctx": 4,
+          "scheduler_cfg": {
+            "stage1_scheduler": null,
+            "stage2_scheduler": null
+          },
+          "optimizer_cfg": {
+            "type": "Adam",
+            "lr": 0.0005,
+            "betas": [
+              0.5,
+              0.999
+            ]
+          },
+          "trainable_param_report": {
+            "architecturally_present_params": 14214400,
+            "requires_grad_true_params": 14214400,
+            "nonzero_grad_params_observed": 0,
+            "dead_prompt_learner_mlp_params": 4722432,
+            "dead_compound_prompt_projections_params": 5512192,
+            "expected_active_params_across_training": 3979776,
+            "paper_table4_reported_params": 9491968,
+            "arch_minus_paper_diff": 4722432,
+            "reconciled_with_paper_table4": true
+          },
+          "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+          "memory_bank_hashes": {
+            "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+            "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+          },
+          "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+          "ablation_flags": {
+            "use_ft_scheduler": false,
+            "use_bg_dice_stage1": false,
+            "amp": false
+          }
+        },
+        "memory_bank_hashes": {
+          "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+          "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+        },
+        "dataset_manifest_hash": "aeb27ac5e46fb600076cd17fe96e95f3bd4bb78fb2b09a8067c462cf66f912e8"
+      }
+    }
+  }
+}

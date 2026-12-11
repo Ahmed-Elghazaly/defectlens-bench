@@ -1,0 +1,92 @@
+{
+  "audited_at_utc": "2026-12-01T17:32:45+00:00",
+  "dataset": "ksdd2",
+  "root": "/content/mrad_work/data/KSDD2",
+  "dataset_manifest_hash": "450d724e57a3d0bc8bffecb62e1084d101a89fdd7a65bf42bc0642f1dc7c39bf",
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "num_categories": 1,
+      "normal": 2085,
+      "anomaly": 246,
+      "total": 2331,
+      "per_category": {
+        "electrical commutators": {
+          "normal": 2085,
+          "anomaly": 246,
+          "total": 2331
+        }
+      }
+    },
+    "test": {
+      "num_categories": 1,
+      "normal": 894,
+      "anomaly": 110,
+      "total": 1004,
+      "per_category": {
+        "electrical commutators": {
+          "normal": 894,
+          "anomaly": 110,
+          "total": 1004
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 0,
+    "duplicate_hashes_within_split_count": 0,
+    "duplicate_hashes_cross_split_count": 0,
+    "empty_categories": []
+  },
+  "exclusions": [
+    {
+      "context": "ksdd2/train",
+      "file": "10301 (copy).png",
+      "reason": "unpaired_image_in_unused_train_split"
+    },
+    {
+      "context": "ksdd2/train",
+      "file": "10301_GT (copy).png",
+      "reason": "unpaired_image_in_unused_train_split"
+    }
+  ],
+  "warnings": [],
+  "errors": [],
+  "sample_issues": {
+    "missing_images": [],
+    "missing_masks": [],
+    "unreadable_files": [],
+    "dim_mismatches": [],
+    "duplicate_hashes_cross_split": []
+  },
+  "descriptor": {
+    "name": "ksdd2",
+    "display_name": "KSDD2 (KolektorSDD2)",
+    "benchmark_group": "Group B \u2014 Extended Cross-Domain Benchmark",
+    "domain": "industrial surface inspection (1 class: electrical commutators)",
+    "license": "CC BY-NC-SA 4.0",
+    "categories": [
+      "electrical commutators"
+    ],
+    "expected_test_counts": [
+      894,
+      110
+    ],
+    "has_pixel_masks": true,
+    "protocol_notes": "Official split: train 2,331 (2,085 normal + 246 defective); test 1,004 (894 normal + 110 defective). Supports native ViCoS flat train/test + *_GT.png layout (deriving binary anomaly label strictly from non-zero GT mask pixels) and MVTec-converted layout.",
+    "limitations_and_caveats": "Single category (1 class) with tall non-square images (~230x630) and small surface defects; aspect-ratio warping to 518x518 applies."
+  },
+  "mask_coverage": {
+    "has_pixel_masks": true,
+    "test_anomalous_total": 110,
+    "test_anomalous_with_mask": 110,
+    "coverage_ratio": 1.0,
+    "recommended_eval_metrics_mode": "image-pixel-level"
+  }
+}

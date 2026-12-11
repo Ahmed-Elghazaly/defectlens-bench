@@ -1,0 +1,77 @@
+{
+  "schema_version": "mrad_cache_v2_isolated",
+  "built_at_utc": "2026-12-09T18:58:10+00:00",
+  "bank_tag": "visa_aux_train",
+  "aux_dataset": "visa",
+  "split_kind": "aux_train_only",
+  "bank_included_categories": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pipe_fryum"
+  ],
+  "bank_excluded_categories": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "bank_n_samples": 1360,
+  "bank_sample_ids_sha256": "8735753ac54dfae5bb86b36e7049d86f8cd546c9e97e1f0847909fa57b5a1a2d",
+  "dataset_manifest_hash": "unprovided",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "image_size": 518,
+  "seed": 111,
+  "features_list": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "image": [
+    1360,
+    768
+  ],
+  "patch": [
+    1907,
+    1024
+  ],
+  "image_bank": {
+    "shape_keys": [
+      1360,
+      768
+    ],
+    "shape_values": [
+      1360,
+      2
+    ],
+    "entries": 1360,
+    "normal_count": 560,
+    "anomaly_count": 800,
+    "nan_or_inf": false,
+    "file": "cache_model_visa_aux_train.pt",
+    "sha256": "50fa59f5a8555b2687f0228198372ba4203f0f549b6a81518d74b7ead2c60401"
+  },
+  "patch_bank": {
+    "shape_keys": [
+      1907,
+      1024
+    ],
+    "shape_values": [
+      1907,
+      2
+    ],
+    "entries": 1907,
+    "normal_count": 1360,
+    "anomaly_count": 547,
+    "nan_or_inf": false,
+    "file": "cache_patch_model_visa_aux_train.pt",
+    "sha256": "1efb00de95879f8914ea9db90bdd775358b5aff8f92e5bd24f857e75cf5e22ed"
+  },
+  "target_test_isolation_verified": true
+}

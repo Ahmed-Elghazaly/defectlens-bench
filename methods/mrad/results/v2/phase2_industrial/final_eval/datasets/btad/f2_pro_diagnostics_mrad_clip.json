@@ -1,0 +1,148 @@
+{
+  "dataset": "btad",
+  "head": "mrad-clip",
+  "per_category": {
+    "01": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 68.98936091766117,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 144,
+        "fpr_min": 5.99852128195554e-06,
+        "fpr_max": 0.28901469885359454,
+        "fpr_coverage_ratio": 0.9633823295119819,
+        "n_regions": 161
+      },
+      "distribution_stats": {
+        "min": 0.0016687004826962948,
+        "p01": 0.0024426090042106805,
+        "p05": 0.0028290371410548687,
+        "p25": 0.005444570095278323,
+        "p50": 0.010435197502374649,
+        "p75": 0.020214837044477463,
+        "p90": 0.03837777376174928,
+        "p95": 0.0574018405750394,
+        "p99": 0.1841742113232614,
+        "p999": 0.5840026324391341,
+        "max": 0.8724478483200073,
+        "n_pixels": 18782680,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.22360078540442577,
+        "frac_lt_0p01": 0.4822175003780078,
+        "frac_0p05_to_0p95": 0.06341320833874613,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 196,
+        "fpr_min": 5.228069007208957e-06,
+        "fpr_max": 0.24558545980454177,
+        "fpr_coverage_ratio": 0.8186181993484726,
+        "n_regions": 161
+      }
+    },
+    "02": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 65.14671286880889,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 149,
+        "fpr_min": 0.0,
+        "fpr_max": 0.2867043586962655,
+        "fpr_coverage_ratio": 0.9556811956542183,
+        "n_regions": 497
+      },
+      "distribution_stats": {
+        "min": 0.00235881214030087,
+        "p01": 0.006507324320264161,
+        "p05": 0.008616223931312561,
+        "p25": 0.014353813603520393,
+        "p50": 0.023143657483160496,
+        "p75": 0.04328017681837082,
+        "p90": 0.11507960483431817,
+        "p95": 0.2463731043040751,
+        "p99": 0.6556288063526168,
+        "p999": 0.9171882467865937,
+        "max": 0.9900283813476562,
+        "n_pixels": 61714520,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.0016844658274908402,
+        "frac_lt_0p01": 0.09256763238213633,
+        "frac_0p05_to_0p95": 0.21282843972536772,
+        "frac_gt_0p99": 3.240728437975374e-08
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 194,
+        "fpr_min": 0.0,
+        "fpr_max": 0.26071246615749244,
+        "fpr_coverage_ratio": 0.8690415538583082,
+        "n_regions": 497
+      }
+    },
+    "03": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 90.8574382255319,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 121,
+        "fpr_min": 0.0,
+        "fpr_max": 0.2945978766690356,
+        "fpr_coverage_ratio": 0.9819929222301187,
+        "n_regions": 60
+      },
+      "distribution_stats": {
+        "min": 0.002324495930224657,
+        "p01": 0.003155146026983857,
+        "p05": 0.0036563235335052013,
+        "p25": 0.009403436444699764,
+        "p50": 0.026733767241239548,
+        "p75": 0.09786666929721832,
+        "p90": 0.20484306961297993,
+        "p95": 0.2704412639141083,
+        "p99": 0.462332965135575,
+        "p999": 0.7581201157569879,
+        "max": 0.9497072100639343,
+        "n_pixels": 118330884,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.14712367060487777,
+        "frac_lt_0p01": 0.2616265674141334,
+        "frac_0p05_to_0p95": 0.3685083092931174,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 185,
+        "fpr_min": 0.0,
+        "fpr_max": 0.29931177370828216,
+        "fpr_coverage_ratio": 0.9977059123609405,
+        "n_regions": 60
+      }
+    }
+  },
+  "mean_200grid_fpr_coverage_pct": 89.51
+}

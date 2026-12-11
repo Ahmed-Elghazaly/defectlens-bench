@@ -1,0 +1,169 @@
+{
+  "audited_at_utc": "2026-11-29T23:22:32+00:00",
+  "dataset": "visa",
+  "root": "/kaggle/working/data/VISA",
+  "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "num_categories": 12,
+      "normal": 8659,
+      "anomaly": 0,
+      "total": 8659,
+      "per_category": {
+        "candle": {
+          "normal": 900,
+          "anomaly": 0,
+          "total": 900
+        },
+        "capsules": {
+          "normal": 542,
+          "anomaly": 0,
+          "total": 542
+        },
+        "cashew": {
+          "normal": 450,
+          "anomaly": 0,
+          "total": 450
+        },
+        "chewinggum": {
+          "normal": 453,
+          "anomaly": 0,
+          "total": 453
+        },
+        "fryum": {
+          "normal": 450,
+          "anomaly": 0,
+          "total": 450
+        },
+        "macaroni1": {
+          "normal": 900,
+          "anomaly": 0,
+          "total": 900
+        },
+        "macaroni2": {
+          "normal": 900,
+          "anomaly": 0,
+          "total": 900
+        },
+        "pcb1": {
+          "normal": 904,
+          "anomaly": 0,
+          "total": 904
+        },
+        "pcb2": {
+          "normal": 901,
+          "anomaly": 0,
+          "total": 901
+        },
+        "pcb3": {
+          "normal": 905,
+          "anomaly": 0,
+          "total": 905
+        },
+        "pcb4": {
+          "normal": 904,
+          "anomaly": 0,
+          "total": 904
+        },
+        "pipe_fryum": {
+          "normal": 450,
+          "anomaly": 0,
+          "total": 450
+        }
+      }
+    },
+    "test": {
+      "num_categories": 12,
+      "normal": 962,
+      "anomaly": 1200,
+      "total": 2162,
+      "per_category": {
+        "candle": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "capsules": {
+          "normal": 60,
+          "anomaly": 100,
+          "total": 160
+        },
+        "cashew": {
+          "normal": 50,
+          "anomaly": 100,
+          "total": 150
+        },
+        "chewinggum": {
+          "normal": 50,
+          "anomaly": 100,
+          "total": 150
+        },
+        "fryum": {
+          "normal": 50,
+          "anomaly": 100,
+          "total": 150
+        },
+        "macaroni1": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "macaroni2": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "pcb1": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "pcb2": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "pcb3": {
+          "normal": 101,
+          "anomaly": 100,
+          "total": 201
+        },
+        "pcb4": {
+          "normal": 101,
+          "anomaly": 100,
+          "total": 201
+        },
+        "pipe_fryum": {
+          "normal": 50,
+          "anomaly": 100,
+          "total": 150
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 1043,
+    "duplicate_hashes_within_split_count": 0,
+    "duplicate_hashes_cross_split_count": 0,
+    "empty_categories": []
+  },
+  "exclusions": [],
+  "warnings": [
+    "1043 masks had grayscale values outside {0,1,255} (binarized via >0 in Dataset)."
+  ],
+  "errors": [],
+  "sample_issues": {
+    "missing_images": [],
+    "missing_masks": [],
+    "unreadable_files": [],
+    "dim_mismatches": [],
+    "duplicate_hashes_cross_split": []
+  }
+}

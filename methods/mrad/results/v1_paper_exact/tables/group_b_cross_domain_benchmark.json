@@ -1,0 +1,495 @@
+{
+  "caption": "Group B \u2014 Extended Cross-Domain Industrial Benchmark (VisA Auxiliary Memory Bank)",
+  "columns": [
+    "Dataset",
+    "Model",
+    "Metric",
+    "Paper",
+    "Ours",
+    "Delta",
+    "PctDiff",
+    "Flag"
+  ],
+  "rows": [
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-TF",
+      "Metric": "P-AUROC",
+      "Paper": 92.7,
+      "Ours": 92.69,
+      "Delta": "-0.01",
+      "PctDiff": "-0.01%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-TF",
+      "Metric": "PRO",
+      "Paper": 76.2,
+      "Ours": 76.23,
+      "Delta": "+0.03",
+      "PctDiff": "+0.03%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-TF",
+      "Metric": "I-AUROC",
+      "Paper": 67.9,
+      "Ours": 67.88,
+      "Delta": "-0.01",
+      "PctDiff": "-0.02%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-TF",
+      "Metric": "I-AP",
+      "Paper": 73.8,
+      "Ours": 73.78,
+      "Delta": "-0.02",
+      "PctDiff": "-0.03%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-FT",
+      "Metric": "P-AUROC",
+      "Paper": 97.4,
+      "Ours": 97.81,
+      "Delta": "+0.41",
+      "PctDiff": "+0.42%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-FT",
+      "Metric": "PRO",
+      "Paper": 90.6,
+      "Ours": 63.02,
+      "Delta": "-27.58",
+      "PctDiff": "-30.44%",
+      "Flag": "REGRESSION_MAJOR"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-FT",
+      "Metric": "I-AUROC",
+      "Paper": 79.9,
+      "Ours": 80.43,
+      "Delta": "+0.53",
+      "PctDiff": "+0.66%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-FT",
+      "Metric": "I-AP",
+      "Paper": 80.6,
+      "Ours": 82.93,
+      "Delta": "+2.33",
+      "PctDiff": "+2.89%",
+      "Flag": "IMPROVED"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-CLIP",
+      "Metric": "P-AUROC",
+      "Paper": 97.9,
+      "Ours": 97.55,
+      "Delta": "-0.35",
+      "PctDiff": "-0.36%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-CLIP",
+      "Metric": "PRO",
+      "Paper": 90.6,
+      "Ours": 89.76,
+      "Delta": "-0.84",
+      "PctDiff": "-0.93%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AUROC",
+      "Paper": 81.8,
+      "Ours": 79.89,
+      "Delta": "-1.91",
+      "PctDiff": "-2.33%",
+      "Flag": "REGRESSION_MINOR"
+    },
+    {
+      "Dataset": "mpdd",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AP",
+      "Paper": 83.4,
+      "Ours": 81.41,
+      "Delta": "-1.99",
+      "PctDiff": "-2.38%",
+      "Flag": "REGRESSION_MINOR"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-TF",
+      "Metric": "P-AUROC",
+      "Paper": 80.5,
+      "Ours": 80.48,
+      "Delta": "-0.01",
+      "PctDiff": "-0.02%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-TF",
+      "Metric": "PRO",
+      "Paper": 36.3,
+      "Ours": 36.33,
+      "Delta": "+0.03",
+      "PctDiff": "+0.07%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-TF",
+      "Metric": "I-AUROC",
+      "Paper": 86.3,
+      "Ours": 86.3,
+      "Delta": "+0.00",
+      "PctDiff": "+0.00%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-TF",
+      "Metric": "I-AP",
+      "Paper": 90.3,
+      "Ours": 90.34,
+      "Delta": "+0.04",
+      "PctDiff": "+0.04%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-FT",
+      "Metric": "P-AUROC",
+      "Paper": 94.7,
+      "Ours": 95.89,
+      "Delta": "+1.19",
+      "PctDiff": "+1.26%",
+      "Flag": "IMPROVED"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-FT",
+      "Metric": "PRO",
+      "Paper": 74.3,
+      "Ours": 55.59,
+      "Delta": "-18.71",
+      "PctDiff": "-25.18%",
+      "Flag": "REGRESSION_MAJOR"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-FT",
+      "Metric": "I-AUROC",
+      "Paper": 94.5,
+      "Ours": 92.66,
+      "Delta": "-1.84",
+      "PctDiff": "-1.95%",
+      "Flag": "REGRESSION_MINOR"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-FT",
+      "Metric": "I-AP",
+      "Paper": 97.7,
+      "Ours": 96.17,
+      "Delta": "-1.53",
+      "PctDiff": "-1.57%",
+      "Flag": "REGRESSION_MINOR"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-CLIP",
+      "Metric": "P-AUROC",
+      "Paper": 95.4,
+      "Ours": 95.11,
+      "Delta": "-0.29",
+      "PctDiff": "-0.30%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-CLIP",
+      "Metric": "PRO",
+      "Paper": 72.8,
+      "Ours": 71.24,
+      "Delta": "-1.56",
+      "PctDiff": "-2.14%",
+      "Flag": "REGRESSION_MINOR"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AUROC",
+      "Paper": 92.8,
+      "Ours": 92.22,
+      "Delta": "-0.58",
+      "PctDiff": "-0.63%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "btad",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AP",
+      "Paper": 94.2,
+      "Ours": 94.65,
+      "Delta": "+0.45",
+      "PctDiff": "+0.48%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-TF",
+      "Metric": "P-AUROC",
+      "Paper": 90.7,
+      "Ours": 90.73,
+      "Delta": "+0.03",
+      "PctDiff": "+0.04%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-TF",
+      "Metric": "PRO",
+      "Paper": 73.8,
+      "Ours": 73.79,
+      "Delta": "-0.01",
+      "PctDiff": "-0.01%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-TF",
+      "Metric": "I-AUROC",
+      "Paper": 79.1,
+      "Ours": 79.11,
+      "Delta": "+0.01",
+      "PctDiff": "+0.01%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-TF",
+      "Metric": "I-AP",
+      "Paper": 89.6,
+      "Ours": 89.58,
+      "Delta": "-0.02",
+      "PctDiff": "-0.02%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-FT",
+      "Metric": "P-AUROC",
+      "Paper": 97.2,
+      "Ours": 97.93,
+      "Delta": "+0.73",
+      "PctDiff": "+0.76%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-FT",
+      "Metric": "PRO",
+      "Paper": 90.8,
+      "Ours": 70.65,
+      "Delta": "-20.14",
+      "PctDiff": "-22.19%",
+      "Flag": "REGRESSION_MAJOR"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-FT",
+      "Metric": "I-AUROC",
+      "Paper": 94.1,
+      "Ours": 94.53,
+      "Delta": "+0.43",
+      "PctDiff": "+0.46%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-FT",
+      "Metric": "I-AP",
+      "Paper": 97.8,
+      "Ours": 97.67,
+      "Delta": "-0.13",
+      "PctDiff": "-0.13%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-CLIP",
+      "Metric": "P-AUROC",
+      "Paper": 98.1,
+      "Ours": 98.41,
+      "Delta": "+0.31",
+      "PctDiff": "+0.32%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-CLIP",
+      "Metric": "PRO",
+      "Paper": 89.8,
+      "Ours": 89.38,
+      "Delta": "-0.42",
+      "PctDiff": "-0.47%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AUROC",
+      "Paper": 96.0,
+      "Ours": 95.8,
+      "Delta": "-0.20",
+      "PctDiff": "-0.21%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "dtd_synthetic",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AP",
+      "Paper": 98.4,
+      "Ours": 98.26,
+      "Delta": "-0.14",
+      "PctDiff": "-0.14%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-TF",
+      "Metric": "P-AUROC",
+      "Paper": 94.9,
+      "Ours": 94.87,
+      "Delta": "-0.03",
+      "PctDiff": "-0.04%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-TF",
+      "Metric": "PRO",
+      "Paper": 87.1,
+      "Ours": 87.13,
+      "Delta": "+0.03",
+      "PctDiff": "+0.04%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-TF",
+      "Metric": "I-AUROC",
+      "Paper": 90.4,
+      "Ours": 90.4,
+      "Delta": "+0.00",
+      "PctDiff": "+0.00%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-TF",
+      "Metric": "I-AP",
+      "Paper": 82.6,
+      "Ours": 82.64,
+      "Delta": "+0.04",
+      "PctDiff": "+0.05%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-FT",
+      "Metric": "P-AUROC",
+      "Paper": 98.8,
+      "Ours": 99.19,
+      "Delta": "+0.39",
+      "PctDiff": "+0.40%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-FT",
+      "Metric": "PRO",
+      "Paper": 89.8,
+      "Ours": 68.91,
+      "Delta": "-20.89",
+      "PctDiff": "-23.26%",
+      "Flag": "REGRESSION_MAJOR"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-FT",
+      "Metric": "I-AUROC",
+      "Paper": 92.9,
+      "Ours": 93.01,
+      "Delta": "+0.11",
+      "PctDiff": "+0.12%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-FT",
+      "Metric": "I-AP",
+      "Paper": 86.6,
+      "Ours": 86.16,
+      "Delta": "-0.43",
+      "PctDiff": "-0.50%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-CLIP",
+      "Metric": "P-AUROC",
+      "Paper": 98.9,
+      "Ours": 97.93,
+      "Delta": "-0.97",
+      "PctDiff": "-0.98%",
+      "Flag": "WITHIN_1PT"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-CLIP",
+      "Metric": "PRO",
+      "Paper": 95.6,
+      "Ours": 93.04,
+      "Delta": "-2.56",
+      "PctDiff": "-2.68%",
+      "Flag": "REGRESSION_MAJOR"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AUROC",
+      "Paper": 95.1,
+      "Ours": 92.32,
+      "Delta": "-2.79",
+      "PctDiff": "-2.93%",
+      "Flag": "REGRESSION_MAJOR"
+    },
+    {
+      "Dataset": "ksdd2",
+      "Model": "MRAD-CLIP",
+      "Metric": "I-AP",
+      "Paper": 88.9,
+      "Ours": 85.6,
+      "Delta": "-3.30",
+      "PctDiff": "-3.71%",
+      "Flag": "REGRESSION_MAJOR"
+    }
+  ]
+}

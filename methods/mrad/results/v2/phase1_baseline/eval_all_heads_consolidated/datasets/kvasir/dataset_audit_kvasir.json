@@ -1,0 +1,84 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-08T19:12:41+00:00",
+  "dataset": "kvasir",
+  "display_name": "Kvasir",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "visa",
+  "kaggle_slug_status": "UNVERIFIED",
+  "root": "/content/mrad_v2_work/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/work_data/kvasir",
+  "dataset_manifest_hash": "06a4c45db110c79445ce0e9ebbe04e1e6033a27a5a39cab05f9282ab9bc10672",
+  "status": "PASS",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": false,
+  "observed_has_pixel_masks": true,
+  "splits": {
+    "train": {
+      "num_categories": 1,
+      "normal": 0,
+      "anomaly": 0,
+      "total": 0,
+      "per_category": {
+        "colon": {
+          "normal": 0,
+          "anomaly": 0,
+          "total": 0
+        }
+      }
+    },
+    "test": {
+      "num_categories": 1,
+      "normal": 0,
+      "anomaly": 1000,
+      "total": 1000,
+      "per_category": {
+        "colon": {
+          "normal": 0,
+          "anomaly": 1000,
+          "total": 1000
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 1000
+  },
+  "exclusions": [],
+  "warnings": [
+    "1000 masks had grayscale values outside {0,1,255} (binarized via >0)."
+  ],
+  "errors": [],
+  "descriptor": {
+    "name": "kvasir",
+    "display_name": "Kvasir",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "visa",
+    "domain": "medical (colon polyp, pixel-only)",
+    "license": "Research/educational (Kvasir-SEG)",
+    "categories": [
+      "colon"
+    ],
+    "expected_test_counts": [
+      0,
+      1000
+    ],
+    "expected_test_total": 1000,
+    "has_image_labels": false,
+    "has_pixel_masks": true,
+    "kaggle_slug_status": "UNVERIFIED",
+    "batch_profile": "medium",
+    "protocol_notes": "Paper Table 3: 0 normal + 1,000 polyp test images.",
+    "leakage_notes": "Pixel-only: 0 normal test images -> 6 image metrics n/a."
+  }
+}

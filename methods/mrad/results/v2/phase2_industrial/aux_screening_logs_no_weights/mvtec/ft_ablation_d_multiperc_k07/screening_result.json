@@ -1,0 +1,59 @@
+{
+  "status": "COMPLETE",
+  "name": "ft_ablation_d_multiperc_k07",
+  "model_type": "mrad-ft",
+  "category": "ONE_FACTOR_D_MULTI_PERCENTILE",
+  "aux_dataset": "mvtec",
+  "config": {
+    "name": "ft_ablation_d_multiperc_k07",
+    "model_type": "mrad-ft",
+    "category": "ONE_FACTOR_D_MULTI_PERCENTILE",
+    "protocol": "paper_exact",
+    "learning_rate": 0.0005,
+    "cls_loss": "bce",
+    "use_ft_scheduler": true,
+    "use_ema": false,
+    "top_m_train": null,
+    "top_m_infer": null,
+    "use_hflip_tta": false,
+    "top_percentiles": [
+      0.005,
+      0.01,
+      0.02
+    ],
+    "percentile_weights": [
+      0.3333333333,
+      0.3333333333,
+      0.3333333333
+    ],
+    "k": 0.7,
+    "seed": 111,
+    "num_changed_factors": 2,
+    "reuse_ckpt_from": "ft_ctrl_paper_exact",
+    "cpu_rescore_from": "ft_ctrl_paper_exact",
+    "aux_dataset": "mvtec"
+  },
+  "checkpoint_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/mvtec/ft_ctrl_paper_exact/ckpt/mrad_ft_plus_final.pth",
+  "checkpoint_sha256": "7c7ebf67cd6b12a4a5d0a83636621a835367c6e6440abc9396807c39b8f9324a",
+  "metrics_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/mvtec/ft_ablation_d_multiperc_k07/metrics_14_mrad_ft.json",
+  "scores_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/mvtec/ft_ctrl_paper_exact/val_eval/scores_mrad_ft.json",
+  "macro_mean": {
+    "Image AUROC": 99.7329,
+    "Image F1-max": 99.036,
+    "Image AP": 99.9068,
+    "Image AUPR": 99.9061,
+    "Pixel AUROC": 98.1611,
+    "Pixel F1-max": 57.9298,
+    "Pixel AP": 56.7523,
+    "Pixel PR area (adeval)": 56.7278,
+    "Pixel AUPR": 56.7521,
+    "AUPRO @30%": 95.2392,
+    "PRO @30% (MRAD grid)": 94.7301,
+    "AUPRO @5%": 79.4399,
+    "Image TPR @1% FPR": 96.8571,
+    "Image TPR @5% FPR": 98.2857
+  },
+  "mean_200grid_fpr_coverage_pct": 88.69,
+  "inference_cost_multiplier": 1.0,
+  "num_changed_factors": 2
+}

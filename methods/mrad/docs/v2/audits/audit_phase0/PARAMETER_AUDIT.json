@@ -1,0 +1,204 @@
+{
+  "audit_metadata": {
+    "phase": "Phase 0 (Static Forensic Audit)",
+    "execution_status": "STATICALLY_CHECKED (zero Phase 0 code executed; historical Kaggle/CPU logs referenced below)",
+    "pinned_repo_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+    "sources": [
+      "ref_repo_1fedf0e/models/mlp.py",
+      "ref_repo_1fedf0e/models/prompt_learner.py",
+      "ref_repo_1fedf0e/AnomalyCLIP_lib/AnomalyCLIP.py",
+      "ref_repo_1fedf0e/train.py",
+      "src/param_audit.py",
+      "src/train_mrad.py",
+      "thesis_outputs/All_benchmarks_master/results/parameter_audit_live.json (Historically Measured on Kaggle T4)",
+      "audit_phase1/PARAMETER_AUDIT.json (Historically Measured on CPU synthetic)"
+    ]
+  },
+  "paper_table4_reconciliation": {
+    "MRAD-FT": {
+      "paper_params": 2755584,
+      "repo_params": 2755584,
+      "active_grad_params": 2755584,
+      "match": true,
+      "paper_model_size_mb": 10,
+      "local_checkpoint_size_mib": 10.5154,
+      "formula": "patch_proj (1,574,400) + image_proj (1,181,184) = 2,755,584"
+    },
+    "AnomalyCLIP_reference_row_in_Table4": {
+      "paper_params": 5555200,
+      "formula": "ctx_pos (9,216) + ctx_neg (9,216) + compound_prompts_text (24,576) + unused compound_prompt_projections (5,512,192) = 5,555,200",
+      "paper_model_size_mb": 22
+    },
+    "MRAD-CLIP": {
+      "paper_params": 9491968,
+      "repo_params_total": 14214400,
+      "difference": 4722432,
+      "active_grad_params": 3979776,
+      "exact_reconciliation": "Paper Table 4 (9,491,968) = MRAD-FT (2,755,584) + prompt_proj (1,181,184) + AnomalyCLIP_PromptLearner_excl_mlp (5,555,200). Adding unused prompt_learner.mlp (4,722,432) gives 14,214,400.",
+      "smoking_gun_model_size_proof": "Paper Table 4 reports Model-size = 54 MB for MRAD-CLIP. 9,491,968 float32 params would only occupy ~36.6 MiB on disk, whereas 14,214,400 float32 params + 99,994 buffer elements occupy 54.62 MiB (exact size of local mrad_clip_final.pth: 57,274,691 bytes). This proves the authors' own trained checkpoint contained prompt_learner.mlp (14,214,400 params) while Table 4 Params summed modular counts excluding mlp."
+    }
+  },
+  "variants": {
+    "MRAD-TF": {
+      "status": "STATICALLY_CHECKED",
+      "total_params_incl_clip": 428756225,
+      "trainable_params": 0,
+      "requires_grad_true_params": 0,
+      "non_none_grad_params": 0,
+      "nonzero_grad_params": 0,
+      "forward_used_params": 305105920,
+      "note": "Train-free retrieval; uses visual backbone (305,105,920 params at 518x518) + frozen memory banks only."
+    },
+    "MRAD-FT_stage1": {
+      "status": "STATICALLY_CHECKED (live isolated Stage 1 backward in Phase 0: NOT TESTED; historical CPU synthetic audit in audit_phase1)",
+      "modules": {
+        "clip_backbone": {
+          "total_params": 428756225,
+          "requires_grad_true_in_src": 0,
+          "requires_grad_true_in_unpatched_ref_repo": 428756225,
+          "forward_used_params": 305105920,
+          "non_none_grad_params": 0,
+          "nonzero_grad_params": 0,
+          "note": "Visual backbone runs under torch.no_grad() in both ref_repo/train.py:126-129 and src/train_mrad.py."
+        },
+        "patch_proj": {
+          "class": "Projector(1024, 768, length=2)",
+          "formula": "2 * (1024 * 768 + 768)",
+          "total_params": 1574400,
+          "requires_grad_true": 1574400,
+          "forward_used_params": 1574400,
+          "non_none_grad_params": "1574400 (Historically Measured in audit_phase1; NOT TESTED in Phase 0)",
+          "nonzero_grad_params": "1574400 (Historically Measured in audit_phase1; NOT TESTED in Phase 0)"
+        },
+        "image_proj": {
+          "class": "MLP(d_model=768)",
+          "formula": "2 * (768 * 768 + 768)",
+          "total_params": 1181184,
+          "requires_grad_true": 1181184,
+          "forward_used_params": 1181184,
+          "non_none_grad_params": "1181184 (Historically Measured in audit_phase1; NOT TESTED in Phase 0)",
+          "nonzero_grad_params": "1181184 (Historically Measured in audit_phase1; NOT TESTED in Phase 0)"
+        }
+      },
+      "totals_excl_clip_backbone": {
+        "architecturally_present": 2755584,
+        "trainable": 2755584,
+        "requires_grad_true": 2755584,
+        "forward_used": 2755584,
+        "paper_table4_reported": 2755584
+      }
+    },
+    "MRAD-CLIP_stage2": {
+      "status": "STATICALLY_CHECKED + Historically Measured (thesis_outputs/All_benchmarks_master/results/parameter_audit_live.json)",
+      "modules": {
+        "clip_backbone": {
+          "total_params": 428756225,
+          "requires_grad_true": 0,
+          "frozen_params": 428756225,
+          "forward_used_params": 77968896,
+          "non_none_grad_params": 0,
+          "nonzero_grad_params": 0,
+          "pct_trainable_participating": 0.0
+        },
+        "patch_proj": {
+          "total_params": 1574400,
+          "requires_grad_true": 0,
+          "frozen_params": 1574400,
+          "forward_used_params": 0,
+          "non_none_grad_params": 0,
+          "nonzero_grad_params": 0,
+          "pct_trainable_participating": 0.0
+        },
+        "image_proj": {
+          "total_params": 1181184,
+          "requires_grad_true": 0,
+          "frozen_params": 1181184,
+          "forward_used_params": 0,
+          "non_none_grad_params": 0,
+          "nonzero_grad_params": 0,
+          "pct_trainable_participating": 0.0
+        },
+        "prompt_proj": {
+          "total_params": 1181184,
+          "requires_grad_true": 1181184,
+          "frozen_params": 0,
+          "forward_used_params": 1181184,
+          "non_none_grad_params": 1181184,
+          "nonzero_grad_params": 1181184,
+          "pct_trainable_participating": 100.0
+        },
+        "prompt_learner": {
+          "total_params": 10277632,
+          "requires_grad_true": 10277632,
+          "frozen_params": 0,
+          "forward_used_params": 18432,
+          "non_none_grad_params": 43008,
+          "nonzero_grad_params": 43008,
+          "pct_trainable_participating": 0.4185
+        },
+        "prompt_learner_submodules": {
+          "ctx_pos": {
+            "total_params": 9216,
+            "requires_grad_true": 9216,
+            "frozen_params": 0,
+            "forward_used_params": 9216,
+            "non_none_grad_params": 9216,
+            "nonzero_grad_params": 9216,
+            "pct_trainable_participating": 100.0
+          },
+          "ctx_neg": {
+            "total_params": 9216,
+            "requires_grad_true": 9216,
+            "frozen_params": 0,
+            "forward_used_params": 9216,
+            "non_none_grad_params": 9216,
+            "nonzero_grad_params": 9216,
+            "pct_trainable_participating": 100.0
+          },
+          "compound_prompts_text": {
+            "total_params": 24576,
+            "requires_grad_true": 24576,
+            "frozen_params": 0,
+            "forward_used_params": 0,
+            "non_none_grad_params": 24576,
+            "nonzero_grad_params": 24576,
+            "pct_trainable_participating": 100.0
+          },
+          "compound_prompt_projections": {
+            "total_params": 5512192,
+            "requires_grad_true": 5512192,
+            "frozen_params": 0,
+            "forward_used_params": 0,
+            "non_none_grad_params": 0,
+            "nonzero_grad_params": 0,
+            "pct_trainable_participating": 0.0
+          },
+          "mlp": {
+            "total_params": 4722432,
+            "requires_grad_true": 4722432,
+            "frozen_params": 0,
+            "forward_used_params": 0,
+            "non_none_grad_params": 0,
+            "nonzero_grad_params": 0,
+            "pct_trainable_participating": 0.0
+          }
+        }
+      },
+      "static_correction_note": "In live_pa (parameter_audit_live.json), clip_backbone forward_used_params=77,968,896 reflects leaf nn.Module hooks on text encoder (excluding direct nn.Parameter attributes positional_embedding 59,136 + text_projection 589,824 + MultiheadAttention in_proj 7,087,104 = 7,736,064; true text forward-used = 85,704,960, plus 305,105,920 visual encode_image under no_grad). Similarly, compound_prompts_text (24,576) showed forward_used_params=0 in hook-based tracking because nn.ParameterList is indexed directly, but non_none_grad_params=24,576 and nonzero_grad_params=24,576 prove it IS forward-used and gradient-active in Stage 2. In unpatched ref_repo/train.py, clip_backbone requires_grad=True leaks nonzero grads into all 85,704,960 text encoder params and Stage 2 batch 0 leaks grads into patch_proj.",
+      "summary_excluding_clip_backbone": {
+        "architecturally_present_params": 14214400,
+        "requires_grad_true_params": 11458816,
+        "nonzero_grad_params_observed": 1224192,
+        "dead_prompt_learner_mlp_params": 4722432,
+        "dead_compound_prompt_projections_params": 5512192,
+        "expected_active_params_across_training": 3979776,
+        "paper_table4_reported_params": 9491968,
+        "arch_minus_paper_diff": 4722432,
+        "reconciled_with_paper_table4": true,
+        "stage2_active_params": 1224192,
+        "stage1_plus_stage2_active_params": 3979776,
+        "dead_params_total": 10234624
+      }
+    }
+  }
+}

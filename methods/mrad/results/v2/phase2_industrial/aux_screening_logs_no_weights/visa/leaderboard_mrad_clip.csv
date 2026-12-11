@@ -1,0 +1,10 @@
+rank,candidate_name,eligible,mean_5_delta,Pixel AUROC,Image AUROC,Image AP,AUPRO @30%,PRO @30% (MRAD grid),d_Pixel_AUROC,d_Image_AUROC,d_Image_AP,d_AUPRO_30,d_PRO_30,inference_cost_multiplier,num_changed_factors,pro_fpr_coverage_pct,disqualify_reasons,notes
+1,clip_ablation_c_hflip_tta,True,0.5714,91.926,77.7227,79.7747,79.4373,77.5553,0.3522,0.4163,0.6587,0.3173,1.1125,2.0,1,91.21,,
+2,clip_ablation_d_multiperc_k07,True,0.3754,91.5738,78.1807,80.1186,79.12,76.4428,0.0,0.8743,1.0026,0.0,0.0,1.0,2,87.25,,
+3,clip_ctrl_paper_exact,True,0.0,91.5738,77.3064,79.116,79.12,76.4428,0.0,0.0,0.0,0.0,0.0,1.0,0,87.25,,
+4,clip_ablation_d_multiperc_k05,True,-0.0072,91.5738,77.2737,79.1128,79.12,76.4428,0.0,-0.0327,-0.0032,0.0,0.0,1.0,1,87.25,,
+5,clip_ablation_b_warmup_ema,False,0.9142,92.2932,76.7599,78.7553,80.9834,79.3384,0.7194,-0.5465,-0.3607,1.8634,2.8956,1.0,1,90.83,Image AUROC dropped by -0.5465 pts (limit -0.50),
+6,clip_ablation_a_stage1_cosine,False,-0.5989,92.6137,75.9302,75.9496,79.5116,76.5593,1.0399,-1.3762,-3.1664,0.3916,0.1165,1.0,1,87.15,Image AUROC dropped by -1.3762 pts (limit -0.50); Image AP dropped by -3.1664 pts (limit -0.50),
+7,clip_ablation_e_infer_topm_256,False,-0.64,91.6836,75.9791,77.7829,78.9983,75.9152,0.1098,-1.3273,-1.3331,-0.1217,-0.5276,1.0,1,85.53,Image AUROC dropped by -1.3273 pts (limit -0.50); Image AP dropped by -1.3331 pts (limit -0.50),
+8,clip_bundle_repo_default,False,-0.6784,91.1577,76.7129,78.2387,78.2532,75.8047,-0.4161,-0.5935,-0.8773,-0.8668,-0.6381,1.0,3,89.12,Image AUROC dropped by -0.5935 pts (limit -0.50); Image AP dropped by -0.8773 pts (limit -0.50); AUPRO @30% dropped by -0.8668 pts (limit -0.50),
+9,clip_ablation_e_infer_topm_128,False,-0.8542,91.6449,75.5367,77.4124,79.0223,75.6719,0.0711,-1.7697,-1.7036,-0.0977,-0.7709,1.0,1,84.86,Image AUROC dropped by -1.7697 pts (limit -0.50); Image AP dropped by -1.7036 pts (limit -0.50),

@@ -1,0 +1,70 @@
+% Auto-generated MRAD vs. SubspaceAD comparison tables (requires booktabs)
+\begin{table}[t]
+\centering
+\caption{Apples-to-Apples Zero-Shot Comparison Across All 6 Industrial Benchmarks: MRAD (0-shot inductive cross-dataset, 518$\times$518) vs.\ SubspaceAD Regime T (0-shot transductive, 256$\times$256 summary CSV; PRO = AUPRO@30\% FPR). Datasets not evaluated by SubspaceAD are marked ``--''.}
+\label{tab:mrad_vs_subspacead_zeroshot}
+\begin{tabular}{lllrrrrlrrrr}
+\toprule
+Dataset & MRAD Model & MRAD Protocol & P-AUROC & PRO & I-AUROC & I-AP & SubspaceAD Protocol & Sub.\ P-AUROC & Sub.\ PRO & Sub.\ I-AUROC & Sub.\ I-AP \\
+\midrule
+MVTec AD & MRAD-TF & 0-shot (cross-dataset) & 86.74 & 63.49 & 79.00 & 90.01 & 0-shot (Regime T, transductive) & 95.84 & 93.38 & 96.55 & 98.11 \\
+MVTec AD & MRAD-FT & 0-shot (cross-dataset) & 92.47 & 73.42 & 92.42 & 96.69 & 0-shot (Regime T, transductive) & 95.84 & 93.38 & 96.55 & 98.11 \\
+MVTec AD & MRAD-CLIP & 0-shot (cross-dataset) & 92.04 & 84.30 & 92.33 & 96.57 & 0-shot (Regime T, transductive) & 95.84 & 93.38 & 96.55 & 98.11 \\
+\midrule
+VisA & MRAD-TF & 0-shot (cross-dataset) & 91.00 & 70.99 & 73.12 & 77.93 & 0-shot (Regime T, transductive) & 98.45 & 96.10 & 94.08 & 94.60 \\
+VisA & MRAD-FT & 0-shot (cross-dataset) & 95.88 & 85.59 & 82.17 & 85.17 & 0-shot (Regime T, transductive) & 98.45 & 96.10 & 94.08 & 94.60 \\
+VisA & MRAD-CLIP & 0-shot (cross-dataset) & 95.57 & 87.69 & 84.85 & 86.92 & 0-shot (Regime T, transductive) & 98.45 & 96.10 & 94.08 & 94.60 \\
+\midrule
+MPDD & MRAD-TF & 0-shot (cross-dataset) & 92.69 & 76.23 & 67.88 & 73.78 & Not evaluated & -- & -- & -- & -- \\
+MPDD & MRAD-FT & 0-shot (cross-dataset) & 97.81 & 63.02 & 80.43 & 82.93 & Not evaluated & -- & -- & -- & -- \\
+MPDD & MRAD-CLIP & 0-shot (cross-dataset) & 97.55 & 89.76 & 79.89 & 81.41 & Not evaluated & -- & -- & -- & -- \\
+\midrule
+BTAD & MRAD-TF & 0-shot (cross-dataset) & 80.48 & 36.33 & 86.30 & 90.34 & Not evaluated & -- & -- & -- & -- \\
+BTAD & MRAD-FT & 0-shot (cross-dataset) & 95.89 & 55.59 & 92.66 & 96.17 & Not evaluated & -- & -- & -- & -- \\
+BTAD & MRAD-CLIP & 0-shot (cross-dataset) & 95.11 & 71.24 & 92.22 & 94.65 & Not evaluated & -- & -- & -- & -- \\
+\midrule
+DTD-Synthetic & MRAD-TF & 0-shot (cross-dataset) & 90.73 & 73.79 & 79.11 & 89.58 & Not evaluated & -- & -- & -- & -- \\
+DTD-Synthetic & MRAD-FT & 0-shot (cross-dataset) & 97.93 & 70.65 & 94.53 & 97.67 & Not evaluated & -- & -- & -- & -- \\
+DTD-Synthetic & MRAD-CLIP & 0-shot (cross-dataset) & 98.41 & 89.38 & 95.80 & 98.26 & Not evaluated & -- & -- & -- & -- \\
+\midrule
+KSDD2 & MRAD-TF & 0-shot (cross-dataset) & 94.87 & 87.13 & 90.40 & 82.64 & Not evaluated & -- & -- & -- & -- \\
+KSDD2 & MRAD-FT & 0-shot (cross-dataset) & 99.19 & 68.91 & 93.01 & 86.16 & Not evaluated & -- & -- & -- & -- \\
+KSDD2 & MRAD-CLIP & 0-shot (cross-dataset) & 97.93 & 93.04 & 92.32 & 85.60 & Not evaluated & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Protocol and Resolution Breakdown on MVTec AD and VisA: MRAD (0-shot inductive cross-dataset, 518$\times$518) vs.\ SubspaceAD Regime T (0-shot transductive) and Regime R (1/2/4-shot few-shot, 5-seed mean$\pm$std at 256$\times$256 summary CSV, plus 672$\times$672 seed-0 pixel-only verification from \texttt{eval256\_vs\_eval672\_comparison.csv}). Image-level metrics are omitted (``--'') on 672$\times$672 rows because \texttt{eval672} re-evaluates pixel maps only.}
+\label{tab:mrad_vs_subspacead_protocols}
+\begin{tabular}{llllrrrr}
+\toprule
+Dataset & Method & Protocol & Eval Res.\ \& Seeds & P-AUROC & PRO (30\% FPR) & I-AUROC & I-AP \\
+\midrule
+MVTec AD & MRAD-TF & 0-shot (inductive cross-dataset) & 518$\times$518 (seed 111) & 86.74 & 63.49 & 79.00 & 90.01 \\
+MVTec AD & MRAD-FT & 0-shot (inductive cross-dataset) & 518$\times$518 (seed 111) & 92.47 & 73.42 & 92.42 & 96.69 \\
+MVTec AD & MRAD-CLIP & 0-shot (inductive cross-dataset) & 518$\times$518 (seed 111) & 92.04 & 84.30 & 92.33 & 96.57 \\
+MVTec AD & SubspaceAD & 0-shot (Regime T, transductive) & 256$\times$256 (seed 0) & 95.84 & 93.38 & 96.55 & 98.11 \\
+MVTec AD & SubspaceAD & 0-shot (Regime T, transductive) & 672$\times$672 (seed 0, pixel-only) & 95.82 & 93.41 & -- & -- \\
+MVTec AD & SubspaceAD & 1-shot (Regime R, few-shot) & 256$\times$256 (5-seed mean$\pm$std) & 97.38 $\pm$ 0.07 & 94.34 $\pm$ 0.09 & 95.84 $\pm$ 0.60 & 97.88 $\pm$ 0.47 \\
+MVTec AD & SubspaceAD & 2-shot (Regime R, few-shot) & 256$\times$256 (5-seed mean$\pm$std) & 97.68 $\pm$ 0.12 & 94.76 $\pm$ 0.13 & 96.55 $\pm$ 0.79 & 98.24 $\pm$ 0.52 \\
+MVTec AD & SubspaceAD & 4-shot (Regime R, few-shot) & 256$\times$256 (5-seed mean$\pm$std) & 97.90 $\pm$ 0.06 & 95.13 $\pm$ 0.15 & 97.99 $\pm$ 0.32 & 98.97 $\pm$ 0.33 \\
+MVTec AD & SubspaceAD & 1-shot (Regime R, few-shot) & 672$\times$672 (seed 0, pixel-only) & 97.33 & 94.34 & -- & -- \\
+MVTec AD & SubspaceAD & 2-shot (Regime R, few-shot) & 672$\times$672 (seed 0, pixel-only) & 97.48 & 94.62 & -- & -- \\
+MVTec AD & SubspaceAD & 4-shot (Regime R, few-shot) & 672$\times$672 (seed 0, pixel-only) & 97.83 & 95.02 & -- & -- \\
+\midrule
+VisA & MRAD-TF & 0-shot (inductive cross-dataset) & 518$\times$518 (seed 111) & 91.00 & 70.99 & 73.12 & 77.93 \\
+VisA & MRAD-FT & 0-shot (inductive cross-dataset) & 518$\times$518 (seed 111) & 95.88 & 85.59 & 82.17 & 85.17 \\
+VisA & MRAD-CLIP & 0-shot (inductive cross-dataset) & 518$\times$518 (seed 111) & 95.57 & 87.69 & 84.85 & 86.92 \\
+VisA & SubspaceAD & 0-shot (Regime T, transductive) & 256$\times$256 (seed 0) & 98.45 & 96.10 & 94.08 & 94.60 \\
+VisA & SubspaceAD & 0-shot (Regime T, transductive) & 672$\times$672 (seed 0, pixel-only) & 98.45 & 95.91 & -- & -- \\
+VisA & SubspaceAD & 1-shot (Regime R, few-shot) & 256$\times$256 (5-seed mean$\pm$std) & 98.19 $\pm$ 0.07 & 95.51 $\pm$ 0.06 & 92.74 $\pm$ 0.70 & 92.67 $\pm$ 0.91 \\
+VisA & SubspaceAD & 2-shot (Regime R, few-shot) & 256$\times$256 (5-seed mean$\pm$std) & 98.35 $\pm$ 0.05 & 95.92 $\pm$ 0.09 & 93.85 $\pm$ 0.54 & 93.60 $\pm$ 0.60 \\
+VisA & SubspaceAD & 4-shot (Regime R, few-shot) & 256$\times$256 (5-seed mean$\pm$std) & 98.46 $\pm$ 0.03 & 96.17 $\pm$ 0.07 & 94.75 $\pm$ 0.21 & 94.30 $\pm$ 0.44 \\
+VisA & SubspaceAD & 1-shot (Regime R, few-shot) & 672$\times$672 (seed 0, pixel-only) & 98.14 & 95.35 & -- & -- \\
+VisA & SubspaceAD & 2-shot (Regime R, few-shot) & 672$\times$672 (seed 0, pixel-only) & 98.33 & 95.68 & -- & -- \\
+VisA & SubspaceAD & 4-shot (Regime R, few-shot) & 672$\times$672 (seed 0, pixel-only) & 98.47 & 96.09 & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

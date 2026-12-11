@@ -1,0 +1,108 @@
+{
+  "model_type": "mrad-clip",
+  "modules": {
+    "clip_backbone": {
+      "total_params": 428756225,
+      "requires_grad_true": 0,
+      "frozen_params": 428756225,
+      "forward_used_params": 77968896,
+      "non_none_grad_params": 0,
+      "nonzero_grad_params": 0,
+      "pct_trainable_participating": 0.0
+    },
+    "patch_proj": {
+      "total_params": 1574400,
+      "requires_grad_true": 0,
+      "frozen_params": 1574400,
+      "forward_used_params": 0,
+      "non_none_grad_params": 0,
+      "nonzero_grad_params": 0,
+      "pct_trainable_participating": 0.0
+    },
+    "image_proj": {
+      "total_params": 1181184,
+      "requires_grad_true": 0,
+      "frozen_params": 1181184,
+      "forward_used_params": 0,
+      "non_none_grad_params": 0,
+      "nonzero_grad_params": 0,
+      "pct_trainable_participating": 0.0
+    },
+    "prompt_proj": {
+      "total_params": 1181184,
+      "requires_grad_true": 1181184,
+      "frozen_params": 0,
+      "forward_used_params": 1181184,
+      "non_none_grad_params": 1181184,
+      "nonzero_grad_params": 1181184,
+      "pct_trainable_participating": 100.0
+    },
+    "prompt_learner": {
+      "total_params": 10277632,
+      "requires_grad_true": 10277632,
+      "frozen_params": 0,
+      "forward_used_params": 18432,
+      "non_none_grad_params": 43008,
+      "nonzero_grad_params": 43008,
+      "pct_trainable_participating": 0.4185
+    },
+    "prompt_learner_submodules": {
+      "ctx_pos": {
+        "total_params": 9216,
+        "requires_grad_true": 9216,
+        "frozen_params": 0,
+        "forward_used_params": 9216,
+        "non_none_grad_params": 9216,
+        "nonzero_grad_params": 9216,
+        "pct_trainable_participating": 100.0
+      },
+      "ctx_neg": {
+        "total_params": 9216,
+        "requires_grad_true": 9216,
+        "frozen_params": 0,
+        "forward_used_params": 9216,
+        "non_none_grad_params": 9216,
+        "nonzero_grad_params": 9216,
+        "pct_trainable_participating": 100.0
+      },
+      "compound_prompts_text": {
+        "total_params": 24576,
+        "requires_grad_true": 24576,
+        "frozen_params": 0,
+        "forward_used_params": 0,
+        "non_none_grad_params": 24576,
+        "nonzero_grad_params": 24576,
+        "pct_trainable_participating": 100.0
+      },
+      "compound_prompt_projections": {
+        "total_params": 5512192,
+        "requires_grad_true": 5512192,
+        "frozen_params": 0,
+        "forward_used_params": 0,
+        "non_none_grad_params": 0,
+        "nonzero_grad_params": 0,
+        "pct_trainable_participating": 0.0
+      },
+      "mlp": {
+        "total_params": 4722432,
+        "requires_grad_true": 4722432,
+        "frozen_params": 0,
+        "forward_used_params": 0,
+        "non_none_grad_params": 0,
+        "nonzero_grad_params": 0,
+        "pct_trainable_participating": 0.0
+      }
+    }
+  },
+  "summary_excluding_clip_backbone": {
+    "architecturally_present_params": 14214400,
+    "requires_grad_true_params": 11458816,
+    "nonzero_grad_params_observed": 1224192,
+    "dead_prompt_learner_mlp_params": 4722432,
+    "dead_compound_prompt_projections_params": 5512192,
+    "expected_active_params_across_training": 3979776,
+    "paper_table4_reported_params": 9491968,
+    "arch_minus_paper_diff": 4722432,
+    "reconciled_with_paper_table4": true
+  }
+}

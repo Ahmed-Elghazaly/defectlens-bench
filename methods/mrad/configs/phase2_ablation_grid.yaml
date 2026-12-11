@@ -1,0 +1,1191 @@
+schema_version: mrad_phase2_ablation_grid_v1
+industrial_scope:
+- mpdd
+- sdd
+- btad
+- ksdd2
+- dtd_synthetic
+- mvtec
+- visa
+- dagm
+medical_status: LOCKED_FINAL_FROM_PHASE1
+family_level_aux_splits:
+  visa:
+    aux_dataset: visa
+    split_name: visa_aux_8train_4pcb_val
+    train_categories:
+    - candle
+    - capsules
+    - cashew
+    - chewinggum
+    - fryum
+    - macaroni1
+    - macaroni2
+    - pipe_fryum
+    val_categories:
+    - pcb1
+    - pcb2
+    - pcb3
+    - pcb4
+    rationale: Holds out the complete 4-class PCB family (pcb1..pcb4) for auxiliary
+      validation while keeping macaroni1+macaroni2 together in auxiliary training
+      so zero near-duplicate family leakage occurs.
+  mvtec:
+    aux_dataset: mvtec
+    split_name: mvtec_aux_10obj_5tex_val
+    train_categories:
+    - bottle
+    - cable
+    - capsule
+    - hazelnut
+    - metal_nut
+    - pill
+    - screw
+    - toothbrush
+    - transistor
+    - zipper
+    val_categories:
+    - carpet
+    - grid
+    - leather
+    - tile
+    - wood
+    rationale: Holds out the complete 5-class texture family (carpet, grid, leather,
+      tile, wood) for auxiliary validation while training strictly on the 10 object
+      categories.
+selection_rule:
+  schema_version: mrad_phase2_selection_rule_v1
+  metrics:
+  - Pixel AUROC
+  - Image AUROC
+  - Image AP
+  - AUPRO @30%
+  - PRO @30% (MRAD grid)
+  guardrail_max_drop_core_pts: 0.5
+  guardrail_max_drop_official_pro_pts: 2.0
+  official_pro_grid_coverage_exemption_pct: 75.0
+  min_meaningful_mean_gain_pts: 0.15
+  ranking_formula: mean((cand[m] - base[m]) for m in SELECTION_METRICS)
+  tie_breakers:
+  - 1. Higher (delta_Image_AUROC + delta_Pixel_AUROC)
+  - 2. Higher delta_AUPRO_30
+  - 3. Lower inference_cost_multiplier (1.0 preferred over 2.0 TTA)
+  - 4. Fewer modified hyperparameters (simplicity / baseline preference when |mean_5_delta|
+    < 0.15)
+  reporting_mandate: Report ALL 5 metrics (including official PRO @30% MRAD grid)
+    plus AUPRO @5% and F2 coverage diagnostics for every candidate run, including
+    disqualified, failed, and inconclusive runs.
+visa_aux_experiments:
+- name: ft_ctrl_paper_exact
+  model_type: mrad-ft
+  category: BASELINE_CONTROL
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 0
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_bundle_repo_default
+  model_type: mrad-ft
+  category: PROTOCOL_BUNDLE_COMPARISON
+  protocol: repo_default
+  learning_rate: 0.0004
+  cls_loss: ce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.7
+  seed: 111
+  num_changed_factors: 3
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_a_no_cosine
+  model_type: mrad-ft
+  category: ONE_FACTOR_A_SCHEDULER_F4
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_a_s222_cosine
+  model_type: mrad-ft
+  category: ONE_FACTOR_A_SCHEDULER_F4_SEED222
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 222
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_a_s222_no_cosine
+  model_type: mrad-ft
+  category: ONE_FACTOR_A_SCHEDULER_F4_SEED222
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 222
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_b_warmup_ema
+  model_type: mrad-ft
+  category: ONE_FACTOR_B_WARMUP_EMA
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: true
+  ema_decay_min: 0.9
+  ema_decay_max: 0.995
+  ema_warmup_steps: 100
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_c_hflip_tta
+  model_type: mrad-ft
+  category: ONE_FACTOR_C_HFLIP_TTA_2X
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: true
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_d_multiperc_k05
+  model_type: mrad-ft
+  category: ONE_FACTOR_D_MULTI_PERCENTILE
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.005
+  - 0.01
+  - 0.02
+  percentile_weights:
+  - 0.3333333333
+  - 0.3333333333
+  - 0.3333333333
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: ft_ctrl_paper_exact
+  aux_dataset: visa
+- name: ft_ablation_d_multiperc_k07
+  model_type: mrad-ft
+  category: ONE_FACTOR_D_MULTI_PERCENTILE
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.005
+  - 0.01
+  - 0.02
+  percentile_weights:
+  - 0.3333333333
+  - 0.3333333333
+  - 0.3333333333
+  k: 0.7
+  seed: 111
+  num_changed_factors: 2
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: ft_ctrl_paper_exact
+  aux_dataset: visa
+- name: ft_ablation_d_single_k07
+  model_type: mrad-ft
+  category: ONE_FACTOR_D_FUSION_K07
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.7
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: ft_ctrl_paper_exact
+  aux_dataset: visa
+- name: ft_ablation_e_infer_topm_64
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 64
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_e_infer_topm_128
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 128
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_e_infer_topm_256
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 256
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_e_matched_topm_64
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_MATCHED
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: 64
+  top_m_infer: 64
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_e_matched_topm_128
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_MATCHED
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: 128
+  top_m_infer: 128
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: ft_ablation_e_matched_topm_256
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_MATCHED
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: 256
+  top_m_infer: 256
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: clip_ctrl_paper_exact
+  model_type: mrad-clip
+  category: BASELINE_CONTROL
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 0
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: clip_bundle_repo_default
+  model_type: mrad-clip
+  category: PROTOCOL_BUNDLE_COMPARISON
+  protocol: repo_default
+  learning_rate: 0.0004
+  cls_loss: ce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.7
+  seed: 111
+  num_changed_factors: 3
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: clip_ablation_a_stage1_cosine
+  model_type: mrad-clip
+  category: ONE_FACTOR_A_SCHEDULER_F4
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: clip_ablation_b_warmup_ema
+  model_type: mrad-clip
+  category: ONE_FACTOR_B_WARMUP_EMA
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: true
+  ema_decay_min: 0.9
+  ema_decay_max: 0.995
+  ema_warmup_steps: 100
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: clip_ablation_c_hflip_tta
+  model_type: mrad-clip
+  category: ONE_FACTOR_C_HFLIP_TTA_2X
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: true
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: clip_ablation_d_multiperc_k05
+  model_type: mrad-clip
+  category: ONE_FACTOR_D_MULTI_PERCENTILE
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.005
+  - 0.01
+  - 0.02
+  percentile_weights:
+  - 0.3333333333
+  - 0.3333333333
+  - 0.3333333333
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: clip_ctrl_paper_exact
+  aux_dataset: visa
+- name: clip_ablation_d_multiperc_k07
+  model_type: mrad-clip
+  category: ONE_FACTOR_D_MULTI_PERCENTILE
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.005
+  - 0.01
+  - 0.02
+  percentile_weights:
+  - 0.3333333333
+  - 0.3333333333
+  - 0.3333333333
+  k: 0.7
+  seed: 111
+  num_changed_factors: 2
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: clip_ctrl_paper_exact
+  aux_dataset: visa
+- name: clip_ablation_e_infer_topm_128
+  model_type: mrad-clip
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 128
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: visa
+- name: clip_ablation_e_infer_topm_256
+  model_type: mrad-clip
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 256
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: visa
+mvtec_aux_experiments:
+- name: ft_ctrl_paper_exact
+  model_type: mrad-ft
+  category: BASELINE_CONTROL
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 0
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_bundle_repo_default
+  model_type: mrad-ft
+  category: PROTOCOL_BUNDLE_COMPARISON
+  protocol: repo_default
+  learning_rate: 0.0004
+  cls_loss: ce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.7
+  seed: 111
+  num_changed_factors: 3
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_a_no_cosine
+  model_type: mrad-ft
+  category: ONE_FACTOR_A_SCHEDULER_F4
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_a_s222_cosine
+  model_type: mrad-ft
+  category: ONE_FACTOR_A_SCHEDULER_F4_SEED222
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 222
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_a_s222_no_cosine
+  model_type: mrad-ft
+  category: ONE_FACTOR_A_SCHEDULER_F4_SEED222
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 222
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_b_warmup_ema
+  model_type: mrad-ft
+  category: ONE_FACTOR_B_WARMUP_EMA
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: true
+  ema_decay_min: 0.9
+  ema_decay_max: 0.995
+  ema_warmup_steps: 100
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_c_hflip_tta
+  model_type: mrad-ft
+  category: ONE_FACTOR_C_HFLIP_TTA_2X
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: true
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_d_multiperc_k05
+  model_type: mrad-ft
+  category: ONE_FACTOR_D_MULTI_PERCENTILE
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.005
+  - 0.01
+  - 0.02
+  percentile_weights:
+  - 0.3333333333
+  - 0.3333333333
+  - 0.3333333333
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: ft_ctrl_paper_exact
+  aux_dataset: mvtec
+- name: ft_ablation_d_multiperc_k07
+  model_type: mrad-ft
+  category: ONE_FACTOR_D_MULTI_PERCENTILE
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.005
+  - 0.01
+  - 0.02
+  percentile_weights:
+  - 0.3333333333
+  - 0.3333333333
+  - 0.3333333333
+  k: 0.7
+  seed: 111
+  num_changed_factors: 2
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: ft_ctrl_paper_exact
+  aux_dataset: mvtec
+- name: ft_ablation_d_single_k07
+  model_type: mrad-ft
+  category: ONE_FACTOR_D_FUSION_K07
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.7
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: ft_ctrl_paper_exact
+  aux_dataset: mvtec
+- name: ft_ablation_e_infer_topm_64
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 64
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_e_infer_topm_128
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 128
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_e_infer_topm_256
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 256
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: ft_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_e_matched_topm_64
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_MATCHED
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: 64
+  top_m_infer: 64
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_e_matched_topm_128
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_MATCHED
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: 128
+  top_m_infer: 128
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: ft_ablation_e_matched_topm_256
+  model_type: mrad-ft
+  category: ONE_FACTOR_E_TOPM_MATCHED
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_ema: false
+  top_m_train: 256
+  top_m_infer: 256
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: clip_ctrl_paper_exact
+  model_type: mrad-clip
+  category: BASELINE_CONTROL
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 0
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: clip_bundle_repo_default
+  model_type: mrad-clip
+  category: PROTOCOL_BUNDLE_COMPARISON
+  protocol: repo_default
+  learning_rate: 0.0004
+  cls_loss: ce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.7
+  seed: 111
+  num_changed_factors: 3
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: clip_ablation_a_stage1_cosine
+  model_type: mrad-clip
+  category: ONE_FACTOR_A_SCHEDULER_F4
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: true
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: clip_ablation_b_warmup_ema
+  model_type: mrad-clip
+  category: ONE_FACTOR_B_WARMUP_EMA
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: true
+  ema_decay_min: 0.9
+  ema_decay_max: 0.995
+  ema_warmup_steps: 100
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: null
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: clip_ablation_c_hflip_tta
+  model_type: mrad-clip
+  category: ONE_FACTOR_C_HFLIP_TTA_2X
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: true
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: clip_ablation_d_multiperc_k05
+  model_type: mrad-clip
+  category: ONE_FACTOR_D_MULTI_PERCENTILE
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.005
+  - 0.01
+  - 0.02
+  percentile_weights:
+  - 0.3333333333
+  - 0.3333333333
+  - 0.3333333333
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: clip_ctrl_paper_exact
+  aux_dataset: mvtec
+- name: clip_ablation_d_multiperc_k07
+  model_type: mrad-clip
+  category: ONE_FACTOR_D_MULTI_PERCENTILE
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.005
+  - 0.01
+  - 0.02
+  percentile_weights:
+  - 0.3333333333
+  - 0.3333333333
+  - 0.3333333333
+  k: 0.7
+  seed: 111
+  num_changed_factors: 2
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: clip_ctrl_paper_exact
+  aux_dataset: mvtec
+- name: clip_ablation_e_infer_topm_128
+  model_type: mrad-clip
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 128
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: mvtec
+- name: clip_ablation_e_infer_topm_256
+  model_type: mrad-clip
+  category: ONE_FACTOR_E_TOPM_INFER_ONLY
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  use_ft_scheduler: false
+  use_clip_scheduler: false
+  use_ema: false
+  top_m_train: null
+  top_m_infer: 256
+  use_hflip_tta: false
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seed: 111
+  num_changed_factors: 1
+  reuse_ckpt_from: clip_ctrl_paper_exact
+  cpu_rescore_from: null
+  aux_dataset: mvtec

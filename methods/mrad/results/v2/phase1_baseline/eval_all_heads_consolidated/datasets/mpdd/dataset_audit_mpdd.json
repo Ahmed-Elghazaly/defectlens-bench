@@ -1,0 +1,139 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-07T22:23:42+00:00",
+  "dataset": "mpdd",
+  "display_name": "MPDD",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "visa",
+  "kaggle_slug_status": "CONFIRMED_HISTORICAL (duongkaiba/mpdd-dataset)",
+  "root": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/work_data/mpdd",
+  "dataset_manifest_hash": "840f72a34c99a73f8dfe23b10843f76d10a69e9769f744b20f7f9134e12360e0",
+  "status": "PASS",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "splits": {
+    "train": {
+      "num_categories": 6,
+      "normal": 888,
+      "anomaly": 0,
+      "total": 888,
+      "per_category": {
+        "bracket_black": {
+          "normal": 289,
+          "anomaly": 0,
+          "total": 289
+        },
+        "bracket_brown": {
+          "normal": 185,
+          "anomaly": 0,
+          "total": 185
+        },
+        "bracket_white": {
+          "normal": 110,
+          "anomaly": 0,
+          "total": 110
+        },
+        "connector": {
+          "normal": 128,
+          "anomaly": 0,
+          "total": 128
+        },
+        "metal_plate": {
+          "normal": 54,
+          "anomaly": 0,
+          "total": 54
+        },
+        "tubes": {
+          "normal": 122,
+          "anomaly": 0,
+          "total": 122
+        }
+      }
+    },
+    "test": {
+      "num_categories": 6,
+      "normal": 176,
+      "anomaly": 282,
+      "total": 458,
+      "per_category": {
+        "bracket_black": {
+          "normal": 32,
+          "anomaly": 47,
+          "total": 79
+        },
+        "bracket_brown": {
+          "normal": 26,
+          "anomaly": 51,
+          "total": 77
+        },
+        "bracket_white": {
+          "normal": 30,
+          "anomaly": 30,
+          "total": 60
+        },
+        "connector": {
+          "normal": 30,
+          "anomaly": 14,
+          "total": 44
+        },
+        "metal_plate": {
+          "normal": 26,
+          "anomaly": 71,
+          "total": 97
+        },
+        "tubes": {
+          "normal": 32,
+          "anomaly": 69,
+          "total": 101
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 7
+  },
+  "exclusions": [],
+  "warnings": [
+    "7 masks had grayscale values outside {0,1,255} (binarized via >0)."
+  ],
+  "errors": [],
+  "descriptor": {
+    "name": "mpdd",
+    "display_name": "MPDD",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "visa",
+    "domain": "industrial (6 metal parts)",
+    "license": "CC BY-NC-SA 4.0",
+    "categories": [
+      "bracket_black",
+      "bracket_brown",
+      "bracket_white",
+      "connector",
+      "metal_plate",
+      "tubes"
+    ],
+    "expected_test_counts": [
+      176,
+      282
+    ],
+    "expected_test_total": 458,
+    "has_image_labels": true,
+    "has_pixel_masks": true,
+    "kaggle_slug_status": "CONFIRMED_HISTORICAL (duongkaiba/mpdd-dataset)",
+    "batch_profile": "small",
+    "protocol_notes": "Official Table 3: test 176 normal + 282 anomalous = 458.",
+    "leakage_notes": "Disjoint from VisA."
+  }
+}

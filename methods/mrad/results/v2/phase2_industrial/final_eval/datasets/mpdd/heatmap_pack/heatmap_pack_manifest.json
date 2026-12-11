@@ -1,0 +1,673 @@
+{
+  "schema_version": "mrad_heatmap_pack_v1",
+  "generated_at_utc": "2026-12-10T07:18:08+00:00",
+  "dataset": "mpdd",
+  "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+  "ranking_note": "hard_fn, hard_fp, and best_tp were selected by EXACT full-dataset ranking over all 458 test samples using mrad-clip; additional per-category best/hardest anomalies fill up to max_total_samples=24.",
+  "total_dataset_samples": 458,
+  "heads_included": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "primary_rank_head": "mrad-clip",
+  "pack_size": 256,
+  "true_rgb_guaranteed": true,
+  "total_saved_samples": 21,
+  "total_pack_bytes": 6028495,
+  "samples": [
+    {
+      "pack_index": 0,
+      "sample_id": "mpdd:test:bracket_black:scratches:008",
+      "cls_name": "bracket_black",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/bracket_black/test/scratches/008.png",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:bracket_black"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.210811,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.237949,
+          "y_cls": 0.473696,
+          "topk_mean": 0.002201,
+          "map_min": 7e-06,
+          "map_max": 0.003388
+        },
+        "mrad-clip": {
+          "fused_score": 0.210811,
+          "y_cls": 0.356822,
+          "topk_mean": 0.064799,
+          "map_min": 0.002444,
+          "map_max": 0.078543
+        }
+      },
+      "npz_relpath": "samples/00_bracket_black_mpdd_test_bracket_black_scratche.npz",
+      "npz_bytes": 292681,
+      "npz_sha256": "c99eb977edc4e879552868cde7e6633986d02d3a571daaabb419b168d2eec5aa"
+    },
+    {
+      "pack_index": 1,
+      "sample_id": "mpdd:test:bracket_brown:parts_mismatch:028",
+      "cls_name": "bracket_brown",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/bracket_brown/test/parts_mismatch/028.png",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:bracket_brown"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.218915,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.246002,
+          "y_cls": 0.488142,
+          "topk_mean": 0.003862,
+          "map_min": 5e-06,
+          "map_max": 0.004772
+        },
+        "mrad-clip": {
+          "fused_score": 0.218915,
+          "y_cls": 0.365427,
+          "topk_mean": 0.072403,
+          "map_min": 0.001483,
+          "map_max": 0.088453
+        }
+      },
+      "npz_relpath": "samples/01_bracket_brown_mpdd_test_bracket_brown_parts_mi.npz",
+      "npz_bytes": 297407,
+      "npz_sha256": "ff445736d24058afcdfb2bc68d548c06b174d15cdffb9fd29cc683dc208ebada"
+    },
+    {
+      "pack_index": 2,
+      "sample_id": "mpdd:test:bracket_black:scratches:006",
+      "cls_name": "bracket_black",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/bracket_black/test/scratches/006.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.219204,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.241298,
+          "y_cls": 0.475077,
+          "topk_mean": 0.007519,
+          "map_min": 8e-06,
+          "map_max": 0.017515
+        },
+        "mrad-clip": {
+          "fused_score": 0.219204,
+          "y_cls": 0.356804,
+          "topk_mean": 0.081604,
+          "map_min": 0.002588,
+          "map_max": 0.125338
+        }
+      },
+      "npz_relpath": "samples/02_bracket_black_mpdd_test_bracket_black_scratche.npz",
+      "npz_bytes": 294533,
+      "npz_sha256": "f34a86c518a070ae298a1ec79c3e9fe816b5cf8beeacc511a6e9eb60a8fb9433"
+    },
+    {
+      "pack_index": 3,
+      "sample_id": "mpdd:test:bracket_black:scratches:024",
+      "cls_name": "bracket_black",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/bracket_black/test/scratches/024.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.22024,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.239787,
+          "y_cls": 0.473407,
+          "topk_mean": 0.006168,
+          "map_min": 6e-06,
+          "map_max": 0.008751
+        },
+        "mrad-clip": {
+          "fused_score": 0.22024,
+          "y_cls": 0.361394,
+          "topk_mean": 0.079086,
+          "map_min": 0.002398,
+          "map_max": 0.087698
+        }
+      },
+      "npz_relpath": "samples/03_bracket_black_mpdd_test_bracket_black_scratche.npz",
+      "npz_bytes": 300168,
+      "npz_sha256": "c78c505e821dc32ba30c7f07c00ed89d2556a3e15358b3680968dad639db97a3"
+    },
+    {
+      "pack_index": 4,
+      "sample_id": "mpdd:test:metal_plate:good:002",
+      "cls_name": "metal_plate",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/good/002.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.732766,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.555973,
+          "y_cls": 0.588429,
+          "topk_mean": 0.523518,
+          "map_min": 5e-06,
+          "map_max": 0.841476
+        },
+        "mrad-clip": {
+          "fused_score": 0.732766,
+          "y_cls": 0.80054,
+          "topk_mean": 0.664991,
+          "map_min": 0.002016,
+          "map_max": 0.860205
+        }
+      },
+      "npz_relpath": "samples/04_metal_plate_mpdd_test_metal_plate_good_002.npz",
+      "npz_bytes": 252321,
+      "npz_sha256": "e9b09824c394c1c8994b4528dbfb269c35dc9a1551255f3d408f51bd44d5435f"
+    },
+    {
+      "pack_index": 5,
+      "sample_id": "mpdd:test:metal_plate:good:017",
+      "cls_name": "metal_plate",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/good/017.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.649511,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.440942,
+          "y_cls": 0.640458,
+          "topk_mean": 0.241426,
+          "map_min": 5e-06,
+          "map_max": 0.515557
+        },
+        "mrad-clip": {
+          "fused_score": 0.649511,
+          "y_cls": 0.849651,
+          "topk_mean": 0.44937,
+          "map_min": 0.002266,
+          "map_max": 0.705941
+        }
+      },
+      "npz_relpath": "samples/05_metal_plate_mpdd_test_metal_plate_good_017.npz",
+      "npz_bytes": 258276,
+      "npz_sha256": "173fc0b1b1c537583583e4c0b8512057f70c13cc5862488efc1d089576451be9"
+    },
+    {
+      "pack_index": 6,
+      "sample_id": "mpdd:test:metal_plate:good:000",
+      "cls_name": "metal_plate",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/good/000.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.639202,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.428876,
+          "y_cls": 0.574216,
+          "topk_mean": 0.283535,
+          "map_min": 5e-06,
+          "map_max": 0.662301
+        },
+        "mrad-clip": {
+          "fused_score": 0.639202,
+          "y_cls": 0.747054,
+          "topk_mean": 0.53135,
+          "map_min": 0.002202,
+          "map_max": 0.818038
+        }
+      },
+      "npz_relpath": "samples/06_metal_plate_mpdd_test_metal_plate_good_000.npz",
+      "npz_bytes": 249408,
+      "npz_sha256": "4f32030315fef84c509ff50a222e8a4c8dc107ac5664f58ad5befc062adaf6f8"
+    },
+    {
+      "pack_index": 7,
+      "sample_id": "mpdd:test:metal_plate:good:016",
+      "cls_name": "metal_plate",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/good/016.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.620684,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.408879,
+          "y_cls": 0.61427,
+          "topk_mean": 0.203488,
+          "map_min": 6e-06,
+          "map_max": 0.563892
+        },
+        "mrad-clip": {
+          "fused_score": 0.620684,
+          "y_cls": 0.82641,
+          "topk_mean": 0.414957,
+          "map_min": 0.001926,
+          "map_max": 0.730307
+        }
+      },
+      "npz_relpath": "samples/07_metal_plate_mpdd_test_metal_plate_good_016.npz",
+      "npz_bytes": 259907,
+      "npz_sha256": "0741c25a7a66f9f1c6c89249a5aea4ae7a9c1d1cb01edfce254ee82bad2a8882"
+    },
+    {
+      "pack_index": 8,
+      "sample_id": "mpdd:test:metal_plate:scratches:013",
+      "cls_name": "metal_plate",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/scratches/013.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:metal_plate"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.903748,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.836467,
+          "y_cls": 0.674231,
+          "topk_mean": 0.998703,
+          "map_min": 8e-06,
+          "map_max": 0.999652
+        },
+        "mrad-clip": {
+          "fused_score": 0.903748,
+          "y_cls": 0.892919,
+          "topk_mean": 0.914577,
+          "map_min": 0.000759,
+          "map_max": 0.949517
+        }
+      },
+      "npz_relpath": "samples/08_metal_plate_mpdd_test_metal_plate_scratches_.npz",
+      "npz_bytes": 269729,
+      "npz_sha256": "61b97ed0f0e51ca00d9e92a2ecdc54e547fe3629152dd508b22b28a08457a42d"
+    },
+    {
+      "pack_index": 9,
+      "sample_id": "mpdd:test:metal_plate:scratches:018",
+      "cls_name": "metal_plate",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/scratches/018.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.903024,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.833082,
+          "y_cls": 0.66648,
+          "topk_mean": 0.999685,
+          "map_min": 9e-06,
+          "map_max": 0.99989
+        },
+        "mrad-clip": {
+          "fused_score": 0.903024,
+          "y_cls": 0.889569,
+          "topk_mean": 0.91648,
+          "map_min": 0.000728,
+          "map_max": 0.94165
+        }
+      },
+      "npz_relpath": "samples/09_metal_plate_mpdd_test_metal_plate_scratches_.npz",
+      "npz_bytes": 275462,
+      "npz_sha256": "def6e12721a688b8d558edc841f2965a687510531f9edd50313410a3ad310416"
+    },
+    {
+      "pack_index": 10,
+      "sample_id": "mpdd:test:metal_plate:scratches:005",
+      "cls_name": "metal_plate",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/scratches/005.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.900528,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.828791,
+          "y_cls": 0.662909,
+          "topk_mean": 0.994674,
+          "map_min": 7e-06,
+          "map_max": 0.998706
+        },
+        "mrad-clip": {
+          "fused_score": 0.900528,
+          "y_cls": 0.88024,
+          "topk_mean": 0.920817,
+          "map_min": 0.000867,
+          "map_max": 0.960551
+        }
+      },
+      "npz_relpath": "samples/10_metal_plate_mpdd_test_metal_plate_scratches_.npz",
+      "npz_bytes": 265913,
+      "npz_sha256": "a6993d3c22c0f9944d45f5412d0c453383a08fb4f135b3a041c3b41d55c2c088"
+    },
+    {
+      "pack_index": 11,
+      "sample_id": "mpdd:test:metal_plate:scratches:020",
+      "cls_name": "metal_plate",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/scratches/020.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.895956,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.842905,
+          "y_cls": 0.686453,
+          "topk_mean": 0.999357,
+          "map_min": 6e-06,
+          "map_max": 0.999928
+        },
+        "mrad-clip": {
+          "fused_score": 0.895956,
+          "y_cls": 0.899514,
+          "topk_mean": 0.892398,
+          "map_min": 0.000505,
+          "map_max": 0.938601
+        }
+      },
+      "npz_relpath": "samples/11_metal_plate_mpdd_test_metal_plate_scratches_.npz",
+      "npz_bytes": 260148,
+      "npz_sha256": "21f43bd6dd24b2577599f81341ceae2b157c46396e6d2e953852c9aa2ffe4576"
+    },
+    {
+      "pack_index": 12,
+      "sample_id": "mpdd:test:bracket_black:hole:001",
+      "cls_name": "bracket_black",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/bracket_black/test/hole/001.png",
+      "buckets": [
+        "cat_best_tp:bracket_black"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.44055,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.345068,
+          "y_cls": 0.53639,
+          "topk_mean": 0.153745,
+          "map_min": 6e-06,
+          "map_max": 0.352692
+        },
+        "mrad-clip": {
+          "fused_score": 0.44055,
+          "y_cls": 0.598815,
+          "topk_mean": 0.282284,
+          "map_min": 0.002414,
+          "map_max": 0.495519
+        }
+      },
+      "npz_relpath": "samples/12_bracket_black_mpdd_test_bracket_black_hole_001.npz",
+      "npz_bytes": 308205,
+      "npz_sha256": "db249d4cae6474844cc0a3d7b2bc45e76c37c7af29e4254ed15afc7f1068b10d"
+    },
+    {
+      "pack_index": 13,
+      "sample_id": "mpdd:test:bracket_brown:bend_and_parts_mismatch:003",
+      "cls_name": "bracket_brown",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/bracket_brown/test/bend_and_parts_mismatch/003.png",
+      "buckets": [
+        "cat_best_tp:bracket_brown"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.405954,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.295035,
+          "y_cls": 0.545188,
+          "topk_mean": 0.044883,
+          "map_min": 1e-05,
+          "map_max": 0.082064
+        },
+        "mrad-clip": {
+          "fused_score": 0.405954,
+          "y_cls": 0.536205,
+          "topk_mean": 0.275703,
+          "map_min": 0.002788,
+          "map_max": 0.342206
+        }
+      },
+      "npz_relpath": "samples/13_bracket_brown_mpdd_test_bracket_brown_bend_and.npz",
+      "npz_bytes": 307288,
+      "npz_sha256": "0a06e5114273c85c29d64fd42245f19ead67a1cac53e77875a22badeb92d1bc3"
+    },
+    {
+      "pack_index": 14,
+      "sample_id": "mpdd:test:bracket_white:scratches:002",
+      "cls_name": "bracket_white",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/bracket_white/test/scratches/002.png",
+      "buckets": [
+        "cat_best_tp:bracket_white"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.535396,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.487154,
+          "y_cls": 0.519676,
+          "topk_mean": 0.454632,
+          "map_min": 6e-06,
+          "map_max": 0.838377
+        },
+        "mrad-clip": {
+          "fused_score": 0.535396,
+          "y_cls": 0.563956,
+          "topk_mean": 0.506836,
+          "map_min": 0.002168,
+          "map_max": 0.782563
+        }
+      },
+      "npz_relpath": "samples/14_bracket_white_mpdd_test_bracket_white_scratche.npz",
+      "npz_bytes": 299342,
+      "npz_sha256": "51c00b6866dbbc080135818b22e18fa79352839d98333b28aef44f5570cfc842"
+    },
+    {
+      "pack_index": 15,
+      "sample_id": "mpdd:test:connector:parts_mismatch:013",
+      "cls_name": "connector",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/connector/test/parts_mismatch/013.png",
+      "buckets": [
+        "cat_best_tp:connector"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.619779,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.373856,
+          "y_cls": 0.580907,
+          "topk_mean": 0.166804,
+          "map_min": 9e-06,
+          "map_max": 0.37122
+        },
+        "mrad-clip": {
+          "fused_score": 0.619779,
+          "y_cls": 0.727485,
+          "topk_mean": 0.512072,
+          "map_min": 0.003512,
+          "map_max": 0.665897
+        }
+      },
+      "npz_relpath": "samples/15_connector_mpdd_test_connector_parts_mismat.npz",
+      "npz_bytes": 300562,
+      "npz_sha256": "5539619652d63baf149d5db3a00e38dd7c160ec8d3482c4fff751b6bfe83a7b1"
+    },
+    {
+      "pack_index": 16,
+      "sample_id": "mpdd:test:tubes:anomalous:012",
+      "cls_name": "tubes",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/tubes/test/anomalous/012.png",
+      "buckets": [
+        "cat_best_tp:tubes"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.835783,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.732254,
+          "y_cls": 0.624054,
+          "topk_mean": 0.840453,
+          "map_min": 1.4e-05,
+          "map_max": 0.984178
+        },
+        "mrad-clip": {
+          "fused_score": 0.835783,
+          "y_cls": 0.786606,
+          "topk_mean": 0.884961,
+          "map_min": 0.003688,
+          "map_max": 0.973351
+        }
+      },
+      "npz_relpath": "samples/16_tubes_mpdd_test_tubes_anomalous_012.npz",
+      "npz_bytes": 365380,
+      "npz_sha256": "1b77f9d6a75e163e41484a9ca01f993eeea0c4c1b5d19eb0b7493d6438e574a9"
+    },
+    {
+      "pack_index": 17,
+      "sample_id": "mpdd:test:bracket_white:defective_painting:007",
+      "cls_name": "bracket_white",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/bracket_white/test/defective_painting/007.png",
+      "buckets": [
+        "cat_hard_fn:bracket_white"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.27927,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.253645,
+          "y_cls": 0.503634,
+          "topk_mean": 0.003657,
+          "map_min": 4e-06,
+          "map_max": 0.008018
+        },
+        "mrad-clip": {
+          "fused_score": 0.27927,
+          "y_cls": 0.473501,
+          "topk_mean": 0.08504,
+          "map_min": 0.001093,
+          "map_max": 0.119718
+        }
+      },
+      "npz_relpath": "samples/17_bracket_white_mpdd_test_bracket_white_defectiv.npz",
+      "npz_bytes": 277861,
+      "npz_sha256": "138971759b9f2b1b91db6419e5c264b4adf7adccc2cb37087d6f45d07cffcbc0"
+    },
+    {
+      "pack_index": 18,
+      "sample_id": "mpdd:test:connector:parts_mismatch:007",
+      "cls_name": "connector",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/connector/test/parts_mismatch/007.png",
+      "buckets": [
+        "cat_hard_fn:connector"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.289273,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.254942,
+          "y_cls": 0.49545,
+          "topk_mean": 0.014434,
+          "map_min": 7e-06,
+          "map_max": 0.017723
+        },
+        "mrad-clip": {
+          "fused_score": 0.289273,
+          "y_cls": 0.487625,
+          "topk_mean": 0.090921,
+          "map_min": 0.002719,
+          "map_max": 0.104199
+        }
+      },
+      "npz_relpath": "samples/18_connector_mpdd_test_connector_parts_mismat.npz",
+      "npz_bytes": 296785,
+      "npz_sha256": "fe003aa382853e98201a2a558b65f190c57d06ba14a4a9e18c10d7a0cdb98adb"
+    },
+    {
+      "pack_index": 19,
+      "sample_id": "mpdd:test:metal_plate:major_rust:000",
+      "cls_name": "metal_plate",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/metal_plate/test/major_rust/000.png",
+      "buckets": [
+        "cat_hard_fn:metal_plate"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.477747,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.379117,
+          "y_cls": 0.576209,
+          "topk_mean": 0.182025,
+          "map_min": 5e-06,
+          "map_max": 0.330111
+        },
+        "mrad-clip": {
+          "fused_score": 0.477747,
+          "y_cls": 0.722364,
+          "topk_mean": 0.233129,
+          "map_min": 0.001817,
+          "map_max": 0.352429
+        }
+      },
+      "npz_relpath": "samples/19_metal_plate_mpdd_test_metal_plate_major_rust.npz",
+      "npz_bytes": 254751,
+      "npz_sha256": "c32ebbb984b127f741a694bd4686e00abe920006b76b6778deae5a284e9743e2"
+    },
+    {
+      "pack_index": 20,
+      "sample_id": "mpdd:test:tubes:anomalous:045",
+      "cls_name": "tubes",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/mpdd/tubes/test/anomalous/045.png",
+      "buckets": [
+        "cat_hard_fn:tubes"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.341551,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.273196,
+          "y_cls": 0.537654,
+          "topk_mean": 0.008737,
+          "map_min": 1e-05,
+          "map_max": 0.016876
+        },
+        "mrad-clip": {
+          "fused_score": 0.341551,
+          "y_cls": 0.546731,
+          "topk_mean": 0.136371,
+          "map_min": 0.002838,
+          "map_max": 0.213096
+        }
+      },
+      "npz_relpath": "samples/20_tubes_mpdd_test_tubes_anomalous_045.npz",
+      "npz_bytes": 342368,
+      "npz_sha256": "fef37d510e9d9cdef049168b44868f1950db7dd72e63ade5e38fffd374495513"
+    }
+  ]
+}

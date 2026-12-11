@@ -1,0 +1,97 @@
+{
+  "schema_version": "mrad_shared_backbone_gate_v2",
+  "checked_at_utc": "2026-12-08T18:10:02+00:00",
+  "status": "PASS",
+  "selected_8_images": [
+    {
+      "dataset_index": 0,
+      "cls_name": "liver_ct",
+      "anomaly": 0,
+      "img_path": "test/good/img/10_295.png",
+      "sample_id": "liver_ct:test:liver_ct:good:10_295"
+    },
+    {
+      "dataset_index": 833,
+      "cls_name": "liver_ct",
+      "anomaly": 1,
+      "img_path": "test/ungood/img/10_327.png",
+      "sample_id": "liver_ct:test:liver_ct:ungood:10_327"
+    },
+    {
+      "dataset_index": 1,
+      "cls_name": "liver_ct",
+      "anomaly": 0,
+      "img_path": "test/good/img/10_296.png",
+      "sample_id": "liver_ct:test:liver_ct:good:10_296"
+    },
+    {
+      "dataset_index": 834,
+      "cls_name": "liver_ct",
+      "anomaly": 1,
+      "img_path": "test/ungood/img/10_328.png",
+      "sample_id": "liver_ct:test:liver_ct:ungood:10_328"
+    },
+    {
+      "dataset_index": 2,
+      "cls_name": "liver_ct",
+      "anomaly": 0,
+      "img_path": "test/good/img/10_297.png",
+      "sample_id": "liver_ct:test:liver_ct:good:10_297"
+    },
+    {
+      "dataset_index": 835,
+      "cls_name": "liver_ct",
+      "anomaly": 1,
+      "img_path": "test/ungood/img/10_329.png",
+      "sample_id": "liver_ct:test:liver_ct:ungood:10_329"
+    },
+    {
+      "dataset_index": 3,
+      "cls_name": "liver_ct",
+      "anomaly": 0,
+      "img_path": "test/good/img/10_298.png",
+      "sample_id": "liver_ct:test:liver_ct:good:10_298"
+    },
+    {
+      "dataset_index": 836,
+      "cls_name": "liver_ct",
+      "anomaly": 1,
+      "img_path": "test/ungood/img/10_330.png",
+      "sample_id": "liver_ct:test:liver_ct:ungood:10_330"
+    }
+  ],
+  "tolerances": {
+    "preprocess_tol": 0.0,
+    "feature_tol": 1e-06,
+    "map_tol": 1e-05,
+    "score_tol": 1e-05,
+    "pro_tol": 1e-12
+  },
+  "max_img_abs_diff": 0.0,
+  "max_mask_abs_diff": 0.0,
+  "max_feature_abs_diff": 0.0,
+  "per_head": {
+    "mrad-tf": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "max_topk_mean_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": null
+    },
+    "mrad-ft": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "max_topk_mean_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": null
+    },
+    "mrad-clip": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "max_topk_mean_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": null
+    }
+  },
+  "failures": []
+}

@@ -1,0 +1,1140 @@
+{
+  "schema_version": "mrad_backfill_report_v2",
+  "generated_at_utc": "2026-12-07T15:17:48+00:00",
+  "gpu_hours_used": 0.0,
+  "reconciliation": {
+    "discovered_at_utc": "2026-12-07T15:17:21+00:00",
+    "search_roots": [
+      "/kaggle/input",
+      "/kaggle/working"
+    ],
+    "checkpoints": [
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_1.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_1.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "c00105217e85b0daa2ee1a0401b82e907f09c6545ad5c0909d097f7494cc364d",
+        "actual_pth_sha256": "c00105217e85b0daa2ee1a0401b82e907f09c6545ad5c0909d097f7494cc364d",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_2.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_2.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "c7fba0d4e53d0eb8da443b630645d3b9fce382efb309cdc98dd8ef051a145a3a",
+        "actual_pth_sha256": "c7fba0d4e53d0eb8da443b630645d3b9fce382efb309cdc98dd8ef051a145a3a",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_3.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_3.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "feeee7511cbea66eabc609151fdedebfac0b08c67dbc8a798e4bd2f5e751b8ee",
+        "actual_pth_sha256": "feeee7511cbea66eabc609151fdedebfac0b08c67dbc8a798e4bd2f5e751b8ee",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_4.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_4.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "59bd087ae854de67a28aa90ad134305e568c5e6e37a38cf2ca4e2f1789556822",
+        "actual_pth_sha256": "59bd087ae854de67a28aa90ad134305e568c5e6e37a38cf2ca4e2f1789556822",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_5.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_5.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "979213bdc3785af6bdb8554546565d6cdce359f99379180a119f90265b4d0f2f",
+        "actual_pth_sha256": "979213bdc3785af6bdb8554546565d6cdce359f99379180a119f90265b4d0f2f",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_6.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_6.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "8028fa2d6a363468adb4541d6f90cd3a94dab58f1a39d0b45c486ca73cba7892",
+        "actual_pth_sha256": "8028fa2d6a363468adb4541d6f90cd3a94dab58f1a39d0b45c486ca73cba7892",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+        "actual_pth_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_epoch_1.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_epoch_1.pth",
+        "model_type": "mrad-ft",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "c08ea57d0e170e140daf39dc8f94da17b410c980ed58edf347f3502d58ec3a85",
+        "actual_pth_sha256": "c08ea57d0e170e140daf39dc8f94da17b410c980ed58edf347f3502d58ec3a85",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth",
+        "model_type": "mrad-ft",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "actual_pth_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_1.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_1.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "c00105217e85b0daa2ee1a0401b82e907f09c6545ad5c0909d097f7494cc364d",
+        "actual_pth_sha256": "c00105217e85b0daa2ee1a0401b82e907f09c6545ad5c0909d097f7494cc364d",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_2.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_2.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "c7fba0d4e53d0eb8da443b630645d3b9fce382efb309cdc98dd8ef051a145a3a",
+        "actual_pth_sha256": "c7fba0d4e53d0eb8da443b630645d3b9fce382efb309cdc98dd8ef051a145a3a",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_3.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_3.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "feeee7511cbea66eabc609151fdedebfac0b08c67dbc8a798e4bd2f5e751b8ee",
+        "actual_pth_sha256": "feeee7511cbea66eabc609151fdedebfac0b08c67dbc8a798e4bd2f5e751b8ee",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_4.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_4.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "59bd087ae854de67a28aa90ad134305e568c5e6e37a38cf2ca4e2f1789556822",
+        "actual_pth_sha256": "59bd087ae854de67a28aa90ad134305e568c5e6e37a38cf2ca4e2f1789556822",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_5.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_5.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "979213bdc3785af6bdb8554546565d6cdce359f99379180a119f90265b4d0f2f",
+        "actual_pth_sha256": "979213bdc3785af6bdb8554546565d6cdce359f99379180a119f90265b4d0f2f",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_6.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_epoch_6.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "8028fa2d6a363468adb4541d6f90cd3a94dab58f1a39d0b45c486ca73cba7892",
+        "actual_pth_sha256": "8028fa2d6a363468adb4541d6f90cd3a94dab58f1a39d0b45c486ca73cba7892",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-clip_visa/mrad_clip_final.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+        "actual_pth_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_epoch_1.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_epoch_1.pth",
+        "model_type": "mrad-ft",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "c08ea57d0e170e140daf39dc8f94da17b410c980ed58edf347f3502d58ec3a85",
+        "actual_pth_sha256": "c08ea57d0e170e140daf39dc8f94da17b410c980ed58edf347f3502d58ec3a85",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111/mrad-ft_visa/mrad_ft_final.pth",
+        "model_type": "mrad-ft",
+        "aux_dataset": "visa",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "meta_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "actual_pth_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_1.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_1.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "0b6b96da5a96c00e9cb22035adc018d61aee39c63bdf0ace9a60f7d2aa13e261",
+        "actual_pth_sha256": "0b6b96da5a96c00e9cb22035adc018d61aee39c63bdf0ace9a60f7d2aa13e261",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_2.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_2.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "764c060cb0f762ff7c8dfd9098943d785be9210295a0773e5ac5ce20a20299cc",
+        "actual_pth_sha256": "764c060cb0f762ff7c8dfd9098943d785be9210295a0773e5ac5ce20a20299cc",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_3.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_3.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "6869c4337eb003465a69ae2107505a11d8e3e5aa442d768de58e5b7aa9c78414",
+        "actual_pth_sha256": "6869c4337eb003465a69ae2107505a11d8e3e5aa442d768de58e5b7aa9c78414",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_4.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_4.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "f5f03d90765c6ce53d8d7a1ddb5d81978331f8b3f9f6a2e20a09fcccfc706318",
+        "actual_pth_sha256": "f5f03d90765c6ce53d8d7a1ddb5d81978331f8b3f9f6a2e20a09fcccfc706318",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_5.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_5.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "2f1111a81e10b69e985c3f4eded8e346066bae2c5340d090c782b04efc471fa0",
+        "actual_pth_sha256": "2f1111a81e10b69e985c3f4eded8e346066bae2c5340d090c782b04efc471fa0",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_6.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_epoch_6.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "910eb98f0768acf5b9ab2530fa4d7fdf3b307a2a739f9fe3a4a4c7e9509101fb",
+        "actual_pth_sha256": "910eb98f0768acf5b9ab2530fa4d7fdf3b307a2a739f9fe3a4a4c7e9509101fb",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_final.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-clip_mvtec/mrad_clip_final.pth",
+        "model_type": "mrad-clip",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "4556f014aba09324c377a94aae6203e88a7da8c96d77e22f810ba23e0f3c8b1f",
+        "actual_pth_sha256": "4556f014aba09324c377a94aae6203e88a7da8c96d77e22f810ba23e0f3c8b1f",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-ft_mvtec/mrad_ft_epoch_1.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-ft_mvtec/mrad_ft_epoch_1.pth",
+        "model_type": "mrad-ft",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "c4cb102e0b74dc1852a0e6775c149e5e46bebaca2fbde1482cf2c4dd4a79ff96",
+        "actual_pth_sha256": "c4cb102e0b74dc1852a0e6775c149e5e46bebaca2fbde1482cf2c4dd4a79ff96",
+        "status": "VERIFIED"
+      },
+      {
+        "meta_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-ft_mvtec/mrad_ft_final.meta.json",
+        "pth_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/checkpoints/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/mrad-ft_mvtec/mrad_ft_final.pth",
+        "model_type": "mrad-ft",
+        "aux_dataset": "mvtec",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "meta_sha256": "ab65cdcf776434d9ddf72a1ae12351c9552d4aa6cf7591072d64e7640707f47b",
+        "actual_pth_sha256": "ab65cdcf776434d9ddf72a1ae12351c9552d4aa6cf7591072d64e7640707f47b",
+        "status": "VERIFIED"
+      }
+    ],
+    "memory_banks": [
+      {
+        "aux_dataset": "visa",
+        "counts_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/cache/counts_visa.json",
+        "status": "VERIFIED",
+        "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+        "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+      },
+      {
+        "aux_dataset": "visa",
+        "counts_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/cache/counts_visa.json",
+        "status": "VERIFIED",
+        "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+        "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+      },
+      {
+        "aux_dataset": "mvtec",
+        "counts_path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/cache/counts_mvtec.json",
+        "status": "VERIFIED",
+        "image_bank_sha256": "35ae5802c653c649f734ef8fd5fcf76c35de2da04be29bdb4473db111b7483ee",
+        "patch_bank_sha256": "f93eada28ee7f02b217db3fc00d16662e117374544a47ec034efec368a1b0cef"
+      }
+    ],
+    "eval_dirs": [
+      "/kaggle/input/datasets/ahmed03aymann/mrad-ksdd2-results/ksdd2_clip_final_k0p5",
+      "/kaggle/input/datasets/ahmed03aymann/mrad-ksdd2-results/ksdd2_ft_k0p5",
+      "/kaggle/input/datasets/ahmed03aymann/mrad-ksdd2-results/ksdd2_tf_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_clip_final_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_ft_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_tf_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/btad_clip_final_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/btad_ft_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/btad_tf_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/dtd_synthetic_clip_final_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/dtd_synthetic_ft_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/dtd_synthetic_tf_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mpdd_clip_final_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mpdd_ft_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mpdd_tf_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_clip_final_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_ft_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_tf_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/results/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/visa_clip_final_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/results/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/visa_ft_k0p5",
+      "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/results/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/visa_tf_k0p5"
+    ],
+    "manifests": [
+      {
+        "path": "/kaggle/input/datasets/ahmed03aymann/mrad-ksdd2-results/run_manifest.json",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "sha256": "2aded2ce10889e5f3e87b1995e41a9155e2a2221f53c1b11c5ca0bd2e3cdc4c7"
+      },
+      {
+        "path": "/kaggle/input/notebooks/ahmed03aymann/mrad-baseline-gpu/results/paper_exact_lr5e-4_bce_seed111/run_manifest.json",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+        "sha256": "67277d1bc0695b878a4c3debc8fea3977905094ac9737c602fb5db79ccaad3e0"
+      },
+      {
+        "path": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/results/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/run_manifest.json",
+        "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+        "sha256": "63a969928b456aecd5163bfd87c4ef7876fe85bd2114e58039f6d25f9fc7a3d5"
+      }
+    ],
+    "version_mismatches": [],
+    "reverse_visa_provenance": {
+      "status": "VERIFIED_COMPLETE",
+      "signals": {
+        "ft_meta": true,
+        "clip_meta": true,
+        "mvtec_bank_ok": true,
+        "rev_manifest": true
+      }
+    }
+  },
+  "verified_evals_count": 18,
+  "verified_evals": [
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/datasets/ahmed03aymann/mrad-ksdd2-results/ksdd2_clip_final_k0p5",
+      "dataset": "ksdd2",
+      "variant": "mrad-clip",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+      "scores_sha256": "2500d28d90fd3a74a18e44aa87c41dbeb5db1665af98b8afac15631d7ce4be8b",
+      "metrics_sha256": "1cb829a63e6007f5515310c315aefc51c096f9d821644c5b1d53fca9caaea14c",
+      "n_samples": 1004,
+      "n_normal": 894,
+      "n_anomaly": 110,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 92.3154,
+        "Image F1-max": 84.6939,
+        "Image AP": 85.6015,
+        "Image AUPR": 85.5795,
+        "Image TPR @1% FPR": 76.3636,
+        "Image TPR @5% FPR": 81.8182
+      },
+      "image_metrics_std": {
+        "Image AUROC": 0.0,
+        "Image F1-max": 0.0,
+        "Image AP": 0.0,
+        "Image AUPR": 0.0,
+        "Image TPR @1% FPR": 0.0,
+        "Image TPR @5% FPR": 0.0
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 92.31543624161075,
+        "Image F1-max": 84.6938775510204,
+        "Image AP": 85.60147236377918,
+        "Image AUPR": 85.57951855071583,
+        "Image TPR @1% FPR": 76.36363636363637,
+        "Image TPR @5% FPR": 81.81818181818183
+      },
+      "pixel_maps_present": 38,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (38/1004) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/datasets/ahmed03aymann/mrad-ksdd2-results/ksdd2_ft_k0p5",
+      "dataset": "ksdd2",
+      "variant": "mrad-ft",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+      "scores_sha256": "2ed0ab4c266c106f8205a1ae08c4ae4a4f6359da5c13bfba43d7ca4a273bbd6a",
+      "metrics_sha256": "ee44acde91989bcc5239f2d3c196230f7b469760d5303595b6fcd1fa68b511fc",
+      "n_samples": 1004,
+      "n_normal": 894,
+      "n_anomaly": 110,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 93.0079,
+        "Image F1-max": 86.2944,
+        "Image AP": 86.1646,
+        "Image AUPR": 86.1417,
+        "Image TPR @1% FPR": 79.0909,
+        "Image TPR @5% FPR": 80.9091
+      },
+      "image_metrics_std": {
+        "Image AUROC": 0.0,
+        "Image F1-max": 0.0,
+        "Image AP": 0.0,
+        "Image AUPR": 0.0,
+        "Image TPR @1% FPR": 0.0,
+        "Image TPR @5% FPR": 0.0
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 93.00793166564979,
+        "Image F1-max": 86.29441624365481,
+        "Image AP": 86.16464738996358,
+        "Image AUPR": 86.14169922583393,
+        "Image TPR @1% FPR": 79.0909090909091,
+        "Image TPR @5% FPR": 80.9090909090909
+      },
+      "pixel_maps_present": 38,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (38/1004) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/datasets/ahmed03aymann/mrad-ksdd2-results/ksdd2_tf_k0p5",
+      "dataset": "ksdd2",
+      "variant": "mrad-tf",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": null,
+      "scores_sha256": "a58bc3a909d304614f964e09238773abea1ab34b2ce3bf1136606a4853775e1a",
+      "metrics_sha256": "a160bacf1225a3c71263ff3d5c79acc420df20785d243831469686a5a02192fe",
+      "n_samples": 1004,
+      "n_normal": 894,
+      "n_anomaly": 110,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 90.4037,
+        "Image F1-max": 80.4124,
+        "Image AP": 82.6449,
+        "Image AUPR": 82.614,
+        "Image TPR @1% FPR": 70.9091,
+        "Image TPR @5% FPR": 77.2727
+      },
+      "image_metrics_std": {
+        "Image AUROC": 0.0,
+        "Image F1-max": 0.0,
+        "Image AP": 0.0,
+        "Image AUPR": 0.0,
+        "Image TPR @1% FPR": 0.0,
+        "Image TPR @5% FPR": 0.0
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 90.4037014439699,
+        "Image F1-max": 80.41237113402062,
+        "Image AP": 82.64492129325642,
+        "Image AUPR": 82.61403347725522,
+        "Image TPR @1% FPR": 70.9090909090909,
+        "Image TPR @5% FPR": 77.27272727272727
+      },
+      "pixel_maps_present": 38,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (38/1004) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_clip_final_k0p5",
+      "dataset": "mvtec",
+      "variant": "mrad-clip",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+      "scores_sha256": "2afa459ba39daa5f7bcdd7964799ee586f9bf0e78e66ecf94105dfa30a1475b1",
+      "metrics_sha256": "74749a5926a3b1d7e59494ae75d7955bfad0dd8aca2a20768728ee430e322410",
+      "n_samples": 1725,
+      "n_normal": 467,
+      "n_anomaly": 1258,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 92.3254,
+        "Image F1-max": 92.8517,
+        "Image AP": 96.5672,
+        "Image AUPR": 96.5393,
+        "Image TPR @1% FPR": 73.4419,
+        "Image TPR @5% FPR": 77.0133
+      },
+      "image_metrics_std": {
+        "Image AUROC": 8.1212,
+        "Image F1-max": 6.5234,
+        "Image AP": 4.7782,
+        "Image AUPR": 4.826,
+        "Image TPR @1% FPR": 24.4642,
+        "Image TPR @5% FPR": 23.5304
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 74.6395658790167,
+        "Image F1-max": 85.3725222146275,
+        "Image AP": 89.73066330035707,
+        "Image AUPR": 89.72570255430344,
+        "Image TPR @1% FPR": 29.252782193958666,
+        "Image TPR @5% FPR": 37.758346581876
+      },
+      "pixel_maps_present": 0,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (0/1725) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_ft_k0p5",
+      "dataset": "mvtec",
+      "variant": "mrad-ft",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+      "scores_sha256": "1402ba9a7863a3a83c57499a037fbe99d9686d345c173856e6c355a2a29d5137",
+      "metrics_sha256": "f4267c18c064b07d4b7b1e883a66fd46dbb45bb06aa7411c5c9b9a7f83973303",
+      "n_samples": 1725,
+      "n_normal": 467,
+      "n_anomaly": 1258,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 92.4234,
+        "Image F1-max": 93.087,
+        "Image AP": 96.6866,
+        "Image AUPR": 96.6591,
+        "Image TPR @1% FPR": 73.0153,
+        "Image TPR @5% FPR": 77.2017
+      },
+      "image_metrics_std": {
+        "Image AUROC": 8.3224,
+        "Image F1-max": 6.871,
+        "Image AP": 4.7281,
+        "Image AUPR": 4.7802,
+        "Image TPR @1% FPR": 22.6752,
+        "Image TPR @5% FPR": 19.7803
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 79.77007111658831,
+        "Image F1-max": 85.80786026200875,
+        "Image AP": 91.63040333002807,
+        "Image AUPR": 91.62615432959966,
+        "Image TPR @1% FPR": 27.265500794912562,
+        "Image TPR @5% FPR": 35.055643879173296
+      },
+      "pixel_maps_present": 0,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (0/1725) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mvtec_tf_k0p5",
+      "dataset": "mvtec",
+      "variant": "mrad-tf",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": null,
+      "scores_sha256": "607047e9f43dcb7d5a37ece5e0db49c77074e52ea03e23ad9eb30b1e1f4aa5a5",
+      "metrics_sha256": "8697c4e89e6b1d8716f1c826411af5f85240f967abdcf312e5d2f351295a2a54",
+      "n_samples": 1725,
+      "n_normal": 467,
+      "n_anomaly": 1258,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 78.999,
+        "Image F1-max": 88.2283,
+        "Image AP": 90.0111,
+        "Image AUPR": 89.89,
+        "Image TPR @1% FPR": 42.7078,
+        "Image TPR @5% FPR": 52.726
+      },
+      "image_metrics_std": {
+        "Image AUROC": 17.3073,
+        "Image F1-max": 9.3148,
+        "Image AP": 9.4752,
+        "Image AUPR": 9.5946,
+        "Image TPR @1% FPR": 36.1289,
+        "Image TPR @5% FPR": 31.1925
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 63.514960356502115,
+        "Image F1-max": 85.98326359832636,
+        "Image AP": 80.16453152670097,
+        "Image AUPR": 80.13367197235,
+        "Image TPR @1% FPR": 1.0333863275039745,
+        "Image TPR @5% FPR": 11.208267090620032
+      },
+      "pixel_maps_present": 0,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (0/1725) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/btad_clip_final_k0p5",
+      "dataset": "btad",
+      "variant": "mrad-clip",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+      "scores_sha256": "bb3e4c45223163adb9db98a1f8f459c95d7952f02dd482a91947fd09641663ae",
+      "metrics_sha256": "f3ebaf1db006d94b59244ea3aeebb655dd78de3a34bc6bf95d5610153a6a89d6",
+      "n_samples": 741,
+      "n_normal": 451,
+      "n_anomaly": 290,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 92.2186,
+        "Image F1-max": 89.4558,
+        "Image AP": 94.651,
+        "Image AUPR": 94.6129,
+        "Image TPR @1% FPR": 70.659,
+        "Image TPR @5% FPR": 81.1458
+      },
+      "image_metrics_std": {
+        "Image AUROC": 3.6893,
+        "Image F1-max": 4.6854,
+        "Image AP": 3.8316,
+        "Image AUPR": 3.8596,
+        "Image TPR @1% FPR": 3.7874,
+        "Image TPR @5% FPR": 5.6463
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 52.354155516476794,
+        "Image F1-max": 56.4659427443238,
+        "Image AP": 62.66038890713921,
+        "Image AUPR": 62.624092548848374,
+        "Image TPR @1% FPR": 35.86206896551724,
+        "Image TPR @5% FPR": 41.03448275862069
+      },
+      "pixel_maps_present": 78,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (78/741) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/btad_ft_k0p5",
+      "dataset": "btad",
+      "variant": "mrad-ft",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+      "scores_sha256": "e26ef2c2b03184f3edce4bee66746f5fe399f9f28b26effbddaae88cf9f5584e",
+      "metrics_sha256": "fc15ad47859e98027e86b2e0fa38e7327b26149b8eebfb557ea2a11d105996b8",
+      "n_samples": 741,
+      "n_normal": 451,
+      "n_anomaly": 290,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 92.6573,
+        "Image F1-max": 91.6668,
+        "Image AP": 96.1701,
+        "Image AUPR": 96.1394,
+        "Image TPR @1% FPR": 76.3703,
+        "Image TPR @5% FPR": 84.7855
+      },
+      "image_metrics_std": {
+        "Image AUROC": 4.9128,
+        "Image F1-max": 2.2799,
+        "Image AP": 1.8965,
+        "Image AUPR": 1.9163,
+        "Image TPR @1% FPR": 9.1888,
+        "Image TPR @5% FPR": 6.0456
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 62.73797690954965,
+        "Image F1-max": 64.57399103139014,
+        "Image AP": 70.92618000037105,
+        "Image AUPR": 70.89836171823308,
+        "Image TPR @1% FPR": 47.58620689655172,
+        "Image TPR @5% FPR": 50.3448275862069
+      },
+      "pixel_maps_present": 78,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (78/741) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/btad_tf_k0p5",
+      "dataset": "btad",
+      "variant": "mrad-tf",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": null,
+      "scores_sha256": "bc805b0fe421593c7dd2af556c8d20fa625d44f35dda15375fd64419a1cbb6b6",
+      "metrics_sha256": "a67a28831de91788dc2a2bca90fe3bee11313da52b4627f7bd06a383ac275d1f",
+      "n_samples": 741,
+      "n_normal": 451,
+      "n_anomaly": 290,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 86.3005,
+        "Image F1-max": 85.2018,
+        "Image AP": 90.341,
+        "Image AUPR": 90.2427,
+        "Image TPR @1% FPR": 50.3284,
+        "Image TPR @5% FPR": 60.7919
+      },
+      "image_metrics_std": {
+        "Image AUROC": 10.2439,
+        "Image F1-max": 8.1698,
+        "Image AP": 7.3435,
+        "Image AUPR": 7.4424,
+        "Image TPR @1% FPR": 18.3756,
+        "Image TPR @5% FPR": 20.5122
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 22.852664576802507,
+        "Image F1-max": 56.47517039922103,
+        "Image AP": 35.576723318143024,
+        "Image AUPR": 35.484057604592735,
+        "Image TPR @1% FPR": 7.931034482758621,
+        "Image TPR @5% FPR": 11.724137931034482
+      },
+      "pixel_maps_present": 78,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (78/741) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/dtd_synthetic_clip_final_k0p5",
+      "dataset": "dtd_synthetic",
+      "variant": "mrad-clip",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+      "scores_sha256": "32a563f9602d9e75b67f465e5f807c3bfe32d280e07bb3e9d5cffd254ee6078c",
+      "metrics_sha256": "396716c97168d9f55e9a9bc1b9b2f1f1f6b83699c687a3d9901912dddd6fd3c6",
+      "n_samples": 1304,
+      "n_normal": 357,
+      "n_anomaly": 947,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 95.7999,
+        "Image F1-max": 94.8019,
+        "Image AP": 98.2636,
+        "Image AUPR": 98.2537,
+        "Image TPR @1% FPR": 86.0008,
+        "Image TPR @5% FPR": 89.5543
+      },
+      "image_metrics_std": {
+        "Image AUROC": 5.2226,
+        "Image F1-max": 5.4038,
+        "Image AP": 2.4024,
+        "Image AUPR": 2.4162,
+        "Image TPR @1% FPR": 14.4957,
+        "Image TPR @5% FPR": 12.0492
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 93.56156401314486,
+        "Image F1-max": 91.83786785119378,
+        "Image AP": 97.8824361720019,
+        "Image AUPR": 97.88143930870584,
+        "Image TPR @1% FPR": 77.40232312565998,
+        "Image TPR @5% FPR": 83.84371700105596
+      },
+      "pixel_maps_present": 315,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (315/1304) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/dtd_synthetic_ft_k0p5",
+      "dataset": "dtd_synthetic",
+      "variant": "mrad-ft",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+      "scores_sha256": "79d99c6f7a885f8290f617dc788dc4b564988fd9ce6f8bf8049fc0d76838de00",
+      "metrics_sha256": "160f436209ba091f7a9da8e298373c1440827606fc8e851c634aa21855f8932a",
+      "n_samples": 1304,
+      "n_normal": 357,
+      "n_anomaly": 947,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 94.5344,
+        "Image F1-max": 93.4438,
+        "Image AP": 97.6744,
+        "Image AUPR": 97.6612,
+        "Image TPR @1% FPR": 82.3299,
+        "Image TPR @5% FPR": 85.0461
+      },
+      "image_metrics_std": {
+        "Image AUROC": 5.9448,
+        "Image F1-max": 6.2324,
+        "Image AP": 3.0353,
+        "Image AUPR": 3.0521,
+        "Image TPR @1% FPR": 15.266,
+        "Image TPR @5% FPR": 13.8507
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 92.2299225920569,
+        "Image F1-max": 90.42268592830392,
+        "Image AP": 97.31409495810128,
+        "Image AUPR": 97.312749704131,
+        "Image TPR @1% FPR": 67.05385427666315,
+        "Image TPR @5% FPR": 75.60718057022176
+      },
+      "pixel_maps_present": 315,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (315/1304) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/dtd_synthetic_tf_k0p5",
+      "dataset": "dtd_synthetic",
+      "variant": "mrad-tf",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": null,
+      "scores_sha256": "572f9e174a9bfca83be284f0bf3a0a378787fcf259874360ddc2c9533b15be57",
+      "metrics_sha256": "8586d69c50286c934b20fda4366f5ba1ed49d6d0a2d710ef59dca953b118f7a3",
+      "n_samples": 1304,
+      "n_normal": 357,
+      "n_anomaly": 947,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 79.1053,
+        "Image F1-max": 87.4777,
+        "Image AP": 89.581,
+        "Image AUPR": 89.4869,
+        "Image TPR @1% FPR": 48.9932,
+        "Image TPR @5% FPR": 54.8318
+      },
+      "image_metrics_std": {
+        "Image AUROC": 15.4078,
+        "Image F1-max": 8.3386,
+        "Image AP": 12.8736,
+        "Image AUPR": 13.0058,
+        "Image TPR @1% FPR": 32.1351,
+        "Image TPR @5% FPR": 29.342
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 69.69554453249093,
+        "Image F1-max": 84.71131639722864,
+        "Image AP": 86.08835651339561,
+        "Image AUPR": 86.07656264898611,
+        "Image TPR @1% FPR": 10.2428722280887,
+        "Image TPR @5% FPR": 26.610348468848997
+      },
+      "pixel_maps_present": 315,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (315/1304) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mpdd_clip_final_k0p5",
+      "dataset": "mpdd",
+      "variant": "mrad-clip",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db",
+      "scores_sha256": "053000d3c9aa5858443f77a7707c80940a167eec5e9dc43cca6d29f74ea38ed1",
+      "metrics_sha256": "bbb08e593f36d3875c282005b26cf32f02725ff25e295ffbaad66488226283bf",
+      "n_samples": 458,
+      "n_normal": 176,
+      "n_anomaly": 282,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 79.8948,
+        "Image F1-max": 81.0008,
+        "Image AP": 81.4148,
+        "Image AUPR": 80.8457,
+        "Image TPR @1% FPR": 37.0836,
+        "Image TPR @5% FPR": 39.5448
+      },
+      "image_metrics_std": {
+        "Image AUROC": 13.2228,
+        "Image F1-max": 10.2454,
+        "Image AP": 12.8806,
+        "Image AUPR": 13.4026,
+        "Image TPR @1% FPR": 32.2402,
+        "Image TPR @5% FPR": 31.6233
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 71.1053352675693,
+        "Image F1-max": 76.21621621621621,
+        "Image AP": 82.10977989664653,
+        "Image AUPR": 82.07025407277439,
+        "Image TPR @1% FPR": 21.27659574468085,
+        "Image TPR @5% FPR": 26.595744680851062
+      },
+      "pixel_maps_present": 119,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (119/458) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mpdd_ft_k0p5",
+      "dataset": "mpdd",
+      "variant": "mrad-ft",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+      "scores_sha256": "2995837968b890c881b998d4e3fa6d3359f9b3172d31f401ac4e27bdf4a6c1f8",
+      "metrics_sha256": "fd50f829be325615304800308e0459f722d4bcf57eef45e44046018fdad36fba",
+      "n_samples": 458,
+      "n_normal": 176,
+      "n_anomaly": 282,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 80.4277,
+        "Image F1-max": 81.8302,
+        "Image AP": 82.9264,
+        "Image AUPR": 82.4303,
+        "Image TPR @1% FPR": 36.6268,
+        "Image TPR @5% FPR": 42.9693
+      },
+      "image_metrics_std": {
+        "Image AUROC": 13.1432,
+        "Image F1-max": 10.2053,
+        "Image AP": 12.3192,
+        "Image AUPR": 12.8309,
+        "Image TPR @1% FPR": 28.6969,
+        "Image TPR @5% FPR": 28.4153
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 74.15578658929722,
+        "Image F1-max": 76.35869565217392,
+        "Image AP": 84.65707143863817,
+        "Image AUPR": 84.62600872819601,
+        "Image TPR @1% FPR": 26.95035460992908,
+        "Image TPR @5% FPR": 36.17021276595745
+      },
+      "pixel_maps_present": 119,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (119/458) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-extra-datasets-groupb-gpu/results/paper_exact_lr5e-4_bce_seed111/mpdd_tf_k0p5",
+      "dataset": "mpdd",
+      "variant": "mrad-tf",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+      "k": 0.5,
+      "checkpoint_sha256": null,
+      "scores_sha256": "b16362374503a734a551ef5bf564fea721bab464d4644741ef623a63e452d70a",
+      "metrics_sha256": "c706b954a1851f93487cff01871fd891427066edb1f80e3c2cb2ee5cbbc23310",
+      "n_samples": 458,
+      "n_normal": 176,
+      "n_anomaly": 282,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 67.8848,
+        "Image F1-max": 77.7976,
+        "Image AP": 73.7769,
+        "Image AUPR": 72.8906,
+        "Image TPR @1% FPR": 20.8711,
+        "Image TPR @5% FPR": 30.6131
+      },
+      "image_metrics_std": {
+        "Image AUROC": 14.7709,
+        "Image F1-max": 11.762,
+        "Image AP": 13.2366,
+        "Image AUPR": 13.8449,
+        "Image TPR @1% FPR": 30.2365,
+        "Image TPR @5% FPR": 28.5003
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 68.1072695035461,
+        "Image F1-max": 76.81755829903977,
+        "Image AP": 79.65375397963096,
+        "Image AUPR": 79.60578152102754,
+        "Image TPR @1% FPR": 15.957446808510639,
+        "Image TPR @5% FPR": 28.368794326241137
+      },
+      "pixel_maps_present": 119,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (119/458) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/results/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/visa_clip_final_k0p5",
+      "dataset": "visa",
+      "variant": "mrad-clip",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+      "k": 0.5,
+      "checkpoint_sha256": "4556f014aba09324c377a94aae6203e88a7da8c96d77e22f810ba23e0f3c8b1f",
+      "scores_sha256": "e1f7f02128a012e8985c6b9965a4cdc29b2ebfbad2d67ac650218c008b45d586",
+      "metrics_sha256": "53bf99a9dfc891c054466cd8ac9095d116b58c0f4216dc4da396cb3825551e7f",
+      "n_samples": 2162,
+      "n_normal": 962,
+      "n_anomaly": 1200,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 84.846,
+        "Image F1-max": 82.6123,
+        "Image AP": 86.9187,
+        "Image AUPR": 86.8192,
+        "Image TPR @1% FPR": 43.5833,
+        "Image TPR @5% FPR": 56.0
+      },
+      "image_metrics_std": {
+        "Image AUROC": 11.0914,
+        "Image F1-max": 9.8783,
+        "Image AP": 11.4675,
+        "Image AUPR": 11.5741,
+        "Image TPR @1% FPR": 26.9025,
+        "Image TPR @5% FPR": 25.6092
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 75.49151074151072,
+        "Image F1-max": 76.24190064794817,
+        "Image AP": 75.46089692450344,
+        "Image AUPR": 75.43494741137367,
+        "Image TPR @1% FPR": 4.916666666666666,
+        "Image TPR @5% FPR": 10.916666666666666
+      },
+      "pixel_maps_present": 842,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (842/2162) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/results/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/visa_ft_k0p5",
+      "dataset": "visa",
+      "variant": "mrad-ft",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+      "k": 0.5,
+      "checkpoint_sha256": "ab65cdcf776434d9ddf72a1ae12351c9552d4aa6cf7591072d64e7640707f47b",
+      "scores_sha256": "1d4c1b7ba31b0c3cac80e0413aeb980f81be75e1e8f33844319b512ae91653de",
+      "metrics_sha256": "ab90a943d7201fbca3a63047db57f2b27c5003b12647b710404e7f95b802ae00",
+      "n_samples": 2162,
+      "n_normal": 962,
+      "n_anomaly": 1200,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 82.1735,
+        "Image F1-max": 80.8641,
+        "Image AP": 85.1727,
+        "Image AUPR": 85.0716,
+        "Image TPR @1% FPR": 42.5,
+        "Image TPR @5% FPR": 55.6667
+      },
+      "image_metrics_std": {
+        "Image AUROC": 12.0637,
+        "Image F1-max": 10.7984,
+        "Image AP": 12.1514,
+        "Image AUPR": 12.2444,
+        "Image TPR @1% FPR": 26.1359,
+        "Image TPR @5% FPR": 25.2466
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 75.91233541233541,
+        "Image F1-max": 75.34297367445309,
+        "Image AP": 76.19196529344472,
+        "Image AUPR": 76.1679967826723,
+        "Image TPR @1% FPR": 5.25,
+        "Image TPR @5% FPR": 12.0
+      },
+      "pixel_maps_present": 842,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (842/2162) — Sec. 4.3 prohibits backfilling pixel metrics"
+    },
+    {
+      "status": "VERIFIED_COMPLETE",
+      "eval_dir": "/kaggle/input/notebooks/ahmed03aymann/mrad-reverse-visa-gpu/results/paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa/visa_tf_k0p5",
+      "dataset": "visa",
+      "variant": "mrad-tf",
+      "exp_tag": "paper_exact_lr5e-4_bce_seed111_rev_mvtec_to_visa",
+      "k": 0.5,
+      "checkpoint_sha256": null,
+      "scores_sha256": "4a3eae2d00936413f977a3ff2b13f26bf74b46695edfa467a4fdf75dd5802e49",
+      "metrics_sha256": "0cb25c61bcfb5736e838eaa2e86ae63bd7039ec00694ccf6a82955d0080c4e5c",
+      "n_samples": 2162,
+      "n_normal": 962,
+      "n_anomaly": 1200,
+      "paper_comparable": true,
+      "comparability_note": "",
+      "image_metrics_macro": {
+        "Image AUROC": 73.1221,
+        "Image F1-max": 77.2406,
+        "Image AP": 77.9263,
+        "Image AUPR": 77.7216,
+        "Image TPR @1% FPR": 25.6667,
+        "Image TPR @5% FPR": 37.5
+      },
+      "image_metrics_std": {
+        "Image AUROC": 13.6488,
+        "Image F1-max": 9.7164,
+        "Image AP": 14.0797,
+        "Image AUPR": 14.2399,
+        "Image TPR @1% FPR": 24.8942,
+        "Image TPR @5% FPR": 26.5031
+      },
+      "image_metrics_pooled": {
+        "Image AUROC": 62.92342342342343,
+        "Image F1-max": 71.7266404596311,
+        "Image AP": 68.63932876586863,
+        "Image AUPR": 68.61573228143637,
+        "Image TPR @1% FPR": 6.5,
+        "Image TPR @5% FPR": 11.75
+      },
+      "pixel_maps_present": 842,
+      "pixel_backfill_allowed": false,
+      "pixel_backfill_reason": "incomplete/strided pixel maps (842/2162) — Sec. 4.3 prohibits backfilling pixel metrics"
+    }
+  ],
+  "rejected_evals_count": 0,
+  "rejected_evals": [],
+  "table_cells_updated": 96,
+  "backfilled_csv_path": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/backfill_cpu/TABLE_FILL_MATRIX_BACKFILLED.csv",
+  "run_diagnostics": false,
+  "exploratory_f5_k_sweeps": []
+}

@@ -1,0 +1,205 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-08T04:41:03+00:00",
+  "dataset": "visa",
+  "display_name": "VisA",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "mvtec",
+  "kaggle_slug_status": "UNVERIFIED (downloaded via AWS S3 tar historically)",
+  "root": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/work_data/visa",
+  "dataset_manifest_hash": "5121a99b82d02e7e0a1f49f975e1c78e25c41c10c152f5621288c920d14f9285",
+  "status": "PASS",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "splits": {
+    "train": {
+      "num_categories": 12,
+      "normal": 8659,
+      "anomaly": 0,
+      "total": 8659,
+      "per_category": {
+        "candle": {
+          "normal": 900,
+          "anomaly": 0,
+          "total": 900
+        },
+        "capsules": {
+          "normal": 542,
+          "anomaly": 0,
+          "total": 542
+        },
+        "cashew": {
+          "normal": 450,
+          "anomaly": 0,
+          "total": 450
+        },
+        "chewinggum": {
+          "normal": 453,
+          "anomaly": 0,
+          "total": 453
+        },
+        "fryum": {
+          "normal": 450,
+          "anomaly": 0,
+          "total": 450
+        },
+        "macaroni1": {
+          "normal": 900,
+          "anomaly": 0,
+          "total": 900
+        },
+        "macaroni2": {
+          "normal": 900,
+          "anomaly": 0,
+          "total": 900
+        },
+        "pcb1": {
+          "normal": 904,
+          "anomaly": 0,
+          "total": 904
+        },
+        "pcb2": {
+          "normal": 901,
+          "anomaly": 0,
+          "total": 901
+        },
+        "pcb3": {
+          "normal": 905,
+          "anomaly": 0,
+          "total": 905
+        },
+        "pcb4": {
+          "normal": 904,
+          "anomaly": 0,
+          "total": 904
+        },
+        "pipe_fryum": {
+          "normal": 450,
+          "anomaly": 0,
+          "total": 450
+        }
+      }
+    },
+    "test": {
+      "num_categories": 12,
+      "normal": 962,
+      "anomaly": 1200,
+      "total": 2162,
+      "per_category": {
+        "candle": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "capsules": {
+          "normal": 60,
+          "anomaly": 100,
+          "total": 160
+        },
+        "cashew": {
+          "normal": 50,
+          "anomaly": 100,
+          "total": 150
+        },
+        "chewinggum": {
+          "normal": 50,
+          "anomaly": 100,
+          "total": 150
+        },
+        "fryum": {
+          "normal": 50,
+          "anomaly": 100,
+          "total": 150
+        },
+        "macaroni1": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "macaroni2": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "pcb1": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "pcb2": {
+          "normal": 100,
+          "anomaly": 100,
+          "total": 200
+        },
+        "pcb3": {
+          "normal": 101,
+          "anomaly": 100,
+          "total": 201
+        },
+        "pcb4": {
+          "normal": 101,
+          "anomaly": 100,
+          "total": 201
+        },
+        "pipe_fryum": {
+          "normal": 50,
+          "anomaly": 100,
+          "total": 150
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 1043
+  },
+  "exclusions": [],
+  "warnings": [
+    "1043 masks had grayscale values outside {0,1,255} (binarized via >0)."
+  ],
+  "errors": [],
+  "descriptor": {
+    "name": "visa",
+    "display_name": "VisA",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "mvtec",
+    "domain": "industrial (12 objects)",
+    "license": "CC BY 4.0",
+    "categories": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "macaroni1",
+      "macaroni2",
+      "pcb1",
+      "pcb2",
+      "pcb3",
+      "pcb4",
+      "pipe_fryum"
+    ],
+    "expected_test_counts": [
+      962,
+      1200
+    ],
+    "expected_test_total": 2162,
+    "has_image_labels": true,
+    "has_pixel_masks": true,
+    "kaggle_slug_status": "UNVERIFIED (downloaded via AWS S3 tar historically)",
+    "batch_profile": "large",
+    "protocol_notes": "Reverse target with MVTec-AD auxiliary bank (1,725/2,976).",
+    "leakage_notes": "Contains pcb1..4 and macaroni1..2 families (hold out whole families in Phase 2)."
+  }
+}

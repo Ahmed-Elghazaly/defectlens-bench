@@ -1,0 +1,183 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-10T06:19:58+00:00",
+  "dataset": "dagm",
+  "display_name": "DAGM",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "visa",
+  "kaggle_slug_status": "UNVERIFIED",
+  "root": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/dagm",
+  "dataset_manifest_hash": "dbe3266697667234bef318c66fb9bec7aa53301ee0c4856ae4fdf2db6c5dcc9f",
+  "status": "PASS",
+  "split_comparison_status": "DIFFERS_FROM_PAPER (Δ_norm=+4996, Δ_anom=-946, Δ_total=+4050; got=(6996,1054), paper=(2000,2000))",
+  "paper_comparable": false,
+  "comparability_note": "team split, not paper-comparable",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "splits": {
+    "train": {
+      "num_categories": 10,
+      "normal": 7004,
+      "anomaly": 1046,
+      "total": 8050,
+      "per_category": {
+        "Class1": {
+          "normal": 496,
+          "anomaly": 79,
+          "total": 575
+        },
+        "Class10": {
+          "normal": 1000,
+          "anomaly": 150,
+          "total": 1150
+        },
+        "Class2": {
+          "normal": 509,
+          "anomaly": 66,
+          "total": 575
+        },
+        "Class3": {
+          "normal": 509,
+          "anomaly": 66,
+          "total": 575
+        },
+        "Class4": {
+          "normal": 493,
+          "anomaly": 82,
+          "total": 575
+        },
+        "Class5": {
+          "normal": 505,
+          "anomaly": 70,
+          "total": 575
+        },
+        "Class6": {
+          "normal": 492,
+          "anomaly": 83,
+          "total": 575
+        },
+        "Class7": {
+          "normal": 1000,
+          "anomaly": 150,
+          "total": 1150
+        },
+        "Class8": {
+          "normal": 1000,
+          "anomaly": 150,
+          "total": 1150
+        },
+        "Class9": {
+          "normal": 1000,
+          "anomaly": 150,
+          "total": 1150
+        }
+      }
+    },
+    "test": {
+      "num_categories": 10,
+      "normal": 6996,
+      "anomaly": 1054,
+      "total": 8050,
+      "per_category": {
+        "Class1": {
+          "normal": 504,
+          "anomaly": 71,
+          "total": 575
+        },
+        "Class10": {
+          "normal": 1000,
+          "anomaly": 150,
+          "total": 1150
+        },
+        "Class2": {
+          "normal": 491,
+          "anomaly": 84,
+          "total": 575
+        },
+        "Class3": {
+          "normal": 491,
+          "anomaly": 84,
+          "total": 575
+        },
+        "Class4": {
+          "normal": 507,
+          "anomaly": 68,
+          "total": 575
+        },
+        "Class5": {
+          "normal": 495,
+          "anomaly": 80,
+          "total": 575
+        },
+        "Class6": {
+          "normal": 508,
+          "anomaly": 67,
+          "total": 575
+        },
+        "Class7": {
+          "normal": 1000,
+          "anomaly": 150,
+          "total": 1150
+        },
+        "Class8": {
+          "normal": 1000,
+          "anomaly": 150,
+          "total": 1150
+        },
+        "Class9": {
+          "normal": 1000,
+          "anomaly": 150,
+          "total": 1150
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 0
+  },
+  "exclusions": [],
+  "warnings": [
+    "DIFFERS_FROM_PAPER (Δ_norm=+4996, Δ_anom=-946, Δ_total=+4050; got=(6996,1054), paper=(2000,2000)) -> tagged 'team split, not paper-comparable'"
+  ],
+  "errors": [],
+  "descriptor": {
+    "name": "dagm",
+    "display_name": "DAGM",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "visa",
+    "domain": "industrial (10 synthetic textures)",
+    "license": "Non-canonical competition mirror license",
+    "categories": [
+      "Class1",
+      "Class2",
+      "Class3",
+      "Class4",
+      "Class5",
+      "Class6",
+      "Class7",
+      "Class8",
+      "Class9",
+      "Class10"
+    ],
+    "expected_test_counts": [
+      2000,
+      2000
+    ],
+    "expected_test_total": 4000,
+    "has_image_labels": true,
+    "has_pixel_masks": true,
+    "kaggle_slug_status": "UNVERIFIED",
+    "batch_profile": "large",
+    "protocol_notes": "Paper Table 3 matches DAGM_KaggleUpload split (2,000/2,000 = 4,000); full DAGM 2007 (7,000/1,050) logs DIFFERS_FROM_PAPER non-fatally.",
+    "leakage_notes": "Weak elliptical masks lower official PRO sensitivity."
+  }
+}

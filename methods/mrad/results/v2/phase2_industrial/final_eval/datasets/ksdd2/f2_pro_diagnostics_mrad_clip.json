@@ -1,0 +1,54 @@
+{
+  "dataset": "ksdd2",
+  "head": "mrad-clip",
+  "per_category": {
+    "electrical commutators": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 96.25602912963726,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 148,
+        "fpr_min": 0.0,
+        "fpr_max": 0.2989536736841698,
+        "fpr_coverage_ratio": 0.9965122456138994,
+        "n_regions": 119
+      },
+      "distribution_stats": {
+        "min": 0.0006073588156141341,
+        "p01": 0.0017471094382926823,
+        "p05": 0.004733961075544357,
+        "p25": 0.006523227319121361,
+        "p50": 0.008060671389102936,
+        "p75": 0.011686127632856369,
+        "p90": 0.020212337374687195,
+        "p95": 0.02867239434272051,
+        "p99": 0.05996207185089597,
+        "p999": 0.5952642980217924,
+        "max": 0.9729504585266113,
+        "n_pixels": 269397296,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.060367591811314986,
+        "frac_lt_0p01": 0.6730379283391174,
+        "frac_0p05_to_0p95": 0.014470067286792664,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 198,
+        "fpr_min": 0.0,
+        "fpr_max": 0.16104108035629947,
+        "fpr_coverage_ratio": 0.5368036011876649,
+        "n_regions": 119
+      }
+    }
+  },
+  "mean_200grid_fpr_coverage_pct": 53.68
+}

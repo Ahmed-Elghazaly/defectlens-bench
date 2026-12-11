@@ -1,0 +1,11 @@
+dataset,display_name,benchmark_tier,kaggle_slug_status,status,reason
+MVTec AD 2,MVTec AD 2,EXCLUDED_STATIC_LEDGER,UNVERIFIED,SKIPPED,~30 GB size and private test masks hidden on evaluation server (not zero-shot self-contained).
+Real-IAD,Real-IAD,EXCLUDED_STATIC_LEDGER,UNVERIFIED,SKIPPED,"Gated HF release (53-507 GB; 114,585 test views) exceeds Kaggle T4/session quota."
+Real-IAD D3,Real-IAD D3,EXCLUDED_STATIC_LEDGER,UNVERIFIED,SKIPPED,"Gated HF release + documented sample-count conflict (8,450 vs 10,874)."
+MVTec 3D-AD (RGB),MVTec 3D-AD (RGB),EXCLUDED_STATIC_LEDGER,UNVERIFIED,SKIPPED,No standalone RGB archive (~13 GB multi-modal 3D point-cloud release outside 2D scope).
+MIAD,MIAD,EXCLUDED_STATIC_LEDGER,UNVERIFIED,SKIPPED,"35,000 test images exceed Kaggle session quota."
+3CAD,3CAD,EXCLUDED_STATIC_LEDGER,UNVERIFIED,SKIPPED,Unresolved license + exact-duplicate leakage crossing upstream train/test splits.
+WFDD,WFDD,EXCLUDED_STATIC_LEDGER,UNVERIFIED,SKIPPED,Severe upstream train/test contamination (146/444 test images SHA-256 identical to train).
+CableInspect-AD,CableInspect-AD,EXCLUDED_STATIC_LEDGER,UNVERIFIED,SKIPPED,Position-aware CV split incompatible with standard ZSAD train/test protocol.
+COVID-19 Radiography,COVID-19 Radiography,EXCLUDED_STATIC_LEDGER,UNVERIFIED,NOT_IN_PAPER_OR_PDF,Omitted from MRAD paper and Anomaly Detection Training Results.pdf.
+MVTec LOCO AD,MVTec LOCO AD,EXCLUDED_STATIC_LEDGER,UNVERIFIED,NOT_IN_PAPER_OR_PDF,Logical/structural anomalies omitted from MRAD paper and Team PDF.

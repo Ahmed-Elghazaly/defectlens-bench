@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Source-Verified Comparison: Paper (arXiv:2602.00522) vs. Official Repository (1fedf0e) vs. Our Implementation}
+\label{tab:paper_vs_repo}
+\begin{tabular}{lrrr}
+\toprule
+Dimension & Paper (arXiv:2602.00522) & Official Repo (1fedf0e) & Our Implementation \\
+\midrule
+CLIP Backbone Freezing & Vision \& text encoders frozen (Sec. 3.3, 4.1, A.3.2) & Only calls model.eval(); NEVER sets requires\_grad=False (85.7M text params leak grads in Stage 2) & Explicit freeze\_clip\_backbone() (requires\_grad=False, .eval()); verified 0 CLIP grads, intact prompt grads \\
+Stage 1 / Stage 2 Schedulers & No LR scheduler mentioned & CosineAnnealingLR ONLY on standalone mrad-ft; constant LR on mrad-clip Stage 1 \& Stage 2 & Preserves repo default under immutable baseline; exposes explicit --use\_ft\_scheduler ablation toggle \\
+Classification Loss (Stage 1) & BCE(Y\_cls, y) (Eq. 12) & F.cross\_entropy(logits / 0.07, label) on softmax probabilities & PAPER\_EXACT=True -> validated BCE on p\_anom=logits[:,1]; PAPER\_EXACT=False -> official CE(probs/0.07) \\
+Segmentation Loss \& Bg Dice & Focal + Dice (Eq. 12); Sec. 3.3 states same losses for Stage 2 & Stage 1: Focal + fg Dice only; Stage 2: Focal + fg Dice + bg Dice (no image\_loss, image\_proj frozen) & Preserves exact baseline; Stage 2 skips discarded seg\_loss; exposes --use\_bg\_dice\_stage1 ablation toggle \\
+Stage 2 Projection Freezing & Only text-side parameters trained in Stage 2 & Calls patch\_proj.train() every epoch; freezes patch\_proj AFTER Stage 2 batch 0 forward; never freezes image\_proj & Freezes patch\_proj \& image\_proj (.eval(), requires\_grad=False) BEFORE Stage 2 batch 0 \& on resume; compute\_patch\_socre in torch.no\_grad() \\
+Prompt Templates \& Deep Prompts & 'good object' / 'damaged object', E=12, 4 replaced tokens & '{}' ('object.', NO 'good') / 'damaged {}', depth 9, AnomalyCLIP.py:269 forces .half() on deep prompts & Preserved verbatim for baseline fidelity; documented explicitly in audit \\
+Image-Level Score Fusion & S(I) = Y\_cls^a + TopKMean(M\_hat) (Eq. 9 <=> k=0.5) & (1 - k) * TopKMean + k * Y\_cls^a with default k = 0.7 & PAPER\_EXACT=True -> k=0.5; PAPER\_EXACT=False -> k=0.7; k=0.7 single-factor ablation supported \\
+Memory Bank \& Similarity Dropout & VisA 2162/3093, MVTec 1725/2976; rho\_seg=20\%, rho\_cls=5\%, tau=1 & Uses average\_neighbor(1,3,5) + bilinear 37x37 mask==1; matches 2162/3093 \& rho=20\%/5\% & Exact math preserved + B=1-safe squeeze + SHA-256 checksum \& manifest validation \\
+Epochs \& Checkpoint Selection & 1 FT + 5 CLIP epochs; no test-set epoch selection documented & run.sh evaluates all epochs 1..6 in parallel & Reports prespecified final epoch as headline; optional CLIP\_EPOCHS\_TO\_TEST=[2,3,4,5,'final'] marked exploratory \\
+Trainable Parameters (Table 4) & FT: 2,755,584 (10 MB); CLIP: 9,491,968 (54 MB) & FT: 2,755,584 (10.5 MiB); CLIP: 14,214,400 (54.6 MiB); only 3,979,776 active (72\% dead) & All 5 parameter definitions reported transparently; dead mlp \& compound\_prompt\_projections preserved untouched \\
+\bottomrule
+\end{tabular}
+\end{table}

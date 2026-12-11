@@ -1,0 +1,106 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-10T07:31:28+00:00",
+  "dataset": "btad",
+  "display_name": "BTAD",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "visa",
+  "kaggle_slug_status": "CONFIRMED_HISTORICAL (thtuan/btad-beantech-anomaly-detection)",
+  "root": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad",
+  "dataset_manifest_hash": "6b391838dc26a165038327474d9aff322aec51c9b6e5617f33a1b12336386f2c",
+  "status": "PASS",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "splits": {
+    "train": {
+      "num_categories": 3,
+      "normal": 1799,
+      "anomaly": 0,
+      "total": 1799,
+      "per_category": {
+        "01": {
+          "normal": 400,
+          "anomaly": 0,
+          "total": 400
+        },
+        "02": {
+          "normal": 399,
+          "anomaly": 0,
+          "total": 399
+        },
+        "03": {
+          "normal": 1000,
+          "anomaly": 0,
+          "total": 1000
+        }
+      }
+    },
+    "test": {
+      "num_categories": 3,
+      "normal": 451,
+      "anomaly": 290,
+      "total": 741,
+      "per_category": {
+        "01": {
+          "normal": 21,
+          "anomaly": 49,
+          "total": 70
+        },
+        "02": {
+          "normal": 30,
+          "anomaly": 200,
+          "total": 230
+        },
+        "03": {
+          "normal": 400,
+          "anomaly": 41,
+          "total": 441
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 11,
+    "non_binary_raw_masks_count": 0
+  },
+  "exclusions": [],
+  "warnings": [
+    "11 anomalous masks have 0 positive pixels: ['02/ground_truth/ko/0145.png', '03/ground_truth/ko/0028.bmp', '03/ground_truth/ko/0029.bmp', '03/ground_truth/ko/0030.bmp', '03/ground_truth/ko/0031.bmp']"
+  ],
+  "errors": [],
+  "descriptor": {
+    "name": "btad",
+    "display_name": "BTAD",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "visa",
+    "domain": "industrial (3 products)",
+    "license": "CC BY-SA",
+    "categories": [
+      "01",
+      "02",
+      "03"
+    ],
+    "expected_test_counts": [
+      451,
+      290
+    ],
+    "expected_test_total": 741,
+    "has_image_labels": true,
+    "has_pixel_masks": true,
+    "kaggle_slug_status": "CONFIRMED_HISTORICAL (thtuan/btad-beantech-anomaly-detection)",
+    "batch_profile": "medium",
+    "protocol_notes": "Official Table 3: test 451 normal ('ok') + 290 anomalous ('ko') = 741.",
+    "leakage_notes": "11 empty anomalous GT masks upstream handled cleanly."
+  }
+}

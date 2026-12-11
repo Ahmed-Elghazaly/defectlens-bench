@@ -1,0 +1,42 @@
+{
+  "recorded_at_utc": "2026-12-09T18:37:52+00:00",
+  "runtime": "colab",
+  "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python_version": "3.13.16",
+  "python_executable": "/usr/bin/python3",
+  "cpu_count": 12,
+  "pytorch_version": "2.14.1+cu130",
+  "cuda_available": true,
+  "cuda_version": "13.0",
+  "cudnn_version": 92801,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "use_deterministic_algorithms": false,
+  "precision": "fp32",
+  "seed": null,
+  "nvidia_driver": "580.82.07",
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA L4",
+      "total_vram_gb": 22.03,
+      "compute_capability": "8.9"
+    }
+  ],
+  "disk_free_gb_cwd": 235.57,
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.16.3",
+    "sklearn": "1.6.1",
+    "skimage": "0.25.2",
+    "adeval": null,
+    "PIL": "13.0.0",
+    "pandas": "2.2.3",
+    "torchvision": "0.29.1+cu130",
+    "nbformat": "5.11.1",
+    "nbclient": "0.10.4",
+    "kagglehub": "1.0.3"
+  },
+  "git_commit": null,
+  "git_dirty": null
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": "mrad_phase2_dataset_completion_v1",
+  "completed_at_utc": "2026-12-10T09:41:01+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "phase2_industrial_v2",
+  "dataset": "visa",
+  "heads": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "dataset_manifest_hash": "5121a99b82d02e7e0a1f49f975e1c78e25c41c10c152f5621288c920d14f9285",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "head_inference_configs": {
+    "mrad-ft": {
+      "k": 0.5,
+      "top_m": null,
+      "use_hflip_tta": true,
+      "top_percentiles": [
+        0.01
+      ],
+      "percentile_weights": [
+        1.0
+      ]
+    },
+    "mrad-clip": {
+      "k": 0.5,
+      "top_m": null,
+      "use_hflip_tta": true,
+      "top_percentiles": [
+        0.01
+      ],
+      "percentile_weights": [
+        1.0
+      ]
+    }
+  },
+  "checkpoint_shas": {
+    "mrad-ft": "67f9325ebc0950d47e25f0f6be1a467b6cd7652ccf0b7e731f63709a9311cf4c",
+    "mrad-clip": "67c48d1a8c5b8bda6f22133ff301d7d469d6591e19378554dac6d74d7f418710"
+  },
+  "head_metric_files": {
+    "mrad-ft": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/datasets/visa/metrics_14_mrad_ft.json",
+    "mrad-clip": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/datasets/visa/metrics_14_mrad_clip.json"
+  },
+  "heatmap_pack_samples": 24,
+  "heatmap_pack_bytes": 7997253,
+  "shared_wall_time_s": 1976.654,
+  "peak_vram_mb": 2281.91,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02"
+}

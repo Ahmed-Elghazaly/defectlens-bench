@@ -1,0 +1,94 @@
+{
+  "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+  "model_type": "mrad-ft",
+  "dataset": "visa",
+  "meta": {
+    "schema_version": "mrad_ckpt_v2",
+    "saved_at_utc": "2026-11-29T23:43:58+00:00",
+    "checkpoint_kind": "config",
+    "epoch": null,
+    "step": null,
+    "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+    "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+    "model_type": "mrad-ft",
+    "dataset": "visa",
+    "aux_dataset": "visa",
+    "seed": 111,
+    "paper_exact": true,
+    "learning_rate": 0.0005,
+    "cls_loss": "bce",
+    "ft_epochs": 1,
+    "clip_epochs": 5,
+    "batch_size": 8,
+    "image_size": 518,
+    "features_list": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "feature_map_layer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "n_ctx": 12,
+    "depth": 9,
+    "t_n_ctx": 4,
+    "scheduler_cfg": {
+      "stage1_scheduler": {
+        "type": "CosineAnnealingLR",
+        "T_max": 271,
+        "eta_min": 1e-06
+      },
+      "stage2_scheduler": null
+    },
+    "optimizer_cfg": {
+      "type": "Adam",
+      "lr": 0.0005,
+      "betas": [
+        0.5,
+        0.999
+      ]
+    },
+    "trainable_param_report": {
+      "architecturally_present_params": 2755584,
+      "requires_grad_true_params": 2755584,
+      "nonzero_grad_params_observed": 0,
+      "dead_prompt_learner_mlp_params": 0,
+      "dead_compound_prompt_projections_params": 0,
+      "expected_active_params_across_training": 2755584,
+      "paper_table4_reported_params": 2755584,
+      "arch_minus_paper_diff": 0,
+      "reconciled_with_paper_table4": true
+    },
+    "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+    "memory_bank_hashes": {
+      "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+      "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+    },
+    "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+    "ablation_flags": {
+      "use_ft_scheduler": true,
+      "use_bg_dice_stage1": false,
+      "amp": false
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "total_epochs": 1,
+      "stage": "ft",
+      "steps": 271,
+      "lr_end": 1e-06,
+      "epoch_time_s": 1297.186,
+      "peak_vram_mb": 5192.43,
+      "total_loss": 1.6060330766593398,
+      "seg_loss": 0.9469698680722846,
+      "image_loss": 0.6590632115562903,
+      "clip_loss": null
+    }
+  ],
+  "resumed_events": []
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "mrad_phase2_consolidated_v1",
+  "consolidated_at_utc": "2026-12-10T11:14:11+00:00",
+  "phase2_root": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2",
+  "raw_sessions_untouched": true,
+  "industrial_datasets_count": 8,
+  "copied_counts": {
+    "banks_files": 6,
+    "final_ckpts_files": 32,
+    "wave1_screening_files": 342
+  },
+  "checkpoints": {
+    "visa": {
+      "ft_plus_s111": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\visa\\ft_plus_s111\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43"
+      },
+      "ft_plus_s222": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\visa\\ft_plus_s222\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "b4e708f3e7a2c9121cf2b4ec8c8864421a5831516ee7990ae1ba3ac4783b3aaf"
+      },
+      "ft_plus_s333": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\visa\\ft_plus_s333\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "e3b94a06eab7dc3ab9deda3462babd1053a87e26dcf6de163a3a105c91d8c073"
+      },
+      "clip_plus_s111": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\visa\\clip_plus_s111\\mrad_clip_plus_final.pth",
+        "size_bytes": 57275411,
+        "sha256": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      }
+    },
+    "mvtec": {
+      "ft_plus_s111": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\mvtec\\ft_plus_s111\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "67f9325ebc0950d47e25f0f6be1a467b6cd7652ccf0b7e731f63709a9311cf4c"
+      },
+      "ft_plus_s222": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\mvtec\\ft_plus_s222\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "2aa9cfb1a0af65926406ae697c4c8872b5d0ffbf28947f53fafb4e9339207501"
+      },
+      "ft_plus_s333": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\mvtec\\ft_plus_s333\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "005381906c613eb232e0f387336f3053278660e157ffe85c180e0d854d9d5629"
+      },
+      "clip_plus_s111": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\mvtec\\clip_plus_s111\\mrad_clip_plus_final.pth",
+        "size_bytes": 57275475,
+        "sha256": "67c48d1a8c5b8bda6f22133ff301d7d469d6591e19378554dac6d74d7f418710"
+      }
+    }
+  },
+  "datasets": {
+    "mvtec": {
+      "source_session": "2D_non_dagm",
+      "wall_time_s": 1602.87,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "checkpoint_shas": {
+        "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+        "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      },
+      "heatmap_pack_samples": 24,
+      "heatmap_pack_bytes": 7374827
+    },
+    "visa": {
+      "source_session": "2D_non_dagm",
+      "wall_time_s": 1976.654,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "checkpoint_shas": {
+        "mrad-ft": "67f9325ebc0950d47e25f0f6be1a467b6cd7652ccf0b7e731f63709a9311cf4c",
+        "mrad-clip": "67c48d1a8c5b8bda6f22133ff301d7d469d6591e19378554dac6d74d7f418710"
+      },
+      "heatmap_pack_samples": 24,
+      "heatmap_pack_bytes": 7997253
+    },
+    "btad": {
+      "source_session": "2D_non_dagm",
+      "wall_time_s": 884.439,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "checkpoint_shas": {
+        "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+        "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      },
+      "heatmap_pack_samples": 15,
+      "heatmap_pack_bytes": 4580084
+    },
+    "mpdd": {
+      "source_session": "2D_non_dagm",
+      "wall_time_s": 490.952,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "checkpoint_shas": {
+        "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+        "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      },
+      "heatmap_pack_samples": 21,
+      "heatmap_pack_bytes": 6028495
+    },
+    "dtd_synthetic": {
+      "source_session": "2D_non_dagm",
+      "wall_time_s": 1127.771,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "checkpoint_shas": {
+        "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+        "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      },
+      "heatmap_pack_samples": 24,
+      "heatmap_pack_bytes": 8616853
+    },
+    "ksdd2": {
+      "source_session": "2D_non_dagm",
+      "wall_time_s": 1985.095,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "checkpoint_shas": {
+        "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+        "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      },
+      "heatmap_pack_samples": 12,
+      "heatmap_pack_bytes": 3801288
+    },
+    "sdd": {
+      "source_session": "2D_non_dagm",
+      "wall_time_s": 788.586,
+      "split_comparison_status": "DIFFERS_FROM_PAPER (Δ_norm=+166, Δ_anom=-22, Δ_total=+144; got=(347,52), paper=(181,74))",
+      "paper_comparable": false,
+      "heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "checkpoint_shas": {
+        "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+        "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      },
+      "heatmap_pack_samples": 12,
+      "heatmap_pack_bytes": 3266139
+    },
+    "dagm": {
+      "source_session": "2E_dagm",
+      "wall_time_s": 5447.956,
+      "split_comparison_status": "DIFFERS_FROM_PAPER (Δ_norm=+4996, Δ_anom=-946, Δ_total=+4050; got=(6996,1054), paper=(2000,2000))",
+      "paper_comparable": false,
+      "heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "checkpoint_shas": {
+        "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+        "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      },
+      "heatmap_pack_samples": 24,
+      "heatmap_pack_bytes": 6566870
+    }
+  }
+}

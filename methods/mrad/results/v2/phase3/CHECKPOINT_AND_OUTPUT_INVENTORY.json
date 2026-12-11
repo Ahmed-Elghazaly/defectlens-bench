@@ -1,0 +1,307 @@
+{
+  "schema_version": "mrad_phase3_inventory_v1",
+  "generated_at_utc": "2026-12-10T13:33:15+00:00",
+  "phase2_checkpoints_and_banks": {
+    "visa": {
+      "ft_plus_s111": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\visa\\ft_plus_s111\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43"
+      },
+      "ft_plus_s222": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\visa\\ft_plus_s222\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "b4e708f3e7a2c9121cf2b4ec8c8864421a5831516ee7990ae1ba3ac4783b3aaf"
+      },
+      "ft_plus_s333": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\visa\\ft_plus_s333\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "e3b94a06eab7dc3ab9deda3462babd1053a87e26dcf6de163a3a105c91d8c073"
+      },
+      "clip_plus_s111": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\visa\\clip_plus_s111\\mrad_clip_plus_final.pth",
+        "size_bytes": 57275411,
+        "sha256": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+      }
+    },
+    "mvtec": {
+      "ft_plus_s111": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\mvtec\\ft_plus_s111\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "67f9325ebc0950d47e25f0f6be1a467b6cd7652ccf0b7e731f63709a9311cf4c"
+      },
+      "ft_plus_s222": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\mvtec\\ft_plus_s222\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "2aa9cfb1a0af65926406ae697c4c8872b5d0ffbf28947f53fafb4e9339207501"
+      },
+      "ft_plus_s333": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\mvtec\\ft_plus_s333\\mrad_ft_plus_final.pth",
+        "size_bytes": 11027213,
+        "sha256": "005381906c613eb232e0f387336f3053278660e157ffe85c180e0d854d9d5629"
+      },
+      "clip_plus_s111": {
+        "path": "D:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\final_ckpts\\mvtec\\clip_plus_s111\\mrad_clip_plus_final.pth",
+        "size_bytes": 57275475,
+        "sha256": "67c48d1a8c5b8bda6f22133ff301d7d469d6591e19378554dac6d74d7f418710"
+      }
+    }
+  },
+  "frozen_configs": {
+    "final_ft_plus.yaml": "3f9cdfb5c473d0525458695f21f8553c7021ac3bc9f51ea3dc35c7575b4c3573",
+    "final_clip_plus.yaml": "e2991a28995b6751a335c0b7fac06fe2613f1eada77d9982423f46b7dc75d0e7",
+    "phase2_ablation_grid.yaml": "e46ba69b163093a6b4b631082da889272929a5535537ec2ac6332f28582ca396"
+  },
+  "phase3_output_files": [
+    {
+      "relpath": "CHECKPOINT_AND_OUTPUT_INVENTORY.json",
+      "size_bytes": 11806,
+      "sha256": "6d37e900f190bc14897cb07ad251482fe4e9878a20a20a16845f3d5ab0e2161b"
+    },
+    {
+      "relpath": "docs/Anomaly_Detection_Benchmark_Complete_MRAD_v2.csv",
+      "size_bytes": 21118,
+      "sha256": "30b98d1c655a47bd828b28672fad80e6ffb9f47b27e680ace37f96ac8fb19b18"
+    },
+    {
+      "relpath": "docs/Anomaly_Detection_Benchmark_Complete_MRAD_v2.pdf",
+      "size_bytes": 43597,
+      "sha256": "41cb9375fc770dfd907fc6bc8908e1ac76ce7f766dc3c583702d28bcb890a67c"
+    },
+    {
+      "relpath": "docs/Anomaly_Detection_Benchmark_Complete_MRAD_v2.xlsx",
+      "size_bytes": 26762,
+      "sha256": "f8377b612eedca435ccb69c3f13da90366fae87abeb763456b8192501313515b"
+    },
+    {
+      "relpath": "docs/MRAD_v2_Week12_Gaps_and_Extensions_Report.pdf",
+      "size_bytes": 84650,
+      "sha256": "93bda5f1e3a549d4a72422ba817e30f91fb3318a64e0086d4281d86ead390b93"
+    },
+    {
+      "relpath": "docs/MRAD_v2_Week12_Presentation.pdf",
+      "size_bytes": 4666023,
+      "sha256": "2672b71ea3dec3148fadb969219f2ba0192b0d1f38fe94cb7fa70c0fa8372b91"
+    },
+    {
+      "relpath": "docs/MRAD_v2_Week12_Presentation.pptx",
+      "size_bytes": 15379905,
+      "sha256": "3211706c6db4bea53136229dd76906f1ce1e714dca1cc43e47cad99e316bd628"
+    },
+    {
+      "relpath": "ENVIRONMENT_LOCK.json",
+      "size_bytes": 915,
+      "sha256": "05314f0c5d991d987440d03ecfb605cebda8f9c64c7d58213d2895988bbba2a6"
+    },
+    {
+      "relpath": "figures/fig01_industrial_phase1_vs_phase2_bars.png",
+      "size_bytes": 230762,
+      "sha256": "9c57144067dd809fe81588398ad02fdf5047824cfc972ea7ba38f6e43ece9efb"
+    },
+    {
+      "relpath": "figures/fig02_phase2_delta_heatmap.png",
+      "size_bytes": 369158,
+      "sha256": "d899463878d1ab5272ab0b2772cca073b998cef0a5c381183d35e2419ccea514"
+    },
+    {
+      "relpath": "figures/fig03_f2_f4_causal_pro_vs_aupro.png",
+      "size_bytes": 266086,
+      "sha256": "c64777d90d7e8e66e538a8874d30e16533b9a57751f93f0948ef54d5768dfba0"
+    },
+    {
+      "relpath": "figures/fig04_wave1_ablation_leaderboard.png",
+      "size_bytes": 459562,
+      "sha256": "2ef62f2f44680a94d68c7242dcaed77008a893e059b5b1d67b400ab66db0572a"
+    },
+    {
+      "relpath": "figures/fig05_full_18_benchmark_overview.png",
+      "size_bytes": 247870,
+      "sha256": "8a01b2bd4ab733f8976905f22be76ae2d88e36ed84417bdee735d3b4657e0063"
+    },
+    {
+      "relpath": "heatmaps/grid_btad_220dpi.png",
+      "size_bytes": 4537714,
+      "sha256": "530d6a53fc75b7fa73acbc251c782d710249f999a400448cfb3c8f91d1f3a02a"
+    },
+    {
+      "relpath": "heatmaps/grid_dagm_220dpi.png",
+      "size_bytes": 3571815,
+      "sha256": "1d2ec23456cfb446a36087da4301c7671f5e7d43ccdd232682a9c377181e8922"
+    },
+    {
+      "relpath": "heatmaps/grid_dtd_synthetic_220dpi.png",
+      "size_bytes": 5877566,
+      "sha256": "3cf41d04530df519cc2a1db300781ec4c9e77f51709de2738a7491cb51d78339"
+    },
+    {
+      "relpath": "heatmaps/grid_ksdd2_220dpi.png",
+      "size_bytes": 4434023,
+      "sha256": "cf08499da6a8749faf8bcd1cb66af905b3111de333e15ecf876f670c7f03ebaa"
+    },
+    {
+      "relpath": "heatmaps/grid_mpdd_220dpi.png",
+      "size_bytes": 2941491,
+      "sha256": "dc1dddc6910aecae391dda9cc7733027cf5a6652233e2d03131818e600683c7b"
+    },
+    {
+      "relpath": "heatmaps/grid_mvtec_220dpi.png",
+      "size_bytes": 3950482,
+      "sha256": "a2aa2f55e9514565b24f26c75f65e15b79c9d080748303d338607b3242afbf5e"
+    },
+    {
+      "relpath": "heatmaps/grid_sdd_220dpi.png",
+      "size_bytes": 3296842,
+      "sha256": "2b299b9c4f1fc676e27b99c8b5425d2b728f17769d7a16c4d610da7dc1778d7e"
+    },
+    {
+      "relpath": "heatmaps/grid_visa_220dpi.png",
+      "size_bytes": 3685704,
+      "sha256": "c7e839c63dbbeb198203b007303746d1466d0e5188e153ef469e399c41243f04"
+    },
+    {
+      "relpath": "heatmaps/HEATMAP_INDEX.json",
+      "size_bytes": 5108,
+      "sha256": "a611f8cdad197b94fb977e487301b88cecbf3b7972a97286c7bdf0264308b8f4"
+    },
+    {
+      "relpath": "heatmaps/hero_8_industrial_datasets_220dpi.png",
+      "size_bytes": 6053228,
+      "sha256": "5bc41d5b0e1d506e1cf63a6ff28c108a765b7460b98a7aec04399cc554d2e6aa"
+    },
+    {
+      "relpath": "metadata/consolidated_phase2_manifest.json",
+      "size_bytes": 7189,
+      "sha256": "ece4b17796354ec06b1127967060c50c22f08acfc61a5f1a27583873718c5890"
+    },
+    {
+      "relpath": "metadata/DATASET_PROTOCOL_MATRIX.csv",
+      "size_bytes": 19185,
+      "sha256": "ae13cc00dd8d2e7fc16ff258617ac4076769842a7d50604bf1b8073112876e4f"
+    },
+    {
+      "relpath": "metadata/F2_FULL_DIAGNOSTICS_ANALYSIS.md",
+      "size_bytes": 8316,
+      "sha256": "74950c3ed9d628abca404bcbd989afc014528ff4c20ad570a2820d427030a1e1"
+    },
+    {
+      "relpath": "metadata/F2_FULL_DIAGNOSTICS_SUMMARY.csv",
+      "size_bytes": 7804,
+      "sha256": "757c0c29eecdd68983cdf7fdf67ea7893f29f35476626a7a5b4c8a4049703ff7"
+    },
+    {
+      "relpath": "metadata/METRICS.md",
+      "size_bytes": 9645,
+      "sha256": "d08da906d6f8cfcfb8001712500f35c8846528a6ceafd48a73d6fc095c138f9d"
+    },
+    {
+      "relpath": "metadata/PHASE1_CLOSEOUT_AUDIT.md",
+      "size_bytes": 10990,
+      "sha256": "b150084b11cb0966af77fa22a089f8820b821f427206572d6719cafd86cb20b6"
+    },
+    {
+      "relpath": "metadata/SKIPPED_DATASETS.csv",
+      "size_bytes": 1531,
+      "sha256": "e084d29e11c84e224b84cc3f87a23137bd31289412bd10d1de6cb63c6b4baa4d"
+    },
+    {
+      "relpath": "metadata/TABLE_FILL_MATRIX.csv",
+      "size_bytes": 429127,
+      "sha256": "365b05ba50dbc8ee12df4e07bf706a810e91962500d33c442ae7c1a18807e39a"
+    },
+    {
+      "relpath": "metadata/WAVE1_SCREENING_DECISION_REPORT.md",
+      "size_bytes": 17961,
+      "sha256": "49d5f79ccc1932b632d336fc143d4580681a7f4acb24e059dcd13ff9de327440"
+    },
+    {
+      "relpath": "metadata/WAVE2_INTEGRITY_AUDIT.json",
+      "size_bytes": 25709,
+      "sha256": "4a9ff7a9a104813488b1ac0689bdee92b2df4dccbb5509b7dfb4903dab747210"
+    },
+    {
+      "relpath": "MRAD_v2_master_export_cpu_executed.ipynb",
+      "size_bytes": 191597,
+      "sha256": "91f6c59858cc178790d413de1f13f6dd2a5cb378fc131f886d6d6f88e33e3a0f"
+    },
+    {
+      "relpath": "PHASE3_EXPORT_SUMMARY.json",
+      "size_bytes": 6254,
+      "sha256": "242ef2cdf9d5333b8a88c035f690b9d9facb4e6af6094fac18472550dfa3314f"
+    },
+    {
+      "relpath": "REPRODUCTION_COMMANDS.md",
+      "size_bytes": 822,
+      "sha256": "6217ae96b271d7fde9338534e3dfeda2d04a8cb7a9d4602900ea150b774bb485"
+    },
+    {
+      "relpath": "RESULTS_PROVENANCE.csv",
+      "size_bytes": 671457,
+      "sha256": "ba187069e606d95c1983be94dac55ef9bb47920ae96d55ff6695742905c9699b"
+    },
+    {
+      "relpath": "tables/mrad_expanded_team_table.csv",
+      "size_bytes": 13061,
+      "sha256": "1111a3339db651c5adddb6d2b3a084132cad1ffd4b2b25e9926d16dc0fb761f7"
+    },
+    {
+      "relpath": "tables/mrad_expanded_team_table.md",
+      "size_bytes": 16656,
+      "sha256": "c2d7fd5d5720fda2d9a1d1b449456a9669a2bfeb5b8db5f0e4ddd75ccea7a41c"
+    },
+    {
+      "relpath": "tables/mrad_expanded_team_table.tex",
+      "size_bytes": 5805,
+      "sha256": "7901e2eb8a8308d0659ac988dbff28f4a02ee2065213ad50942013d3009ecb03"
+    },
+    {
+      "relpath": "tables/mrad_expanded_team_table.xlsx",
+      "size_bytes": 14447,
+      "sha256": "692fcebae36eb3bcc85f2d6e745d91115660daa03c7f4b6aab136a6cb7aa8920"
+    },
+    {
+      "relpath": "tables/mrad_paper_vs_old_vs_improved.csv",
+      "size_bytes": 7259,
+      "sha256": "6119b8c1b640bbf642d70a3bd4f49656a3aa18493b8bdc15dd1d768885056312"
+    },
+    {
+      "relpath": "tables/mrad_paper_vs_old_vs_improved.md",
+      "size_bytes": 10086,
+      "sha256": "76ca501fed953704ae93aff15ef243e7f043b97435f2f08b3366041479988edc"
+    },
+    {
+      "relpath": "tables/mrad_paper_vs_old_vs_improved.tex",
+      "size_bytes": 3142,
+      "sha256": "0291df7cb2d48d8a017b2aed81e8608eb29ad84608dffe080cb936f0b7b53559"
+    },
+    {
+      "relpath": "tables/mrad_paper_vs_old_vs_improved.xlsx",
+      "size_bytes": 12130,
+      "sha256": "f73204ca0169da9a7e0b5a430556da51063346162a248ea6f5ae3a9f0ee2a197"
+    },
+    {
+      "relpath": "tables/MRAD_V2_MASTER_THESIS_TABLES.xlsx",
+      "size_bytes": 51629,
+      "sha256": "57429274ab269fe974c2335d5534022c9b62755fafb6568e629b6614d0c083ac"
+    },
+    {
+      "relpath": "tables/mrad_wave1_screening_ablations.csv",
+      "size_bytes": 21945,
+      "sha256": "6af4d978317c6bd927eda484e463987d466cf4c080cb1419fd038c905b7b427f"
+    },
+    {
+      "relpath": "tables/mrad_wave1_screening_ablations.md",
+      "size_bytes": 26547,
+      "sha256": "c9b300aa62cc3936ddf0fb66a108d9ae128c1776041bbc343e7c56b81ce66bb1"
+    },
+    {
+      "relpath": "tables/mrad_wave1_screening_ablations.tex",
+      "size_bytes": 7157,
+      "sha256": "5a0583d03497cb029a1a3f1f6bbaa1c1dd000d5f6923db7523ada6b93b602e8f"
+    },
+    {
+      "relpath": "tables/mrad_wave1_screening_ablations.xlsx",
+      "size_bytes": 17615,
+      "sha256": "78bd454e76254e642a9b932e9bc9f0411c0ea220d8016dafc42b32726cd1155c"
+    }
+  ]
+}

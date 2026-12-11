@@ -1,0 +1,25 @@
+{
+  "schema_version": "mrad_dataset_completion_v2",
+  "completed_at_utc": "2026-12-07T21:26:56+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+  "dataset": "endo",
+  "dataset_manifest_hash": "aaf43c77ec60b22103450fb2fffa59562be3b38374540f93591c60adc78e5f08",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "k": 0.5,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "checkpoint_shas": {
+    "mrad-tf": null,
+    "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+    "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+  },
+  "head_metric_files": {
+    "mrad-tf": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/endo/metrics_14_mrad_tf.json",
+    "mrad-ft": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/endo/metrics_14_mrad_ft.json",
+    "mrad-clip": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/endo/metrics_14_mrad_clip.json"
+  },
+  "shared_wall_time_s": 496.68
+}

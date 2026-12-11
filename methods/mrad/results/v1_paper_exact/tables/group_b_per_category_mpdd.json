@@ -1,0 +1,230 @@
+{
+  "caption": "Group B Per-Category Results on MPDD (Zero-Shot, VisA Auxiliary Memory Bank)",
+  "columns": [
+    "Dataset",
+    "Category",
+    "Model",
+    "P-AUROC",
+    "PRO",
+    "I-AUROC",
+    "I-AP"
+  ],
+  "rows": [
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_black",
+      "Model": "MRAD-TF",
+      "P-AUROC": "92.78",
+      "PRO": "72.24",
+      "I-AUROC": "68.62",
+      "I-AP": "75.72"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_black",
+      "Model": "MRAD-FT",
+      "P-AUROC": "98.16",
+      "PRO": "62.96",
+      "I-AUROC": "66.76",
+      "I-AP": "80.40"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_black",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "97.36",
+      "PRO": "91.40",
+      "I-AUROC": "64.43",
+      "I-AP": "77.57"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_brown",
+      "Model": "MRAD-TF",
+      "P-AUROC": "91.71",
+      "PRO": "72.42",
+      "I-AUROC": "60.63",
+      "I-AP": "69.73"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_brown",
+      "Model": "MRAD-FT",
+      "P-AUROC": "95.77",
+      "PRO": "55.04",
+      "I-AUROC": "62.90",
+      "I-AP": "79.92"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_brown",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "95.61",
+      "PRO": "74.93",
+      "I-AUROC": "63.65",
+      "I-AP": "78.42"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_white",
+      "Model": "MRAD-TF",
+      "P-AUROC": "93.83",
+      "PRO": "82.65",
+      "I-AUROC": "66.67",
+      "I-AP": "73.07"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_white",
+      "Model": "MRAD-FT",
+      "P-AUROC": "99.62",
+      "PRO": "60.71",
+      "I-AUROC": "80.00",
+      "I-AP": "76.16"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "bracket_white",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "99.48",
+      "PRO": "98.00",
+      "I-AUROC": "78.44",
+      "I-AP": "66.65"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "connector",
+      "Model": "MRAD-TF",
+      "P-AUROC": "94.78",
+      "PRO": "83.17",
+      "I-AUROC": "64.05",
+      "I-AP": "54.60"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "connector",
+      "Model": "MRAD-FT",
+      "P-AUROC": "96.73",
+      "PRO": "49.04",
+      "I-AUROC": "79.29",
+      "I-AP": "63.97"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "connector",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "97.10",
+      "PRO": "89.16",
+      "I-AUROC": "80.24",
+      "I-AP": "68.65"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "metal_plate",
+      "Model": "MRAD-TF",
+      "P-AUROC": "91.89",
+      "PRO": "78.05",
+      "I-AUROC": "97.89",
+      "I-AP": "99.28"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "metal_plate",
+      "Model": "MRAD-FT",
+      "P-AUROC": "97.94",
+      "PRO": "84.52",
+      "I-AUROC": "98.16",
+      "I-AP": "99.34"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "metal_plate",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "97.80",
+      "PRO": "93.96",
+      "I-AUROC": "94.69",
+      "I-AP": "98.16"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "tubes",
+      "Model": "MRAD-TF",
+      "P-AUROC": "91.13",
+      "PRO": "68.83",
+      "I-AUROC": "49.46",
+      "I-AP": "70.26"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "tubes",
+      "Model": "MRAD-FT",
+      "P-AUROC": "98.61",
+      "PRO": "65.85",
+      "I-AUROC": "95.47",
+      "I-AP": "97.77"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "tubes",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "97.93",
+      "PRO": "91.12",
+      "I-AUROC": "97.92",
+      "I-AP": "99.04"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "MEAN",
+      "Model": "MRAD-TF",
+      "P-AUROC": "92.69",
+      "PRO": "76.23",
+      "I-AUROC": "67.88",
+      "I-AP": "73.78"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "MEAN",
+      "Model": "MRAD-FT",
+      "P-AUROC": "97.81",
+      "PRO": "63.02",
+      "I-AUROC": "80.43",
+      "I-AP": "82.93"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "MEAN",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "97.55",
+      "PRO": "89.76",
+      "I-AUROC": "79.89",
+      "I-AP": "81.41"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "STD",
+      "Model": "MRAD-TF",
+      "P-AUROC": "1.27",
+      "PRO": "5.45",
+      "I-AUROC": "14.77",
+      "I-AP": "13.24"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "STD",
+      "Model": "MRAD-FT",
+      "P-AUROC": "1.25",
+      "PRO": "11.07",
+      "I-AUROC": "13.14",
+      "I-AP": "12.32"
+    },
+    {
+      "Dataset": "MPDD",
+      "Category": "STD",
+      "Model": "MRAD-CLIP",
+      "P-AUROC": "1.15",
+      "PRO": "7.19",
+      "I-AUROC": "13.22",
+      "I-AP": "12.88"
+    }
+  ]
+}

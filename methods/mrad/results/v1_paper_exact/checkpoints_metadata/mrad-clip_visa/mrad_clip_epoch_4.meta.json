@@ -1,0 +1,74 @@
+{
+  "checkpoint_file": "mrad_clip_epoch_4.pth",
+  "checkpoint_sha256": "59bd087ae854de67a28aa90ad134305e568c5e6e37a38cf2ca4e2f1789556822",
+  "size_bytes": 57275539,
+  "meta": {
+    "schema_version": "mrad_ckpt_v2",
+    "saved_at_utc": "2026-11-30T01:34:06+00:00",
+    "checkpoint_kind": "epoch_4",
+    "epoch": 4,
+    "step": 271,
+    "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+    "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+    "model_type": "mrad-clip",
+    "dataset": "visa",
+    "aux_dataset": "visa",
+    "seed": 111,
+    "paper_exact": true,
+    "learning_rate": 0.0005,
+    "cls_loss": "bce",
+    "ft_epochs": 1,
+    "clip_epochs": 5,
+    "batch_size": 8,
+    "image_size": 518,
+    "features_list": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "feature_map_layer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "n_ctx": 12,
+    "depth": 9,
+    "t_n_ctx": 4,
+    "scheduler_cfg": {
+      "stage1_scheduler": null,
+      "stage2_scheduler": null
+    },
+    "optimizer_cfg": {
+      "type": "Adam",
+      "lr": 0.0005,
+      "betas": [
+        0.5,
+        0.999
+      ]
+    },
+    "trainable_param_report": {
+      "architecturally_present_params": 14214400,
+      "requires_grad_true_params": 14214400,
+      "nonzero_grad_params_observed": 0,
+      "dead_prompt_learner_mlp_params": 4722432,
+      "dead_compound_prompt_projections_params": 5512192,
+      "expected_active_params_across_training": 3979776,
+      "paper_table4_reported_params": 9491968,
+      "arch_minus_paper_diff": 4722432,
+      "reconciled_with_paper_table4": true
+    },
+    "dataset_manifest_hash": "8d7763fdfafa4f7d47a629ae03134a6c407b07c60d8c69fe01a94a00107d77e4",
+    "memory_bank_hashes": {
+      "image_bank_sha256": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+      "patch_bank_sha256": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+    },
+    "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+    "ablation_flags": {
+      "use_ft_scheduler": false,
+      "use_bg_dice_stage1": false,
+      "amp": false
+    }
+  }
+}

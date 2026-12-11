@@ -1,0 +1,39 @@
+{
+  "schema_version": "mrad_phase2_dataset_completion_v1",
+  "completed_at_utc": "2026-12-09T22:27:27+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "p2_aux_visa_clip_ablation_b_warmup_ema",
+  "dataset": "visa_aux_val",
+  "heads": [
+    "mrad-clip"
+  ],
+  "dataset_manifest_hash": "4965e8f00d0ec3bfb898b39c9698427c4b34d8e40a30a81dec87af12da9f49fa",
+  "split_comparison_status": "AUX_VAL_FOLD",
+  "paper_comparable": false,
+  "comparability_note": "family-level held-out auxiliary validation fold (Phase 2 selection)",
+  "head_inference_configs": {
+    "mrad-clip": {
+      "k": 0.5,
+      "top_m": null,
+      "use_hflip_tta": false,
+      "top_percentiles": [
+        0.01
+      ],
+      "percentile_weights": [
+        1.0
+      ]
+    }
+  },
+  "checkpoint_shas": {
+    "mrad-clip": "24a9b2b41e5df8859fa8d6a715f17c2cce0d4f79399626899e0ec3bf9c134cb9"
+  },
+  "head_metric_files": {
+    "mrad-clip": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/visa/clip_ablation_b_warmup_ema/val_eval/metrics_14_mrad_clip.json"
+  },
+  "heatmap_pack_samples": 0,
+  "heatmap_pack_bytes": 0,
+  "shared_wall_time_s": 341.295,
+  "peak_vram_mb": 2135.62,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02"
+}

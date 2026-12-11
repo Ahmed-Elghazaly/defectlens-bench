@@ -1,0 +1,25 @@
+{
+  "schema_version": "mrad_dataset_completion_v2",
+  "completed_at_utc": "2026-12-08T18:20:30+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+  "dataset": "liver_ct",
+  "dataset_manifest_hash": "241049c7de17d779ad3cc4b4b247d1f7039861813cb95089f7e00aab1a08f370",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "k": 0.5,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "checkpoint_shas": {
+    "mrad-tf": null,
+    "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+    "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+  },
+  "head_metric_files": {
+    "mrad-tf": "/content/mrad_v2_work/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/liver_ct/metrics_14_mrad_tf.json",
+    "mrad-ft": "/content/mrad_v2_work/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/liver_ct/metrics_14_mrad_ft.json",
+    "mrad-clip": "/content/mrad_v2_work/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/liver_ct/metrics_14_mrad_clip.json"
+  },
+  "shared_wall_time_s": 627.763
+}

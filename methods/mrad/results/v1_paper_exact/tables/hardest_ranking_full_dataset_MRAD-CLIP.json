@@ -1,0 +1,551 @@
+{
+  "total_images_ranked": 1725,
+  "ranking_scope": "FULL_DATASET_100PCT",
+  "global_score_mode": "category_z_normalized",
+  "per_category": {
+    "bottle": {
+      "hardest_normal": {
+        "global_idx": 64,
+        "cls": "bottle",
+        "label": 0,
+        "cls_label_idx": 1,
+        "img_path": "/kaggle/working/data/MVTEC/bottle/test/good/001.png",
+        "score": 0.7521190643310547,
+        "y_cls": 0.8738294243812561,
+        "topk_mean": 0.6304087042808533,
+        "map_file": "",
+        "z_score": -0.32203223416779936
+      },
+      "hardest_defective": {
+        "global_idx": 58,
+        "cls": "bottle",
+        "label": 1,
+        "cls_label_idx": 58,
+        "img_path": "/kaggle/working/data/MVTEC/bottle/test/contamination/016.png",
+        "score": 0.5568927079439163,
+        "y_cls": 0.806739330291748,
+        "topk_mean": 0.3070460855960846,
+        "map_file": "",
+        "z_score": -1.581701995033267
+      },
+      "n_normal": 20,
+      "n_anomaly": 63
+    },
+    "cable": {
+      "hardest_normal": {
+        "global_idx": 153,
+        "cls": "cable",
+        "label": 0,
+        "cls_label_idx": 10,
+        "img_path": "/kaggle/working/data/MVTEC/cable/test/good/010.png",
+        "score": 0.7410790920257568,
+        "y_cls": 0.9233953356742859,
+        "topk_mean": 0.5587628483772278,
+        "map_file": "",
+        "z_score": 0.22137701808530053
+      },
+      "hardest_defective": {
+        "global_idx": 105,
+        "cls": "cable",
+        "label": 1,
+        "cls_label_idx": 22,
+        "img_path": "/kaggle/working/data/MVTEC/cable/test/cable_swap/009.png",
+        "score": 0.6033091247081757,
+        "y_cls": 0.8784429430961609,
+        "topk_mean": 0.32817530632019043,
+        "map_file": "",
+        "z_score": -1.642119660357536
+      },
+      "n_normal": 58,
+      "n_anomaly": 92
+    },
+    "capsule": {
+      "hardest_normal": {
+        "global_idx": 290,
+        "cls": "capsule",
+        "label": 0,
+        "cls_label_idx": 12,
+        "img_path": "/kaggle/working/data/MVTEC/capsule/test/good/012.png",
+        "score": 0.3405265435576439,
+        "y_cls": 0.5005636811256409,
+        "topk_mean": 0.1804894059896469,
+        "map_file": "maps/capsule__0__0012.npz",
+        "z_score": -0.680161465635528
+      },
+      "hardest_defective": {
+        "global_idx": 262,
+        "cls": "capsule",
+        "label": 1,
+        "cls_label_idx": 29,
+        "img_path": "/kaggle/working/data/MVTEC/capsule/test/faulty_imprint/006.png",
+        "score": 0.27532626688480377,
+        "y_cls": 0.45599424839019775,
+        "topk_mean": 0.09465828537940979,
+        "map_file": "maps/capsule__1__0029.npz",
+        "z_score": -1.1320838563721984
+      },
+      "n_normal": 23,
+      "n_anomaly": 109
+    },
+    "carpet": {
+      "hardest_normal": {
+        "global_idx": 420,
+        "cls": "carpet",
+        "label": 0,
+        "cls_label_idx": 19,
+        "img_path": "/kaggle/working/data/MVTEC/carpet/test/good/019.png",
+        "score": 0.20602298714220524,
+        "y_cls": 0.3873182535171509,
+        "topk_mean": 0.024727720767259598,
+        "map_file": "maps/carpet__0__0019.npz",
+        "z_score": -1.332502306620697
+      },
+      "hardest_defective": {
+        "global_idx": 430,
+        "cls": "carpet",
+        "label": 1,
+        "cls_label_idx": 37,
+        "img_path": "/kaggle/working/data/MVTEC/carpet/test/hole/001.png",
+        "score": 0.22343293949961662,
+        "y_cls": 0.39693987369537354,
+        "topk_mean": 0.04992600530385971,
+        "map_file": "maps/carpet__1__0037.npz",
+        "z_score": -1.2494429409643184
+      },
+      "n_normal": 28,
+      "n_anomaly": 89
+    },
+    "grid": {
+      "hardest_normal": {
+        "global_idx": 519,
+        "cls": "grid",
+        "label": 0,
+        "cls_label_idx": 2,
+        "img_path": "/kaggle/working/data/MVTEC/grid/test/good/002.png",
+        "score": 0.34851276874542236,
+        "y_cls": 0.6300452947616577,
+        "topk_mean": 0.06698024272918701,
+        "map_file": "maps/grid__0__0002.npz",
+        "z_score": -0.7166138227698288
+      },
+      "hardest_defective": {
+        "global_idx": 552,
+        "cls": "grid",
+        "label": 1,
+        "cls_label_idx": 49,
+        "img_path": "/kaggle/working/data/MVTEC/grid/test/thread/003.png",
+        "score": 0.2719566849991679,
+        "y_cls": 0.5168749690055847,
+        "topk_mean": 0.02703840099275112,
+        "map_file": "maps/grid__1__0049.npz",
+        "z_score": -1.1293547817180323
+      },
+      "n_normal": 21,
+      "n_anomaly": 57
+    },
+    "hazelnut": {
+      "hardest_normal": {
+        "global_idx": 600,
+        "cls": "hazelnut",
+        "label": 0,
+        "cls_label_idx": 5,
+        "img_path": "/kaggle/working/data/MVTEC/hazelnut/test/good/005.png",
+        "score": 0.8570847511291504,
+        "y_cls": 0.8781951665878296,
+        "topk_mean": 0.8359743356704712,
+        "map_file": "",
+        "z_score": 0.4461403743134344
+      },
+      "hardest_defective": {
+        "global_idx": 661,
+        "cls": "hazelnut",
+        "label": 1,
+        "cls_label_idx": 61,
+        "img_path": "/kaggle/working/data/MVTEC/hazelnut/test/print/008.png",
+        "score": 0.6095448285341263,
+        "y_cls": 0.7297687530517578,
+        "topk_mean": 0.48932090401649475,
+        "map_file": "",
+        "z_score": -1.9995962872943813
+      },
+      "n_normal": 40,
+      "n_anomaly": 70
+    },
+    "leather": {
+      "hardest_normal": {
+        "global_idx": 774,
+        "cls": "leather",
+        "label": 0,
+        "cls_label_idx": 30,
+        "img_path": "/kaggle/working/data/MVTEC/leather/test/good/030.png",
+        "score": 0.3836177494376898,
+        "y_cls": 0.7098017930984497,
+        "topk_mean": 0.057433705776929855,
+        "map_file": "",
+        "z_score": -1.123486019394551
+      },
+      "hardest_defective": {
+        "global_idx": 725,
+        "cls": "leather",
+        "label": 1,
+        "cls_label_idx": 55,
+        "img_path": "/kaggle/working/data/MVTEC/leather/test/glue/000.png",
+        "score": 0.5918830782175064,
+        "y_cls": 0.8458282947540283,
+        "topk_mean": 0.3379378616809845,
+        "map_file": "",
+        "z_score": -0.3726046098782377
+      },
+      "n_normal": 32,
+      "n_anomaly": 92
+    },
+    "metal_nut": {
+      "hardest_normal": {
+        "global_idx": 876,
+        "cls": "metal_nut",
+        "label": 0,
+        "cls_label_idx": 12,
+        "img_path": "/kaggle/working/data/MVTEC/metal_nut/test/good/012.png",
+        "score": 0.8215689659118652,
+        "y_cls": 0.8456445932388306,
+        "topk_mean": 0.7974933385848999,
+        "map_file": "maps/metal_nut__0__0012.npz",
+        "z_score": 0.02582438461126934
+      },
+      "hardest_defective": {
+        "global_idx": 852,
+        "cls": "metal_nut",
+        "label": 1,
+        "cls_label_idx": 58,
+        "img_path": "/kaggle/working/data/MVTEC/metal_nut/test/flip/011.png",
+        "score": 0.612501472234726,
+        "y_cls": 0.8318613171577454,
+        "topk_mean": 0.39314162731170654,
+        "map_file": "",
+        "z_score": -2.027845761299144
+      },
+      "n_normal": 22,
+      "n_anomaly": 93
+    },
+    "pill": {
+      "hardest_normal": {
+        "global_idx": 1031,
+        "cls": "pill",
+        "label": 0,
+        "cls_label_idx": 14,
+        "img_path": "/kaggle/working/data/MVTEC/pill/test/good/014.png",
+        "score": 0.600936233997345,
+        "y_cls": 0.6370849609375,
+        "topk_mean": 0.5647875070571899,
+        "map_file": "",
+        "z_score": 0.38167074111756183
+      },
+      "hardest_defective": {
+        "global_idx": 911,
+        "cls": "pill",
+        "label": 1,
+        "cls_label_idx": 2,
+        "img_path": "/kaggle/working/data/MVTEC/pill/test/color/002.png",
+        "score": 0.3107077479362488,
+        "y_cls": 0.46182745695114136,
+        "topk_mean": 0.1595880389213562,
+        "map_file": "",
+        "z_score": -1.7592094452812566
+      },
+      "n_normal": 26,
+      "n_anomaly": 141
+    },
+    "screw": {
+      "hardest_normal": {
+        "global_idx": 1084,
+        "cls": "screw",
+        "label": 0,
+        "cls_label_idx": 8,
+        "img_path": "/kaggle/working/data/MVTEC/screw/test/good/008.png",
+        "score": 0.7303226888179779,
+        "y_cls": 0.9337031245231628,
+        "topk_mean": 0.526942253112793,
+        "map_file": "",
+        "z_score": 1.1855957899381755
+      },
+      "hardest_defective": {
+        "global_idx": 1230,
+        "cls": "screw",
+        "label": 1,
+        "cls_label_idx": 113,
+        "img_path": "/kaggle/working/data/MVTEC/screw/test/thread_top/017.png",
+        "score": 0.5514890998601913,
+        "y_cls": 0.9416625499725342,
+        "topk_mean": 0.1613156497478485,
+        "map_file": "",
+        "z_score": -1.6873450527033458
+      },
+      "n_normal": 41,
+      "n_anomaly": 119
+    },
+    "tile": {
+      "hardest_normal": {
+        "global_idx": 1290,
+        "cls": "tile",
+        "label": 0,
+        "cls_label_idx": 19,
+        "img_path": "/kaggle/working/data/MVTEC/tile/test/good/019.png",
+        "score": 0.5226354822516441,
+        "y_cls": 0.8143033981323242,
+        "topk_mean": 0.23096756637096405,
+        "map_file": "",
+        "z_score": -0.7138626613303356
+      },
+      "hardest_defective": {
+        "global_idx": 1316,
+        "cls": "tile",
+        "label": 1,
+        "cls_label_idx": 47,
+        "img_path": "/kaggle/working/data/MVTEC/tile/test/gray_stroke/012.png",
+        "score": 0.42427648045122623,
+        "y_cls": 0.7869433164596558,
+        "topk_mean": 0.06160964444279671,
+        "map_file": "",
+        "z_score": -1.1544307000514467
+      },
+      "n_normal": 33,
+      "n_anomaly": 84
+    },
+    "toothbrush": {
+      "hardest_normal": {
+        "global_idx": 1386,
+        "cls": "toothbrush",
+        "label": 0,
+        "cls_label_idx": 3,
+        "img_path": "/kaggle/working/data/MVTEC/toothbrush/test/good/003.png",
+        "score": 0.595172330737114,
+        "y_cls": 0.7721487283706665,
+        "topk_mean": 0.4181959331035614,
+        "map_file": "",
+        "z_score": -0.4000568574741856
+      },
+      "hardest_defective": {
+        "global_idx": 1371,
+        "cls": "toothbrush",
+        "label": 1,
+        "cls_label_idx": 18,
+        "img_path": "/kaggle/working/data/MVTEC/toothbrush/test/defective/018.png",
+        "score": 0.5319622755050659,
+        "y_cls": 0.86320960521698,
+        "topk_mean": 0.20071494579315186,
+        "map_file": "",
+        "z_score": -0.9978081331028819
+      },
+      "n_normal": 12,
+      "n_anomaly": 30
+    },
+    "transistor": {
+      "hardest_normal": {
+        "global_idx": 1452,
+        "cls": "transistor",
+        "label": 0,
+        "cls_label_idx": 27,
+        "img_path": "/kaggle/working/data/MVTEC/transistor/test/good/027.png",
+        "score": 0.6921342313289642,
+        "y_cls": 0.7953342795372009,
+        "topk_mean": 0.5889341831207275,
+        "map_file": "",
+        "z_score": 0.8976960715988257
+      },
+      "hardest_defective": {
+        "global_idx": 1487,
+        "cls": "transistor",
+        "label": 1,
+        "cls_label_idx": 32,
+        "img_path": "/kaggle/working/data/MVTEC/transistor/test/misplaced/002.png",
+        "score": 0.47026754915714264,
+        "y_cls": 0.8199948072433472,
+        "topk_mean": 0.12054029107093811,
+        "map_file": "",
+        "z_score": -1.215599663545241
+      },
+      "n_normal": 60,
+      "n_anomaly": 40
+    },
+    "wood": {
+      "hardest_normal": {
+        "global_idx": 1530,
+        "cls": "wood",
+        "label": 0,
+        "cls_label_idx": 16,
+        "img_path": "/kaggle/working/data/MVTEC/wood/test/good/016.png",
+        "score": 0.6566941142082214,
+        "y_cls": 0.9133365154266357,
+        "topk_mean": 0.40005171298980713,
+        "map_file": "",
+        "z_score": -0.5728427773505342
+      },
+      "hardest_defective": {
+        "global_idx": 1554,
+        "cls": "wood",
+        "label": 1,
+        "cls_label_idx": 40,
+        "img_path": "/kaggle/working/data/MVTEC/wood/test/scratch/001.png",
+        "score": 0.5476769506931305,
+        "y_cls": 0.8008713126182556,
+        "topk_mean": 0.29448258876800537,
+        "map_file": "",
+        "z_score": -1.096935988833639
+      },
+      "n_normal": 19,
+      "n_anomaly": 60
+    },
+    "zipper": {
+      "hardest_normal": {
+        "global_idx": 1645,
+        "cls": "zipper",
+        "label": 0,
+        "cls_label_idx": 3,
+        "img_path": "/kaggle/working/data/MVTEC/zipper/test/good/003.png",
+        "score": 0.19323545135557652,
+        "y_cls": 0.35033491253852844,
+        "topk_mean": 0.03613599017262459,
+        "map_file": "maps/zipper__0__0003.npz",
+        "z_score": -0.7212385597928594
+      },
+      "hardest_defective": {
+        "global_idx": 1633,
+        "cls": "zipper",
+        "label": 1,
+        "cls_label_idx": 59,
+        "img_path": "/kaggle/working/data/MVTEC/zipper/test/fabric_interior/007.png",
+        "score": 0.18251438438892365,
+        "y_cls": 0.327152281999588,
+        "topk_mean": 0.03787648677825928,
+        "map_file": "maps/zipper__1__0059.npz",
+        "z_score": -0.7974799748273858
+      },
+      "n_normal": 32,
+      "n_anomaly": 119
+    }
+  },
+  "global_hardest_normal": [
+    {
+      "global_idx": 1084,
+      "cls": "screw",
+      "label": 0,
+      "cls_label_idx": 8,
+      "img_path": "/kaggle/working/data/MVTEC/screw/test/good/008.png",
+      "score": 0.7303226888179779,
+      "y_cls": 0.9337031245231628,
+      "topk_mean": 0.526942253112793,
+      "map_file": "",
+      "z_score": 1.1855957899381755
+    },
+    {
+      "global_idx": 1111,
+      "cls": "screw",
+      "label": 0,
+      "cls_label_idx": 35,
+      "img_path": "/kaggle/working/data/MVTEC/screw/test/good/035.png",
+      "score": 0.7212296426296234,
+      "y_cls": 0.923961877822876,
+      "topk_mean": 0.5184974074363708,
+      "map_file": "",
+      "z_score": 1.039517058695378
+    },
+    {
+      "global_idx": 1452,
+      "cls": "transistor",
+      "label": 0,
+      "cls_label_idx": 27,
+      "img_path": "/kaggle/working/data/MVTEC/transistor/test/good/027.png",
+      "score": 0.6921342313289642,
+      "y_cls": 0.7953342795372009,
+      "topk_mean": 0.5889341831207275,
+      "map_file": "",
+      "z_score": 0.8976960715988257
+    },
+    {
+      "global_idx": 1469,
+      "cls": "transistor",
+      "label": 0,
+      "cls_label_idx": 44,
+      "img_path": "/kaggle/working/data/MVTEC/transistor/test/good/044.png",
+      "score": 0.6887123882770538,
+      "y_cls": 0.8221309185028076,
+      "topk_mean": 0.5552938580513,
+      "map_file": "",
+      "z_score": 0.8651027761244995
+    },
+    {
+      "global_idx": 1476,
+      "cls": "transistor",
+      "label": 0,
+      "cls_label_idx": 51,
+      "img_path": "/kaggle/working/data/MVTEC/transistor/test/good/051.png",
+      "score": 0.6839869022369385,
+      "y_cls": 0.8253411054611206,
+      "topk_mean": 0.5426326990127563,
+      "map_file": "",
+      "z_score": 0.8200921895988272
+    }
+  ],
+  "global_hardest_defective": [
+    {
+      "global_idx": 852,
+      "cls": "metal_nut",
+      "label": 1,
+      "cls_label_idx": 58,
+      "img_path": "/kaggle/working/data/MVTEC/metal_nut/test/flip/011.png",
+      "score": 0.612501472234726,
+      "y_cls": 0.8318613171577454,
+      "topk_mean": 0.39314162731170654,
+      "map_file": "",
+      "z_score": -2.027845761299144
+    },
+    {
+      "global_idx": 661,
+      "cls": "hazelnut",
+      "label": 1,
+      "cls_label_idx": 61,
+      "img_path": "/kaggle/working/data/MVTEC/hazelnut/test/print/008.png",
+      "score": 0.6095448285341263,
+      "y_cls": 0.7297687530517578,
+      "topk_mean": 0.48932090401649475,
+      "map_file": "",
+      "z_score": -1.9995962872943813
+    },
+    {
+      "global_idx": 849,
+      "cls": "metal_nut",
+      "label": 1,
+      "cls_label_idx": 55,
+      "img_path": "/kaggle/working/data/MVTEC/metal_nut/test/flip/008.png",
+      "score": 0.6386044919490814,
+      "y_cls": 0.8306678533554077,
+      "topk_mean": 0.4465411305427551,
+      "map_file": "",
+      "z_score": -1.7714357792276723
+    },
+    {
+      "global_idx": 911,
+      "cls": "pill",
+      "label": 1,
+      "cls_label_idx": 2,
+      "img_path": "/kaggle/working/data/MVTEC/pill/test/color/002.png",
+      "score": 0.3107077479362488,
+      "y_cls": 0.46182745695114136,
+      "topk_mean": 0.1595880389213562,
+      "map_file": "",
+      "z_score": -1.7592094452812566
+    },
+    {
+      "global_idx": 846,
+      "cls": "metal_nut",
+      "label": 1,
+      "cls_label_idx": 52,
+      "img_path": "/kaggle/working/data/MVTEC/metal_nut/test/flip/005.png",
+      "score": 0.6400428414344788,
+      "y_cls": 0.8228746652603149,
+      "topk_mean": 0.4572110176086426,
+      "map_file": "",
+      "z_score": -1.7573068711626636
+    }
+  ]
+}

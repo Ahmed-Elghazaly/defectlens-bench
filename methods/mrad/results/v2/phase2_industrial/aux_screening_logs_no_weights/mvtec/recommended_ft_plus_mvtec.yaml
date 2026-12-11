@@ -1,0 +1,49 @@
+schema_version: mrad_phase2_frozen_config_v1
+status: AUX_VALIDATED_CANDIDATE_FOR_FREEZE
+aux_dataset: mvtec
+model_type: mrad-ft
+selected_experiment: ft_ablation_c_hflip_tta
+selection_decision_note: 'Selected ''ft_ablation_c_hflip_tta'' (mean_5_delta=+0.2348,
+  deltas={''Pixel AUROC'': 0.2154, ''Image AUROC'': 0.0658, ''Image AP'': 0.0227,
+  ''AUPRO @30%'': 0.4841, ''PRO @30% (MRAD grid)'': 0.3858}).'
+selection_rule_version: mrad_phase2_selection_rule_v1
+aux_val_metrics:
+  Image AUROC: 99.7139
+  Image F1-max: 98.979
+  Image AP: 99.9005
+  Image AUPR: 99.8998
+  Pixel AUROC: 98.3765
+  Pixel F1-max: 58.6591
+  Pixel AP: 57.6564
+  Pixel PR area (adeval): 57.6364
+  Pixel AUPR: 57.6562
+  AUPRO @30%: 95.7233
+  PRO @30% (MRAD grid): 95.1159
+  AUPRO @5%: 80.1187
+  Image TPR @1% FPR: 96.3935
+  Image TPR @5% FPR: 98.5238
+hyperparameters:
+  protocol: paper_exact
+  learning_rate: 0.0005
+  cls_loss: bce
+  ft_epochs: 1
+  clip_epochs: 0
+  batch_size: 8
+  use_ft_scheduler: true
+  use_clip_scheduler: false
+  use_ema: false
+  ema_decay_min: 0.9
+  ema_decay_max: 0.995
+  ema_warmup_steps: 100
+  top_m_train: null
+  top_m_infer: null
+  use_hflip_tta: true
+  top_percentiles:
+  - 0.01
+  percentile_weights:
+  - 1.0
+  k: 0.5
+  seeds:
+  - 111
+  - 222
+  - 333

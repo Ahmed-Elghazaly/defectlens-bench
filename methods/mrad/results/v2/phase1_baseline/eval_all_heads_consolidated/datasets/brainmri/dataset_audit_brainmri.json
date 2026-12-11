@@ -1,0 +1,82 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-07T21:27:11+00:00",
+  "dataset": "brainmri",
+  "display_name": "BrainMRI",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "visa",
+  "kaggle_slug_status": "UNVERIFIED",
+  "root": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/work_data/brainmri",
+  "dataset_manifest_hash": "7032feac27181f9cd749043ba656faba862c6f11fd7ecbea5f5e3c4390438b1b",
+  "status": "PASS",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": false,
+  "splits": {
+    "train": {
+      "num_categories": 1,
+      "normal": 0,
+      "anomaly": 0,
+      "total": 0,
+      "per_category": {
+        "brain": {
+          "normal": 0,
+          "anomaly": 0,
+          "total": 0
+        }
+      }
+    },
+    "test": {
+      "num_categories": 1,
+      "normal": 98,
+      "anomaly": 155,
+      "total": 253,
+      "per_category": {
+        "brain": {
+          "normal": 98,
+          "anomaly": 155,
+          "total": 253
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 0
+  },
+  "exclusions": [],
+  "warnings": [],
+  "errors": [],
+  "descriptor": {
+    "name": "brainmri",
+    "display_name": "BrainMRI",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "visa",
+    "domain": "medical (brain MRI, image-only)",
+    "license": "Verify upstream source",
+    "categories": [
+      "brain"
+    ],
+    "expected_test_counts": [
+      98,
+      155
+    ],
+    "expected_test_total": 253,
+    "has_image_labels": true,
+    "has_pixel_masks": false,
+    "kaggle_slug_status": "UNVERIFIED",
+    "batch_profile": "small",
+    "protocol_notes": "Paper Table 3: test 98 normal + 155 tumor = 253 (image-only).",
+    "leakage_notes": "Fixes upstream brainmri.py absolute-path bug; disambiguated from Br35H (3,000)."
+  }
+}

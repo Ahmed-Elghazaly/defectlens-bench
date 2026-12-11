@@ -1,0 +1,92 @@
+{
+  "schema_version": "mrad_metrics_14_v2",
+  "evaluated_at_utc": "2026-12-08T01:43:18+00:00",
+  "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+  "model_type": "mrad-tf",
+  "dataset": "tn3k",
+  "aux_dataset": "visa",
+  "benchmark_tier": "EXPLORATORY_TEAM_PDF",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": false,
+  "comparability_note": "exploratory dataset (N/R in MRAD paper)",
+  "n_test_images": 614,
+  "checkpoint_sha256": null,
+  "dataset_manifest_hash": "284604f7675a0edcf29c8cd1f2b0be3cc6b52d5538aaeac1d0b92dc31f167e68",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "adeval_backends": [
+    "binned_1024_fallback_unverified_vs_adeval_pkg"
+  ],
+  "official_pro_canary_max_abs_diff": 0.0,
+  "mean": {
+    "Image AUROC": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image F1-max": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image AP": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image AUPR": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Pixel AUROC": 69.0606,
+    "Pixel F1-max": 31.6049,
+    "Pixel AP": 21.7614,
+    "Pixel PR area (adeval)": 21.7614,
+    "Pixel AUPR": 21.7614,
+    "AUPRO @30%": 38.001,
+    "PRO @30% (MRAD grid)": 37.3337,
+    "AUPRO @5%": 6.7505,
+    "Image TPR @1% FPR": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image TPR @5% FPR": "n/a (pixel-only dataset: 0 normal test images, single image class)"
+  },
+  "std": {
+    "Image AUROC": null,
+    "Image F1-max": null,
+    "Image AP": null,
+    "Image AUPR": null,
+    "Pixel AUROC": 0.0,
+    "Pixel F1-max": 0.0,
+    "Pixel AP": 0.0,
+    "Pixel PR area (adeval)": 0.0,
+    "Pixel AUPR": 0.0,
+    "AUPRO @30%": 0.0,
+    "PRO @30% (MRAD grid)": 0.0,
+    "AUPRO @5%": 0.0,
+    "Image TPR @1% FPR": null,
+    "Image TPR @5% FPR": null
+  },
+  "pooled_micro": {
+    "Image AUROC": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image F1-max": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image AP": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image AUPR": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image TPR @1% FPR": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Image TPR @5% FPR": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+    "Pixel AUROC": "computed_per_category_macro_primary (pooled pixel concat skipped to prevent >16GB RAM spike on large datasets)",
+    "Pixel F1-max": "computed_per_category_macro_primary (pooled pixel concat skipped to prevent >16GB RAM spike on large datasets)",
+    "Pixel AP": "computed_per_category_macro_primary (pooled pixel concat skipped to prevent >16GB RAM spike on large datasets)",
+    "Pixel PR area (adeval)": "computed_per_category_macro_primary (pooled pixel concat skipped to prevent >16GB RAM spike on large datasets)",
+    "Pixel AUPR": "computed_per_category_macro_primary (pooled pixel concat skipped to prevent >16GB RAM spike on large datasets)",
+    "AUPRO @30%": "computed_per_category_macro_primary (pooled pixel concat skipped to prevent >16GB RAM spike on large datasets)",
+    "PRO @30% (MRAD grid)": "computed_per_category_macro_primary (pooled pixel concat skipped to prevent >16GB RAM spike on large datasets)",
+    "AUPRO @5%": "computed_per_category_macro_primary (pooled pixel concat skipped to prevent >16GB RAM spike on large datasets)"
+  },
+  "per_category": {
+    "thyroid": {
+      "Image AUROC": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+      "Image F1-max": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+      "Image AP": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+      "Image AUPR": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+      "Image TPR @1% FPR": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+      "Image TPR @5% FPR": "n/a (pixel-only dataset: 0 normal test images, single image class)",
+      "Pixel AUROC": 69.06057939507004,
+      "Pixel F1-max": 31.604943090351956,
+      "Pixel AP": 21.761419605782525,
+      "Pixel PR area (adeval)": 21.761371797111963,
+      "Pixel AUPR": 21.761419086368484,
+      "AUPRO @30%": 38.0009712284916,
+      "PRO @30% (MRAD grid)": 37.33371111050951,
+      "AUPRO @5%": 6.750469103286467
+    }
+  },
+  "timings": {
+    "shared_multihead_dataset_wall_s": 2724.379,
+    "peak_vram_mb": 2143.49,
+    "runtime_evidence_level": "Newly Measured"
+  }
+}

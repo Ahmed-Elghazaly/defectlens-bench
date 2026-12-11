@@ -1,0 +1,204 @@
+{
+  "audited_at_utc": "2026-12-01T05:11:52+00:00",
+  "dataset": "dtd_synthetic",
+  "root": "/kaggle/working/data/DTD_SYNTHETIC",
+  "dataset_manifest_hash": "aeb27ac5e46fb600076cd17fe96e95f3bd4bb78fb2b09a8067c462cf66f912e8",
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "num_categories": 12,
+      "normal": 1200,
+      "anomaly": 0,
+      "total": 1200,
+      "per_category": {
+        "Blotchy_099": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Fibrous_183": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Marbled_078": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Matted_069": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Mesh_114": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Perforated_037": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Stratified_154": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Woven_001": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Woven_068": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Woven_104": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Woven_125": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        },
+        "Woven_127": {
+          "normal": 100,
+          "anomaly": 0,
+          "total": 100
+        }
+      }
+    },
+    "test": {
+      "num_categories": 12,
+      "normal": 357,
+      "anomaly": 947,
+      "total": 1304,
+      "per_category": {
+        "Blotchy_099": {
+          "normal": 20,
+          "anomaly": 80,
+          "total": 100
+        },
+        "Fibrous_183": {
+          "normal": 20,
+          "anomaly": 80,
+          "total": 100
+        },
+        "Marbled_078": {
+          "normal": 20,
+          "anomaly": 80,
+          "total": 100
+        },
+        "Matted_069": {
+          "normal": 20,
+          "anomaly": 79,
+          "total": 99
+        },
+        "Mesh_114": {
+          "normal": 36,
+          "anomaly": 80,
+          "total": 116
+        },
+        "Perforated_037": {
+          "normal": 20,
+          "anomaly": 80,
+          "total": 100
+        },
+        "Stratified_154": {
+          "normal": 20,
+          "anomaly": 80,
+          "total": 100
+        },
+        "Woven_001": {
+          "normal": 30,
+          "anomaly": 70,
+          "total": 100
+        },
+        "Woven_068": {
+          "normal": 51,
+          "anomaly": 79,
+          "total": 130
+        },
+        "Woven_104": {
+          "normal": 20,
+          "anomaly": 80,
+          "total": 100
+        },
+        "Woven_125": {
+          "normal": 20,
+          "anomaly": 79,
+          "total": 99
+        },
+        "Woven_127": {
+          "normal": 80,
+          "anomaly": 80,
+          "total": 160
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 3,
+    "duplicate_hashes_within_split_count": 0,
+    "duplicate_hashes_cross_split_count": 0,
+    "empty_categories": []
+  },
+  "exclusions": [],
+  "warnings": [
+    "3 masks had grayscale values outside {0,1,255} (binarized via >0 in Dataset)."
+  ],
+  "errors": [],
+  "sample_issues": {
+    "missing_images": [],
+    "missing_masks": [],
+    "unreadable_files": [],
+    "dim_mismatches": [],
+    "duplicate_hashes_cross_split": []
+  },
+  "descriptor": {
+    "name": "dtd_synthetic",
+    "display_name": "DTD-Synthetic",
+    "benchmark_group": "Group B \u2014 Extended Cross-Domain Benchmark",
+    "domain": "textures with synthetic defects (12 classes)",
+    "license": "UNRESOLVED UPSTREAM \u2014 treat as research-only (no standalone DTD-Synthetic redistribution license found; underlying DTD web images are research-only)",
+    "categories": [
+      "Woven_001",
+      "Woven_127",
+      "Woven_104",
+      "Stratified_154",
+      "Blotchy_099",
+      "Woven_068",
+      "Woven_125",
+      "Marbled_078",
+      "Perforated_037",
+      "Mesh_114",
+      "Fibrous_183",
+      "Matted_069"
+    ],
+    "expected_test_counts": [
+      357,
+      947
+    ],
+    "has_pixel_masks": true,
+    "protocol_notes": "2,504 total = 1,200 normal train (100/class) + 1,304 test (357 normal + 947 anomalous) with binary pixel masks.",
+    "limitations_and_caveats": "Synthetic texture defects rather than real factory defects; redistribution licence remains explicitly unresolved upstream (research-only)."
+  },
+  "mask_coverage": {
+    "has_pixel_masks": true,
+    "test_anomalous_total": 947,
+    "test_anomalous_with_mask": 947,
+    "coverage_ratio": 1.0,
+    "recommended_eval_metrics_mode": "image-pixel-level"
+  }
+}

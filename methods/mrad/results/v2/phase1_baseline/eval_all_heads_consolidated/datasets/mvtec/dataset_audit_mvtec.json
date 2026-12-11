@@ -1,0 +1,236 @@
+{
+  "schema_version": "mrad_dataset_audit_v2",
+  "audited_at_utc": "2026-12-08T02:39:40+00:00",
+  "dataset": "mvtec",
+  "display_name": "MVTec AD",
+  "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+  "aux_dataset": "visa",
+  "kaggle_slug_status": "CONFIRMED_HISTORICAL (ipythonx/mvtec-ad)",
+  "root": "/kaggle/working/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/work_data/mvtec",
+  "dataset_manifest_hash": "49ab5a412f8082bc172c9e7a02b6512b4be5df0454ecfba9a4f53c38a57f92d1",
+  "status": "PASS",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "team_split_used": false,
+  "team_split_sha256": null,
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "splits": {
+    "train": {
+      "num_categories": 15,
+      "normal": 3629,
+      "anomaly": 0,
+      "total": 3629,
+      "per_category": {
+        "bottle": {
+          "normal": 209,
+          "anomaly": 0,
+          "total": 209
+        },
+        "cable": {
+          "normal": 224,
+          "anomaly": 0,
+          "total": 224
+        },
+        "capsule": {
+          "normal": 219,
+          "anomaly": 0,
+          "total": 219
+        },
+        "carpet": {
+          "normal": 280,
+          "anomaly": 0,
+          "total": 280
+        },
+        "grid": {
+          "normal": 264,
+          "anomaly": 0,
+          "total": 264
+        },
+        "hazelnut": {
+          "normal": 391,
+          "anomaly": 0,
+          "total": 391
+        },
+        "leather": {
+          "normal": 245,
+          "anomaly": 0,
+          "total": 245
+        },
+        "metal_nut": {
+          "normal": 220,
+          "anomaly": 0,
+          "total": 220
+        },
+        "pill": {
+          "normal": 267,
+          "anomaly": 0,
+          "total": 267
+        },
+        "screw": {
+          "normal": 320,
+          "anomaly": 0,
+          "total": 320
+        },
+        "tile": {
+          "normal": 230,
+          "anomaly": 0,
+          "total": 230
+        },
+        "toothbrush": {
+          "normal": 60,
+          "anomaly": 0,
+          "total": 60
+        },
+        "transistor": {
+          "normal": 213,
+          "anomaly": 0,
+          "total": 213
+        },
+        "wood": {
+          "normal": 247,
+          "anomaly": 0,
+          "total": 247
+        },
+        "zipper": {
+          "normal": 240,
+          "anomaly": 0,
+          "total": 240
+        }
+      }
+    },
+    "test": {
+      "num_categories": 15,
+      "normal": 467,
+      "anomaly": 1258,
+      "total": 1725,
+      "per_category": {
+        "bottle": {
+          "normal": 20,
+          "anomaly": 63,
+          "total": 83
+        },
+        "cable": {
+          "normal": 58,
+          "anomaly": 92,
+          "total": 150
+        },
+        "capsule": {
+          "normal": 23,
+          "anomaly": 109,
+          "total": 132
+        },
+        "carpet": {
+          "normal": 28,
+          "anomaly": 89,
+          "total": 117
+        },
+        "grid": {
+          "normal": 21,
+          "anomaly": 57,
+          "total": 78
+        },
+        "hazelnut": {
+          "normal": 40,
+          "anomaly": 70,
+          "total": 110
+        },
+        "leather": {
+          "normal": 32,
+          "anomaly": 92,
+          "total": 124
+        },
+        "metal_nut": {
+          "normal": 22,
+          "anomaly": 93,
+          "total": 115
+        },
+        "pill": {
+          "normal": 26,
+          "anomaly": 141,
+          "total": 167
+        },
+        "screw": {
+          "normal": 41,
+          "anomaly": 119,
+          "total": 160
+        },
+        "tile": {
+          "normal": 33,
+          "anomaly": 84,
+          "total": 117
+        },
+        "toothbrush": {
+          "normal": 12,
+          "anomaly": 30,
+          "total": 42
+        },
+        "transistor": {
+          "normal": 60,
+          "anomaly": 40,
+          "total": 100
+        },
+        "wood": {
+          "normal": 19,
+          "anomaly": 60,
+          "total": 79
+        },
+        "zipper": {
+          "normal": 32,
+          "anomaly": 119,
+          "total": 151
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "duplicate_ids_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 0
+  },
+  "exclusions": [],
+  "warnings": [],
+  "errors": [],
+  "descriptor": {
+    "name": "mvtec",
+    "display_name": "MVTec AD",
+    "benchmark_tier": "OFFICIAL_PAPER_MAIN",
+    "aux_dataset": "visa",
+    "domain": "industrial (10 objects + 5 textures)",
+    "license": "CC BY-NC-SA 4.0",
+    "categories": [
+      "bottle",
+      "cable",
+      "capsule",
+      "carpet",
+      "grid",
+      "hazelnut",
+      "leather",
+      "metal_nut",
+      "pill",
+      "screw",
+      "tile",
+      "toothbrush",
+      "transistor",
+      "wood",
+      "zipper"
+    ],
+    "expected_test_counts": [
+      467,
+      1258
+    ],
+    "expected_test_total": 1725,
+    "has_image_labels": true,
+    "has_pixel_masks": true,
+    "kaggle_slug_status": "CONFIRMED_HISTORICAL (ipythonx/mvtec-ad)",
+    "batch_profile": "large",
+    "protocol_notes": "Official Table 3: train 3,629; test 467 normal + 1,258 anomalous = 1,725.",
+    "leakage_notes": "Disjoint from VisA auxiliary bank."
+  }
+}

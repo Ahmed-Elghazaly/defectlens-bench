@@ -1,0 +1,53 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "electrical commutators": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 72.6376180989291,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 173,
+        "fpr_min": 5.608006932842491e-07,
+        "fpr_max": 0.28299801284013004,
+        "fpr_coverage_ratio": 0.9433267094671002,
+        "n_regions": 99
+      },
+      "distribution_stats": {
+        "min": 6.088721875130432e-06,
+        "p01": 1.4219235481505166e-05,
+        "p05": 1.7613430827623233e-05,
+        "p25": 2.5467090381425805e-05,
+        "p50": 3.768929309444502e-05,
+        "p75": 7.401149377983529e-05,
+        "p90": 0.00025748384359758347,
+        "p95": 0.0010757138952612877,
+        "p99": 0.033018008805811405,
+        "p999": 0.5948049560189173,
+        "max": 0.9960256218910217,
+        "n_pixels": 107061276,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.9748461432497778,
+        "frac_lt_0p01": 0.9815814730248498,
+        "frac_0p05_to_0p95": 0.007687494776355925,
+        "frac_gt_0p99": 6.977312693340214e-06
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 199,
+        "fpr_min": 6.290314443004994e-06,
+        "fpr_max": 0.024615832364409937,
+        "fpr_coverage_ratio": 0.08205277454803313,
+        "n_regions": 99
+      }
+    }
+  }
+}

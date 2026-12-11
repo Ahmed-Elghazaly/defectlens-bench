@@ -1,0 +1,36 @@
+{
+  "dataset": "mvtec",
+  "role": "aux_train",
+  "split_name": "mvtec_aux_10obj_5tex_val",
+  "categories": [
+    "bottle",
+    "cable",
+    "capsule",
+    "hazelnut",
+    "metal_nut",
+    "pill",
+    "screw",
+    "toothbrush",
+    "transistor",
+    "zipper"
+  ],
+  "excluded_categories": [
+    "carpet",
+    "grid",
+    "leather",
+    "tile",
+    "wood"
+  ],
+  "counts": {
+    "normal": 334,
+    "anomaly": 876,
+    "total": 1210
+  },
+  "sample_ids_sha256": "80f53a6ac40c9808ceb5383dea994343f5ca502c83d57fefad35dcf8729f12ab",
+  "dataset_manifest_hash": "84277b8ff82e1a4eb96305e29688a24b0b1f323e171b14375f717259bfb8cde7",
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "paper_comparable": false,
+  "comparability_note": "held-out auxiliary train fold (Phase 2 internal)",
+  "split_comparison_status": "AUX_TRAIN_FOLD"
+}

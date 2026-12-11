@@ -1,0 +1,791 @@
+{
+  "verified_at_utc": "2026-12-09T11:29:59+00:00",
+  "datasets_verified": 18,
+  "total_test_samples": 23974,
+  "total_score_records_verified": 71922,
+  "total_dataset_wall_s": 60253.319,
+  "total_dataset_wall_h": 16.737,
+  "kaggle_wall_h": 6.686,
+  "colab_l4_wall_h": 10.051,
+  "table_fill_matrix_status_counts": {
+    "FILLED_VERIFIED": 552,
+    "NOT_APPLICABLE (image-only dataset: no pixel GT masks)": 96,
+    "NOT_APPLICABLE (pixel-only dataset: 0 normal test images, single image class)": 108
+  },
+  "aggregates": {
+    "paper_main_14_match_paper_11px": {
+      "datasets": [
+        "mvtec",
+        "visa",
+        "btad",
+        "mpdd",
+        "dtd_synthetic",
+        "ksdd2",
+        "isic",
+        "cvc_colondb",
+        "cvc_clinicdb",
+        "kvasir",
+        "endo"
+      ],
+      "mrad-tf": {
+        "Pixel AUROC": 85.4448,
+        "Pixel F1-max": 36.0879,
+        "Pixel AP": 33.2308,
+        "Pixel PR area (adeval)": 33.2307,
+        "Pixel AUPR": 33.2307,
+        "AUPRO @30%": 64.8823,
+        "PRO @30% (MRAD grid)": 64.634,
+        "AUPRO @5%": 31.5531
+      },
+      "mrad-ft": {
+        "Pixel AUROC": 92.6391,
+        "Pixel F1-max": 51.177,
+        "Pixel AP": 50.4192,
+        "Pixel PR area (adeval)": 50.3865,
+        "Pixel AUPR": 50.4189,
+        "AUPRO @30%": 81.7905,
+        "PRO @30% (MRAD grid)": 70.8527,
+        "AUPRO @5%": 56.2685
+      },
+      "mrad-clip": {
+        "Pixel AUROC": 92.3511,
+        "Pixel F1-max": 51.4096,
+        "Pixel AP": 49.9865,
+        "Pixel PR area (adeval)": 49.9858,
+        "Pixel AUPR": 49.9862,
+        "AUPRO @30%": 81.0834,
+        "PRO @30% (MRAD grid)": 79.5973,
+        "AUPRO @5%": 55.1426
+      }
+    },
+    "paper_main_14_match_paper_9im": {
+      "datasets": [
+        "mvtec",
+        "visa",
+        "btad",
+        "mpdd",
+        "dtd_synthetic",
+        "ksdd2",
+        "headct",
+        "brainmri",
+        "br35h"
+      ],
+      "mrad-tf": {
+        "Image AUROC": 81.1169,
+        "Image F1-max": 81.6414,
+        "Image AP": 85.2084,
+        "Image AUPR": 85.0305,
+        "Image TPR @1% FPR": 44.3674,
+        "Image TPR @5% FPR": 54.23
+      },
+      "mrad-ft": {
+        "Image AUROC": 91.9092,
+        "Image F1-max": 90.1062,
+        "Image AP": 93.0863,
+        "Image AUPR": 93.0062,
+        "Image TPR @1% FPR": 61.9015,
+        "Image TPR @5% FPR": 78.086
+      },
+      "mrad-clip": {
+        "Image AUROC": 92.1463,
+        "Image F1-max": 89.8147,
+        "Image AP": 92.8467,
+        "Image AUPR": 92.7569,
+        "Image TPR @1% FPR": 60.6963,
+        "Image TPR @5% FPR": 78.0078
+      }
+    },
+    "extended_14px_incl_sdd_dagm_tn3k": {
+      "datasets": [
+        "mvtec",
+        "visa",
+        "btad",
+        "mpdd",
+        "dtd_synthetic",
+        "ksdd2",
+        "isic",
+        "cvc_colondb",
+        "cvc_clinicdb",
+        "kvasir",
+        "endo",
+        "sdd",
+        "dagm",
+        "tn3k"
+      ],
+      "mrad-tf": {
+        "Pixel AUROC": 84.7327,
+        "Pixel F1-max": 33.6621,
+        "Pixel AP": 29.7066,
+        "Pixel PR area (adeval)": 29.7065,
+        "Pixel AUPR": 29.7064,
+        "AUPRO @30%": 61.8545,
+        "PRO @30% (MRAD grid)": 61.5532,
+        "AUPRO @5%": 29.9351
+      },
+      "mrad-ft": {
+        "Pixel AUROC": 92.5017,
+        "Pixel F1-max": 49.6053,
+        "Pixel AP": 47.9821,
+        "Pixel PR area (adeval)": 47.9983,
+        "Pixel AUPR": 47.9818,
+        "AUPRO @30%": 80.2409,
+        "PRO @30% (MRAD grid)": 66.1105,
+        "AUPRO @5%": 55.7323
+      },
+      "mrad-clip": {
+        "Pixel AUROC": 91.9443,
+        "Pixel F1-max": 49.0176,
+        "Pixel AP": 46.8994,
+        "Pixel PR area (adeval)": 46.8989,
+        "Pixel AUPR": 46.8991,
+        "AUPRO @30%": 79.047,
+        "PRO @30% (MRAD grid)": 77.3272,
+        "AUPRO @5%": 54.1963
+      }
+    },
+    "extended_12im_incl_sdd_dagm_liver": {
+      "datasets": [
+        "mvtec",
+        "visa",
+        "btad",
+        "mpdd",
+        "dtd_synthetic",
+        "ksdd2",
+        "headct",
+        "brainmri",
+        "br35h",
+        "sdd",
+        "dagm",
+        "liver_ct"
+      ],
+      "mrad-tf": {
+        "Image AUROC": 80.0851,
+        "Image F1-max": 77.3298,
+        "Image AP": 79.0978,
+        "Image AUPR": 78.918,
+        "Image TPR @1% FPR": 41.0324,
+        "Image TPR @5% FPR": 51.0729
+      },
+      "mrad-ft": {
+        "Image AUROC": 90.4855,
+        "Image F1-max": 87.2548,
+        "Image AP": 88.825,
+        "Image AUPR": 88.7007,
+        "Image TPR @1% FPR": 59.3182,
+        "Image TPR @5% FPR": 73.7155
+      },
+      "mrad-clip": {
+        "Image AUROC": 90.3868,
+        "Image F1-max": 85.8363,
+        "Image AP": 87.8999,
+        "Image AUPR": 87.7874,
+        "Image TPR @1% FPR": 55.9434,
+        "Image TPR @5% FPR": 72.2809
+      }
+    }
+  },
+  "old_run_b_vs_new_phase1_deltas": [
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-TF",
+      "metric": "P-AUROC",
+      "old_run_b": 86.7444,
+      "new_phase1": 86.7444,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-TF",
+      "metric": "PRO",
+      "old_run_b": 63.4914,
+      "new_phase1": 63.4914,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-TF",
+      "metric": "I-AUROC",
+      "old_run_b": 78.999,
+      "new_phase1": 78.999,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-TF",
+      "metric": "I-AP",
+      "old_run_b": 90.0111,
+      "new_phase1": 90.0111,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-FT",
+      "metric": "P-AUROC",
+      "old_run_b": 92.4719,
+      "new_phase1": 92.4719,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-FT",
+      "metric": "PRO",
+      "old_run_b": 73.4204,
+      "new_phase1": 73.4204,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-FT",
+      "metric": "I-AUROC",
+      "old_run_b": 92.4234,
+      "new_phase1": 92.4234,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-FT",
+      "metric": "I-AP",
+      "old_run_b": 96.6866,
+      "new_phase1": 96.6866,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-CLIP",
+      "metric": "P-AUROC",
+      "old_run_b": 92.0384,
+      "new_phase1": 92.0384,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-CLIP",
+      "metric": "PRO",
+      "old_run_b": 84.2982,
+      "new_phase1": 84.2982,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AUROC",
+      "old_run_b": 92.3254,
+      "new_phase1": 92.3254,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mvtec",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AP",
+      "old_run_b": 96.5672,
+      "new_phase1": 96.5672,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-TF",
+      "metric": "P-AUROC",
+      "old_run_b": 80.4849,
+      "new_phase1": 80.4849,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-TF",
+      "metric": "PRO",
+      "old_run_b": 36.3251,
+      "new_phase1": 36.3251,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-TF",
+      "metric": "I-AUROC",
+      "old_run_b": 86.3005,
+      "new_phase1": 86.3005,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-TF",
+      "metric": "I-AP",
+      "old_run_b": 90.341,
+      "new_phase1": 90.341,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-FT",
+      "metric": "P-AUROC",
+      "old_run_b": 95.8916,
+      "new_phase1": 95.8916,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-FT",
+      "metric": "PRO",
+      "old_run_b": 55.5907,
+      "new_phase1": 55.5907,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-FT",
+      "metric": "I-AUROC",
+      "old_run_b": 92.6573,
+      "new_phase1": 92.6573,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-FT",
+      "metric": "I-AP",
+      "old_run_b": 96.1701,
+      "new_phase1": 96.1701,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-CLIP",
+      "metric": "P-AUROC",
+      "old_run_b": 95.1123,
+      "new_phase1": 95.1123,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-CLIP",
+      "metric": "PRO",
+      "old_run_b": 71.2411,
+      "new_phase1": 71.2411,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AUROC",
+      "old_run_b": 92.2186,
+      "new_phase1": 92.2186,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "btad",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AP",
+      "old_run_b": 94.651,
+      "new_phase1": 94.651,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-TF",
+      "metric": "P-AUROC",
+      "old_run_b": 92.6878,
+      "new_phase1": 92.6878,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-TF",
+      "metric": "PRO",
+      "old_run_b": 76.2261,
+      "new_phase1": 76.2261,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-TF",
+      "metric": "I-AUROC",
+      "old_run_b": 67.8848,
+      "new_phase1": 67.8848,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-TF",
+      "metric": "I-AP",
+      "old_run_b": 73.7769,
+      "new_phase1": 73.7769,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-FT",
+      "metric": "P-AUROC",
+      "old_run_b": 97.8073,
+      "new_phase1": 97.8073,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-FT",
+      "metric": "PRO",
+      "old_run_b": 63.0197,
+      "new_phase1": 63.0197,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-FT",
+      "metric": "I-AUROC",
+      "old_run_b": 80.4277,
+      "new_phase1": 80.4277,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-FT",
+      "metric": "I-AP",
+      "old_run_b": 82.9264,
+      "new_phase1": 82.9264,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-CLIP",
+      "metric": "P-AUROC",
+      "old_run_b": 97.5473,
+      "new_phase1": 97.5473,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-CLIP",
+      "metric": "PRO",
+      "old_run_b": 89.7618,
+      "new_phase1": 89.7618,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AUROC",
+      "old_run_b": 79.8948,
+      "new_phase1": 79.8948,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "mpdd",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AP",
+      "old_run_b": 81.4148,
+      "new_phase1": 81.4148,
+      "abs_diff": 0.0,
+      "old_hw": "Kaggle T4",
+      "new_hw": "Tesla T4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-TF",
+      "metric": "P-AUROC",
+      "old_run_b": 90.7322,
+      "new_phase1": 90.7326,
+      "abs_diff": 0.0004,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-TF",
+      "metric": "PRO",
+      "old_run_b": 73.7906,
+      "new_phase1": 73.8086,
+      "abs_diff": 0.018,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-TF",
+      "metric": "I-AUROC",
+      "old_run_b": 79.1053,
+      "new_phase1": 79.1066,
+      "abs_diff": 0.0013,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-TF",
+      "metric": "I-AP",
+      "old_run_b": 89.581,
+      "new_phase1": 89.5854,
+      "abs_diff": 0.0044,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-FT",
+      "metric": "P-AUROC",
+      "old_run_b": 97.9337,
+      "new_phase1": 97.9341,
+      "abs_diff": 0.0004,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-FT",
+      "metric": "PRO",
+      "old_run_b": 70.6548,
+      "new_phase1": 70.6525,
+      "abs_diff": -0.0023,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-FT",
+      "metric": "I-AUROC",
+      "old_run_b": 94.5344,
+      "new_phase1": 94.534,
+      "abs_diff": -0.0004,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-FT",
+      "metric": "I-AP",
+      "old_run_b": 97.6744,
+      "new_phase1": 97.6735,
+      "abs_diff": -0.0009,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-CLIP",
+      "metric": "P-AUROC",
+      "old_run_b": 98.4131,
+      "new_phase1": 98.4133,
+      "abs_diff": 0.0002,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-CLIP",
+      "metric": "PRO",
+      "old_run_b": 89.3766,
+      "new_phase1": 89.3789,
+      "abs_diff": 0.0023,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AUROC",
+      "old_run_b": 95.7999,
+      "new_phase1": 95.7976,
+      "abs_diff": -0.0023,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AP",
+      "old_run_b": 98.2636,
+      "new_phase1": 98.2638,
+      "abs_diff": 0.0002,
+      "old_hw": "Kaggle T4",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-TF",
+      "metric": "P-AUROC",
+      "old_run_b": 94.8658,
+      "new_phase1": 94.8168,
+      "abs_diff": -0.049,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-TF",
+      "metric": "PRO",
+      "old_run_b": 87.133,
+      "new_phase1": 87.1586,
+      "abs_diff": 0.0256,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-TF",
+      "metric": "I-AUROC",
+      "old_run_b": 90.4037,
+      "new_phase1": 90.3244,
+      "abs_diff": -0.0793,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-TF",
+      "metric": "I-AP",
+      "old_run_b": 82.6449,
+      "new_phase1": 82.7001,
+      "abs_diff": 0.0552,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-FT",
+      "metric": "P-AUROC",
+      "old_run_b": 99.1902,
+      "new_phase1": 99.1846,
+      "abs_diff": -0.0056,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-FT",
+      "metric": "PRO",
+      "old_run_b": 68.9108,
+      "new_phase1": 68.8117,
+      "abs_diff": -0.0991,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-FT",
+      "metric": "I-AUROC",
+      "old_run_b": 93.0079,
+      "new_phase1": 92.9947,
+      "abs_diff": -0.0132,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-FT",
+      "metric": "I-AP",
+      "old_run_b": 86.1646,
+      "new_phase1": 86.2151,
+      "abs_diff": 0.0505,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-CLIP",
+      "metric": "P-AUROC",
+      "old_run_b": 97.9329,
+      "new_phase1": 97.9103,
+      "abs_diff": -0.0226,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-CLIP",
+      "metric": "PRO",
+      "old_run_b": 93.0424,
+      "new_phase1": 92.9744,
+      "abs_diff": -0.068,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AUROC",
+      "old_run_b": 92.3154,
+      "new_phase1": 92.2392,
+      "abs_diff": -0.0762,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    },
+    {
+      "dataset": "ksdd2",
+      "variant": "MRAD-CLIP",
+      "metric": "I-AP",
+      "old_run_b": 85.6015,
+      "new_phase1": 85.5379,
+      "abs_diff": -0.0636,
+      "old_hw": "Colab A100",
+      "new_hw": "NVIDIA L4"
+    }
+  ],
+  "all_6_session_gates_pass": true,
+  "all_63k_scores_finite_and_exact_k05": true
+}

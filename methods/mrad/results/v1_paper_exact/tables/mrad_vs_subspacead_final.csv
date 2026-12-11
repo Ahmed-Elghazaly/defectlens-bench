@@ -1,0 +1,33 @@
+Comparison_Block,Dataset,Model,Protocol,P-AUROC,PRO,I-AUROC,I-AP,SubspaceAD_Protocol,SubspaceAD_Source,SubspaceAD_P-AUROC,SubspaceAD_PRO,SubspaceAD_I-AUROC,SubspaceAD_I-AP
+0-shot vs 0-shot (256x256 summary),MVTec AD,MRAD-TF,0-shot (cross-dataset),86.74,63.49,79.00,90.01,"0-shot (Regime T, transductive)","mvtec_regimeT_summary.csv (256x256, seed 0)",95.84,93.38,96.55,98.11
+0-shot vs 0-shot (256x256 summary),MVTec AD,MRAD-FT,0-shot (cross-dataset),92.47,73.42,92.42,96.69,"0-shot (Regime T, transductive)","mvtec_regimeT_summary.csv (256x256, seed 0)",95.84,93.38,96.55,98.11
+0-shot vs 0-shot (256x256 summary),MVTec AD,MRAD-CLIP,0-shot (cross-dataset),92.04,84.30,92.33,96.57,"0-shot (Regime T, transductive)","mvtec_regimeT_summary.csv (256x256, seed 0)",95.84,93.38,96.55,98.11
+0-shot vs 0-shot (256x256 summary),VisA,MRAD-TF,0-shot (cross-dataset),91.00,70.99,73.12,77.93,"0-shot (Regime T, transductive)","visa_regimeT_summary.csv (256x256, seed 0)",98.45,96.10,94.08,94.60
+0-shot vs 0-shot (256x256 summary),VisA,MRAD-FT,0-shot (cross-dataset),95.88,85.59,82.17,85.17,"0-shot (Regime T, transductive)","visa_regimeT_summary.csv (256x256, seed 0)",98.45,96.10,94.08,94.60
+0-shot vs 0-shot (256x256 summary),VisA,MRAD-CLIP,0-shot (cross-dataset),95.57,87.69,84.85,86.92,"0-shot (Regime T, transductive)","visa_regimeT_summary.csv (256x256, seed 0)",98.45,96.10,94.08,94.60
+0-shot vs 0-shot (256x256 summary),MPDD,MRAD-TF,0-shot (cross-dataset),92.69,76.23,67.88,73.78,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),MPDD,MRAD-FT,0-shot (cross-dataset),97.81,63.02,80.43,82.93,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),MPDD,MRAD-CLIP,0-shot (cross-dataset),97.55,89.76,79.89,81.41,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),BTAD,MRAD-TF,0-shot (cross-dataset),80.48,36.33,86.30,90.34,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),BTAD,MRAD-FT,0-shot (cross-dataset),95.89,55.59,92.66,96.17,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),BTAD,MRAD-CLIP,0-shot (cross-dataset),95.11,71.24,92.22,94.65,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),DTD-Synthetic,MRAD-TF,0-shot (cross-dataset),90.73,73.79,79.11,89.58,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),DTD-Synthetic,MRAD-FT,0-shot (cross-dataset),97.93,70.65,94.53,97.67,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),DTD-Synthetic,MRAD-CLIP,0-shot (cross-dataset),98.41,89.38,95.80,98.26,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),KSDD2,MRAD-TF,0-shot (cross-dataset),94.87,87.13,90.40,82.64,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),KSDD2,MRAD-FT,0-shot (cross-dataset),99.19,68.91,93.01,86.16,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (256x256 summary),KSDD2,MRAD-CLIP,0-shot (cross-dataset),97.93,93.04,92.32,85.60,Not evaluated,--,--,--,--,--
+0-shot vs 0-shot (672x672 pixel-eval check),MVTec AD,MRAD-CLIP,0-shot (cross-dataset),92.04,84.30,92.33,96.57,"0-shot (Regime T, transductive)","eval672/eval256_vs_eval672_comparison.csv (672x672, seed 0)",95.82,93.41,--,--
+0-shot vs 0-shot (672x672 pixel-eval check),VisA,MRAD-CLIP,0-shot (cross-dataset),95.57,87.69,84.85,86.92,"0-shot (Regime T, transductive)","eval672/eval256_vs_eval672_comparison.csv (672x672, seed 0)",98.45,95.91,--,--
+"0-shot vs Few-shot (Regime R, 256x256 5-seed)",MVTec AD,MRAD-CLIP,0-shot (cross-dataset),92.04,84.30,92.33,96.57,"1-shot (Regime R, few-shot)","mvtec_regimeR_summary.csv (256x256, 5-seed)",97.38 ± 0.07,94.34 ± 0.09,95.84 ± 0.60,97.88 ± 0.47
+"0-shot vs Few-shot (Regime R, 256x256 5-seed)",MVTec AD,MRAD-CLIP,0-shot (cross-dataset),92.04,84.30,92.33,96.57,"2-shot (Regime R, few-shot)","mvtec_regimeR_summary.csv (256x256, 5-seed)",97.68 ± 0.12,94.76 ± 0.13,96.55 ± 0.79,98.24 ± 0.52
+"0-shot vs Few-shot (Regime R, 256x256 5-seed)",MVTec AD,MRAD-CLIP,0-shot (cross-dataset),92.04,84.30,92.33,96.57,"4-shot (Regime R, few-shot)","mvtec_regimeR_summary.csv (256x256, 5-seed)",97.90 ± 0.06,95.13 ± 0.15,97.99 ± 0.32,98.97 ± 0.33
+"0-shot vs Few-shot (Regime R, 256x256 5-seed)",VisA,MRAD-CLIP,0-shot (cross-dataset),95.57,87.69,84.85,86.92,"1-shot (Regime R, few-shot)","visa_regimeR_summary.csv (256x256, 5-seed)",98.19 ± 0.07,95.51 ± 0.06,92.74 ± 0.70,92.67 ± 0.91
+"0-shot vs Few-shot (Regime R, 256x256 5-seed)",VisA,MRAD-CLIP,0-shot (cross-dataset),95.57,87.69,84.85,86.92,"2-shot (Regime R, few-shot)","visa_regimeR_summary.csv (256x256, 5-seed)",98.35 ± 0.05,95.92 ± 0.09,93.85 ± 0.54,93.60 ± 0.60
+"0-shot vs Few-shot (Regime R, 256x256 5-seed)",VisA,MRAD-CLIP,0-shot (cross-dataset),95.57,87.69,84.85,86.92,"4-shot (Regime R, few-shot)","visa_regimeR_summary.csv (256x256, 5-seed)",98.46 ± 0.03,96.17 ± 0.07,94.75 ± 0.21,94.30 ± 0.44
+"0-shot vs Few-shot (Regime R, 672x672 seed-0 pixel check)",MVTec AD,MRAD-CLIP,0-shot (cross-dataset),92.04,84.30,92.33,96.57,"1-shot (Regime R, few-shot)","eval672/eval256_vs_eval672_comparison.csv (672x672, seed 0)",97.33,94.34,--,--
+"0-shot vs Few-shot (Regime R, 672x672 seed-0 pixel check)",MVTec AD,MRAD-CLIP,0-shot (cross-dataset),92.04,84.30,92.33,96.57,"2-shot (Regime R, few-shot)","eval672/eval256_vs_eval672_comparison.csv (672x672, seed 0)",97.48,94.62,--,--
+"0-shot vs Few-shot (Regime R, 672x672 seed-0 pixel check)",MVTec AD,MRAD-CLIP,0-shot (cross-dataset),92.04,84.30,92.33,96.57,"4-shot (Regime R, few-shot)","eval672/eval256_vs_eval672_comparison.csv (672x672, seed 0)",97.83,95.02,--,--
+"0-shot vs Few-shot (Regime R, 672x672 seed-0 pixel check)",VisA,MRAD-CLIP,0-shot (cross-dataset),95.57,87.69,84.85,86.92,"1-shot (Regime R, few-shot)","eval672/eval256_vs_eval672_comparison.csv (672x672, seed 0)",98.14,95.35,--,--
+"0-shot vs Few-shot (Regime R, 672x672 seed-0 pixel check)",VisA,MRAD-CLIP,0-shot (cross-dataset),95.57,87.69,84.85,86.92,"2-shot (Regime R, few-shot)","eval672/eval256_vs_eval672_comparison.csv (672x672, seed 0)",98.33,95.68,--,--
+"0-shot vs Few-shot (Regime R, 672x672 seed-0 pixel check)",VisA,MRAD-CLIP,0-shot (cross-dataset),95.57,87.69,84.85,86.92,"4-shot (Regime R, few-shot)","eval672/eval256_vs_eval672_comparison.csv (672x672, seed 0)",98.47,96.09,--,--

@@ -1,0 +1,2826 @@
+{
+  "metadata": {
+    "paper_title": "MRAD: Zero-Shot Anomaly Detection with Memory-Driven Retrieval",
+    "venue": "ICLR 2026",
+    "arxiv_id": "arXiv:2602.00522v1",
+    "source_pdf": "docs/MRAD Zero-Shot Anomaly Detection with Memory-Driven Retrieval.pdf",
+    "source_pdf_sha256": "b3bb3b18efebcad8d295eabe719a87a92343458d0fa1706c931659c5912bd78c",
+    "page_count": 34,
+    "default_rounding_precision": "1 decimal place (0.1% for metrics; integer/0.1 for Table 4 timing/size)",
+    "half_ulp_interval": 0.05,
+    "auxiliary_protocol": {
+      "default_aux": "VisA (2,162 image / 3,093 patch entries)",
+      "reverse_aux_for_visa": "MVTec-AD (1,725 image / 2,976 patch entries)",
+      "reference": "Sec. 4.1 (p. 6-7), App. A.1 (p. 14), App. A.4 (p. 15), App. B.1 (p. 16)"
+    },
+    "tn3k_status": "N/R (not evaluated or reported anywhere in the MRAD paper)"
+  },
+  "table_1": {
+    "page": 7,
+    "caption": "Table 1: ZSAD results on 16 datasets. Top: pixel-level (P-AUROC% / PRO%). Bottom: image-level (I-AUROC% / I-AP%).",
+    "rounding_precision": "0.1%",
+    "pixel_level": {
+      "MVTec-AD": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 85.1,
+            "PRO": 64.6
+          },
+          "MRAD-TF": {
+            "P-AUROC": 86.7,
+            "PRO": 63.5
+          },
+          "AdaCLIP": {
+            "P-AUROC": 86.8,
+            "PRO": 33.8
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 91.1,
+            "PRO": 81.4
+          },
+          "FAPrompt": {
+            "P-AUROC": 90.6,
+            "PRO": 83.3
+          },
+          "MRAD-FT": {
+            "P-AUROC": 92.2,
+            "PRO": 85.4
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 93.0,
+            "PRO": 86.8
+          }
+        }
+      },
+      "VisA": {
+        "aux_dataset": "MVTec-AD",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 79.6,
+            "PRO": 56.8
+          },
+          "MRAD-TF": {
+            "P-AUROC": 91.0,
+            "PRO": 71.0
+          },
+          "AdaCLIP": {
+            "P-AUROC": 95.1,
+            "PRO": 71.3
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 95.5,
+            "PRO": 87.0
+          },
+          "FAPrompt": {
+            "P-AUROC": 95.9,
+            "PRO": 87.5
+          },
+          "MRAD-FT": {
+            "P-AUROC": 95.9,
+            "PRO": 89.1
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 95.9,
+            "PRO": 88.0
+          }
+        }
+      },
+      "BTAD": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 71.4,
+            "PRO": 32.8
+          },
+          "MRAD-TF": {
+            "P-AUROC": 80.5,
+            "PRO": 36.3
+          },
+          "AdaCLIP": {
+            "P-AUROC": 87.7,
+            "PRO": 17.1
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 93.3,
+            "PRO": 69.3
+          },
+          "FAPrompt": {
+            "P-AUROC": 91.7,
+            "PRO": 69.0
+          },
+          "MRAD-FT": {
+            "P-AUROC": 94.7,
+            "PRO": 74.3
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 95.4,
+            "PRO": 72.8
+          }
+        }
+      },
+      "MPDD": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 71.2,
+            "PRO": 48.9
+          },
+          "MRAD-TF": {
+            "P-AUROC": 92.7,
+            "PRO": 76.2
+          },
+          "AdaCLIP": {
+            "P-AUROC": 95.2,
+            "PRO": 10.8
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 96.2,
+            "PRO": 79.7
+          },
+          "FAPrompt": {
+            "P-AUROC": 96.7,
+            "PRO": 75.9
+          },
+          "MRAD-FT": {
+            "P-AUROC": 97.4,
+            "PRO": 90.6
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 97.9,
+            "PRO": 90.6
+          }
+        }
+      },
+      "DTD-Synthetic": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 78.4,
+            "PRO": 51.0
+          },
+          "MRAD-TF": {
+            "P-AUROC": 90.7,
+            "PRO": 73.8
+          },
+          "AdaCLIP": {
+            "P-AUROC": 94.1,
+            "PRO": 24.9
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 97.6,
+            "PRO": 88.3
+          },
+          "FAPrompt": {
+            "P-AUROC": 97.7,
+            "PRO": 89.4
+          },
+          "MRAD-FT": {
+            "P-AUROC": 97.2,
+            "PRO": 90.8
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 98.1,
+            "PRO": 89.8
+          }
+        }
+      },
+      "SDD": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 55.9,
+            "PRO": 14.7
+          },
+          "MRAD-TF": {
+            "P-AUROC": 85.0,
+            "PRO": 63.0
+          },
+          "AdaCLIP": {
+            "P-AUROC": 79.5,
+            "PRO": 4.9
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 90.1,
+            "PRO": 62.9
+          },
+          "FAPrompt": {
+            "P-AUROC": 89.3,
+            "PRO": 63.9
+          },
+          "MRAD-FT": {
+            "P-AUROC": 91.0,
+            "PRO": 71.2
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 93.0,
+            "PRO": 72.0
+          }
+        }
+      },
+      "KSDD2": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 75.4,
+            "PRO": 69.2
+          },
+          "MRAD-TF": {
+            "P-AUROC": 94.9,
+            "PRO": 87.1
+          },
+          "AdaCLIP": {
+            "P-AUROC": 85.8,
+            "PRO": 72.9
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 97.9,
+            "PRO": 94.9
+          },
+          "FAPrompt": {
+            "P-AUROC": 97.4,
+            "PRO": 93.2
+          },
+          "MRAD-FT": {
+            "P-AUROC": 98.8,
+            "PRO": 89.8
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 98.9,
+            "PRO": 95.6
+          }
+        }
+      },
+      "DAGM": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 75.5,
+            "PRO": 44.4
+          },
+          "MRAD-TF": {
+            "P-AUROC": 86.9,
+            "PRO": 66.1
+          },
+          "AdaCLIP": {
+            "P-AUROC": 76.2,
+            "PRO": 56.3
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 96.5,
+            "PRO": 88.4
+          },
+          "FAPrompt": {
+            "P-AUROC": 95.6,
+            "PRO": 89.1
+          },
+          "MRAD-FT": {
+            "P-AUROC": 96.1,
+            "PRO": 74.9
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 97.4,
+            "PRO": 90.3
+          }
+        }
+      },
+      "ISIC": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 83.5,
+            "PRO": 55.1
+          },
+          "MRAD-TF": {
+            "P-AUROC": 84.4,
+            "PRO": 72.1
+          },
+          "AdaCLIP": {
+            "P-AUROC": 85.4,
+            "PRO": 5.3
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 88.4,
+            "PRO": 78.1
+          },
+          "FAPrompt": {
+            "P-AUROC": 88.9,
+            "PRO": 81.2
+          },
+          "MRAD-FT": {
+            "P-AUROC": 90.9,
+            "PRO": 83.6
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 91.3,
+            "PRO": 83.4
+          }
+        }
+      },
+      "CVC-ColonDB": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 64.8,
+            "PRO": 28.4
+          },
+          "MRAD-TF": {
+            "P-AUROC": 77.6,
+            "PRO": 59.6
+          },
+          "AdaCLIP": {
+            "P-AUROC": 79.3,
+            "PRO": 6.5
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 81.9,
+            "PRO": 71.4
+          },
+          "FAPrompt": {
+            "P-AUROC": 82.5,
+            "PRO": 70.7
+          },
+          "MRAD-FT": {
+            "P-AUROC": 82.8,
+            "PRO": 72.9
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 84.7,
+            "PRO": 73.9
+          }
+        }
+      },
+      "CVC-ClinicDB": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 70.7,
+            "PRO": 32.5
+          },
+          "MRAD-TF": {
+            "P-AUROC": 81.6,
+            "PRO": 59.0
+          },
+          "AdaCLIP": {
+            "P-AUROC": 84.3,
+            "PRO": 14.6
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 85.9,
+            "PRO": 69.6
+          },
+          "FAPrompt": {
+            "P-AUROC": 84.7,
+            "PRO": 68.1
+          },
+          "MRAD-FT": {
+            "P-AUROC": 85.9,
+            "PRO": 72.2
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 87.3,
+            "PRO": 73.9
+          }
+        }
+      },
+      "Kvasir": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 69.8,
+            "PRO": 31.0
+          },
+          "MRAD-TF": {
+            "P-AUROC": 77.1,
+            "PRO": 52.3
+          },
+          "AdaCLIP": {
+            "P-AUROC": 79.4,
+            "PRO": 12.3
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 81.9,
+            "PRO": 45.7
+          },
+          "FAPrompt": {
+            "P-AUROC": 82.0,
+            "PRO": 43.9
+          },
+          "MRAD-FT": {
+            "P-AUROC": 83.9,
+            "PRO": 52.7
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 84.3,
+            "PRO": 52.7
+          }
+        }
+      },
+      "Endo": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 68.2,
+            "PRO": 28.3
+          },
+          "MRAD-TF": {
+            "P-AUROC": 82.7,
+            "PRO": 60.0
+          },
+          "AdaCLIP": {
+            "P-AUROC": 84.0,
+            "PRO": 10.5
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 86.3,
+            "PRO": 67.3
+          },
+          "FAPrompt": {
+            "P-AUROC": 86.5,
+            "PRO": 67.2
+          },
+          "MRAD-FT": {
+            "P-AUROC": 87.3,
+            "PRO": 70.0
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 88.3,
+            "PRO": 71.6
+          }
+        }
+      },
+      "Average": {
+        "aux_dataset": "Mixed (VisA default; MVTec-AD for VisA)",
+        "averaging": "Mean across 13 pixel-annotated datasets",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": 73.0,
+            "PRO": 42.9
+          },
+          "MRAD-TF": {
+            "P-AUROC": 85.5,
+            "PRO": 64.6
+          },
+          "AdaCLIP": {
+            "P-AUROC": 85.6,
+            "PRO": 26.2
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": 91.0,
+            "PRO": 75.7
+          },
+          "FAPrompt": {
+            "P-AUROC": 90.7,
+            "PRO": 75.6
+          },
+          "MRAD-FT": {
+            "P-AUROC": 91.9,
+            "PRO": 78.3
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": 92.7,
+            "PRO": 80.1
+          }
+        }
+      },
+      "HeadCT": {
+        "aux_dataset": "VisA",
+        "averaging": "N/A (no pixel mask labels per Table 3 / App. B.1)",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-TF": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "AdaCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "FAPrompt": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-FT": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          }
+        }
+      },
+      "BrainMRI": {
+        "aux_dataset": "VisA",
+        "averaging": "N/A (no pixel mask labels per Table 3 / App. B.1)",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-TF": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "AdaCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "FAPrompt": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-FT": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          }
+        }
+      },
+      "Br35H": {
+        "aux_dataset": "VisA",
+        "averaging": "N/A (no pixel mask labels per Table 3 / App. B.1)",
+        "methods": {
+          "WinCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-TF": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "AdaCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "AnomalyCLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "FAPrompt": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-FT": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          },
+          "MRAD-CLIP": {
+            "P-AUROC": "N/R",
+            "PRO": "N/R"
+          }
+        }
+      }
+    },
+    "image_level": {
+      "MVTec-AD": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 91.8,
+            "I-AP": 95.1
+          },
+          "MRAD-TF": {
+            "I-AUROC": 79.0,
+            "I-AP": 90.0
+          },
+          "AdaCLIP": {
+            "I-AUROC": 92.0,
+            "I-AP": 96.4
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 91.5,
+            "I-AP": 96.2
+          },
+          "FAPrompt": {
+            "I-AUROC": 91.9,
+            "I-AP": 95.7
+          },
+          "MRAD-FT": {
+            "I-AUROC": 92.3,
+            "I-AP": 96.6
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 94.0,
+            "I-AP": 97.4
+          }
+        }
+      },
+      "VisA": {
+        "aux_dataset": "MVTec-AD",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 78.1,
+            "I-AP": 77.5
+          },
+          "MRAD-TF": {
+            "I-AUROC": 75.0,
+            "I-AP": 79.1
+          },
+          "AdaCLIP": {
+            "I-AUROC": 83.0,
+            "I-AP": 84.9
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 82.1,
+            "I-AP": 85.4
+          },
+          "FAPrompt": {
+            "I-AUROC": 84.5,
+            "I-AP": 86.8
+          },
+          "MRAD-FT": {
+            "I-AUROC": 85.5,
+            "I-AP": 87.8
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 85.7,
+            "I-AP": 88.3
+          }
+        }
+      },
+      "BTAD": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 83.3,
+            "I-AP": 84.1
+          },
+          "MRAD-TF": {
+            "I-AUROC": 86.3,
+            "I-AP": 90.3
+          },
+          "AdaCLIP": {
+            "I-AUROC": 91.6,
+            "I-AP": 92.4
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 89.1,
+            "I-AP": 91.1
+          },
+          "FAPrompt": {
+            "I-AUROC": 91.2,
+            "I-AP": 89.1
+          },
+          "MRAD-FT": {
+            "I-AUROC": 94.5,
+            "I-AP": 97.7
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 92.8,
+            "I-AP": 94.2
+          }
+        }
+      },
+      "MPDD": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 61.5,
+            "I-AP": 69.2
+          },
+          "MRAD-TF": {
+            "I-AUROC": 67.9,
+            "I-AP": 73.8
+          },
+          "AdaCLIP": {
+            "I-AUROC": 76.4,
+            "I-AP": 80.4
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 73.7,
+            "I-AP": 76.5
+          },
+          "FAPrompt": {
+            "I-AUROC": 76.9,
+            "I-AP": 85.9
+          },
+          "MRAD-FT": {
+            "I-AUROC": 79.9,
+            "I-AP": 80.6
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 81.8,
+            "I-AP": 83.4
+          }
+        }
+      },
+      "DTD-Synthetic": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 63.8,
+            "I-AP": 83.5
+          },
+          "MRAD-TF": {
+            "I-AUROC": 79.1,
+            "I-AP": 89.6
+          },
+          "AdaCLIP": {
+            "I-AUROC": 92.8,
+            "I-AP": 97.0
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 94.5,
+            "I-AP": 97.7
+          },
+          "FAPrompt": {
+            "I-AUROC": 95.4,
+            "I-AP": 97.8
+          },
+          "MRAD-FT": {
+            "I-AUROC": 94.1,
+            "I-AP": 97.8
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 96.0,
+            "I-AP": 98.4
+          }
+        }
+      },
+      "SDD": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 54.8,
+            "I-AP": 37.7
+          },
+          "MRAD-TF": {
+            "I-AUROC": 80.0,
+            "I-AP": 66.3
+          },
+          "AdaCLIP": {
+            "I-AUROC": 77.5,
+            "I-AP": 65.7
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 82.7,
+            "I-AP": 73.8
+          },
+          "FAPrompt": {
+            "I-AUROC": 83.4,
+            "I-AP": 75.3
+          },
+          "MRAD-FT": {
+            "I-AUROC": 83.8,
+            "I-AP": 75.8
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 83.9,
+            "I-AP": 76.2
+          }
+        }
+      },
+      "KSDD2": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 77.5,
+            "I-AP": 43.9
+          },
+          "MRAD-TF": {
+            "I-AUROC": 90.4,
+            "I-AP": 82.6
+          },
+          "AdaCLIP": {
+            "I-AUROC": 90.5,
+            "I-AP": 77.7
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 90.8,
+            "I-AP": 76.5
+          },
+          "FAPrompt": {
+            "I-AUROC": 94.4,
+            "I-AP": 86.9
+          },
+          "MRAD-FT": {
+            "I-AUROC": 92.9,
+            "I-AP": 86.6
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 95.1,
+            "I-AP": 88.9
+          }
+        }
+      },
+      "DAGM": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 58.5,
+            "I-AP": 59.1
+          },
+          "MRAD-TF": {
+            "I-AUROC": 78.7,
+            "I-AP": 80.6
+          },
+          "AdaCLIP": {
+            "I-AUROC": 77.6,
+            "I-AP": 72.7
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 98.0,
+            "I-AP": 97.7
+          },
+          "FAPrompt": {
+            "I-AUROC": 98.0,
+            "I-AP": 98.1
+          },
+          "MRAD-FT": {
+            "I-AUROC": 98.0,
+            "I-AP": 98.1
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 98.4,
+            "I-AP": 98.6
+          }
+        }
+      },
+      "HeadCT": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 83.7,
+            "I-AP": 81.6
+          },
+          "MRAD-TF": {
+            "I-AUROC": 69.3,
+            "I-AP": 73.6
+          },
+          "AdaCLIP": {
+            "I-AUROC": 93.4,
+            "I-AP": 92.2
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 95.3,
+            "I-AP": 95.2
+          },
+          "FAPrompt": {
+            "I-AUROC": 96.0,
+            "I-AP": 96.4
+          },
+          "MRAD-FT": {
+            "I-AUROC": 96.2,
+            "I-AP": 96.9
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 97.1,
+            "I-AP": 97.6
+          }
+        }
+      },
+      "BrainMRI": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 92.0,
+            "I-AP": 90.7
+          },
+          "MRAD-TF": {
+            "I-AUROC": 94.1,
+            "I-AP": 96.8
+          },
+          "AdaCLIP": {
+            "I-AUROC": 94.9,
+            "I-AP": 94.2
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 96.1,
+            "I-AP": 92.3
+          },
+          "FAPrompt": {
+            "I-AUROC": 95.7,
+            "I-AP": 95.6
+          },
+          "MRAD-FT": {
+            "I-AUROC": 96.9,
+            "I-AP": 97.0
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 97.0,
+            "I-AP": 97.4
+          }
+        }
+      },
+      "Br35H": {
+        "aux_dataset": "VisA",
+        "averaging": "Macro mean across dataset categories",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 80.5,
+            "I-AP": 82.2
+          },
+          "MRAD-TF": {
+            "I-AUROC": 91.0,
+            "I-AP": 92.1
+          },
+          "AdaCLIP": {
+            "I-AUROC": 95.7,
+            "I-AP": 95.7
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 97.3,
+            "I-AP": 96.1
+          },
+          "FAPrompt": {
+            "I-AUROC": 97.0,
+            "I-AP": 95.4
+          },
+          "MRAD-FT": {
+            "I-AUROC": 97.7,
+            "I-AP": 96.5
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 97.9,
+            "I-AP": 97.6
+          }
+        }
+      },
+      "Average": {
+        "aux_dataset": "Mixed (VisA default; MVTec-AD for VisA)",
+        "averaging": "Mean across 11 image-annotated datasets",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": 75.1,
+            "I-AP": 73.2
+          },
+          "MRAD-TF": {
+            "I-AUROC": 81.0,
+            "I-AP": 83.2
+          },
+          "AdaCLIP": {
+            "I-AUROC": 87.8,
+            "I-AP": 86.3
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": 90.1,
+            "I-AP": 88.9
+          },
+          "FAPrompt": {
+            "I-AUROC": 91.3,
+            "I-AP": 91.2
+          },
+          "MRAD-FT": {
+            "I-AUROC": 92.0,
+            "I-AP": 91.9
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": 92.7,
+            "I-AP": 92.5
+          }
+        }
+      },
+      "ISIC": {
+        "aux_dataset": "VisA",
+        "averaging": "N/A (0 normal test samples per Table 3 / App. B.1)",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-TF": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AdaCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "FAPrompt": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-FT": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          }
+        }
+      },
+      "CVC-ColonDB": {
+        "aux_dataset": "VisA",
+        "averaging": "N/A (0 normal test samples per Table 3 / App. B.1)",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-TF": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AdaCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "FAPrompt": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-FT": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          }
+        }
+      },
+      "CVC-ClinicDB": {
+        "aux_dataset": "VisA",
+        "averaging": "N/A (0 normal test samples per Table 3 / App. B.1)",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-TF": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AdaCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "FAPrompt": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-FT": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          }
+        }
+      },
+      "Kvasir": {
+        "aux_dataset": "VisA",
+        "averaging": "N/A (0 normal test samples per Table 3 / App. B.1)",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-TF": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AdaCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "FAPrompt": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-FT": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          }
+        }
+      },
+      "Endo": {
+        "aux_dataset": "VisA",
+        "averaging": "N/A (0 normal test samples per Table 3 / App. B.1)",
+        "methods": {
+          "WinCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-TF": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AdaCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "AnomalyCLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "FAPrompt": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-FT": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          },
+          "MRAD-CLIP": {
+            "I-AUROC": "N/R",
+            "I-AP": "N/R"
+          }
+        }
+      }
+    }
+  },
+  "table_2": {
+    "page": 9,
+    "caption": "Table 2: Ablation on dynamic prompt biases.",
+    "rounding_precision": "0.1%",
+    "aux_dataset": "VisA (MVTec-AD for VisA)",
+    "rows": {
+      "static (baseline)": {
+        "MVTec-AD": {
+          "P-AUROC": 91.5,
+          "PRO": 82.9,
+          "I-AUROC": 92.0,
+          "I-AP": 96.3
+        },
+        "VisA": {
+          "P-AUROC": 95.6,
+          "PRO": 87.3,
+          "I-AUROC": 85.4,
+          "I-AP": 87.9
+        },
+        "Kvasir": {
+          "P-AUROC": 83.5,
+          "PRO": 49.5,
+          "I-AUROC": "N/R",
+          "I-AP": "N/R"
+        },
+        "HeadCT": {
+          "P-AUROC": "N/R",
+          "PRO": "N/R",
+          "I-AUROC": 96.1,
+          "I-AP": 97.0
+        }
+      },
+      "+ class token": {
+        "MVTec-AD": {
+          "P-AUROC": 86.2,
+          "PRO": 54.9,
+          "I-AUROC": 89.6,
+          "I-AP": 95.1
+        },
+        "VisA": {
+          "P-AUROC": 95.1,
+          "PRO": 86.8,
+          "I-AUROC": 84.9,
+          "I-AP": 87.7
+        },
+        "Kvasir": {
+          "P-AUROC": 79.0,
+          "PRO": 45.2,
+          "I-AUROC": "N/R",
+          "I-AP": "N/R"
+        },
+        "HeadCT": {
+          "P-AUROC": "N/R",
+          "PRO": "N/R",
+          "I-AUROC": 90.4,
+          "I-AP": 90.8
+        }
+      },
+      "+ cross-patch": {
+        "MVTec-AD": {
+          "P-AUROC": 92.5,
+          "PRO": 85.7,
+          "I-AUROC": 93.0,
+          "I-AP": 96.9
+        },
+        "VisA": {
+          "P-AUROC": 95.3,
+          "PRO": 88.6,
+          "I-AUROC": 85.2,
+          "I-AP": 88.4
+        },
+        "Kvasir": {
+          "P-AUROC": 83.0,
+          "PRO": 50.0,
+          "I-AUROC": "N/R",
+          "I-AP": "N/R"
+        },
+        "HeadCT": {
+          "P-AUROC": "N/R",
+          "PRO": "N/R",
+          "I-AUROC": 97.4,
+          "I-AP": 97.6
+        }
+      },
+      "+ anomaly prior": {
+        "MVTec-AD": {
+          "P-AUROC": 92.8,
+          "PRO": 85.2,
+          "I-AUROC": 93.6,
+          "I-AP": 97.3
+        },
+        "VisA": {
+          "P-AUROC": 95.6,
+          "PRO": 88.1,
+          "I-AUROC": 85.6,
+          "I-AP": 88.2
+        },
+        "Kvasir": {
+          "P-AUROC": 83.7,
+          "PRO": 51.8,
+          "I-AUROC": "N/R",
+          "I-AP": "N/R"
+        },
+        "HeadCT": {
+          "P-AUROC": "N/R",
+          "PRO": "N/R",
+          "I-AUROC": 96.5,
+          "I-AP": 96.7
+        }
+      },
+      "+ dual prior": {
+        "MVTec-AD": {
+          "P-AUROC": 93.0,
+          "PRO": 86.8,
+          "I-AUROC": 94.0,
+          "I-AP": 97.4
+        },
+        "VisA": {
+          "P-AUROC": 95.9,
+          "PRO": 88.0,
+          "I-AUROC": 85.7,
+          "I-AP": 88.3
+        },
+        "Kvasir": {
+          "P-AUROC": 84.3,
+          "PRO": 52.7,
+          "I-AUROC": "N/R",
+          "I-AP": "N/R"
+        },
+        "HeadCT": {
+          "P-AUROC": "N/R",
+          "PRO": "N/R",
+          "I-AUROC": 97.1,
+          "I-AP": 97.6
+        }
+      }
+    }
+  },
+  "table_3": {
+    "page": 16,
+    "caption": "Table 3: Key statistics of the 16 industrial and medical datasets used in our study.",
+    "datasets": {
+      "MVTec-AD": {
+        "domain": "Industrial",
+        "classes": 15,
+        "normal_samples": 467,
+        "anomaly_samples": 1258,
+        "total_test_samples": 1725,
+        "data_type": "object & texture",
+        "mask_labels": true
+      },
+      "VisA": {
+        "domain": "Industrial",
+        "classes": 12,
+        "normal_samples": 962,
+        "anomaly_samples": 1200,
+        "total_test_samples": 2162,
+        "data_type": "object",
+        "mask_labels": true
+      },
+      "BTAD": {
+        "domain": "Industrial",
+        "classes": 3,
+        "normal_samples": 451,
+        "anomaly_samples": 290,
+        "total_test_samples": 741,
+        "data_type": "object & texture",
+        "mask_labels": true
+      },
+      "MPDD": {
+        "domain": "Industrial",
+        "classes": 6,
+        "normal_samples": 176,
+        "anomaly_samples": 282,
+        "total_test_samples": 458,
+        "data_type": "object",
+        "mask_labels": true
+      },
+      "DTD-Synthetic": {
+        "domain": "Industrial",
+        "classes": 12,
+        "normal_samples": 357,
+        "anomaly_samples": 947,
+        "total_test_samples": 1304,
+        "data_type": "texture",
+        "mask_labels": true
+      },
+      "SDD": {
+        "domain": "Industrial",
+        "classes": 1,
+        "normal_samples": 181,
+        "anomaly_samples": 74,
+        "total_test_samples": 255,
+        "data_type": "object",
+        "mask_labels": true
+      },
+      "KSDD2": {
+        "domain": "Industrial",
+        "classes": 1,
+        "normal_samples": 894,
+        "anomaly_samples": 110,
+        "total_test_samples": 1004,
+        "data_type": "object",
+        "mask_labels": true
+      },
+      "DAGM": {
+        "domain": "Industrial",
+        "classes": 10,
+        "normal_samples": 2000,
+        "anomaly_samples": 2000,
+        "total_test_samples": 4000,
+        "data_type": "texture",
+        "mask_labels": true
+      },
+      "HeadCT": {
+        "domain": "Medical",
+        "classes": 1,
+        "normal_samples": 100,
+        "anomaly_samples": 100,
+        "total_test_samples": 200,
+        "data_type": "brain",
+        "mask_labels": false
+      },
+      "BrainMRI": {
+        "domain": "Medical",
+        "classes": 1,
+        "normal_samples": 98,
+        "anomaly_samples": 155,
+        "total_test_samples": 253,
+        "data_type": "brain",
+        "mask_labels": false
+      },
+      "Br35H": {
+        "domain": "Medical",
+        "classes": 1,
+        "normal_samples": 1500,
+        "anomaly_samples": 1500,
+        "total_test_samples": 3000,
+        "data_type": "brain",
+        "mask_labels": false
+      },
+      "ISIC": {
+        "domain": "Medical",
+        "classes": 1,
+        "normal_samples": 0,
+        "anomaly_samples": 379,
+        "total_test_samples": 379,
+        "data_type": "skin",
+        "mask_labels": true
+      },
+      "CVC-ColonDB": {
+        "domain": "Medical",
+        "classes": 1,
+        "normal_samples": 0,
+        "anomaly_samples": 380,
+        "total_test_samples": 380,
+        "data_type": "colon",
+        "mask_labels": true
+      },
+      "CVC-ClinicDB": {
+        "domain": "Medical",
+        "classes": 1,
+        "normal_samples": 0,
+        "anomaly_samples": 612,
+        "total_test_samples": 612,
+        "data_type": "colon",
+        "mask_labels": true
+      },
+      "Kvasir": {
+        "domain": "Medical",
+        "classes": 1,
+        "normal_samples": 0,
+        "anomaly_samples": 1000,
+        "total_test_samples": 1000,
+        "data_type": "colon",
+        "mask_labels": true
+      },
+      "Endo": {
+        "domain": "Medical",
+        "classes": 1,
+        "normal_samples": 0,
+        "anomaly_samples": 200,
+        "total_test_samples": 200,
+        "data_type": "colon",
+        "mask_labels": true
+      }
+    }
+  },
+  "table_4": {
+    "page": 19,
+    "caption": "Table 4: Comparison with recent SOTA methods (RTX 3090, 16-dataset average accuracy, MVTec-AD inference latency).",
+    "hardware": "Single NVIDIA RTX 3090 (24GB)",
+    "methods": {
+      "WinCLIP": {
+        "I-AUROC": 75.1,
+        "P-AUROC": 73.0,
+        "inf_ms_per_img": 840.3,
+        "trainable_params": "N/R",
+        "time_per_epoch_s": "N/R",
+        "model_size_mb": "N/R",
+        "peak_mem_gb": "N/R"
+      },
+      "MRAD-TF": {
+        "I-AUROC": 81.0,
+        "P-AUROC": 85.5,
+        "inf_ms_per_img": 198.3,
+        "trainable_params": "N/R",
+        "time_per_epoch_s": "N/R",
+        "model_size_mb": "N/R",
+        "peak_mem_gb": "N/R"
+      },
+      "AdaCLIP": {
+        "I-AUROC": 87.8,
+        "P-AUROC": 85.6,
+        "inf_ms_per_img": 226.2,
+        "trainable_params": 10665472,
+        "time_per_epoch_s": 753,
+        "model_size_mb": 41,
+        "peak_mem_gb": 12.0
+      },
+      "AnomalyCLIP": {
+        "I-AUROC": 90.1,
+        "P-AUROC": 91.6,
+        "inf_ms_per_img": 177.6,
+        "trainable_params": 5555200,
+        "time_per_epoch_s": 341,
+        "model_size_mb": 22,
+        "peak_mem_gb": 7.9
+      },
+      "FAPrompt": {
+        "I-AUROC": 91.3,
+        "P-AUROC": 90.7,
+        "inf_ms_per_img": 233.1,
+        "trainable_params": 9612256,
+        "time_per_epoch_s": 449,
+        "model_size_mb": 39,
+        "peak_mem_gb": 11.0
+      },
+      "MRAD-FT": {
+        "I-AUROC": 92.0,
+        "P-AUROC": 91.9,
+        "inf_ms_per_img": 198.8,
+        "trainable_params": 2755584,
+        "time_per_epoch_s": 334,
+        "model_size_mb": 10,
+        "peak_mem_gb": 7.8
+      },
+      "MRAD-CLIP": {
+        "I-AUROC": 92.7,
+        "P-AUROC": 92.7,
+        "inf_ms_per_img": 203.0,
+        "trainable_params": 9491968,
+        "time_per_epoch_s": 353,
+        "model_size_mb": 54,
+        "peak_mem_gb": 9.4
+      }
+    }
+  },
+  "table_8_appendix_c6_liver_ct": {
+    "page": 22,
+    "section": "C.6",
+    "caption": "Table 8: Image-level performance on the Liver CT ZSAD benchmark (BMAD, 1,493 CT slices).",
+    "aux_dataset": "VisA (default ZSAD protocol)",
+    "target_dataset": "Liver CT (BMAD)",
+    "total_slices": 1493,
+    "normal_vs_anomaly_counts": "N/R in paper text",
+    "rounding_precision": "0.1%",
+    "pixel_metrics": "N/R",
+    "methods": {
+      "WinCLIP": {
+        "I-AUROC": 63.7,
+        "I-AP": 52.7
+      },
+      "MRAD-TF": {
+        "I-AUROC": 66.3,
+        "I-AP": 62.1
+      },
+      "AdaCLIP": {
+        "I-AUROC": 61.6,
+        "I-AP": 52.5
+      },
+      "AnomalyCLIP": {
+        "I-AUROC": 63.6,
+        "I-AP": 60.7
+      },
+      "FAPrompt": {
+        "I-AUROC": 65.0,
+        "I-AP": 60.1
+      },
+      "MRAD-FT": {
+        "I-AUROC": 67.0,
+        "I-AP": 60.2
+      },
+      "MRAD-CLIP": {
+        "I-AUROC": 67.5,
+        "I-AP": 60.9
+      }
+    }
+  },
+  "table_9": {
+    "page": 23,
+    "section": "C.7",
+    "caption": "Table 9: Stability across random seeds on MVTec-AD.",
+    "aux_dataset": "VisA",
+    "target_dataset": "MVTec-AD",
+    "n_seeds": "N/R (\"multiple random seeds\")",
+    "rounding_precision": "0.1%",
+    "methods": {
+      "MRAD-FT": {
+        "P-AUROC_mean": 92.2,
+        "I-AUROC_mean": 91.9,
+        "max_deviation_from_mean": "<= 0.5",
+        "PRO": "N/R",
+        "I-AP": "N/R"
+      },
+      "MRAD-CLIP": {
+        "P-AUROC_mean": 92.7,
+        "I-AUROC_mean": 93.6,
+        "max_deviation_from_mean": "<= 0.4",
+        "PRO": "N/R",
+        "I-AP": "N/R"
+      }
+    }
+  },
+  "table_10": {
+    "page": 23,
+    "section": "C.7",
+    "caption": "Table 10: Robustness to test-time perturbations on MVTec-AD.",
+    "methods": {
+      "MRAD-FT": {
+        "clean": {
+          "P-AUROC": 92.2,
+          "I-AUROC": 92.3
+        },
+        "noisy_brightness": {
+          "P-AUROC": 91.6,
+          "I-AUROC": 91.1
+        }
+      },
+      "MRAD-CLIP": {
+        "clean": {
+          "P-AUROC": 93.0,
+          "I-AUROC": 94.0
+        },
+        "noisy_brightness": {
+          "P-AUROC": 92.6,
+          "I-AUROC": 92.8
+        }
+      }
+    }
+  },
+  "table_11": {
+    "page": 23,
+    "section": "C.8",
+    "caption": "Table 11: Effect of replacing real anomalies with synthetic patches (VisA -> MVTec-AD).",
+    "methods": {
+      "MRAD-FT": {
+        "real_anomalies": {
+          "P-AUROC": 92.2,
+          "I-AUROC": 92.3
+        },
+        "synthetic_patches": {
+          "P-AUROC": 89.2,
+          "I-AUROC": 79.7
+        }
+      },
+      "MRAD-CLIP": {
+        "real_anomalies": {
+          "P-AUROC": 93.0,
+          "I-AUROC": 94.0
+        },
+        "synthetic_patches": {
+          "P-AUROC": 83.1,
+          "I-AUROC": 76.1
+        }
+      }
+    }
+  },
+  "table_12": {
+    "page": 25,
+    "section": "C.10",
+    "caption": "Table 12: Pixel-level AUROC comparison between AnomalyCLIP, AnomalyCLIP + VanillaMB, MRAD-FT, MRAD-CLIP.",
+    "rows": {
+      "MVTec": {
+        "AnomalyCLIP": 91.1,
+        "AnomalyCLIP+VanillaMB": 91.0,
+        "MRAD-FT": 92.2,
+        "MRAD-CLIP": 93.0
+      },
+      "BTAD": {
+        "AnomalyCLIP": 93.3,
+        "AnomalyCLIP+VanillaMB": 89.2,
+        "MRAD-FT": 94.7,
+        "MRAD-CLIP": 95.4
+      },
+      "MPDD": {
+        "AnomalyCLIP": 96.2,
+        "AnomalyCLIP+VanillaMB": 96.5,
+        "MRAD-FT": 97.4,
+        "MRAD-CLIP": 97.9
+      },
+      "SDD": {
+        "AnomalyCLIP": 90.1,
+        "AnomalyCLIP+VanillaMB": 90.3,
+        "MRAD-FT": 91.0,
+        "MRAD-CLIP": 93.0
+      },
+      "KSDD2": {
+        "AnomalyCLIP": 97.9,
+        "AnomalyCLIP+VanillaMB": 98.2,
+        "MRAD-FT": 98.8,
+        "MRAD-CLIP": 98.9
+      },
+      "Kvasir": {
+        "AnomalyCLIP": 81.9,
+        "AnomalyCLIP+VanillaMB": 82.0,
+        "MRAD-FT": 83.9,
+        "MRAD-CLIP": 84.3
+      },
+      "ClinicDB": {
+        "AnomalyCLIP": 85.9,
+        "AnomalyCLIP+VanillaMB": 85.3,
+        "MRAD-FT": 85.9,
+        "MRAD-CLIP": 87.3
+      }
+    }
+  },
+  "table_13_mvtec_pauroc": {
+    "page": 25,
+    "aux_dataset": "VisA",
+    "target_dataset": "MVTec-AD",
+    "metric": "P-AUROC (%)",
+    "rounding_precision": "0.1%",
+    "categories": {
+      "bottle": {
+        "WinCLIP": 89.5,
+        "MRAD-TF": 81.9,
+        "AdaCLIP": 83.8,
+        "AnomalyCLIP": 90.4,
+        "FAPrompt": 90.3,
+        "MRAD-FT": 90.6,
+        "MRAD-CLIP": 92.2
+      },
+      "cable": {
+        "WinCLIP": 77.0,
+        "MRAD-TF": 70.1,
+        "AdaCLIP": 85.6,
+        "AnomalyCLIP": 78.9,
+        "FAPrompt": 79.5,
+        "MRAD-FT": 78.7,
+        "MRAD-CLIP": 78.4
+      },
+      "capsule": {
+        "WinCLIP": 86.9,
+        "MRAD-TF": 90.1,
+        "AdaCLIP": 86.2,
+        "AnomalyCLIP": 95.8,
+        "FAPrompt": 95.2,
+        "MRAD-FT": 97.0,
+        "MRAD-CLIP": 97.8
+      },
+      "carpet": {
+        "WinCLIP": 95.4,
+        "MRAD-TF": 97.0,
+        "AdaCLIP": 94.8,
+        "AnomalyCLIP": 98.8,
+        "FAPrompt": 99.0,
+        "MRAD-FT": 99.5,
+        "MRAD-CLIP": 99.4
+      },
+      "grid": {
+        "WinCLIP": 82.2,
+        "MRAD-TF": 93.0,
+        "AdaCLIP": 90.6,
+        "AnomalyCLIP": 97.3,
+        "FAPrompt": 96.9,
+        "MRAD-FT": 98.1,
+        "MRAD-CLIP": 98.4
+      },
+      "hazelnut": {
+        "WinCLIP": 94.3,
+        "MRAD-TF": 90.1,
+        "AdaCLIP": 98.7,
+        "AnomalyCLIP": 97.2,
+        "FAPrompt": 97.5,
+        "MRAD-FT": 97.1,
+        "MRAD-CLIP": 97.5
+      },
+      "leather": {
+        "WinCLIP": 96.7,
+        "MRAD-TF": 99.0,
+        "AdaCLIP": 97.8,
+        "AnomalyCLIP": 98.6,
+        "FAPrompt": 98.5,
+        "MRAD-FT": 99.0,
+        "MRAD-CLIP": 99.1
+      },
+      "metal_nut": {
+        "WinCLIP": 61.0,
+        "MRAD-TF": 75.6,
+        "AdaCLIP": 55.4,
+        "AnomalyCLIP": 74.6,
+        "FAPrompt": 71.4,
+        "MRAD-FT": 74.3,
+        "MRAD-CLIP": 79.4
+      },
+      "pill": {
+        "WinCLIP": 80.0,
+        "MRAD-TF": 81.0,
+        "AdaCLIP": 77.5,
+        "AnomalyCLIP": 91.8,
+        "FAPrompt": 90.5,
+        "MRAD-FT": 92.8,
+        "MRAD-CLIP": 91.3
+      },
+      "screw": {
+        "WinCLIP": 89.6,
+        "MRAD-TF": 91.3,
+        "AdaCLIP": 99.2,
+        "AnomalyCLIP": 97.5,
+        "FAPrompt": 97.4,
+        "MRAD-FT": 97.5,
+        "MRAD-CLIP": 97.6
+      },
+      "tile": {
+        "WinCLIP": 77.6,
+        "MRAD-TF": 93.7,
+        "AdaCLIP": 83.9,
+        "AnomalyCLIP": 94.7,
+        "FAPrompt": 95.7,
+        "MRAD-FT": 96.8,
+        "MRAD-CLIP": 97.0
+      },
+      "toothbrush": {
+        "WinCLIP": 86.9,
+        "MRAD-TF": 87.7,
+        "AdaCLIP": 93.4,
+        "AnomalyCLIP": 91.9,
+        "FAPrompt": 89.7,
+        "MRAD-FT": 96.5,
+        "MRAD-CLIP": 96.1
+      },
+      "transistor": {
+        "WinCLIP": 74.7,
+        "MRAD-TF": 67.0,
+        "AdaCLIP": 71.4,
+        "AnomalyCLIP": 70.8,
+        "FAPrompt": 69.8,
+        "MRAD-FT": 71.2,
+        "MRAD-CLIP": 75.0
+      },
+      "wood": {
+        "WinCLIP": 93.4,
+        "MRAD-TF": 96.4,
+        "AdaCLIP": 91.2,
+        "AnomalyCLIP": 96.4,
+        "FAPrompt": 96.4,
+        "MRAD-FT": 98.1,
+        "MRAD-CLIP": 98.0
+      },
+      "zipper": {
+        "WinCLIP": 91.6,
+        "MRAD-TF": 86.9,
+        "AdaCLIP": 91.8,
+        "AnomalyCLIP": 91.2,
+        "FAPrompt": 91.8,
+        "MRAD-FT": 95.2,
+        "MRAD-CLIP": 96.7
+      },
+      "mean": {
+        "WinCLIP": 85.1,
+        "MRAD-TF": 86.7,
+        "AdaCLIP": 86.8,
+        "AnomalyCLIP": 91.1,
+        "FAPrompt": 90.6,
+        "MRAD-FT": 92.2,
+        "MRAD-CLIP": 93.0
+      }
+    }
+  },
+  "table_14_mvtec_pro": {
+    "page": 26,
+    "aux_dataset": "VisA",
+    "target_dataset": "MVTec-AD",
+    "metric": "PRO (%)",
+    "rounding_precision": "0.1%",
+    "categories": {
+      "bottle": {
+        "WinCLIP": 76.4,
+        "MRAD-TF": 62.5,
+        "AdaCLIP": 26.9,
+        "AnomalyCLIP": 80.8,
+        "FAPrompt": 81.0,
+        "MRAD-FT": 82.0,
+        "MRAD-CLIP": 84.7
+      },
+      "cable": {
+        "WinCLIP": 42.9,
+        "MRAD-TF": 24.7,
+        "AdaCLIP": 15.2,
+        "AnomalyCLIP": 64.0,
+        "FAPrompt": 68.2,
+        "MRAD-FT": 65.3,
+        "MRAD-CLIP": 69.8
+      },
+      "capsule": {
+        "WinCLIP": 62.1,
+        "MRAD-TF": 57.8,
+        "AdaCLIP": 65.7,
+        "AnomalyCLIP": 87.6,
+        "FAPrompt": 83.9,
+        "MRAD-FT": 92.4,
+        "MRAD-CLIP": 94.7
+      },
+      "carpet": {
+        "WinCLIP": 84.1,
+        "MRAD-TF": 89.9,
+        "AdaCLIP": 19.6,
+        "AnomalyCLIP": 90.0,
+        "FAPrompt": 94.1,
+        "MRAD-FT": 98.0,
+        "MRAD-CLIP": 96.5
+      },
+      "grid": {
+        "WinCLIP": 57.0,
+        "MRAD-TF": 78.5,
+        "AdaCLIP": 46.2,
+        "AnomalyCLIP": 75.4,
+        "FAPrompt": 81.6,
+        "MRAD-FT": 92.7,
+        "MRAD-CLIP": 84.8
+      },
+      "hazelnut": {
+        "WinCLIP": 81.6,
+        "MRAD-TF": 67.5,
+        "AdaCLIP": 42.3,
+        "AnomalyCLIP": 92.5,
+        "FAPrompt": 93.3,
+        "MRAD-FT": 92.2,
+        "MRAD-CLIP": 92.9
+      },
+      "leather": {
+        "WinCLIP": 91.1,
+        "MRAD-TF": 97.3,
+        "AdaCLIP": 55.9,
+        "AnomalyCLIP": 92.2,
+        "FAPrompt": 95.7,
+        "MRAD-FT": 97.1,
+        "MRAD-CLIP": 97.8
+      },
+      "metal_nut": {
+        "WinCLIP": 31.8,
+        "MRAD-TF": 38.9,
+        "AdaCLIP": 20.7,
+        "AnomalyCLIP": 71.1,
+        "FAPrompt": 70.9,
+        "MRAD-FT": 68.0,
+        "MRAD-CLIP": 75.7
+      },
+      "pill": {
+        "WinCLIP": 65.0,
+        "MRAD-TF": 48.3,
+        "AdaCLIP": 37.0,
+        "AnomalyCLIP": 88.1,
+        "FAPrompt": 87.6,
+        "MRAD-FT": 91.2,
+        "MRAD-CLIP": 92.6
+      },
+      "screw": {
+        "WinCLIP": 68.5,
+        "MRAD-TF": 68.9,
+        "AdaCLIP": 75.3,
+        "AnomalyCLIP": 88.0,
+        "FAPrompt": 89.7,
+        "MRAD-FT": 89.4,
+        "MRAD-CLIP": 90.4
+      },
+      "tile": {
+        "WinCLIP": 51.2,
+        "MRAD-TF": 88.5,
+        "AdaCLIP": 7.7,
+        "AnomalyCLIP": 87.4,
+        "FAPrompt": 89.3,
+        "MRAD-FT": 93.1,
+        "MRAD-CLIP": 91.3
+      },
+      "toothbrush": {
+        "WinCLIP": 67.7,
+        "MRAD-TF": 42.0,
+        "AdaCLIP": 25.6,
+        "AnomalyCLIP": 88.5,
+        "FAPrompt": 87.3,
+        "MRAD-FT": 87.0,
+        "MRAD-CLIP": 89.5
+      },
+      "transistor": {
+        "WinCLIP": 43.4,
+        "MRAD-TF": 43.9,
+        "AdaCLIP": 6.7,
+        "AnomalyCLIP": 58.2,
+        "FAPrompt": 59.0,
+        "MRAD-FT": 55.1,
+        "MRAD-CLIP": 58.7
+      },
+      "wood": {
+        "WinCLIP": 74.1,
+        "MRAD-TF": 91.1,
+        "AdaCLIP": 58.3,
+        "AnomalyCLIP": 91.5,
+        "FAPrompt": 92.3,
+        "MRAD-FT": 95.0,
+        "MRAD-CLIP": 94.3
+      },
+      "zipper": {
+        "WinCLIP": 71.7,
+        "MRAD-TF": 52.6,
+        "AdaCLIP": 3.4,
+        "AnomalyCLIP": 65.4,
+        "FAPrompt": 75.1,
+        "MRAD-FT": 82.4,
+        "MRAD-CLIP": 88.2
+      },
+      "mean": {
+        "WinCLIP": 64.6,
+        "MRAD-TF": 63.5,
+        "AdaCLIP": 33.8,
+        "AnomalyCLIP": 81.4,
+        "FAPrompt": 83.3,
+        "MRAD-FT": 85.4,
+        "MRAD-CLIP": 86.8
+      }
+    }
+  },
+  "table_15_mvtec_iauroc": {
+    "page": 26,
+    "aux_dataset": "VisA",
+    "target_dataset": "MVTec-AD",
+    "metric": "I-AUROC (%)",
+    "rounding_precision": "0.1%",
+    "categories": {
+      "bottle": {
+        "WinCLIP": 99.2,
+        "MRAD-TF": 81.5,
+        "AdaCLIP": 95.6,
+        "AnomalyCLIP": 88.7,
+        "FAPrompt": 89.8,
+        "MRAD-FT": 91.9,
+        "MRAD-CLIP": 92.7
+      },
+      "cable": {
+        "WinCLIP": 86.5,
+        "MRAD-TF": 68.2,
+        "AdaCLIP": 79.0,
+        "AnomalyCLIP": 70.3,
+        "FAPrompt": 74.7,
+        "MRAD-FT": 81.8,
+        "MRAD-CLIP": 92.0
+      },
+      "capsule": {
+        "WinCLIP": 72.9,
+        "MRAD-TF": 78.6,
+        "AdaCLIP": 89.3,
+        "AnomalyCLIP": 89.5,
+        "FAPrompt": 92.4,
+        "MRAD-FT": 92.3,
+        "MRAD-CLIP": 96.4
+      },
+      "carpet": {
+        "WinCLIP": 100.0,
+        "MRAD-TF": 96.3,
+        "AdaCLIP": 100.0,
+        "AnomalyCLIP": 99.9,
+        "FAPrompt": 100.0,
+        "MRAD-FT": 100.0,
+        "MRAD-CLIP": 100.0
+      },
+      "grid": {
+        "WinCLIP": 98.8,
+        "MRAD-TF": 92.1,
+        "AdaCLIP": 99.2,
+        "AnomalyCLIP": 97.8,
+        "FAPrompt": 97.9,
+        "MRAD-FT": 99.1,
+        "MRAD-CLIP": 98.9
+      },
+      "hazelnut": {
+        "WinCLIP": 93.9,
+        "MRAD-TF": 65.6,
+        "AdaCLIP": 95.5,
+        "AnomalyCLIP": 97.2,
+        "FAPrompt": 96.5,
+        "MRAD-FT": 93.9,
+        "MRAD-CLIP": 93.0
+      },
+      "leather": {
+        "WinCLIP": 100.0,
+        "MRAD-TF": 100.0,
+        "AdaCLIP": 100.0,
+        "AnomalyCLIP": 99.8,
+        "FAPrompt": 99.9,
+        "MRAD-FT": 100.0,
+        "MRAD-CLIP": 100.0
+      },
+      "metal_nut": {
+        "WinCLIP": 97.1,
+        "MRAD-TF": 33.9,
+        "AdaCLIP": 79.9,
+        "AnomalyCLIP": 92.4,
+        "FAPrompt": 89.7,
+        "MRAD-FT": 71.3,
+        "MRAD-CLIP": 78.8
+      },
+      "pill": {
+        "WinCLIP": 79.1,
+        "MRAD-TF": 69.1,
+        "AdaCLIP": 92.6,
+        "AnomalyCLIP": 81.1,
+        "FAPrompt": 89.6,
+        "MRAD-FT": 86.4,
+        "MRAD-CLIP": 85.8
+      },
+      "screw": {
+        "WinCLIP": 83.3,
+        "MRAD-TF": 64.5,
+        "AdaCLIP": 83.9,
+        "AnomalyCLIP": 82.1,
+        "FAPrompt": 85.0,
+        "MRAD-FT": 87.5,
+        "MRAD-CLIP": 86.7
+      },
+      "tile": {
+        "WinCLIP": 100.0,
+        "MRAD-TF": 99.6,
+        "AdaCLIP": 99.7,
+        "AnomalyCLIP": 100.0,
+        "FAPrompt": 99.7,
+        "MRAD-FT": 99.7,
+        "MRAD-CLIP": 99.7
+      },
+      "toothbrush": {
+        "WinCLIP": 87.5,
+        "MRAD-TF": 79.4,
+        "AdaCLIP": 95.2,
+        "AnomalyCLIP": 85.3,
+        "FAPrompt": 85.6,
+        "MRAD-FT": 95.6,
+        "MRAD-CLIP": 97.2
+      },
+      "transistor": {
+        "WinCLIP": 88.0,
+        "MRAD-TF": 71.2,
+        "AdaCLIP": 82.0,
+        "AnomalyCLIP": 93.9,
+        "FAPrompt": 81.7,
+        "MRAD-FT": 86.8,
+        "MRAD-CLIP": 89.1
+      },
+      "wood": {
+        "WinCLIP": 99.4,
+        "MRAD-TF": 99.3,
+        "AdaCLIP": 98.5,
+        "AnomalyCLIP": 96.9,
+        "FAPrompt": 98.0,
+        "MRAD-FT": 98.9,
+        "MRAD-CLIP": 99.0
+      },
+      "zipper": {
+        "WinCLIP": 91.5,
+        "MRAD-TF": 85.6,
+        "AdaCLIP": 89.4,
+        "AnomalyCLIP": 98.4,
+        "FAPrompt": 98.4,
+        "MRAD-FT": 99.6,
+        "MRAD-CLIP": 99.9
+      },
+      "mean": {
+        "WinCLIP": 91.8,
+        "MRAD-TF": 79.0,
+        "AdaCLIP": 92.0,
+        "AnomalyCLIP": 91.5,
+        "FAPrompt": 91.9,
+        "MRAD-FT": 92.3,
+        "MRAD-CLIP": 94.0
+      }
+    }
+  },
+  "table_16_mvtec_iap": {
+    "page": 26,
+    "aux_dataset": "VisA",
+    "target_dataset": "MVTec-AD",
+    "metric": "I-AP (%)",
+    "rounding_precision": "0.1%",
+    "categories": {
+      "bottle": {
+        "WinCLIP": 98.3,
+        "MRAD-TF": 94.1,
+        "AdaCLIP": 98.6,
+        "AnomalyCLIP": 96.8,
+        "FAPrompt": 96.7,
+        "MRAD-FT": 97.7,
+        "MRAD-CLIP": 97.9
+      },
+      "cable": {
+        "WinCLIP": 86.2,
+        "MRAD-TF": 80.4,
+        "AdaCLIP": 87.3,
+        "AnomalyCLIP": 81.7,
+        "FAPrompt": 82.9,
+        "MRAD-FT": 89.5,
+        "MRAD-CLIP": 95.4
+      },
+      "capsule": {
+        "WinCLIP": 93.4,
+        "MRAD-TF": 94.0,
+        "AdaCLIP": 97.8,
+        "AnomalyCLIP": 97.8,
+        "FAPrompt": 98.4,
+        "MRAD-FT": 98.4,
+        "MRAD-CLIP": 99.2
+      },
+      "carpet": {
+        "WinCLIP": 99.9,
+        "MRAD-TF": 98.9,
+        "AdaCLIP": 100.0,
+        "AnomalyCLIP": 99.9,
+        "FAPrompt": 100.0,
+        "MRAD-FT": 100.0,
+        "MRAD-CLIP": 100.0
+      },
+      "grid": {
+        "WinCLIP": 99.8,
+        "MRAD-TF": 97.3,
+        "AdaCLIP": 99.7,
+        "AnomalyCLIP": 99.3,
+        "FAPrompt": 99.3,
+        "MRAD-FT": 99.7,
+        "MRAD-CLIP": 99.6
+      },
+      "hazelnut": {
+        "WinCLIP": 96.3,
+        "MRAD-TF": 77.5,
+        "AdaCLIP": 97.5,
+        "AnomalyCLIP": 98.5,
+        "FAPrompt": 98.1,
+        "MRAD-FT": 97.0,
+        "MRAD-CLIP": 96.6
+      },
+      "leather": {
+        "WinCLIP": 100.0,
+        "MRAD-TF": 100.0,
+        "AdaCLIP": 100.0,
+        "AnomalyCLIP": 99.9,
+        "FAPrompt": 100.0,
+        "MRAD-FT": 100.0,
+        "MRAD-CLIP": 100.0
+      },
+      "metal_nut": {
+        "WinCLIP": 97.9,
+        "MRAD-TF": 76.0,
+        "AdaCLIP": 95.6,
+        "AnomalyCLIP": 98.1,
+        "FAPrompt": 97.5,
+        "MRAD-FT": 93.3,
+        "MRAD-CLIP": 95.2
+      },
+      "pill": {
+        "WinCLIP": 96.5,
+        "MRAD-TF": 89.5,
+        "AdaCLIP": 98.6,
+        "AnomalyCLIP": 95.3,
+        "FAPrompt": 97.9,
+        "MRAD-FT": 97.1,
+        "MRAD-CLIP": 97.0
+      },
+      "screw": {
+        "WinCLIP": 88.4,
+        "MRAD-TF": 84.5,
+        "AdaCLIP": 93.0,
+        "AnomalyCLIP": 92.9,
+        "FAPrompt": 93.6,
+        "MRAD-FT": 95.4,
+        "MRAD-CLIP": 94.5
+      },
+      "tile": {
+        "WinCLIP": 99.9,
+        "MRAD-TF": 99.8,
+        "AdaCLIP": 99.9,
+        "AnomalyCLIP": 100.0,
+        "FAPrompt": 99.9,
+        "MRAD-FT": 99.9,
+        "MRAD-CLIP": 99.9
+      },
+      "toothbrush": {
+        "WinCLIP": 96.7,
+        "MRAD-TF": 91.8,
+        "AdaCLIP": 97.9,
+        "AnomalyCLIP": 93.9,
+        "FAPrompt": 93.8,
+        "MRAD-FT": 98.3,
+        "MRAD-CLIP": 98.9
+      },
+      "transistor": {
+        "WinCLIP": 74.9,
+        "MRAD-TF": 70.6,
+        "AdaCLIP": 83.8,
+        "AnomalyCLIP": 92.1,
+        "FAPrompt": 78.9,
+        "MRAD-FT": 83.6,
+        "MRAD-CLIP": 86.4
+      },
+      "wood": {
+        "WinCLIP": 98.8,
+        "MRAD-TF": 99.8,
+        "AdaCLIP": 99.5,
+        "AnomalyCLIP": 99.2,
+        "FAPrompt": 99.4,
+        "MRAD-FT": 99.7,
+        "MRAD-CLIP": 99.7
+      },
+      "zipper": {
+        "WinCLIP": 98.9,
+        "MRAD-TF": 95.8,
+        "AdaCLIP": 97.1,
+        "AnomalyCLIP": 99.5,
+        "FAPrompt": 99.5,
+        "MRAD-FT": 99.9,
+        "MRAD-CLIP": 100.0
+      },
+      "mean": {
+        "WinCLIP": 95.1,
+        "MRAD-TF": 90.0,
+        "AdaCLIP": 96.4,
+        "AnomalyCLIP": 96.2,
+        "FAPrompt": 95.7,
+        "MRAD-FT": 96.6,
+        "MRAD-CLIP": 97.4
+      }
+    }
+  },
+  "table_17_visa_pauroc": {
+    "page": 27,
+    "aux_dataset": "MVTec-AD",
+    "target_dataset": "VisA",
+    "metric": "P-AUROC (%)",
+    "rounding_precision": "0.1%",
+    "categories": {
+      "candle": {
+        "WinCLIP": 88.9,
+        "MRAD-TF": 95.0,
+        "AdaCLIP": 98.6,
+        "AnomalyCLIP": 98.8,
+        "FAPrompt": 98.9,
+        "MRAD-FT": 98.9,
+        "MRAD-CLIP": 98.9
+      },
+      "capsules": {
+        "WinCLIP": 81.6,
+        "MRAD-TF": 84.7,
+        "AdaCLIP": 96.1,
+        "AnomalyCLIP": 94.9,
+        "FAPrompt": 96.3,
+        "MRAD-FT": 96.5,
+        "MRAD-CLIP": 95.4
+      },
+      "cashew": {
+        "WinCLIP": 84.7,
+        "MRAD-TF": 92.0,
+        "AdaCLIP": 97.2,
+        "AnomalyCLIP": 93.7,
+        "FAPrompt": 95.2,
+        "MRAD-FT": 95.1,
+        "MRAD-CLIP": 97.9
+      },
+      "chewinggum": {
+        "WinCLIP": 93.3,
+        "MRAD-TF": 98.1,
+        "AdaCLIP": 99.2,
+        "AnomalyCLIP": 99.2,
+        "FAPrompt": 99.3,
+        "MRAD-FT": 99.5,
+        "MRAD-CLIP": 99.5
+      },
+      "fryum": {
+        "WinCLIP": 88.5,
+        "MRAD-TF": 92.5,
+        "AdaCLIP": 93.6,
+        "AnomalyCLIP": 94.6,
+        "FAPrompt": 94.4,
+        "MRAD-FT": 95.2,
+        "MRAD-CLIP": 94.3
+      },
+      "macaroni1": {
+        "WinCLIP": 70.9,
+        "MRAD-TF": 91.9,
+        "AdaCLIP": 98.8,
+        "AnomalyCLIP": 98.3,
+        "FAPrompt": 98.2,
+        "MRAD-FT": 99.0,
+        "MRAD-CLIP": 98.8
+      },
+      "macaroni2": {
+        "WinCLIP": 59.3,
+        "MRAD-TF": 93.7,
+        "AdaCLIP": 98.2,
+        "AnomalyCLIP": 97.6,
+        "FAPrompt": 96.8,
+        "MRAD-FT": 97.7,
+        "MRAD-CLIP": 97.6
+      },
+      "pcb1": {
+        "WinCLIP": 61.2,
+        "MRAD-TF": 81.9,
+        "AdaCLIP": 90.7,
+        "AnomalyCLIP": 94.0,
+        "FAPrompt": 96.0,
+        "MRAD-FT": 92.5,
+        "MRAD-CLIP": 92.3
+      },
+      "pcb2": {
+        "WinCLIP": 71.6,
+        "MRAD-TF": 86.8,
+        "AdaCLIP": 91.3,
+        "AnomalyCLIP": 92.4,
+        "FAPrompt": 92.7,
+        "MRAD-FT": 92.9,
+        "MRAD-CLIP": 91.4
+      },
+      "pcb3": {
+        "WinCLIP": 85.3,
+        "MRAD-TF": 86.9,
+        "AdaCLIP": 87.7,
+        "AnomalyCLIP": 88.3,
+        "FAPrompt": 88.2,
+        "MRAD-FT": 88.9,
+        "MRAD-CLIP": 88.7
+      },
+      "pcb4": {
+        "WinCLIP": 94.4,
+        "MRAD-TF": 92.8,
+        "AdaCLIP": 94.6,
+        "AnomalyCLIP": 95.7,
+        "FAPrompt": 97.1,
+        "MRAD-FT": 96.8,
+        "MRAD-CLIP": 96.8
+      },
+      "pipe_fryum": {
+        "WinCLIP": 75.4,
+        "MRAD-TF": 95.6,
+        "AdaCLIP": 95.7,
+        "AnomalyCLIP": 98.2,
+        "FAPrompt": 98.1,
+        "MRAD-FT": 97.4,
+        "MRAD-CLIP": 98.2
+      },
+      "mean": {
+        "WinCLIP": 79.6,
+        "MRAD-TF": 91.0,
+        "AdaCLIP": 95.1,
+        "AnomalyCLIP": 95.5,
+        "FAPrompt": 95.9,
+        "MRAD-FT": 95.9,
+        "MRAD-CLIP": 95.9
+      }
+    }
+  },
+  "table_18_visa_pro": {
+    "page": 27,
+    "aux_dataset": "MVTec-AD",
+    "target_dataset": "VisA",
+    "metric": "PRO (%)",
+    "rounding_precision": "0.1%",
+    "categories": {
+      "candle": {
+        "WinCLIP": 83.5,
+        "MRAD-TF": 91.2,
+        "AdaCLIP": 71.6,
+        "AnomalyCLIP": 96.5,
+        "FAPrompt": 95.8,
+        "MRAD-FT": 95.9,
+        "MRAD-CLIP": 94.6
+      },
+      "capsules": {
+        "WinCLIP": 35.3,
+        "MRAD-TF": 47.3,
+        "AdaCLIP": 80.3,
+        "AnomalyCLIP": 78.9,
+        "FAPrompt": 84.9,
+        "MRAD-FT": 85.5,
+        "MRAD-CLIP": 79.4
+      },
+      "cashew": {
+        "WinCLIP": 76.4,
+        "MRAD-TF": 72.5,
+        "AdaCLIP": 45.6,
+        "AnomalyCLIP": 91.9,
+        "FAPrompt": 90.0,
+        "MRAD-FT": 92.1,
+        "MRAD-CLIP": 93.8
+      },
+      "chewinggum": {
+        "WinCLIP": 70.4,
+        "MRAD-TF": 82.4,
+        "AdaCLIP": 53.9,
+        "AnomalyCLIP": 90.9,
+        "FAPrompt": 90.1,
+        "MRAD-FT": 93.9,
+        "MRAD-CLIP": 91.8
+      },
+      "fryum": {
+        "WinCLIP": 77.4,
+        "MRAD-TF": 69.1,
+        "AdaCLIP": 55.6,
+        "AnomalyCLIP": 86.8,
+        "FAPrompt": 87.1,
+        "MRAD-FT": 89.1,
+        "MRAD-CLIP": 88.5
+      },
+      "macaroni1": {
+        "WinCLIP": 34.3,
+        "MRAD-TF": 73.9,
+        "AdaCLIP": 86.6,
+        "AnomalyCLIP": 89.7,
+        "FAPrompt": 89.9,
+        "MRAD-FT": 93.0,
+        "MRAD-CLIP": 93.3
+      },
+      "macaroni2": {
+        "WinCLIP": 21.4,
+        "MRAD-TF": 77.0,
+        "AdaCLIP": 84.8,
+        "AnomalyCLIP": 83.9,
+        "FAPrompt": 80.3,
+        "MRAD-FT": 85.1,
+        "MRAD-CLIP": 85.1
+      },
+      "pcb1": {
+        "WinCLIP": 26.3,
+        "MRAD-TF": 43.8,
+        "AdaCLIP": 52.3,
+        "AnomalyCLIP": 80.7,
+        "FAPrompt": 87.3,
+        "MRAD-FT": 88.1,
+        "MRAD-CLIP": 84.3
+      },
+      "pcb2": {
+        "WinCLIP": 37.2,
+        "MRAD-TF": 63.0,
+        "AdaCLIP": 77.5,
+        "AnomalyCLIP": 78.2,
+        "FAPrompt": 77.8,
+        "MRAD-FT": 80.4,
+        "MRAD-CLIP": 76.0
+      },
+      "pcb3": {
+        "WinCLIP": 56.1,
+        "MRAD-TF": 67.8,
+        "AdaCLIP": 76.2,
+        "AnomalyCLIP": 76.8,
+        "FAPrompt": 77.8,
+        "MRAD-FT": 79.3,
+        "MRAD-CLIP": 82.1
+      },
+      "pcb4": {
+        "WinCLIP": 80.4,
+        "MRAD-TF": 80.6,
+        "AdaCLIP": 84.3,
+        "AnomalyCLIP": 89.4,
+        "FAPrompt": 91.7,
+        "MRAD-FT": 91.7,
+        "MRAD-CLIP": 90.3
+      },
+      "pipe_fryum": {
+        "WinCLIP": 82.3,
+        "MRAD-TF": 83.3,
+        "AdaCLIP": 86.3,
+        "AnomalyCLIP": 96.1,
+        "FAPrompt": 97.2,
+        "MRAD-FT": 95.2,
+        "MRAD-CLIP": 96.4
+      },
+      "mean": {
+        "WinCLIP": 56.8,
+        "MRAD-TF": 71.0,
+        "AdaCLIP": 71.3,
+        "AnomalyCLIP": 87.0,
+        "FAPrompt": 87.5,
+        "MRAD-FT": 89.1,
+        "MRAD-CLIP": 88.0
+      }
+    }
+  },
+  "table_19_visa_iauroc": {
+    "page": 27,
+    "aux_dataset": "MVTec-AD",
+    "target_dataset": "VisA",
+    "metric": "I-AUROC (%)",
+    "rounding_precision": "0.1%",
+    "categories": {
+      "candle": {
+        "WinCLIP": 95.4,
+        "MRAD-TF": 73.9,
+        "AdaCLIP": 95.9,
+        "AnomalyCLIP": 80.9,
+        "FAPrompt": 87.2,
+        "MRAD-FT": 82.0,
+        "MRAD-CLIP": 82.8
+      },
+      "capsules": {
+        "WinCLIP": 85.0,
+        "MRAD-TF": 73.4,
+        "AdaCLIP": 81.1,
+        "AnomalyCLIP": 82.7,
+        "FAPrompt": 91.6,
+        "MRAD-FT": 93.0,
+        "MRAD-CLIP": 91.5
+      },
+      "cashew": {
+        "WinCLIP": 92.1,
+        "MRAD-TF": 79.7,
+        "AdaCLIP": 89.6,
+        "AnomalyCLIP": 76.0,
+        "FAPrompt": 90.5,
+        "MRAD-FT": 89.3,
+        "MRAD-CLIP": 90.6
+      },
+      "chewinggum": {
+        "WinCLIP": 96.5,
+        "MRAD-TF": 98.1,
+        "AdaCLIP": 98.5,
+        "AnomalyCLIP": 97.2,
+        "FAPrompt": 97.6,
+        "MRAD-FT": 97.7,
+        "MRAD-CLIP": 97.6
+      },
+      "fryum": {
+        "WinCLIP": 80.3,
+        "MRAD-TF": 86.5,
+        "AdaCLIP": 89.5,
+        "AnomalyCLIP": 92.7,
+        "FAPrompt": 96.5,
+        "MRAD-FT": 93.2,
+        "MRAD-CLIP": 93.5
+      },
+      "macaroni1": {
+        "WinCLIP": 76.2,
+        "MRAD-TF": 70.1,
+        "AdaCLIP": 86.3,
+        "AnomalyCLIP": 86.7,
+        "FAPrompt": 83.1,
+        "MRAD-FT": 85.6,
+        "MRAD-CLIP": 85.6
+      },
+      "macaroni2": {
+        "WinCLIP": 63.7,
+        "MRAD-TF": 62.2,
+        "AdaCLIP": 56.7,
+        "AnomalyCLIP": 72.2,
+        "FAPrompt": 71.4,
+        "MRAD-FT": 79.4,
+        "MRAD-CLIP": 78.4
+      },
+      "pcb1": {
+        "WinCLIP": 73.6,
+        "MRAD-TF": 55.1,
+        "AdaCLIP": 74.0,
+        "AnomalyCLIP": 85.2,
+        "FAPrompt": 68.2,
+        "MRAD-FT": 83.3,
+        "MRAD-CLIP": 83.4
+      },
+      "pcb2": {
+        "WinCLIP": 51.2,
+        "MRAD-TF": 62.9,
+        "AdaCLIP": 71.1,
+        "AnomalyCLIP": 62.0,
+        "FAPrompt": 66.4,
+        "MRAD-FT": 66.3,
+        "MRAD-CLIP": 64.8
+      },
+      "pcb3": {
+        "WinCLIP": 73.4,
+        "MRAD-TF": 65.6,
+        "AdaCLIP": 75.2,
+        "AnomalyCLIP": 61.7,
+        "FAPrompt": 68.6,
+        "MRAD-FT": 64.7,
+        "MRAD-CLIP": 68.9
+      },
+      "pcb4": {
+        "WinCLIP": 79.6,
+        "MRAD-TF": 95.1,
+        "AdaCLIP": 89.6,
+        "AnomalyCLIP": 93.9,
+        "FAPrompt": 95.4,
+        "MRAD-FT": 97.1,
+        "MRAD-CLIP": 97.1
+      },
+      "pipe_fryum": {
+        "WinCLIP": 69.7,
+        "MRAD-TF": 76.9,
+        "AdaCLIP": 88.8,
+        "AnomalyCLIP": 92.3,
+        "FAPrompt": 97.4,
+        "MRAD-FT": 94.1,
+        "MRAD-CLIP": 94.3
+      },
+      "mean": {
+        "WinCLIP": 78.1,
+        "MRAD-TF": 75.0,
+        "AdaCLIP": 83.0,
+        "AnomalyCLIP": 82.1,
+        "FAPrompt": 84.5,
+        "MRAD-FT": 85.5,
+        "MRAD-CLIP": 85.7
+      }
+    }
+  },
+  "table_20_visa_iap": {
+    "page": 28,
+    "aux_dataset": "MVTec-AD",
+    "target_dataset": "VisA",
+    "metric": "I-AP (%)",
+    "rounding_precision": "0.1%",
+    "categories": {
+      "candle": {
+        "WinCLIP": 95.6,
+        "MRAD-TF": 76.0,
+        "AdaCLIP": 96.4,
+        "AnomalyCLIP": 82.6,
+        "FAPrompt": 89.7,
+        "MRAD-FT": 84.4,
+        "MRAD-CLIP": 86.2
+      },
+      "capsules": {
+        "WinCLIP": 80.9,
+        "MRAD-TF": 83.5,
+        "AdaCLIP": 86.7,
+        "AnomalyCLIP": 89.4,
+        "FAPrompt": 96.2,
+        "MRAD-FT": 95.8,
+        "MRAD-CLIP": 95.0
+      },
+      "cashew": {
+        "WinCLIP": 95.2,
+        "MRAD-TF": 90.6,
+        "AdaCLIP": 95.4,
+        "AnomalyCLIP": 89.3,
+        "FAPrompt": 95.9,
+        "MRAD-FT": 95.4,
+        "MRAD-CLIP": 96.1
+      },
+      "chewinggum": {
+        "WinCLIP": 98.8,
+        "MRAD-TF": 99.2,
+        "AdaCLIP": 99.4,
+        "AnomalyCLIP": 98.8,
+        "FAPrompt": 99.1,
+        "MRAD-FT": 99.1,
+        "MRAD-CLIP": 99.1
+      },
+      "fryum": {
+        "WinCLIP": 92.5,
+        "MRAD-TF": 93.6,
+        "AdaCLIP": 95.1,
+        "AnomalyCLIP": 96.6,
+        "FAPrompt": 98.4,
+        "MRAD-FT": 96.7,
+        "MRAD-CLIP": 97.0
+      },
+      "macaroni1": {
+        "WinCLIP": 64.5,
+        "MRAD-TF": 68.4,
+        "AdaCLIP": 85.0,
+        "AnomalyCLIP": 85.5,
+        "FAPrompt": 82.5,
+        "MRAD-FT": 84.7,
+        "MRAD-CLIP": 85.7
+      },
+      "macaroni2": {
+        "WinCLIP": 65.2,
+        "MRAD-TF": 60.2,
+        "AdaCLIP": 54.3,
+        "AnomalyCLIP": 70.8,
+        "FAPrompt": 68.5,
+        "MRAD-FT": 79.0,
+        "MRAD-CLIP": 78.0
+      },
+      "pcb1": {
+        "WinCLIP": 74.6,
+        "MRAD-TF": 58.5,
+        "AdaCLIP": 73.5,
+        "AnomalyCLIP": 86.7,
+        "FAPrompt": 72.5,
+        "MRAD-FT": 84.8,
+        "MRAD-CLIP": 84.9
+      },
+      "pcb2": {
+        "WinCLIP": 44.2,
+        "MRAD-TF": 65.1,
+        "AdaCLIP": 71.6,
+        "AnomalyCLIP": 64.4,
+        "FAPrompt": 68.2,
+        "MRAD-FT": 68.8,
+        "MRAD-CLIP": 67.9
+      },
+      "pcb3": {
+        "WinCLIP": 66.2,
+        "MRAD-TF": 72.9,
+        "AdaCLIP": 77.9,
+        "AnomalyCLIP": 69.4,
+        "FAPrompt": 76.5,
+        "MRAD-FT": 71.1,
+        "MRAD-CLIP": 74.9
+      },
+      "pcb4": {
+        "WinCLIP": 70.1,
+        "MRAD-TF": 95.8,
+        "AdaCLIP": 89.8,
+        "AnomalyCLIP": 94.3,
+        "FAPrompt": 95.6,
+        "MRAD-FT": 96.7,
+        "MRAD-CLIP": 96.8
+      },
+      "pipe_fryum": {
+        "WinCLIP": 82.1,
+        "MRAD-TF": 85.7,
+        "AdaCLIP": 93.9,
+        "AnomalyCLIP": 96.3,
+        "FAPrompt": 98.6,
+        "MRAD-FT": 97.0,
+        "MRAD-CLIP": 97.1
+      },
+      "mean": {
+        "WinCLIP": 77.5,
+        "MRAD-TF": 79.1,
+        "AdaCLIP": 84.9,
+        "AnomalyCLIP": 85.4,
+        "FAPrompt": 86.8,
+        "MRAD-FT": 87.8,
+        "MRAD-CLIP": 88.3
+      }
+    }
+  }
+}

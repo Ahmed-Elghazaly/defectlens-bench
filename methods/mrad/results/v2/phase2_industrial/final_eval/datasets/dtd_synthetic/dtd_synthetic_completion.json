@@ -1,0 +1,53 @@
+{
+  "schema_version": "mrad_phase2_dataset_completion_v1",
+  "completed_at_utc": "2026-12-10T08:38:19+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "phase2_industrial_v2",
+  "dataset": "dtd_synthetic",
+  "heads": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "dataset_manifest_hash": "8f8036237341bbf9d910e40baceedf2be0d9d0c9005f5eb6154f7500694b8b2c",
+  "split_comparison_status": "MATCH_PAPER",
+  "paper_comparable": true,
+  "comparability_note": "",
+  "head_inference_configs": {
+    "mrad-ft": {
+      "k": 0.5,
+      "top_m": null,
+      "use_hflip_tta": true,
+      "top_percentiles": [
+        0.01
+      ],
+      "percentile_weights": [
+        1.0
+      ]
+    },
+    "mrad-clip": {
+      "k": 0.5,
+      "top_m": null,
+      "use_hflip_tta": true,
+      "top_percentiles": [
+        0.01
+      ],
+      "percentile_weights": [
+        1.0
+      ]
+    }
+  },
+  "checkpoint_shas": {
+    "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+    "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+  },
+  "head_metric_files": {
+    "mrad-ft": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/datasets/dtd_synthetic/metrics_14_mrad_ft.json",
+    "mrad-clip": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/datasets/dtd_synthetic/metrics_14_mrad_clip.json"
+  },
+  "heatmap_pack_samples": 24,
+  "heatmap_pack_bytes": 8616853,
+  "shared_wall_time_s": 1127.771,
+  "peak_vram_mb": 2281.91,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02"
+}

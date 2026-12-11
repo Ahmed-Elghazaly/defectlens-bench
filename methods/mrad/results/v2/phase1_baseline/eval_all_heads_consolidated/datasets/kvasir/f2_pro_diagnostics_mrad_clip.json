@@ -1,0 +1,53 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "colon": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 54.00797412092822,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 115,
+        "fpr_min": 6.944008355313921e-07,
+        "fpr_max": 0.29285208813717545,
+        "fpr_coverage_ratio": 0.9761736271239182,
+        "n_regions": 74311
+      },
+      "distribution_stats": {
+        "min": 0.0004049825365655124,
+        "p01": 0.0019362152041867376,
+        "p05": 0.004211402474902571,
+        "p25": 0.02396346628665924,
+        "p50": 0.0972384661436081,
+        "p75": 0.308983750641346,
+        "p90": 0.6287857294082642,
+        "p95": 0.7908542782068242,
+        "p99": 0.939624547958374,
+        "p999": 0.9849840403199188,
+        "max": 0.9989514946937561,
+        "n_pixels": 268324000,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.06375449456627062,
+        "frac_lt_0p01": 0.13532570698111238,
+        "frac_0p05_to_0p95": 0.6221728358253454,
+        "frac_gt_0p99": 0.0004252359088266424
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 166,
+        "fpr_min": 6.695439393805231e-05,
+        "fpr_max": 0.29441841758363035,
+        "fpr_coverage_ratio": 0.9813947252787679,
+        "n_regions": 74311
+      }
+    }
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": "mrad_phase3_heatmap_index_v1",
+  "generated_at_utc": "2026-12-10T12:16:20+00:00",
+  "dpi": 220,
+  "true_rgb_guaranteed": true,
+  "zero_gray_fallbacks": true,
+  "hero_montage": {
+    "file": "hero_8_industrial_datasets_220dpi.png",
+    "sha256": "5bc41d5b0e1d506e1cf63a6ff28c108a765b7460b98a7aec04399cc554d2e6aa"
+  },
+  "per_dataset_grids": [
+    {
+      "dataset": "mvtec",
+      "display_name": "MVTec-AD",
+      "png_file": "grid_mvtec_220dpi.png",
+      "png_sha256": "a2aa2f55e9514565b24f26c75f65e15b79c9d080748303d338607b3242afbf5e",
+      "dpi": 220,
+      "true_rgb": true,
+      "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+      "total_dataset_samples": 1725,
+      "pack_saved_samples": 24,
+      "rendered_sample_ids": [
+        "mvtec:test:bottle:broken_small:008",
+        "mvtec:test:zipper:fabric_interior:007",
+        "mvtec:test:hazelnut:good:005",
+        "mvtec:test:cable:cut_outer_insulation:000"
+      ]
+    },
+    {
+      "dataset": "visa",
+      "display_name": "VisA",
+      "png_file": "grid_visa_220dpi.png",
+      "png_sha256": "c7e839c63dbbeb198203b007303746d1466d0e5188e153ef469e399c41243f04",
+      "dpi": 220,
+      "true_rgb": true,
+      "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+      "total_dataset_samples": 2162,
+      "pack_saved_samples": 24,
+      "rendered_sample_ids": [
+        "visa:test:chewinggum:053",
+        "visa:test:chewinggum:037",
+        "visa:test:macaroni2:0545",
+        "visa:test:candle:084"
+      ]
+    },
+    {
+      "dataset": "btad",
+      "display_name": "BTAD",
+      "png_file": "grid_btad_220dpi.png",
+      "png_sha256": "530d6a53fc75b7fa73acbc251c782d710249f999a400448cfb3c8f91d1f3a02a",
+      "dpi": 220,
+      "true_rgb": true,
+      "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+      "total_dataset_samples": 741,
+      "pack_saved_samples": 15,
+      "rendered_sample_ids": [
+        "btad:test:03:ko:0019",
+        "btad:test:02:ko:0149",
+        "btad:test:03:ok:0331",
+        "btad:test:01:ko:0001"
+      ]
+    },
+    {
+      "dataset": "mpdd",
+      "display_name": "MPDD",
+      "png_file": "grid_mpdd_220dpi.png",
+      "png_sha256": "dc1dddc6910aecae391dda9cc7733027cf5a6652233e2d03131818e600683c7b",
+      "dpi": 220,
+      "true_rgb": true,
+      "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+      "total_dataset_samples": 458,
+      "pack_saved_samples": 21,
+      "rendered_sample_ids": [
+        "mpdd:test:metal_plate:scratches:013",
+        "mpdd:test:bracket_black:scratches:008",
+        "mpdd:test:metal_plate:good:002",
+        "mpdd:test:bracket_brown:parts_mismatch:028"
+      ]
+    },
+    {
+      "dataset": "dtd_synthetic",
+      "display_name": "DTD-Synthetic",
+      "png_file": "grid_dtd_synthetic_220dpi.png",
+      "png_sha256": "3cf41d04530df519cc2a1db300781ec4c9e77f51709de2738a7491cb51d78339",
+      "dpi": 220,
+      "true_rgb": true,
+      "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+      "total_dataset_samples": 1304,
+      "pack_saved_samples": 24,
+      "rendered_sample_ids": [
+        "dtd_synthetic:test:Woven_104:bad:044",
+        "dtd_synthetic:test:Mesh_114:bad:002",
+        "dtd_synthetic:test:Matted_069:good:004",
+        "dtd_synthetic:test:Woven_068:bad:067"
+      ]
+    },
+    {
+      "dataset": "ksdd2",
+      "display_name": "KSDD2",
+      "png_file": "grid_ksdd2_220dpi.png",
+      "png_sha256": "cf08499da6a8749faf8bcd1cb66af905b3111de333e15ecf876f670c7f03ebaa",
+      "dpi": 220,
+      "true_rgb": true,
+      "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+      "total_dataset_samples": 1004,
+      "pack_saved_samples": 12,
+      "rendered_sample_ids": [
+        "ksdd2:test:20403",
+        "ksdd2:test:20544",
+        "ksdd2:test:20526",
+        "ksdd2:test:20236"
+      ]
+    },
+    {
+      "dataset": "sdd",
+      "display_name": "SDD",
+      "png_file": "grid_sdd_220dpi.png",
+      "png_sha256": "2b299b9c4f1fc676e27b99c8b5425d2b728f17769d7a16c4d610da7dc1778d7e",
+      "dpi": 220,
+      "true_rgb": true,
+      "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+      "total_dataset_samples": 399,
+      "pack_saved_samples": 12,
+      "rendered_sample_ids": [
+        "sdd:test:electrical commutators:defect:kos16_Part5",
+        "sdd:test:electrical commutators:defect:kos38_Part1",
+        "sdd:test:electrical commutators:good:kos48_Part4",
+        "sdd:test:electrical commutators:defect:kos39_Part7"
+      ]
+    },
+    {
+      "dataset": "dagm",
+      "display_name": "DAGM",
+      "png_file": "grid_dagm_220dpi.png",
+      "png_sha256": "1d2ec23456cfb446a36087da4301c7671f5e7d43ccdd232682a9c377181e8922",
+      "dpi": 220,
+      "true_rgb": true,
+      "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+      "total_dataset_samples": 8050,
+      "pack_saved_samples": 24,
+      "rendered_sample_ids": [
+        "dagm:test:Class7:0278",
+        "dagm:test:Class1:0386",
+        "dagm:test:Class4:0450",
+        "dagm:test:Class10:0170"
+      ]
+    }
+  ]
+}

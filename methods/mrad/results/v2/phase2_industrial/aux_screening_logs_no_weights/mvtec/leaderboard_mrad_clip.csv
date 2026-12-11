@@ -1,0 +1,10 @@
+rank,candidate_name,eligible,mean_5_delta,Pixel AUROC,Image AUROC,Image AP,AUPRO @30%,PRO @30% (MRAD grid),d_Pixel_AUROC,d_Image_AUROC,d_Image_AP,d_AUPRO_30,d_PRO_30,inference_cost_multiplier,num_changed_factors,pro_fpr_coverage_pct,disqualify_reasons,notes
+1,clip_ablation_c_hflip_tta,True,0.1508,98.5054,99.4349,99.8072,95.5781,95.3328,0.1091,0.1195,0.0355,0.2524,0.2374,2.0,1,90.36,,
+2,clip_ablation_d_multiperc_k07,True,0.0562,98.3963,99.5269,99.8413,95.3257,95.0954,0.0,0.2115,0.0696,0.0,0.0,1.0,2,93.76,,
+3,clip_ablation_b_warmup_ema,True,0.0397,98.4198,99.446,99.8115,95.4174,95.0085,0.0235,0.1306,0.0398,0.0917,-0.0869,1.0,1,88.93,,
+4,clip_ablation_e_infer_topm_128,True,0.0066,98.3463,99.3955,99.7998,95.2718,95.1241,-0.05,0.0801,0.0281,-0.0539,0.0287,1.0,1,94.88,,
+5,clip_ablation_e_infer_topm_256,True,0.0014,98.3737,99.3073,99.7684,95.3075,95.1548,-0.0226,-0.0081,-0.0033,-0.0182,0.0594,1.0,1,92.46,,
+6,clip_ctrl_paper_exact,True,0.0,98.3963,99.3154,99.7717,95.3257,95.0954,0.0,0.0,0.0,0.0,0.0,1.0,0,93.76,,
+7,clip_ablation_d_multiperc_k05,True,-0.0048,98.3963,99.2978,99.7653,95.3257,95.0954,0.0,-0.0176,-0.0064,0.0,0.0,1.0,1,93.76,,
+8,clip_bundle_repo_default,True,-0.0988,98.2482,99.4958,99.8307,95.0363,94.7994,-0.1481,0.1804,0.059,-0.2894,-0.296,1.0,3,91.34,,
+9,clip_ablation_a_stage1_cosine,True,-0.1468,98.4381,99.0952,99.6995,95.1674,94.7705,0.0418,-0.2202,-0.0722,-0.1583,-0.3249,1.0,1,91.63,,

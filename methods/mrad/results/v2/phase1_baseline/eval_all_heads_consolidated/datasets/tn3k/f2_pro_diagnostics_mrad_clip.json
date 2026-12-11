@@ -1,0 +1,53 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "thyroid": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 51.806795018197896,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 132,
+        "fpr_min": 3.065526563895446e-07,
+        "fpr_max": 0.2892290104545743,
+        "fpr_coverage_ratio": 0.9640967015152476,
+        "n_regions": 4139
+      },
+      "distribution_stats": {
+        "min": 0.0005381123046390712,
+        "p01": 0.0015116592810954898,
+        "p05": 0.002501523995306343,
+        "p25": 0.006244012154638767,
+        "p50": 0.015554300509393215,
+        "p75": 0.04924419987946749,
+        "p90": 0.15804344415664673,
+        "p95": 0.30812452733516693,
+        "p99": 0.6720992922782898,
+        "p999": 0.8562748509645459,
+        "max": 0.987050473690033,
+        "n_pixels": 164750936,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.19062416737954072,
+        "frac_lt_0p01": 0.3811191154628706,
+        "frac_0p05_to_0p95": 0.24735396343969784,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 194,
+        "fpr_min": 1.8950527849535485e-06,
+        "fpr_max": 0.284487769531372,
+        "fpr_coverage_ratio": 0.9482925651045734,
+        "n_regions": 4139
+      }
+    }
+  }
+}

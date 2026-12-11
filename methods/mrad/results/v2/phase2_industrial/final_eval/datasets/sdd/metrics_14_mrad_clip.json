@@ -1,0 +1,98 @@
+{
+  "schema_version": "mrad_phase2_metrics14_v1",
+  "evaluated_at_utc": "2026-12-10T07:31:20+00:00",
+  "exp_tag": "phase2_industrial_v2",
+  "dataset": "sdd",
+  "head": "mrad-clip",
+  "checkpoint_sha256": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd",
+  "inference_config": {
+    "k": 0.5,
+    "top_m": null,
+    "use_hflip_tta": true,
+    "top_percentiles": [
+      0.01
+    ],
+    "percentile_weights": [
+      1.0
+    ]
+  },
+  "dataset_manifest_hash": "51de51c0b04e013d8f3b7996331ae23d9bd2f5d1d8bd7b778ab96ffbe25db628",
+  "split_comparison_status": "DIFFERS_FROM_PAPER (Δ_norm=+166, Δ_anom=-22, Δ_total=+144; got=(347,52), paper=(181,74))",
+  "paper_comparable": false,
+  "comparability_note": "team split, not paper-comparable",
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "n_samples": 399,
+  "n_categories": 1,
+  "wall_time_s": 788.586,
+  "peak_vram_mb": 2281.9,
+  "mean_200grid_fpr_coverage_pct": 80.69,
+  "macro_mean": {
+    "Image AUROC": 92.352,
+    "Image F1-max": 62.1212,
+    "Image AP": 61.9778,
+    "Image AUPR": 61.1894,
+    "Pixel AUROC": 94.848,
+    "Pixel F1-max": 20.5617,
+    "Pixel AP": 10.0747,
+    "Pixel PR area (adeval)": 10.0727,
+    "Pixel AUPR": 10.0734,
+    "AUPRO @30%": 70.2457,
+    "PRO @30% (MRAD grid)": 67.9486,
+    "AUPRO @5%": 48.2081,
+    "Image TPR @1% FPR": 28.8462,
+    "Image TPR @5% FPR": 51.9231
+  },
+  "macro_std": {
+    "Image AUROC": 0.0,
+    "Image F1-max": 0.0,
+    "Image AP": 0.0,
+    "Image AUPR": 0.0,
+    "Pixel AUROC": 0.0,
+    "Pixel F1-max": 0.0,
+    "Pixel AP": 0.0,
+    "Pixel PR area (adeval)": 0.0,
+    "Pixel AUPR": 0.0,
+    "AUPRO @30%": 0.0,
+    "PRO @30% (MRAD grid)": 0.0,
+    "AUPRO @5%": 0.0,
+    "Image TPR @1% FPR": 0.0,
+    "Image TPR @5% FPR": 0.0
+  },
+  "pooled_metrics": {
+    "Image AUROC": 92.35202837508314,
+    "Image F1-max": 62.12121212121211,
+    "Image AP": 61.977766114063314,
+    "Image AUPR": 61.18937224674269,
+    "Image TPR @1% FPR": 28.846153846153843,
+    "Image TPR @5% FPR": 51.92307692307693,
+    "Pixel AUROC": "macro_primary",
+    "Pixel F1-max": "macro_primary",
+    "Pixel AP": "macro_primary",
+    "Pixel PR area (adeval)": "macro_primary",
+    "Pixel AUPR": "macro_primary",
+    "AUPRO @30%": "macro_primary",
+    "PRO @30% (MRAD grid)": "macro_primary",
+    "AUPRO @5%": "macro_primary"
+  },
+  "per_category": {
+    "electrical commutators": {
+      "Image AUROC": 92.35202837508314,
+      "Image F1-max": 62.12121212121211,
+      "Image AP": 61.977766114063314,
+      "Image AUPR": 61.18937224674269,
+      "Image TPR @1% FPR": 28.846153846153843,
+      "Image TPR @5% FPR": 51.92307692307693,
+      "Pixel AUROC": 94.84797261427957,
+      "Pixel F1-max": 20.56174099720077,
+      "Pixel AP": 10.074743724203303,
+      "Pixel PR area (adeval)": 10.072696921265308,
+      "Pixel AUPR": 10.073438147194494,
+      "AUPRO @30%": 70.24569925423293,
+      "PRO @30% (MRAD grid)": 67.94855146212339,
+      "AUPRO @5%": 48.208059366593695
+    }
+  },
+  "scores_sha256": "5b7aac36283b5ae12daa8d057a7be2499e86b4f19095398ed8603e0f6efbdef0",
+  "f2_diagnostics_sha256": "7723a3e2c6101792969fcdd81866b66f288473dc33006718b5e795637c4a0592"
+}

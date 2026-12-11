@@ -1,0 +1,393 @@
+{
+  "schema_version": "mrad_heatmap_pack_v1",
+  "generated_at_utc": "2026-12-10T07:31:20+00:00",
+  "dataset": "sdd",
+  "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+  "ranking_note": "hard_fn, hard_fp, and best_tp were selected by EXACT full-dataset ranking over all 399 test samples using mrad-clip; additional per-category best/hardest anomalies fill up to max_total_samples=24.",
+  "total_dataset_samples": 399,
+  "heads_included": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "primary_rank_head": "mrad-clip",
+  "pack_size": 256,
+  "true_rgb_guaranteed": true,
+  "total_saved_samples": 12,
+  "total_pack_bytes": 3266139,
+  "samples": [
+    {
+      "pack_index": 0,
+      "sample_id": "sdd:test:electrical commutators:defect:kos38_Part1",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/defect/kos38_Part1.jpg",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:electrical commutators"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.504656,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.365104,
+          "y_cls": 0.586851,
+          "topk_mean": 0.143357,
+          "map_min": 1.9e-05,
+          "map_max": 0.307694
+        },
+        "mrad-clip": {
+          "fused_score": 0.504656,
+          "y_cls": 0.765494,
+          "topk_mean": 0.243818,
+          "map_min": 0.003553,
+          "map_max": 0.361753
+        }
+      },
+      "npz_relpath": "samples/00_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 267571,
+      "npz_sha256": "9e5a1c86faa402aa2da9219a5058ff9268c2c8697f300181e4365e8cb26bc94d"
+    },
+    {
+      "pack_index": 1,
+      "sample_id": "sdd:test:electrical commutators:defect:kos39_Part7",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/defect/kos39_Part7.jpg",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.506352,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.368382,
+          "y_cls": 0.582009,
+          "topk_mean": 0.154754,
+          "map_min": 2e-05,
+          "map_max": 0.348311
+        },
+        "mrad-clip": {
+          "fused_score": 0.506352,
+          "y_cls": 0.760352,
+          "topk_mean": 0.252351,
+          "map_min": 0.003688,
+          "map_max": 0.391051
+        }
+      },
+      "npz_relpath": "samples/01_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 270388,
+      "npz_sha256": "2208b5c4b3a7eea8f0a8646912044b75e7e4d5ef6aee89f8d34e5c81676c4968"
+    },
+    {
+      "pack_index": 2,
+      "sample_id": "sdd:test:electrical commutators:defect:kos38_Part0",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/defect/kos38_Part0.jpg",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.519186,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.503885,
+          "y_cls": 0.612471,
+          "topk_mean": 0.3953,
+          "map_min": 1.9e-05,
+          "map_max": 0.66741
+        },
+        "mrad-clip": {
+          "fused_score": 0.519186,
+          "y_cls": 0.814674,
+          "topk_mean": 0.223698,
+          "map_min": 0.001093,
+          "map_max": 0.360622
+        }
+      },
+      "npz_relpath": "samples/02_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 274037,
+      "npz_sha256": "25d64d4ace313bed2086732b44adb33ca8b640d85880e2db8cedc946e6accf68"
+    },
+    {
+      "pack_index": 3,
+      "sample_id": "sdd:test:electrical commutators:defect:kos09_Part6",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/defect/kos09_Part6.jpg",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.521613,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.494519,
+          "y_cls": 0.678973,
+          "topk_mean": 0.310065,
+          "map_min": 1.5e-05,
+          "map_max": 0.737782
+        },
+        "mrad-clip": {
+          "fused_score": 0.521613,
+          "y_cls": 0.886804,
+          "topk_mean": 0.156422,
+          "map_min": 0.000724,
+          "map_max": 0.41704
+        }
+      },
+      "npz_relpath": "samples/03_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 269628,
+      "npz_sha256": "c291ef938e9c37d0e0f4f8385e19b3a9440c009b72db3de80715b23829fa7bf3"
+    },
+    {
+      "pack_index": 4,
+      "sample_id": "sdd:test:electrical commutators:good:kos48_Part4",
+      "cls_name": "electrical commutators",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/good/kos48_Part4.jpg",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.763192,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.786308,
+          "y_cls": 0.605414,
+          "topk_mean": 0.967202,
+          "map_min": 1.7e-05,
+          "map_max": 0.99577
+        },
+        "mrad-clip": {
+          "fused_score": 0.763192,
+          "y_cls": 0.813029,
+          "topk_mean": 0.713354,
+          "map_min": 0.000819,
+          "map_max": 0.814211
+        }
+      },
+      "npz_relpath": "samples/04_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 263595,
+      "npz_sha256": "e4e91990f3cfd608aec6cb5834aea4d7f36b42b18be25bc5e40e9e0007b67bc1"
+    },
+    {
+      "pack_index": 5,
+      "sample_id": "sdd:test:electrical commutators:good:kos46_Part2",
+      "cls_name": "electrical commutators",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/good/kos46_Part2.jpg",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.709817,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.536668,
+          "y_cls": 0.644168,
+          "topk_mean": 0.429167,
+          "map_min": 1.7e-05,
+          "map_max": 0.560097
+        },
+        "mrad-clip": {
+          "fused_score": 0.709817,
+          "y_cls": 0.86464,
+          "topk_mean": 0.554995,
+          "map_min": 0.004083,
+          "map_max": 0.638416
+        }
+      },
+      "npz_relpath": "samples/05_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 267827,
+      "npz_sha256": "1a8d7c16691f268c29ba54c11b4cc6ae0d8daec25e6b6179ea9e6c9a18e371ac"
+    },
+    {
+      "pack_index": 6,
+      "sample_id": "sdd:test:electrical commutators:good:kos46_Part4",
+      "cls_name": "electrical commutators",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/good/kos46_Part4.jpg",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.69059,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.781053,
+          "y_cls": 0.629769,
+          "topk_mean": 0.932337,
+          "map_min": 9.6e-05,
+          "map_max": 0.986083
+        },
+        "mrad-clip": {
+          "fused_score": 0.69059,
+          "y_cls": 0.81951,
+          "topk_mean": 0.56167,
+          "map_min": 0.002061,
+          "map_max": 0.69739
+        }
+      },
+      "npz_relpath": "samples/06_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 275723,
+      "npz_sha256": "b749c4233e9f0e4568c545355bdea5d6d5edd0c5a380f8f56d1f5df86a5a2e75"
+    },
+    {
+      "pack_index": 7,
+      "sample_id": "sdd:test:electrical commutators:good:kos14_Part1",
+      "cls_name": "electrical commutators",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/good/kos14_Part1.jpg",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.673775,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.593728,
+          "y_cls": 0.671081,
+          "topk_mean": 0.516375,
+          "map_min": 1.7e-05,
+          "map_max": 0.651581
+        },
+        "mrad-clip": {
+          "fused_score": 0.673775,
+          "y_cls": 0.892146,
+          "topk_mean": 0.455404,
+          "map_min": 0.001968,
+          "map_max": 0.534119
+        }
+      },
+      "npz_relpath": "samples/07_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 276610,
+      "npz_sha256": "d37799665b973aa11fa2248361af1f59c232852019ef06d554a1f79a7d1d3e4d"
+    },
+    {
+      "pack_index": 8,
+      "sample_id": "sdd:test:electrical commutators:defect:kos16_Part5",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/defect/kos16_Part5.jpg",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:electrical commutators"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.785878,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.786788,
+          "y_cls": 0.666227,
+          "topk_mean": 0.90735,
+          "map_min": 2e-05,
+          "map_max": 0.985348
+        },
+        "mrad-clip": {
+          "fused_score": 0.785878,
+          "y_cls": 0.8665,
+          "topk_mean": 0.705256,
+          "map_min": 0.001245,
+          "map_max": 0.828003
+        }
+      },
+      "npz_relpath": "samples/08_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 279133,
+      "npz_sha256": "25c09cf72441ae19de0e3513f4e1728ecb42e6e23db1bce08d81b818b04adee7"
+    },
+    {
+      "pack_index": 9,
+      "sample_id": "sdd:test:electrical commutators:defect:kos19_Part5",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/defect/kos19_Part5.jpg",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.757558,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.76892,
+          "y_cls": 0.690943,
+          "topk_mean": 0.846898,
+          "map_min": 2.4e-05,
+          "map_max": 0.98307
+        },
+        "mrad-clip": {
+          "fused_score": 0.757558,
+          "y_cls": 0.881339,
+          "topk_mean": 0.633777,
+          "map_min": 0.001733,
+          "map_max": 0.849216
+        }
+      },
+      "npz_relpath": "samples/09_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 280839,
+      "npz_sha256": "c90efa018cd0b14a3b7164cf11b33e25ae2da64f89a7325947dfddd75724c341"
+    },
+    {
+      "pack_index": 10,
+      "sample_id": "sdd:test:electrical commutators:defect:kos21_Part5",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/defect/kos21_Part5.jpg",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.745803,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.778793,
+          "y_cls": 0.678747,
+          "topk_mean": 0.878839,
+          "map_min": 2.1e-05,
+          "map_max": 0.941231
+        },
+        "mrad-clip": {
+          "fused_score": 0.745803,
+          "y_cls": 0.860324,
+          "topk_mean": 0.631282,
+          "map_min": 0.001048,
+          "map_max": 0.711292
+        }
+      },
+      "npz_relpath": "samples/10_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 274567,
+      "npz_sha256": "fb64e0bc5f8963ea78b7cfabf66a1d1a2ad2b8a0c722e251d1c4bc25644cb0a7"
+    },
+    {
+      "pack_index": 11,
+      "sample_id": "sdd:test:electrical commutators:defect:kos47_Part2",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/sdd/test/defect/kos47_Part2.jpg",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.737528,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.80527,
+          "y_cls": 0.691483,
+          "topk_mean": 0.919057,
+          "map_min": 1.6e-05,
+          "map_max": 0.972737
+        },
+        "mrad-clip": {
+          "fused_score": 0.737528,
+          "y_cls": 0.885868,
+          "topk_mean": 0.589188,
+          "map_min": 0.001122,
+          "map_max": 0.722851
+        }
+      },
+      "npz_relpath": "samples/11_electrical_commutato_sdd_test_electrical_commutators_.npz",
+      "npz_bytes": 266221,
+      "npz_sha256": "fc7b828c1ad140abe7d15611584c3ab6ede9e7a6e253aa9faa3fae5f01962558"
+    }
+  ]
+}

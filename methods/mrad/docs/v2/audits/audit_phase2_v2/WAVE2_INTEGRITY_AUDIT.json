@@ -1,0 +1,796 @@
+{
+  "phase1_immutability": {
+    "consolidated_dir_exists": true,
+    "dataset_count": 18,
+    "datasets": [
+      "br35h",
+      "brainmri",
+      "btad",
+      "cvc_clinicdb",
+      "cvc_colondb",
+      "dagm",
+      "dtd_synthetic",
+      "endo",
+      "headct",
+      "isic",
+      "ksdd2",
+      "kvasir",
+      "liver_ct",
+      "mpdd",
+      "mvtec",
+      "sdd",
+      "tn3k",
+      "visa"
+    ],
+    "all_18_present": true
+  },
+  "session_2c_train": {
+    "frozen_ft_cfg_sha256": "3f9cdfb5c473d0525458695f21f8553c7021ac3bc9f51ea3dc35c7575b4c3573",
+    "frozen_clip_cfg_sha256": "e2991a28995b6751a335c0b7fac06fe2613f1eada77d9982423f46b7dc75d0e7",
+    "banks": {
+      "visa": {
+        "status": "VERIFIED",
+        "image_shape": [
+          2162,
+          768
+        ],
+        "patch_shape": [
+          3093,
+          1024
+        ],
+        "image_sha256": "455c0734d404102c",
+        "patch_sha256": "6239e75db08fabab"
+      },
+      "mvtec": {
+        "status": "VERIFIED",
+        "image_shape": [
+          1725,
+          768
+        ],
+        "patch_shape": [
+          2976,
+          1024
+        ],
+        "image_sha256": "d8868f67bd17b897",
+        "patch_sha256": "eeada47a1d740062"
+      }
+    },
+    "checkpoints": {
+      "visa": {
+        "ft_plus_s111": {
+          "status": "VERIFIED",
+          "size_bytes": 11027213,
+          "sha256": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+          "protocol": "paper_exact",
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "use_ft_scheduler": true,
+          "use_ema": false,
+          "top_m_train": null,
+          "seed": 111,
+          "train_time_s": 316.623
+        },
+        "ft_plus_s222": {
+          "status": "VERIFIED",
+          "size_bytes": 11027213,
+          "sha256": "b4e708f3e7a2c9121cf2b4ec8c8864421a5831516ee7990ae1ba3ac4783b3aaf",
+          "protocol": "paper_exact",
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "use_ft_scheduler": true,
+          "use_ema": false,
+          "top_m_train": null,
+          "seed": 222,
+          "train_time_s": 316.816
+        },
+        "ft_plus_s333": {
+          "status": "VERIFIED",
+          "size_bytes": 11027213,
+          "sha256": "e3b94a06eab7dc3ab9deda3462babd1053a87e26dcf6de163a3a105c91d8c073",
+          "protocol": "paper_exact",
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "use_ft_scheduler": true,
+          "use_ema": false,
+          "top_m_train": null,
+          "seed": 333,
+          "train_time_s": 316.649
+        },
+        "clip_plus_s111": {
+          "status": "VERIFIED",
+          "size_bytes": 57275411,
+          "sha256": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd",
+          "protocol": "paper_exact",
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "use_ft_scheduler": false,
+          "use_ema": false,
+          "top_m_train": null,
+          "seed": 111,
+          "train_time_s": 1942.412
+        }
+      },
+      "mvtec": {
+        "ft_plus_s111": {
+          "status": "VERIFIED",
+          "size_bytes": 11027213,
+          "sha256": "67f9325ebc0950d47e25f0f6be1a467b6cd7652ccf0b7e731f63709a9311cf4c",
+          "protocol": "paper_exact",
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "use_ft_scheduler": true,
+          "use_ema": false,
+          "top_m_train": null,
+          "seed": 111,
+          "train_time_s": 283.38
+        },
+        "ft_plus_s222": {
+          "status": "VERIFIED",
+          "size_bytes": 11027213,
+          "sha256": "2aa9cfb1a0af65926406ae697c4c8872b5d0ffbf28947f53fafb4e9339207501",
+          "protocol": "paper_exact",
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "use_ft_scheduler": true,
+          "use_ema": false,
+          "top_m_train": null,
+          "seed": 222,
+          "train_time_s": 282.266
+        },
+        "ft_plus_s333": {
+          "status": "VERIFIED",
+          "size_bytes": 11027213,
+          "sha256": "005381906c613eb232e0f387336f3053278660e157ffe85c180e0d854d9d5629",
+          "protocol": "paper_exact",
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "use_ft_scheduler": true,
+          "use_ema": false,
+          "top_m_train": null,
+          "seed": 333,
+          "train_time_s": 282.617
+        },
+        "clip_plus_s111": {
+          "status": "VERIFIED",
+          "size_bytes": 57275475,
+          "sha256": "67c48d1a8c5b8bda6f22133ff301d7d469d6591e19378554dac6d74d7f418710",
+          "protocol": "paper_exact",
+          "learning_rate": 0.0005,
+          "cls_loss": "bce",
+          "use_ft_scheduler": false,
+          "use_ema": false,
+          "top_m_train": null,
+          "seed": 111,
+          "train_time_s": 1735.983
+        }
+      }
+    }
+  },
+  "session_2d_2e_gates": {
+    "2D_non_dagm": {
+      "status": "PASS",
+      "active_heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "max_feature_abs_diff": 0.0,
+      "per_head": {
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        }
+      },
+      "failures": [],
+      "gpu_name": "NVIDIA L4",
+      "mrad_tf_skipped": true,
+      "completed_newly": [
+        "mpdd",
+        "sdd",
+        "btad",
+        "ksdd2",
+        "dtd_synthetic",
+        "mvtec",
+        "visa"
+      ],
+      "resumed_cached": [],
+      "budget_stopped_remaining": [],
+      "elapsed_session_hours": 2.521
+    },
+    "2E_dagm": {
+      "status": "PASS",
+      "active_heads": [
+        "mrad-ft",
+        "mrad-clip"
+      ],
+      "max_feature_abs_diff": 0.0,
+      "per_head": {
+        "mrad-ft": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        },
+        "mrad-clip": {
+          "max_map_abs_diff": 0.0,
+          "max_fused_score_abs_diff": 0.0,
+          "official_pro_canary_abs_diff": 0.0
+        }
+      },
+      "failures": [],
+      "gpu_name": "NVIDIA A100-SXM4-80GB",
+      "mrad_tf_skipped": true,
+      "completed_newly": [
+        "dagm"
+      ],
+      "resumed_cached": [],
+      "budget_stopped_remaining": [],
+      "elapsed_session_hours": 1.5182
+    }
+  },
+  "industrial_datasets": {
+    "mpdd": {
+      "source_session": "2D_non_dagm",
+      "source_path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\sessions\\2D_non_dagm\\final_eval\\datasets\\mpdd",
+      "wall_time_s": 490.952,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": {
+        "mrad-ft": {
+          "n_samples": 458,
+          "n_categories": 6,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 18.41,
+          "macro_mean": {
+            "Image AUROC": 80.654,
+            "Image F1-max": 82.2612,
+            "Image AP": 82.6784,
+            "Image AUPR": 82.0443,
+            "Pixel AUROC": 97.9152,
+            "Pixel F1-max": 36.696,
+            "Pixel AP": 33.6737,
+            "Pixel PR area (adeval)": 33.6474,
+            "Pixel AUPR": 33.6714,
+            "AUPRO @30%": 92.3712,
+            "PRO @30% (MRAD grid)": 66.5892,
+            "AUPRO @5%": 68.1277,
+            "Image TPR @1% FPR": 35.2061,
+            "Image TPR @5% FPR": 46.26
+          }
+        },
+        "mrad-clip": {
+          "n_samples": 458,
+          "n_categories": 6,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 86.17,
+          "macro_mean": {
+            "Image AUROC": 80.952,
+            "Image F1-max": 83.4762,
+            "Image AP": 82.6483,
+            "Image AUPR": 82.0414,
+            "Pixel AUROC": 97.835,
+            "Pixel F1-max": 39.8773,
+            "Pixel AP": 35.0697,
+            "Pixel PR area (adeval)": 35.0677,
+            "Pixel AUPR": 35.0682,
+            "AUPRO @30%": 91.7293,
+            "PRO @30% (MRAD grid)": 90.3413,
+            "AUPRO @5%": 65.8664,
+            "Image TPR @1% FPR": 32.0057,
+            "Image TPR @5% FPR": 43.7515
+          }
+        }
+      }
+    },
+    "sdd": {
+      "source_session": "2D_non_dagm",
+      "source_path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\sessions\\2D_non_dagm\\final_eval\\datasets\\sdd",
+      "wall_time_s": 788.586,
+      "split_comparison_status": "DIFFERS_FROM_PAPER (\u0394_norm=+166, \u0394_anom=-22, \u0394_total=+144; got=(347,52), paper=(181,74))",
+      "paper_comparable": false,
+      "heads": {
+        "mrad-ft": {
+          "n_samples": 399,
+          "n_categories": 1,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 9.37,
+          "macro_mean": {
+            "Image AUROC": 96.2813,
+            "Image F1-max": 77.6699,
+            "Image AP": 76.8644,
+            "Image AUPR": 76.2976,
+            "Pixel AUROC": 97.1834,
+            "Pixel F1-max": 29.3531,
+            "Pixel AP": 18.1351,
+            "Pixel PR area (adeval)": 18.1452,
+            "Pixel AUPR": 18.1344,
+            "AUPRO @30%": 75.2844,
+            "PRO @30% (MRAD grid)": 49.9247,
+            "AUPRO @5%": 56.3869,
+            "Image TPR @1% FPR": 44.2308,
+            "Image TPR @5% FPR": 78.8462
+          }
+        },
+        "mrad-clip": {
+          "n_samples": 399,
+          "n_categories": 1,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 80.69,
+          "macro_mean": {
+            "Image AUROC": 92.352,
+            "Image F1-max": 62.1212,
+            "Image AP": 61.9778,
+            "Image AUPR": 61.1894,
+            "Pixel AUROC": 94.848,
+            "Pixel F1-max": 20.5617,
+            "Pixel AP": 10.0747,
+            "Pixel PR area (adeval)": 10.0727,
+            "Pixel AUPR": 10.0734,
+            "AUPRO @30%": 70.2457,
+            "PRO @30% (MRAD grid)": 67.9486,
+            "AUPRO @5%": 48.2081,
+            "Image TPR @1% FPR": 28.8462,
+            "Image TPR @5% FPR": 51.9231
+          }
+        }
+      }
+    },
+    "btad": {
+      "source_session": "2D_non_dagm",
+      "source_path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\sessions\\2D_non_dagm\\final_eval\\datasets\\btad",
+      "wall_time_s": 884.439,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": {
+        "mrad-ft": {
+          "n_samples": 741,
+          "n_categories": 3,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 36.49,
+          "macro_mean": {
+            "Image AUROC": 93.4898,
+            "Image F1-max": 90.9234,
+            "Image AP": 96.5395,
+            "Image AUPR": 96.5122,
+            "Pixel AUROC": 96.404,
+            "Pixel F1-max": 52.7555,
+            "Pixel AP": 50.9679,
+            "Pixel PR area (adeval)": 50.9306,
+            "Pixel AUPR": 50.9678,
+            "AUPRO @30%": 79.041,
+            "PRO @30% (MRAD grid)": 56.9994,
+            "AUPRO @5%": 55.7254,
+            "Image TPR @1% FPR": 78.8396,
+            "Image TPR @5% FPR": 83.4521
+          }
+        },
+        "mrad-clip": {
+          "n_samples": 741,
+          "n_categories": 3,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 89.51,
+          "macro_mean": {
+            "Image AUROC": 93.563,
+            "Image F1-max": 90.3853,
+            "Image AP": 95.7099,
+            "Image AUPR": 95.6787,
+            "Pixel AUROC": 95.6732,
+            "Pixel F1-max": 47.5626,
+            "Pixel AP": 43.8208,
+            "Pixel PR area (adeval)": 43.8206,
+            "Pixel AUPR": 43.8207,
+            "AUPRO @30%": 75.5521,
+            "PRO @30% (MRAD grid)": 73.494,
+            "AUPRO @5%": 49.2052,
+            "Image TPR @1% FPR": 77.7204,
+            "Image TPR @5% FPR": 83.4657
+          }
+        }
+      }
+    },
+    "ksdd2": {
+      "source_session": "2D_non_dagm",
+      "source_path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\sessions\\2D_non_dagm\\final_eval\\datasets\\ksdd2",
+      "wall_time_s": 1985.095,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": {
+        "mrad-ft": {
+          "n_samples": 1004,
+          "n_categories": 1,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 1.74,
+          "macro_mean": {
+            "Image AUROC": 92.2656,
+            "Image F1-max": 86.5672,
+            "Image AP": 85.7594,
+            "Image AUPR": 85.7371,
+            "Pixel AUROC": 99.3011,
+            "Pixel F1-max": 59.001,
+            "Pixel AP": 62.2953,
+            "Pixel PR area (adeval)": 62.3409,
+            "Pixel AUPR": 62.2953,
+            "AUPRO @30%": 96.8742,
+            "PRO @30% (MRAD grid)": 68.931,
+            "AUPRO @5%": 90.5632,
+            "Image TPR @1% FPR": 79.0909,
+            "Image TPR @5% FPR": 80.9091
+          }
+        },
+        "mrad-clip": {
+          "n_samples": 1004,
+          "n_categories": 1,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 53.68,
+          "macro_mean": {
+            "Image AUROC": 92.5381,
+            "Image F1-max": 86.2944,
+            "Image AP": 86.2449,
+            "Image AUPR": 86.2232,
+            "Pixel AUROC": 98.0141,
+            "Pixel F1-max": 62.7576,
+            "Pixel AP": 62.8798,
+            "Pixel PR area (adeval)": 62.8799,
+            "Pixel AUPR": 62.8798,
+            "AUPRO @30%": 96.2696,
+            "PRO @30% (MRAD grid)": 94.2083,
+            "AUPRO @5%": 89.7135,
+            "Image TPR @1% FPR": 78.1818,
+            "Image TPR @5% FPR": 82.7273
+          }
+        }
+      }
+    },
+    "dtd_synthetic": {
+      "source_session": "2D_non_dagm",
+      "source_path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\sessions\\2D_non_dagm\\final_eval\\datasets\\dtd_synthetic",
+      "wall_time_s": 1127.771,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": {
+        "mrad-ft": {
+          "n_samples": 1304,
+          "n_categories": 12,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 13.54,
+          "macro_mean": {
+            "Image AUROC": 94.8961,
+            "Image F1-max": 93.7922,
+            "Image AP": 97.9191,
+            "Image AUPR": 97.9075,
+            "Pixel AUROC": 98.047,
+            "Pixel F1-max": 60.7948,
+            "Pixel AP": 63.3028,
+            "Pixel PR area (adeval)": 63.4517,
+            "Pixel AUPR": 63.3027,
+            "AUPRO @30%": 93.2673,
+            "PRO @30% (MRAD grid)": 72.7679,
+            "AUPRO @5%": 80.8746,
+            "Image TPR @1% FPR": 84.4238,
+            "Image TPR @5% FPR": 87.1453
+          }
+        },
+        "mrad-clip": {
+          "n_samples": 1304,
+          "n_categories": 12,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 52.35,
+          "macro_mean": {
+            "Image AUROC": 96.4324,
+            "Image F1-max": 95.3444,
+            "Image AP": 98.5417,
+            "Image AUPR": 98.5333,
+            "Pixel AUROC": 98.6306,
+            "Pixel F1-max": 63.6729,
+            "Pixel AP": 65.9102,
+            "Pixel PR area (adeval)": 65.9111,
+            "Pixel AUPR": 65.9101,
+            "AUPRO @30%": 94.5173,
+            "PRO @30% (MRAD grid)": 90.4648,
+            "AUPRO @5%": 83.8659,
+            "Image TPR @1% FPR": 87.9826,
+            "Image TPR @5% FPR": 89.76
+          }
+        }
+      }
+    },
+    "mvtec": {
+      "source_session": "2D_non_dagm",
+      "source_path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\sessions\\2D_non_dagm\\final_eval\\datasets\\mvtec",
+      "wall_time_s": 1602.87,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": {
+        "mrad-ft": {
+          "n_samples": 1725,
+          "n_categories": 15,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 42.91,
+          "macro_mean": {
+            "Image AUROC": 92.7507,
+            "Image F1-max": 93.234,
+            "Image AP": 96.7976,
+            "Image AUPR": 96.7718,
+            "Pixel AUROC": 92.5256,
+            "Pixel F1-max": 45.8125,
+            "Pixel AP": 44.8397,
+            "Pixel PR area (adeval)": 44.6265,
+            "Pixel AUPR": 44.8396,
+            "AUPRO @30%": 87.5087,
+            "PRO @30% (MRAD grid)": 75.4958,
+            "AUPRO @5%": 66.8516,
+            "Image TPR @1% FPR": 73.9858,
+            "Image TPR @5% FPR": 77.8976
+          }
+        },
+        "mrad-clip": {
+          "n_samples": 1725,
+          "n_categories": 15,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 82.2,
+          "macro_mean": {
+            "Image AUROC": 93.5002,
+            "Image F1-max": 93.7444,
+            "Image AP": 97.1163,
+            "Image AUPR": 97.0934,
+            "Pixel AUROC": 92.7873,
+            "Pixel F1-max": 46.3774,
+            "Pixel AP": 44.3319,
+            "Pixel PR area (adeval)": 44.3317,
+            "Pixel AUPR": 44.3318,
+            "AUPRO @30%": 88.0106,
+            "PRO @30% (MRAD grid)": 86.4393,
+            "AUPRO @5%": 66.5541,
+            "Image TPR @1% FPR": 74.9935,
+            "Image TPR @5% FPR": 78.9987
+          }
+        }
+      }
+    },
+    "visa": {
+      "source_session": "2D_non_dagm",
+      "source_path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\sessions\\2D_non_dagm\\final_eval\\datasets\\visa",
+      "wall_time_s": 1976.654,
+      "split_comparison_status": "MATCH_PAPER",
+      "paper_comparable": true,
+      "heads": {
+        "mrad-ft": {
+          "n_samples": 2162,
+          "n_categories": 12,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 73.63,
+          "macro_mean": {
+            "Image AUROC": 82.5522,
+            "Image F1-max": 81.3152,
+            "Image AP": 85.7863,
+            "Image AUPR": 85.6961,
+            "Pixel AUROC": 96.0455,
+            "Pixel F1-max": 31.6343,
+            "Pixel AP": 25.2996,
+            "Pixel PR area (adeval)": 25.2406,
+            "Pixel AUPR": 25.299,
+            "AUPRO @30%": 89.7918,
+            "PRO @30% (MRAD grid)": 86.5274,
+            "AUPRO @5%": 64.4802,
+            "Image TPR @1% FPR": 46.5833,
+            "Image TPR @5% FPR": 55.25
+          }
+        },
+        "mrad-clip": {
+          "n_samples": 2162,
+          "n_categories": 12,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 85.35,
+          "macro_mean": {
+            "Image AUROC": 85.0713,
+            "Image F1-max": 82.9912,
+            "Image AP": 87.4276,
+            "Image AUPR": 87.3317,
+            "Pixel AUROC": 95.5365,
+            "Pixel F1-max": 32.526,
+            "Pixel AP": 25.7029,
+            "Pixel PR area (adeval)": 25.7015,
+            "Pixel AUPR": 25.7019,
+            "AUPRO @30%": 89.2451,
+            "PRO @30% (MRAD grid)": 88.2129,
+            "AUPRO @5%": 66.0241,
+            "Image TPR @1% FPR": 46.6667,
+            "Image TPR @5% FPR": 57.9167
+          }
+        }
+      }
+    },
+    "dagm": {
+      "source_session": "2E_dagm",
+      "source_path": "d:\\Graduation Project\\Week 10\\MRAD Clip\\outputs\\phase2_industrial_v2\\sessions\\2E_dagm\\final_eval\\datasets\\dagm",
+      "wall_time_s": 5447.956,
+      "split_comparison_status": "DIFFERS_FROM_PAPER (\u0394_norm=+4996, \u0394_anom=-946, \u0394_total=+4050; got=(6996,1054), paper=(2000,2000))",
+      "paper_comparable": false,
+      "heads": {
+        "mrad-ft": {
+          "n_samples": 8050,
+          "n_categories": 10,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 2.36,
+          "macro_mean": {
+            "Image AUROC": 98.4836,
+            "Image F1-max": 93.0465,
+            "Image AP": 95.2305,
+            "Image AUPR": 95.2061,
+            "Pixel AUROC": 98.0266,
+            "Pixel F1-max": 56.0684,
+            "Pixel AP": 55.8874,
+            "Pixel PR area (adeval)": 56.3661,
+            "Pixel AUPR": 55.8873,
+            "AUPRO @30%": 95.4076,
+            "PRO @30% (MRAD grid)": 60.5994,
+            "AUPRO @5%": 85.1518,
+            "Image TPR @1% FPR": 87.5171,
+            "Image TPR @5% FPR": 94.622
+          }
+        },
+        "mrad-clip": {
+          "n_samples": 8050,
+          "n_categories": 10,
+          "checkpoint_sha256_matches_2C": true,
+          "use_hflip_tta": true,
+          "k": 0.5,
+          "mean_200grid_fpr_coverage_pct": 69.83,
+          "macro_mean": {
+            "Image AUROC": 98.8215,
+            "Image F1-max": 93.0422,
+            "Image AP": 95.7877,
+            "Image AUPR": 95.7647,
+            "Pixel AUROC": 97.2093,
+            "Pixel F1-max": 58.0526,
+            "Pixel AP": 56.587,
+            "Pixel PR area (adeval)": 56.5874,
+            "Pixel AUPR": 56.5869,
+            "AUPRO @30%": 94.6343,
+            "PRO @30% (MRAD grid)": 92.8106,
+            "AUPRO @5%": 84.0849,
+            "Image TPR @1% FPR": 89.0403,
+            "Image TPR @5% FPR": 95.0073
+          }
+        }
+      }
+    }
+  },
+  "heatmap_packs": {
+    "mpdd": {
+      "status": "VERIFIED",
+      "total_dataset_samples": 458,
+      "total_saved_samples": 21,
+      "pack_size": 256,
+      "total_pack_bytes": 6028495,
+      "true_rgb_guaranteed": true,
+      "bad_npz_count": 0
+    },
+    "sdd": {
+      "status": "VERIFIED",
+      "total_dataset_samples": 399,
+      "total_saved_samples": 12,
+      "pack_size": 256,
+      "total_pack_bytes": 3266139,
+      "true_rgb_guaranteed": true,
+      "bad_npz_count": 0
+    },
+    "btad": {
+      "status": "VERIFIED",
+      "total_dataset_samples": 741,
+      "total_saved_samples": 15,
+      "pack_size": 256,
+      "total_pack_bytes": 4580084,
+      "true_rgb_guaranteed": true,
+      "bad_npz_count": 0
+    },
+    "ksdd2": {
+      "status": "VERIFIED",
+      "total_dataset_samples": 1004,
+      "total_saved_samples": 12,
+      "pack_size": 256,
+      "total_pack_bytes": 3801288,
+      "true_rgb_guaranteed": true,
+      "bad_npz_count": 0
+    },
+    "dtd_synthetic": {
+      "status": "VERIFIED",
+      "total_dataset_samples": 1304,
+      "total_saved_samples": 24,
+      "pack_size": 256,
+      "total_pack_bytes": 8616853,
+      "true_rgb_guaranteed": true,
+      "bad_npz_count": 0
+    },
+    "mvtec": {
+      "status": "VERIFIED",
+      "total_dataset_samples": 1725,
+      "total_saved_samples": 24,
+      "pack_size": 256,
+      "total_pack_bytes": 7374827,
+      "true_rgb_guaranteed": true,
+      "bad_npz_count": 0
+    },
+    "visa": {
+      "status": "VERIFIED",
+      "total_dataset_samples": 2162,
+      "total_saved_samples": 24,
+      "pack_size": 256,
+      "total_pack_bytes": 7997253,
+      "true_rgb_guaranteed": true,
+      "bad_npz_count": 0
+    },
+    "dagm": {
+      "status": "VERIFIED",
+      "total_dataset_samples": 8050,
+      "total_saved_samples": 24,
+      "pack_size": 256,
+      "total_pack_bytes": 6566870,
+      "true_rgb_guaranteed": true,
+      "bad_npz_count": 0
+    }
+  },
+  "executed_notebooks": [
+    {
+      "name": "MRAD_v2_Phase2_2A_VisA.ipynb",
+      "size_bytes": 2073996
+    },
+    {
+      "name": "MRAD_v2_Phase2_2A_VisA_CLIP.ipynb",
+      "size_bytes": 2080665
+    },
+    {
+      "name": "MRAD_v2_Phase2_2B_MVTec.ipynb",
+      "size_bytes": 2083199
+    },
+    {
+      "name": "MRAD_v2_Phase2_2C_Train.ipynb",
+      "size_bytes": 2072250
+    },
+    {
+      "name": "MRAD_v2_Phase2_2D_NonDAGM.ipynb",
+      "size_bytes": 2088049
+    },
+    {
+      "name": "MRAD_v2_Phase2_2E_DAGM.ipynb",
+      "size_bytes": 2073160
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "audit_overall_status": "PASS"
+}

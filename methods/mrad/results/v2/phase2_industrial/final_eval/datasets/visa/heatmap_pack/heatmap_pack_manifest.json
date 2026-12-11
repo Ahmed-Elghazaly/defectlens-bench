@@ -1,0 +1,766 @@
+{
+  "schema_version": "mrad_heatmap_pack_v1",
+  "generated_at_utc": "2026-12-10T09:41:01+00:00",
+  "dataset": "visa",
+  "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+  "ranking_note": "hard_fn, hard_fp, and best_tp were selected by EXACT full-dataset ranking over all 2162 test samples using mrad-clip; additional per-category best/hardest anomalies fill up to max_total_samples=24.",
+  "total_dataset_samples": 2162,
+  "heads_included": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "primary_rank_head": "mrad-clip",
+  "pack_size": 256,
+  "true_rgb_guaranteed": true,
+  "total_saved_samples": 24,
+  "total_pack_bytes": 7997253,
+  "samples": [
+    {
+      "pack_index": 0,
+      "sample_id": "visa:test:chewinggum:037",
+      "cls_name": "chewinggum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/chewinggum/Data/Images/Anomaly/037.JPG",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:chewinggum"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.145678,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.191242,
+          "y_cls": 0.331757,
+          "topk_mean": 0.050728,
+          "map_min": 0.000158,
+          "map_max": 0.096798
+        },
+        "mrad-clip": {
+          "fused_score": 0.145678,
+          "y_cls": 0.23607,
+          "topk_mean": 0.055286,
+          "map_min": 0.002656,
+          "map_max": 0.084024
+        }
+      },
+      "npz_relpath": "samples/00_chewinggum_visa_test_chewinggum_037.npz",
+      "npz_bytes": 312935,
+      "npz_sha256": "78a4c3106b29d2c4284f16d3637b7b239a700f212ef4c847b4923bea424b5ca6"
+    },
+    {
+      "pack_index": 1,
+      "sample_id": "visa:test:chewinggum:034",
+      "cls_name": "chewinggum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/chewinggum/Data/Images/Anomaly/034.JPG",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.151841,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.198019,
+          "y_cls": 0.344955,
+          "topk_mean": 0.051083,
+          "map_min": 0.000224,
+          "map_max": 0.08766
+        },
+        "mrad-clip": {
+          "fused_score": 0.151841,
+          "y_cls": 0.262017,
+          "topk_mean": 0.041665,
+          "map_min": 0.002956,
+          "map_max": 0.070264
+        }
+      },
+      "npz_relpath": "samples/01_chewinggum_visa_test_chewinggum_034.npz",
+      "npz_bytes": 315685,
+      "npz_sha256": "776c0063c0001d2b734511b6d0ee4b9df17db45e658cfd362b22509b4ac7ea5a"
+    },
+    {
+      "pack_index": 2,
+      "sample_id": "visa:test:chewinggum:031",
+      "cls_name": "chewinggum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/chewinggum/Data/Images/Anomaly/031.JPG",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.170479,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.195769,
+          "y_cls": 0.361406,
+          "topk_mean": 0.030133,
+          "map_min": 0.000224,
+          "map_max": 0.05212
+        },
+        "mrad-clip": {
+          "fused_score": 0.170479,
+          "y_cls": 0.292122,
+          "topk_mean": 0.048835,
+          "map_min": 0.002864,
+          "map_max": 0.069424
+        }
+      },
+      "npz_relpath": "samples/02_chewinggum_visa_test_chewinggum_031.npz",
+      "npz_bytes": 318475,
+      "npz_sha256": "2d708c22d7ecf5c7fba2932a22e5b2e9b71c2d508bcba6a5e43e593b6f922a4f"
+    },
+    {
+      "pack_index": 3,
+      "sample_id": "visa:test:chewinggum:033",
+      "cls_name": "chewinggum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/chewinggum/Data/Images/Anomaly/033.JPG",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.170893,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.19834,
+          "y_cls": 0.367919,
+          "topk_mean": 0.028762,
+          "map_min": 0.000204,
+          "map_max": 0.050291
+        },
+        "mrad-clip": {
+          "fused_score": 0.170893,
+          "y_cls": 0.301011,
+          "topk_mean": 0.040775,
+          "map_min": 0.003462,
+          "map_max": 0.062291
+        }
+      },
+      "npz_relpath": "samples/03_chewinggum_visa_test_chewinggum_033.npz",
+      "npz_bytes": 316750,
+      "npz_sha256": "ac4ef4757c0e31d535b29ce9b75a5b5067680a93f523c34e0fd23f3a3046a561"
+    },
+    {
+      "pack_index": 4,
+      "sample_id": "visa:test:macaroni2:0545",
+      "cls_name": "macaroni2",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/macaroni2/Data/Images/Normal/0545.JPG",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.936338,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.907842,
+          "y_cls": 0.856593,
+          "topk_mean": 0.959091,
+          "map_min": 0.00013,
+          "map_max": 0.991766
+        },
+        "mrad-clip": {
+          "fused_score": 0.936338,
+          "y_cls": 0.938367,
+          "topk_mean": 0.934309,
+          "map_min": 0.000977,
+          "map_max": 0.986394
+        }
+      },
+      "npz_relpath": "samples/04_macaroni2_visa_test_macaroni2_0545.npz",
+      "npz_bytes": 358353,
+      "npz_sha256": "a3ffc2c25bde53d6279ed44ae3e4d4941b275228493acef2a2d2afe21b61f3c6"
+    },
+    {
+      "pack_index": 5,
+      "sample_id": "visa:test:macaroni2:0011",
+      "cls_name": "macaroni2",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/macaroni2/Data/Images/Normal/0011.JPG",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.921924,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.894411,
+          "y_cls": 0.845252,
+          "topk_mean": 0.94357,
+          "map_min": 7.4e-05,
+          "map_max": 0.989326
+        },
+        "mrad-clip": {
+          "fused_score": 0.921924,
+          "y_cls": 0.924271,
+          "topk_mean": 0.919578,
+          "map_min": 0.000724,
+          "map_max": 0.987026
+        }
+      },
+      "npz_relpath": "samples/05_macaroni2_visa_test_macaroni2_0011.npz",
+      "npz_bytes": 345059,
+      "npz_sha256": "00a5c3a75c3d2645ce8573d0ba7f0dd2216302dc4270c8a361cb82032c342165"
+    },
+    {
+      "pack_index": 6,
+      "sample_id": "visa:test:macaroni2:0178",
+      "cls_name": "macaroni2",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/macaroni2/Data/Images/Normal/0178.JPG",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.918844,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.886551,
+          "y_cls": 0.810713,
+          "topk_mean": 0.962389,
+          "map_min": 0.000108,
+          "map_max": 0.991381
+        },
+        "mrad-clip": {
+          "fused_score": 0.918844,
+          "y_cls": 0.902804,
+          "topk_mean": 0.934884,
+          "map_min": 0.000819,
+          "map_max": 0.982622
+        }
+      },
+      "npz_relpath": "samples/06_macaroni2_visa_test_macaroni2_0178.npz",
+      "npz_bytes": 356535,
+      "npz_sha256": "7bcb9b58f8b798fb5245bc7a1f231252dccf5e132293f71ebecd35bd7f2fcace"
+    },
+    {
+      "pack_index": 7,
+      "sample_id": "visa:test:macaroni2:0844",
+      "cls_name": "macaroni2",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/macaroni2/Data/Images/Normal/0844.JPG",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.915333,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.893064,
+          "y_cls": 0.829083,
+          "topk_mean": 0.957045,
+          "map_min": 0.000133,
+          "map_max": 0.988792
+        },
+        "mrad-clip": {
+          "fused_score": 0.915333,
+          "y_cls": 0.906178,
+          "topk_mean": 0.924488,
+          "map_min": 0.001061,
+          "map_max": 0.977069
+        }
+      },
+      "npz_relpath": "samples/07_macaroni2_visa_test_macaroni2_0844.npz",
+      "npz_bytes": 357284,
+      "npz_sha256": "d0968f610c939f4ffb23031864013b228f80a57f3e0490b7072d31933dad53e5"
+    },
+    {
+      "pack_index": 8,
+      "sample_id": "visa:test:chewinggum:053",
+      "cls_name": "chewinggum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/chewinggum/Data/Images/Anomaly/053.JPG",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:chewinggum"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.95926,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.929923,
+          "y_cls": 0.862052,
+          "topk_mean": 0.997794,
+          "map_min": 0.000205,
+          "map_max": 0.998683
+        },
+        "mrad-clip": {
+          "fused_score": 0.95926,
+          "y_cls": 0.946072,
+          "topk_mean": 0.972447,
+          "map_min": 0.000672,
+          "map_max": 0.982451
+        }
+      },
+      "npz_relpath": "samples/08_chewinggum_visa_test_chewinggum_053.npz",
+      "npz_bytes": 323627,
+      "npz_sha256": "dae9ac7e2766b3f80fb5cc75b2c2cc3be353a6c5c266494209ba444d60227369"
+    },
+    {
+      "pack_index": 9,
+      "sample_id": "visa:test:chewinggum:011",
+      "cls_name": "chewinggum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/chewinggum/Data/Images/Anomaly/011.JPG",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.94378,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.919213,
+          "y_cls": 0.846315,
+          "topk_mean": 0.992112,
+          "map_min": 0.000166,
+          "map_max": 0.99498
+        },
+        "mrad-clip": {
+          "fused_score": 0.94378,
+          "y_cls": 0.933642,
+          "topk_mean": 0.953918,
+          "map_min": 0.000973,
+          "map_max": 0.969712
+        }
+      },
+      "npz_relpath": "samples/09_chewinggum_visa_test_chewinggum_011.npz",
+      "npz_bytes": 323910,
+      "npz_sha256": "9d83c1ac2c956a2f8950dd4451e857fe23f3c8f895d0e8dc749cb9e51ce2f958"
+    },
+    {
+      "pack_index": 10,
+      "sample_id": "visa:test:chewinggum:063",
+      "cls_name": "chewinggum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/chewinggum/Data/Images/Anomaly/063.JPG",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.943499,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.922015,
+          "y_cls": 0.846292,
+          "topk_mean": 0.997738,
+          "map_min": 0.000188,
+          "map_max": 0.99859
+        },
+        "mrad-clip": {
+          "fused_score": 0.943499,
+          "y_cls": 0.934695,
+          "topk_mean": 0.952304,
+          "map_min": 0.000579,
+          "map_max": 0.969047
+        }
+      },
+      "npz_relpath": "samples/10_chewinggum_visa_test_chewinggum_063.npz",
+      "npz_bytes": 322341,
+      "npz_sha256": "f9d96309086217b727697a4b094ee30db7af363a8f9b48ec7d2573a991ecd9f3"
+    },
+    {
+      "pack_index": 11,
+      "sample_id": "visa:test:macaroni2:013",
+      "cls_name": "macaroni2",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/macaroni2/Data/Images/Anomaly/013.JPG",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:macaroni2"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.939997,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.915259,
+          "y_cls": 0.864376,
+          "topk_mean": 0.966143,
+          "map_min": 0.000123,
+          "map_max": 0.988405
+        },
+        "mrad-clip": {
+          "fused_score": 0.939997,
+          "y_cls": 0.941806,
+          "topk_mean": 0.938188,
+          "map_min": 0.000829,
+          "map_max": 0.977015
+        }
+      },
+      "npz_relpath": "samples/11_macaroni2_visa_test_macaroni2_013.npz",
+      "npz_bytes": 347058,
+      "npz_sha256": "1cd6cce55949489948af77727b3cc71b9913001634450e949b3d93683a9400c2"
+    },
+    {
+      "pack_index": 12,
+      "sample_id": "visa:test:candle:084",
+      "cls_name": "candle",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/candle/Data/Images/Anomaly/084.JPG",
+      "buckets": [
+        "cat_best_tp:candle"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.810378,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.785897,
+          "y_cls": 0.662103,
+          "topk_mean": 0.909691,
+          "map_min": 8.1e-05,
+          "map_max": 0.999822
+        },
+        "mrad-clip": {
+          "fused_score": 0.810378,
+          "y_cls": 0.821404,
+          "topk_mean": 0.799351,
+          "map_min": 0.000118,
+          "map_max": 0.97959
+        }
+      },
+      "npz_relpath": "samples/12_candle_visa_test_candle_084.npz",
+      "npz_bytes": 302975,
+      "npz_sha256": "3b876f66bd29be931676c84da1b8286b7a1e37381201fddf67e4a7d2d76ff532"
+    },
+    {
+      "pack_index": 13,
+      "sample_id": "visa:test:capsules:064",
+      "cls_name": "capsules",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/capsules/Data/Images/Anomaly/064.JPG",
+      "buckets": [
+        "cat_best_tp:capsules"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.852383,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.876012,
+          "y_cls": 0.806389,
+          "topk_mean": 0.945635,
+          "map_min": 0.000221,
+          "map_max": 0.998313
+        },
+        "mrad-clip": {
+          "fused_score": 0.852383,
+          "y_cls": 0.845397,
+          "topk_mean": 0.859369,
+          "map_min": 0.001806,
+          "map_max": 0.986067
+        }
+      },
+      "npz_relpath": "samples/13_capsules_visa_test_capsules_064.npz",
+      "npz_bytes": 386941,
+      "npz_sha256": "4b6bad90c9a7619df810181135321d30ef15e7de144446c2cf725cdec16d517d"
+    },
+    {
+      "pack_index": 14,
+      "sample_id": "visa:test:cashew:032",
+      "cls_name": "cashew",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/cashew/Data/Images/Anomaly/032.JPG",
+      "buckets": [
+        "cat_best_tp:cashew"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.921077,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.873157,
+          "y_cls": 0.822871,
+          "topk_mean": 0.923442,
+          "map_min": 8.6e-05,
+          "map_max": 0.995895
+        },
+        "mrad-clip": {
+          "fused_score": 0.921077,
+          "y_cls": 0.933319,
+          "topk_mean": 0.908835,
+          "map_min": 0.000665,
+          "map_max": 0.987443
+        }
+      },
+      "npz_relpath": "samples/14_cashew_visa_test_cashew_032.npz",
+      "npz_bytes": 347757,
+      "npz_sha256": "5368fc891b8813b9980859341e4f339610ee32de3d0df736c294208e2c8ba341"
+    },
+    {
+      "pack_index": 15,
+      "sample_id": "visa:test:fryum:008",
+      "cls_name": "fryum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/fryum/Data/Images/Anomaly/008.JPG",
+      "buckets": [
+        "cat_best_tp:fryum"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.899157,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.900472,
+          "y_cls": 0.871082,
+          "topk_mean": 0.929862,
+          "map_min": 3.1e-05,
+          "map_max": 0.994093
+        },
+        "mrad-clip": {
+          "fused_score": 0.899157,
+          "y_cls": 0.948951,
+          "topk_mean": 0.849363,
+          "map_min": 0.000155,
+          "map_max": 0.973088
+        }
+      },
+      "npz_relpath": "samples/15_fryum_visa_test_fryum_008.npz",
+      "npz_bytes": 360582,
+      "npz_sha256": "135717dc5ab3e5c8ca199f4fa8e33411c77b88897393d40b282c0f4ff1d5789a"
+    },
+    {
+      "pack_index": 16,
+      "sample_id": "visa:test:macaroni1:046",
+      "cls_name": "macaroni1",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/macaroni1/Data/Images/Anomaly/046.JPG",
+      "buckets": [
+        "cat_best_tp:macaroni1"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.74498,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.725444,
+          "y_cls": 0.706215,
+          "topk_mean": 0.744672,
+          "map_min": 8.5e-05,
+          "map_max": 0.993927
+        },
+        "mrad-clip": {
+          "fused_score": 0.74498,
+          "y_cls": 0.834248,
+          "topk_mean": 0.655712,
+          "map_min": 0.000436,
+          "map_max": 0.975161
+        }
+      },
+      "npz_relpath": "samples/16_macaroni1_visa_test_macaroni1_046.npz",
+      "npz_bytes": 345048,
+      "npz_sha256": "5e9d44d9732af0ef25ade5c4d2cc0c52b689767780c550b5d70667efbc1ff5f6"
+    },
+    {
+      "pack_index": 17,
+      "sample_id": "visa:test:pcb1:082",
+      "cls_name": "pcb1",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/pcb1/Data/Images/Anomaly/082.JPG",
+      "buckets": [
+        "cat_best_tp:pcb1"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.65677,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.672514,
+          "y_cls": 0.716524,
+          "topk_mean": 0.628503,
+          "map_min": 8.9e-05,
+          "map_max": 0.838729
+        },
+        "mrad-clip": {
+          "fused_score": 0.65677,
+          "y_cls": 0.851259,
+          "topk_mean": 0.462281,
+          "map_min": 0.001109,
+          "map_max": 0.693665
+        }
+      },
+      "npz_relpath": "samples/17_pcb1_visa_test_pcb1_082.npz",
+      "npz_bytes": 342216,
+      "npz_sha256": "65e0e48368f8b1800a07b5c1f2c173f25c7d139fa55143beabc4b9af4d7ab135"
+    },
+    {
+      "pack_index": 18,
+      "sample_id": "visa:test:pcb2:019",
+      "cls_name": "pcb2",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/pcb2/Data/Images/Anomaly/019.JPG",
+      "buckets": [
+        "cat_best_tp:pcb2"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.84094,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.804251,
+          "y_cls": 0.626457,
+          "topk_mean": 0.982044,
+          "map_min": 0.00012,
+          "map_max": 0.999104
+        },
+        "mrad-clip": {
+          "fused_score": 0.84094,
+          "y_cls": 0.803439,
+          "topk_mean": 0.878442,
+          "map_min": 0.000268,
+          "map_max": 0.973441
+        }
+      },
+      "npz_relpath": "samples/18_pcb2_visa_test_pcb2_019.npz",
+      "npz_bytes": 347494,
+      "npz_sha256": "ef45a9144e20e4b18178a60edc6b619a614eebc1ee60c47351105a3789ad535f"
+    },
+    {
+      "pack_index": 19,
+      "sample_id": "visa:test:pcb3:007",
+      "cls_name": "pcb3",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/pcb3/Data/Images/Anomaly/007.JPG",
+      "buckets": [
+        "cat_best_tp:pcb3"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.782868,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.74144,
+          "y_cls": 0.680777,
+          "topk_mean": 0.802103,
+          "map_min": 6.1e-05,
+          "map_max": 0.890006
+        },
+        "mrad-clip": {
+          "fused_score": 0.782868,
+          "y_cls": 0.821775,
+          "topk_mean": 0.74396,
+          "map_min": 0.001174,
+          "map_max": 0.837208
+        }
+      },
+      "npz_relpath": "samples/19_pcb3_visa_test_pcb3_007.npz",
+      "npz_bytes": 343237,
+      "npz_sha256": "66bb800aba7f97632797e5cc7fdad5cbdba6669a6dde36645289922aa73804f2"
+    },
+    {
+      "pack_index": 20,
+      "sample_id": "visa:test:pcb4:010",
+      "cls_name": "pcb4",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/pcb4/Data/Images/Anomaly/010.JPG",
+      "buckets": [
+        "cat_best_tp:pcb4"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.856653,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.865364,
+          "y_cls": 0.751914,
+          "topk_mean": 0.978814,
+          "map_min": 4.5e-05,
+          "map_max": 0.992124
+        },
+        "mrad-clip": {
+          "fused_score": 0.856653,
+          "y_cls": 0.890456,
+          "topk_mean": 0.822851,
+          "map_min": 0.000284,
+          "map_max": 0.910818
+        }
+      },
+      "npz_relpath": "samples/20_pcb4_visa_test_pcb4_010.npz",
+      "npz_bytes": 315406,
+      "npz_sha256": "a68428bf995b1b90949e96735767e5bdba20defc826ec3564618d5afeb3f5e30"
+    },
+    {
+      "pack_index": 21,
+      "sample_id": "visa:test:pipe_fryum:043",
+      "cls_name": "pipe_fryum",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/pipe_fryum/Data/Images/Anomaly/043.JPG",
+      "buckets": [
+        "cat_best_tp:pipe_fryum"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.769218,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.77221,
+          "y_cls": 0.829256,
+          "topk_mean": 0.715164,
+          "map_min": 2.6e-05,
+          "map_max": 0.827888
+        },
+        "mrad-clip": {
+          "fused_score": 0.769218,
+          "y_cls": 0.927448,
+          "topk_mean": 0.610988,
+          "map_min": 0.000527,
+          "map_max": 0.69025
+        }
+      },
+      "npz_relpath": "samples/21_pipe_fryum_visa_test_pipe_fryum_043.npz",
+      "npz_bytes": 240933,
+      "npz_sha256": "ef0a3125514da06e3912faf49508545a5ad40f2e5c50b641f84f08ab50716b30"
+    },
+    {
+      "pack_index": 22,
+      "sample_id": "visa:test:candle:050",
+      "cls_name": "candle",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/candle/Data/Images/Anomaly/050.JPG",
+      "buckets": [
+        "cat_hard_fn:candle"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.187929,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.224576,
+          "y_cls": 0.383137,
+          "topk_mean": 0.066015,
+          "map_min": 0.000108,
+          "map_max": 0.122078
+        },
+        "mrad-clip": {
+          "fused_score": 0.187929,
+          "y_cls": 0.302486,
+          "topk_mean": 0.073373,
+          "map_min": 0.001494,
+          "map_max": 0.106307
+        }
+      },
+      "npz_relpath": "samples/22_candle_visa_test_candle_050.npz",
+      "npz_bytes": 294516,
+      "npz_sha256": "5fd1294641b10411a907001e7a1718d7b275cf5186d74dbcbcfd91fb8619cf71"
+    },
+    {
+      "pack_index": 23,
+      "sample_id": "visa:test:capsules:093",
+      "cls_name": "capsules",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/visa/capsules/Data/Images/Anomaly/093.JPG",
+      "buckets": [
+        "cat_hard_fn:capsules"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.326238,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.376342,
+          "y_cls": 0.61301,
+          "topk_mean": 0.139675,
+          "map_min": 0.000112,
+          "map_max": 0.256305
+        },
+        "mrad-clip": {
+          "fused_score": 0.326238,
+          "y_cls": 0.485376,
+          "topk_mean": 0.167101,
+          "map_min": 0.002649,
+          "map_max": 0.232012
+        }
+      },
+      "npz_relpath": "samples/23_capsules_visa_test_capsules_093.npz",
+      "npz_bytes": 372136,
+      "npz_sha256": "912ed9f0ad89832efaf961af679126573573a4d0e6ab2e96225c7585cb118fc8"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "checkpoint_file": "mrad_clip_plus_final.pth",
+  "checkpoint_sha256": "445d0ac8197587875e718991c28c1194256a35fcf73be104c423441c9fcd6665",
+  "size_bytes": 57275347,
+  "meta": {
+    "schema_version": "mrad_phase2_ckpt_v1",
+    "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+    "exp_tag": "p2_aux_visa_clip_ablation_a_stage1_cosine",
+    "model_type": "mrad-clip",
+    "aux_dataset": "visa",
+    "split_kind": "aux_train_only",
+    "seed": 111,
+    "protocol": "paper_exact",
+    "learning_rate": 0.0005,
+    "cls_loss": "bce",
+    "ft_epochs": 1,
+    "clip_epochs": 5,
+    "batch_size": 8,
+    "image_size": 518,
+    "features_list": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "feature_map_layer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "n_ctx": 12,
+    "depth": 9,
+    "t_n_ctx": 4,
+    "use_ft_scheduler": true,
+    "use_clip_scheduler": false,
+    "use_ema": false,
+    "ema_cfg": null,
+    "top_m_train": null,
+    "amp": false,
+    "memory_bank_hashes": {
+      "image_bank_sha256": "96d1f2544701f722a0ad8bd7280d86ba5448cef234262a3c5bbd6be51b5cb79a",
+      "patch_bank_sha256": "4972e1986333e8ab8acbf69180b10340066961dac6075197ff2709fb4af6fcb2",
+      "bank_sample_ids_sha256": "8735753ac54dfae5bb86b36e7049d86f8cd546c9e97e1f0847909fa57b5a1a2d"
+    },
+    "bank_included_categories": [
+      "candle",
+      "capsules",
+      "cashew",
+      "chewinggum",
+      "fryum",
+      "macaroni1",
+      "macaroni2",
+      "pipe_fryum"
+    ],
+    "bank_excluded_categories": [
+      "pcb1",
+      "pcb2",
+      "pcb3",
+      "pcb4"
+    ],
+    "dataset_manifest_hash": "unprovided",
+    "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+    "checkpoint_kind": "final",
+    "epoch": 6,
+    "total_train_time_s": 1191.493,
+    "saved_at_utc": "2026-12-09T21:55:52+00:00"
+  }
+}

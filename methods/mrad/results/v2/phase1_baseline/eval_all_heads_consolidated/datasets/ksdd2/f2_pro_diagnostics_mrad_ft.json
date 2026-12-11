@@ -1,0 +1,53 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "electrical commutators": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": false,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": 96.57943343159346,
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 177,
+        "fpr_min": 0.0,
+        "fpr_max": 0.2891586249191897,
+        "fpr_coverage_ratio": 0.9638620830639657,
+        "n_regions": 119
+      },
+      "distribution_stats": {
+        "min": 5.8428845477465075e-06,
+        "p01": 1.6568959836149588e-05,
+        "p05": 2.0357250832603313e-05,
+        "p25": 2.822982241923455e-05,
+        "p50": 4.1001945646712556e-05,
+        "p75": 8.006773714441806e-05,
+        "p90": 0.00019782776507781819,
+        "p95": 0.00038607993337791413,
+        "p99": 0.002787717687897401,
+        "p999": 0.8806579953432063,
+        "max": 0.9999151229858398,
+        "n_pixels": 269397296,
+        "dtype": "float32",
+        "frac_eq_0": 0.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 0.9921090893206292,
+        "frac_lt_0p01": 0.993409054113149,
+        "frac_0p05_to_0p95": 0.0042523774997355575,
+        "frac_gt_0p99": 0.00018901822978950762
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 199,
+        "fpr_min": 7.962869875212593e-06,
+        "fpr_max": 0.005033170641746455,
+        "fpr_coverage_ratio": 0.016777235472488182,
+        "n_regions": 119
+      }
+    }
+  }
+}

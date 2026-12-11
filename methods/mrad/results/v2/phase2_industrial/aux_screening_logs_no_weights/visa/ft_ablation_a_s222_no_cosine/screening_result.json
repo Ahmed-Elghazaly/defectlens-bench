@@ -1,0 +1,55 @@
+{
+  "status": "COMPLETE",
+  "name": "ft_ablation_a_s222_no_cosine",
+  "model_type": "mrad-ft",
+  "category": "ONE_FACTOR_A_SCHEDULER_F4_SEED222",
+  "aux_dataset": "visa",
+  "config": {
+    "name": "ft_ablation_a_s222_no_cosine",
+    "model_type": "mrad-ft",
+    "category": "ONE_FACTOR_A_SCHEDULER_F4_SEED222",
+    "protocol": "paper_exact",
+    "learning_rate": 0.0005,
+    "cls_loss": "bce",
+    "use_ft_scheduler": false,
+    "use_ema": false,
+    "top_m_train": null,
+    "top_m_infer": null,
+    "use_hflip_tta": false,
+    "top_percentiles": [
+      0.01
+    ],
+    "percentile_weights": [
+      1.0
+    ],
+    "k": 0.5,
+    "seed": 222,
+    "num_changed_factors": 1,
+    "reuse_ckpt_from": null,
+    "cpu_rescore_from": null,
+    "aux_dataset": "visa"
+  },
+  "checkpoint_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/visa/ft_ablation_a_s222_no_cosine/ckpt/mrad_ft_plus_final.pth",
+  "checkpoint_sha256": "a8f757c9c1912da2902d714ead338f897ccfb1470473e8ba84dd86f1788fcc75",
+  "metrics_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/visa/ft_ablation_a_s222_no_cosine/val_eval/metrics_14_mrad_ft.json",
+  "scores_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/aux_screening/visa/ft_ablation_a_s222_no_cosine/val_eval/scores_mrad_ft.json",
+  "macro_mean": {
+    "Image AUROC": 77.8022,
+    "Image F1-max": 75.9266,
+    "Image AP": 80.2501,
+    "Image AUPR": 80.1065,
+    "Pixel AUROC": 90.2987,
+    "Pixel F1-max": 18.3506,
+    "Pixel AP": 13.2448,
+    "Pixel PR area (adeval)": 16.4485,
+    "Pixel AUPR": 13.2445,
+    "AUPRO @30%": 81.6151,
+    "PRO @30% (MRAD grid)": 13.1976,
+    "AUPRO @5%": 52.765,
+    "Image TPR @1% FPR": 33.0,
+    "Image TPR @5% FPR": 48.75
+  },
+  "mean_200grid_fpr_coverage_pct": 0.72,
+  "inference_cost_multiplier": 1.0,
+  "num_changed_factors": 1
+}

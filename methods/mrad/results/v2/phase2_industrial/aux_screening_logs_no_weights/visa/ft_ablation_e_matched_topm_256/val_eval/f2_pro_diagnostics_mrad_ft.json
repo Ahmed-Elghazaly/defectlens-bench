@@ -1,0 +1,195 @@
+{
+  "dataset": "visa_aux_val",
+  "head": "mrad-ft",
+  "per_category": {
+    "pcb1": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": true,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": "n/a (degenerate official PRO: constant anomaly map with 0 FPR points < 0.3)",
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 0,
+        "fpr_min": null,
+        "fpr_max": null,
+        "fpr_coverage_ratio": 0.0,
+        "n_regions": 282
+      },
+      "distribution_stats": {
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p999": 0.0,
+        "max": 0.0,
+        "n_pixels": 53664800,
+        "dtype": "float32",
+        "frac_eq_0": 1.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 1.0,
+        "frac_lt_0p01": 1.0,
+        "frac_0p05_to_0p95": 0.0,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 0,
+        "fpr_min": null,
+        "fpr_max": null,
+        "fpr_coverage_ratio": 0.0,
+        "n_regions": 282
+      }
+    },
+    "pcb2": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": true,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": "n/a (degenerate official PRO: constant anomaly map with 0 FPR points < 0.3)",
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 0,
+        "fpr_min": null,
+        "fpr_max": null,
+        "fpr_coverage_ratio": 0.0,
+        "n_regions": 292
+      },
+      "distribution_stats": {
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p999": 0.0,
+        "max": 0.0,
+        "n_pixels": 53664800,
+        "dtype": "float32",
+        "frac_eq_0": 1.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 1.0,
+        "frac_lt_0p01": 1.0,
+        "frac_0p05_to_0p95": 0.0,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 0,
+        "fpr_min": null,
+        "fpr_max": null,
+        "fpr_coverage_ratio": 0.0,
+        "n_regions": 292
+      }
+    },
+    "pcb3": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": true,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": "n/a (degenerate official PRO: constant anomaly map with 0 FPR points < 0.3)",
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 0,
+        "fpr_min": null,
+        "fpr_max": null,
+        "fpr_coverage_ratio": 0.0,
+        "n_regions": 297
+      },
+      "distribution_stats": {
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p999": 0.0,
+        "max": 0.0,
+        "n_pixels": 53933124,
+        "dtype": "float32",
+        "frac_eq_0": 1.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 1.0,
+        "frac_lt_0p01": 1.0,
+        "frac_0p05_to_0p95": 0.0,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 0,
+        "fpr_min": null,
+        "fpr_max": null,
+        "fpr_coverage_ratio": 0.0,
+        "n_regions": 297
+      }
+    },
+    "pcb4": {
+      "classification": "DIAGNOSTIC ONLY",
+      "source_mode": "float32_clipped_logit_1e-7",
+      "float32_ties_present": true,
+      "PRO @30% (MRAD 200-grid, logit-calibrated)": "n/a (degenerate official PRO: constant anomaly map with 0 FPR points < 0.3)",
+      "logit_grid_diagnostics": {
+        "n_valid_pts": 0,
+        "fpr_min": null,
+        "fpr_max": null,
+        "fpr_coverage_ratio": 0.0,
+        "n_regions": 461
+      },
+      "distribution_stats": {
+        "min": 0.0,
+        "p01": 0.0,
+        "p05": 0.0,
+        "p25": 0.0,
+        "p50": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "p999": 0.0,
+        "max": 0.0,
+        "n_pixels": 53933124,
+        "dtype": "float32",
+        "frac_eq_0": 1.0,
+        "frac_eq_1": 0.0,
+        "frac_lt_0p005": 1.0,
+        "frac_lt_0p01": 1.0,
+        "frac_0p05_to_0p95": 0.0,
+        "frac_gt_0p99": 0.0
+      },
+      "rank_invariance_deltas": {
+        "P-AUROC_abs_diff": 0.0,
+        "P-AP_abs_diff": 0.0,
+        "AUPRO@30_abs_diff": 0.0
+      },
+      "f2_guardrail": "DIAGNOSTIC ONLY: Never substitute for Class 1 official PRO @30% (MRAD grid) in headline comparisons. Difference vs Class 1 shows metric-protocol sensitivity on these maps, not causal training proof.",
+      "official_200grid_diagnostics": {
+        "n_valid_pts": 0,
+        "fpr_min": null,
+        "fpr_max": null,
+        "fpr_coverage_ratio": 0.0,
+        "n_regions": 461
+      }
+    }
+  },
+  "mean_200grid_fpr_coverage_pct": null
+}

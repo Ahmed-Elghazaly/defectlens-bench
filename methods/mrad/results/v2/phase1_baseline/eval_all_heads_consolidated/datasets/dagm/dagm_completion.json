@@ -1,0 +1,25 @@
+{
+  "schema_version": "mrad_dataset_completion_v2",
+  "completed_at_utc": "2026-12-09T04:13:53+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "paper_exact_lr5e-4_bce_seed111",
+  "dataset": "dagm",
+  "dataset_manifest_hash": "dbe3266697667234bef318c66fb9bec7aa53301ee0c4856ae4fdf2db6c5dcc9f",
+  "split_comparison_status": "DIFFERS_FROM_PAPER (Δ_norm=+4996, Δ_anom=-946, Δ_total=+4050; got=(6996,1054), paper=(2000,2000))",
+  "paper_comparable": false,
+  "comparability_note": "team split, not paper-comparable",
+  "k": 0.5,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "checkpoint_shas": {
+    "mrad-tf": null,
+    "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+    "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+  },
+  "head_metric_files": {
+    "mrad-tf": "/content/mrad_v2_work/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/dagm/metrics_14_mrad_tf.json",
+    "mrad-ft": "/content/mrad_v2_work/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/dagm/metrics_14_mrad_ft.json",
+    "mrad-clip": "/content/mrad_v2_work/outputs/paper_exact_lr5e-4_bce_seed111/eval_all_heads/datasets/dagm/metrics_14_mrad_clip.json"
+  },
+  "shared_wall_time_s": 20913.174
+}

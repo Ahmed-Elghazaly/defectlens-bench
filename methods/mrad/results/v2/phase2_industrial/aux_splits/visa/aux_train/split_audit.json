@@ -1,0 +1,33 @@
+{
+  "dataset": "visa",
+  "role": "aux_train",
+  "split_name": "visa_aux_8train_4pcb_val",
+  "categories": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pipe_fryum"
+  ],
+  "excluded_categories": [
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4"
+  ],
+  "counts": {
+    "normal": 560,
+    "anomaly": 800,
+    "total": 1360
+  },
+  "sample_ids_sha256": "8735753ac54dfae5bb86b36e7049d86f8cd546c9e97e1f0847909fa57b5a1a2d",
+  "dataset_manifest_hash": "5a4a1523bd4ac095530129580b806f605682c39dfe18f31069f5fc746b744bd4",
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "paper_comparable": false,
+  "comparability_note": "held-out auxiliary train fold (Phase 2 internal)",
+  "split_comparison_status": "AUX_TRAIN_FOLD"
+}

@@ -1,0 +1,36 @@
+{
+  "dataset": "mvtec",
+  "role": "aux_val",
+  "split_name": "mvtec_aux_10obj_5tex_val",
+  "categories": [
+    "carpet",
+    "grid",
+    "leather",
+    "tile",
+    "wood"
+  ],
+  "excluded_categories": [
+    "bottle",
+    "cable",
+    "capsule",
+    "hazelnut",
+    "metal_nut",
+    "pill",
+    "screw",
+    "toothbrush",
+    "transistor",
+    "zipper"
+  ],
+  "counts": {
+    "normal": 133,
+    "anomaly": 382,
+    "total": 515
+  },
+  "sample_ids_sha256": "a0a30e26f3e4d1f55c8377baeaf9faba4c08061de889602686bb03b2f5252394",
+  "dataset_manifest_hash": "418477b487a9bee0fd169a920756f48e6ceb34329042f0340100c8029a1e0901",
+  "observed_has_image_labels": true,
+  "observed_has_pixel_masks": true,
+  "paper_comparable": false,
+  "comparability_note": "family-level held-out auxiliary validation fold (Phase 2 selection)",
+  "split_comparison_status": "AUX_VAL_FOLD"
+}

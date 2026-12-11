@@ -1,0 +1,76 @@
+{
+  "schema_version": "mrad_cache_v2_isolated",
+  "built_at_utc": "2026-12-10T04:01:51+00:00",
+  "bank_tag": "visa_full_official",
+  "aux_dataset": "visa",
+  "split_kind": "full_aux_official",
+  "bank_included_categories": [
+    "candle",
+    "capsules",
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "macaroni1",
+    "macaroni2",
+    "pcb1",
+    "pcb2",
+    "pcb3",
+    "pcb4",
+    "pipe_fryum"
+  ],
+  "bank_excluded_categories": [],
+  "bank_n_samples": 2162,
+  "bank_sample_ids_sha256": "ac82e108d2c84f0389c68298ceebde2fe49681a983fe78c1fe91e8b1476e239d",
+  "dataset_manifest_hash": "5121a99b82d02e7e0a1f49f975e1c78e25c41c10c152f5621288c920d14f9285",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "image_size": 518,
+  "seed": 111,
+  "features_list": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "image": [
+    2162,
+    768
+  ],
+  "patch": [
+    3093,
+    1024
+  ],
+  "image_bank": {
+    "shape_keys": [
+      2162,
+      768
+    ],
+    "shape_values": [
+      2162,
+      2
+    ],
+    "entries": 2162,
+    "normal_count": 962,
+    "anomaly_count": 1200,
+    "nan_or_inf": false,
+    "file": "cache_model_visa_full_official.pt",
+    "sha256": "455c0734d404102c3f78d2fe87a0071ccb2a82e74f2e947beec7cdebbe23fe1b"
+  },
+  "patch_bank": {
+    "shape_keys": [
+      3093,
+      1024
+    ],
+    "shape_values": [
+      3093,
+      2
+    ],
+    "entries": 3093,
+    "normal_count": 2162,
+    "anomaly_count": 931,
+    "nan_or_inf": false,
+    "file": "cache_patch_model_visa_full_official.pt",
+    "sha256": "6239e75db08fababc2ce0305cf23a1e0becb7727b6ca818c24349da64a674f86"
+  },
+  "target_test_isolation_verified": true
+}

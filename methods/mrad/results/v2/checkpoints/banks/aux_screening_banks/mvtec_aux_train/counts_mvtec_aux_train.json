@@ -1,0 +1,80 @@
+{
+  "schema_version": "mrad_cache_v2_isolated",
+  "built_at_utc": "2026-12-09T23:40:35+00:00",
+  "bank_tag": "mvtec_aux_train",
+  "aux_dataset": "mvtec",
+  "split_kind": "aux_train_only",
+  "bank_included_categories": [
+    "bottle",
+    "cable",
+    "capsule",
+    "hazelnut",
+    "metal_nut",
+    "pill",
+    "screw",
+    "toothbrush",
+    "transistor",
+    "zipper"
+  ],
+  "bank_excluded_categories": [
+    "carpet",
+    "grid",
+    "leather",
+    "tile",
+    "wood"
+  ],
+  "bank_n_samples": 1210,
+  "bank_sample_ids_sha256": "80f53a6ac40c9808ceb5383dea994343f5ca502c83d57fefad35dcf8729f12ab",
+  "dataset_manifest_hash": "unprovided",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "image_size": 518,
+  "seed": 111,
+  "features_list": [
+    6,
+    12,
+    18,
+    24
+  ],
+  "image": [
+    1210,
+    768
+  ],
+  "patch": [
+    2080,
+    1024
+  ],
+  "image_bank": {
+    "shape_keys": [
+      1210,
+      768
+    ],
+    "shape_values": [
+      1210,
+      2
+    ],
+    "entries": 1210,
+    "normal_count": 334,
+    "anomaly_count": 876,
+    "nan_or_inf": false,
+    "file": "cache_model_mvtec_aux_train.pt",
+    "sha256": "96390aee92abd494b5dab5f846b253a5eda7f9c3a6e0784db22790163a445013"
+  },
+  "patch_bank": {
+    "shape_keys": [
+      2080,
+      1024
+    ],
+    "shape_values": [
+      2080,
+      2
+    ],
+    "entries": 2080,
+    "normal_count": 1210,
+    "anomaly_count": 870,
+    "nan_or_inf": false,
+    "file": "cache_patch_model_mvtec_aux_train.pt",
+    "sha256": "148a01b40fe67d4d34065a6817ae72fea2bf0997570bf33bc90c7df40bf090e2"
+  },
+  "target_test_isolation_verified": true
+}

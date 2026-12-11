@@ -1,0 +1,197 @@
+{
+  "audited_at_utc": "2026-11-29T23:18:27+00:00",
+  "dataset": "mvtec",
+  "root": "/kaggle/working/data/MVTEC",
+  "dataset_manifest_hash": "64f698f09052f421bc0797aa9ff52e815189d16374c227a06400d9924dfc7a04",
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "num_categories": 15,
+      "normal": 3629,
+      "anomaly": 0,
+      "total": 3629,
+      "per_category": {
+        "bottle": {
+          "normal": 209,
+          "anomaly": 0,
+          "total": 209
+        },
+        "cable": {
+          "normal": 224,
+          "anomaly": 0,
+          "total": 224
+        },
+        "capsule": {
+          "normal": 219,
+          "anomaly": 0,
+          "total": 219
+        },
+        "carpet": {
+          "normal": 280,
+          "anomaly": 0,
+          "total": 280
+        },
+        "grid": {
+          "normal": 264,
+          "anomaly": 0,
+          "total": 264
+        },
+        "hazelnut": {
+          "normal": 391,
+          "anomaly": 0,
+          "total": 391
+        },
+        "leather": {
+          "normal": 245,
+          "anomaly": 0,
+          "total": 245
+        },
+        "metal_nut": {
+          "normal": 220,
+          "anomaly": 0,
+          "total": 220
+        },
+        "pill": {
+          "normal": 267,
+          "anomaly": 0,
+          "total": 267
+        },
+        "screw": {
+          "normal": 320,
+          "anomaly": 0,
+          "total": 320
+        },
+        "tile": {
+          "normal": 230,
+          "anomaly": 0,
+          "total": 230
+        },
+        "toothbrush": {
+          "normal": 60,
+          "anomaly": 0,
+          "total": 60
+        },
+        "transistor": {
+          "normal": 213,
+          "anomaly": 0,
+          "total": 213
+        },
+        "wood": {
+          "normal": 247,
+          "anomaly": 0,
+          "total": 247
+        },
+        "zipper": {
+          "normal": 240,
+          "anomaly": 0,
+          "total": 240
+        }
+      }
+    },
+    "test": {
+      "num_categories": 15,
+      "normal": 467,
+      "anomaly": 1258,
+      "total": 1725,
+      "per_category": {
+        "bottle": {
+          "normal": 20,
+          "anomaly": 63,
+          "total": 83
+        },
+        "cable": {
+          "normal": 58,
+          "anomaly": 92,
+          "total": 150
+        },
+        "capsule": {
+          "normal": 23,
+          "anomaly": 109,
+          "total": 132
+        },
+        "carpet": {
+          "normal": 28,
+          "anomaly": 89,
+          "total": 117
+        },
+        "grid": {
+          "normal": 21,
+          "anomaly": 57,
+          "total": 78
+        },
+        "hazelnut": {
+          "normal": 40,
+          "anomaly": 70,
+          "total": 110
+        },
+        "leather": {
+          "normal": 32,
+          "anomaly": 92,
+          "total": 124
+        },
+        "metal_nut": {
+          "normal": 22,
+          "anomaly": 93,
+          "total": 115
+        },
+        "pill": {
+          "normal": 26,
+          "anomaly": 141,
+          "total": 167
+        },
+        "screw": {
+          "normal": 41,
+          "anomaly": 119,
+          "total": 160
+        },
+        "tile": {
+          "normal": 33,
+          "anomaly": 84,
+          "total": 117
+        },
+        "toothbrush": {
+          "normal": 12,
+          "anomaly": 30,
+          "total": 42
+        },
+        "transistor": {
+          "normal": 60,
+          "anomaly": 40,
+          "total": 100
+        },
+        "wood": {
+          "normal": 19,
+          "anomaly": 60,
+          "total": 79
+        },
+        "zipper": {
+          "normal": 32,
+          "anomaly": 119,
+          "total": 151
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 0,
+    "non_binary_raw_masks_count": 0,
+    "duplicate_hashes_within_split_count": 0,
+    "duplicate_hashes_cross_split_count": 0,
+    "empty_categories": []
+  },
+  "exclusions": [],
+  "warnings": [],
+  "errors": [],
+  "sample_issues": {
+    "missing_images": [],
+    "missing_masks": [],
+    "unreadable_files": [],
+    "dim_mismatches": [],
+    "duplicate_hashes_cross_split": []
+  }
+}

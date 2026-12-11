@@ -1,0 +1,393 @@
+{
+  "schema_version": "mrad_heatmap_pack_v1",
+  "generated_at_utc": "2026-12-10T08:19:26+00:00",
+  "dataset": "ksdd2",
+  "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+  "ranking_note": "hard_fn, hard_fp, and best_tp were selected by EXACT full-dataset ranking over all 1004 test samples using mrad-clip; additional per-category best/hardest anomalies fill up to max_total_samples=24.",
+  "total_dataset_samples": 1004,
+  "heads_included": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "primary_rank_head": "mrad-clip",
+  "pack_size": 256,
+  "true_rgb_guaranteed": true,
+  "total_saved_samples": 12,
+  "total_pack_bytes": 3801288,
+  "samples": [
+    {
+      "pack_index": 0,
+      "sample_id": "ksdd2:test:20544",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20544.png",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:electrical commutators"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.277104,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.250933,
+          "y_cls": 0.500128,
+          "topk_mean": 0.001739,
+          "map_min": 1.5e-05,
+          "map_max": 0.005888
+        },
+        "mrad-clip": {
+          "fused_score": 0.277104,
+          "y_cls": 0.499186,
+          "topk_mean": 0.055022,
+          "map_min": 0.004139,
+          "map_max": 0.105088
+        }
+      },
+      "npz_relpath": "samples/00_electrical_commutato_ksdd2_test_20544.npz",
+      "npz_bytes": 300739,
+      "npz_sha256": "d862ac2ffbd3f50267e6e54b884a6514cd6044ebc49754201e65065ccb8b0fab"
+    },
+    {
+      "pack_index": 1,
+      "sample_id": "ksdd2:test:20236",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20236.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.285015,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.25449,
+          "y_cls": 0.507618,
+          "topk_mean": 0.001363,
+          "map_min": 1.8e-05,
+          "map_max": 0.002579
+        },
+        "mrad-clip": {
+          "fused_score": 0.285015,
+          "y_cls": 0.51935,
+          "topk_mean": 0.050679,
+          "map_min": 0.004356,
+          "map_max": 0.073154
+        }
+      },
+      "npz_relpath": "samples/01_electrical_commutato_ksdd2_test_20236.npz",
+      "npz_bytes": 308716,
+      "npz_sha256": "8a3b0074312b0e907ae72cf49ebf5998072ec832fb2c7147d11ab122b59c185e"
+    },
+    {
+      "pack_index": 2,
+      "sample_id": "ksdd2:test:20801",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20801.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.31069,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.261703,
+          "y_cls": 0.521976,
+          "topk_mean": 0.00143,
+          "map_min": 1.9e-05,
+          "map_max": 0.003485
+        },
+        "mrad-clip": {
+          "fused_score": 0.31069,
+          "y_cls": 0.565513,
+          "topk_mean": 0.055868,
+          "map_min": 0.004811,
+          "map_max": 0.072963
+        }
+      },
+      "npz_relpath": "samples/02_electrical_commutato_ksdd2_test_20801.npz",
+      "npz_bytes": 311953,
+      "npz_sha256": "bba8fff7a7638bb98c424f686513d58e0ee78ec933978b3a193c764f51667758"
+    },
+    {
+      "pack_index": 3,
+      "sample_id": "ksdd2:test:20821",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20821.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.330579,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.264971,
+          "y_cls": 0.527363,
+          "topk_mean": 0.00258,
+          "map_min": 2.2e-05,
+          "map_max": 0.007705
+        },
+        "mrad-clip": {
+          "fused_score": 0.330579,
+          "y_cls": 0.587568,
+          "topk_mean": 0.07359,
+          "map_min": 0.004992,
+          "map_max": 0.093582
+        }
+      },
+      "npz_relpath": "samples/03_electrical_commutato_ksdd2_test_20821.npz",
+      "npz_bytes": 316447,
+      "npz_sha256": "124ce33c24b98d0992bc4b781105ccff0f4782f5439610bbf14a94bd2743aaf0"
+    },
+    {
+      "pack_index": 4,
+      "sample_id": "ksdd2:test:20526",
+      "cls_name": "electrical commutators",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20526.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.55564,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.549949,
+          "y_cls": 0.562809,
+          "topk_mean": 0.537089,
+          "map_min": 1.8e-05,
+          "map_max": 0.911804
+        },
+        "mrad-clip": {
+          "fused_score": 0.55564,
+          "y_cls": 0.731326,
+          "topk_mean": 0.379954,
+          "map_min": 0.001246,
+          "map_max": 0.676662
+        }
+      },
+      "npz_relpath": "samples/04_electrical_commutato_ksdd2_test_20526.npz",
+      "npz_bytes": 321399,
+      "npz_sha256": "36ce00135b270bde14dffccc118c383f722e4d4be9c3cca29d5e1cf27dec908f"
+    },
+    {
+      "pack_index": 5,
+      "sample_id": "ksdd2:test:20846",
+      "cls_name": "electrical commutators",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20846.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.495974,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.328307,
+          "y_cls": 0.633759,
+          "topk_mean": 0.022855,
+          "map_min": 1.6e-05,
+          "map_max": 0.07694
+        },
+        "mrad-clip": {
+          "fused_score": 0.495974,
+          "y_cls": 0.827677,
+          "topk_mean": 0.164271,
+          "map_min": 0.004646,
+          "map_max": 0.311244
+        }
+      },
+      "npz_relpath": "samples/05_electrical_commutato_ksdd2_test_20846.npz",
+      "npz_bytes": 314080,
+      "npz_sha256": "9bc6f5bdf540f34ab02040b05908d0c4110e97520c60846d74a2f6942ccb32a0"
+    },
+    {
+      "pack_index": 6,
+      "sample_id": "ksdd2:test:20372",
+      "cls_name": "electrical commutators",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20372.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.462026,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.323159,
+          "y_cls": 0.55666,
+          "topk_mean": 0.089657,
+          "map_min": 2.2e-05,
+          "map_max": 0.192398
+        },
+        "mrad-clip": {
+          "fused_score": 0.462026,
+          "y_cls": 0.703098,
+          "topk_mean": 0.220953,
+          "map_min": 0.005208,
+          "map_max": 0.300658
+        }
+      },
+      "npz_relpath": "samples/06_electrical_commutato_ksdd2_test_20372.npz",
+      "npz_bytes": 320702,
+      "npz_sha256": "344ae623b4a6550daf6949160e7ad1cff7f9cdda2e0e4661453a4a89cbe47ddf"
+    },
+    {
+      "pack_index": 7,
+      "sample_id": "ksdd2:test:20965",
+      "cls_name": "electrical commutators",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20965.png",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.457001,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.306825,
+          "y_cls": 0.603624,
+          "topk_mean": 0.010025,
+          "map_min": 2e-05,
+          "map_max": 0.045095
+        },
+        "mrad-clip": {
+          "fused_score": 0.457001,
+          "y_cls": 0.812315,
+          "topk_mean": 0.101687,
+          "map_min": 0.004994,
+          "map_max": 0.197917
+        }
+      },
+      "npz_relpath": "samples/07_electrical_commutato_ksdd2_test_20965.npz",
+      "npz_bytes": 317251,
+      "npz_sha256": "594e9dc9109287c4c378bc544b7984cd21e02bfc4ca3e54795052c3f7ae7efa8"
+    },
+    {
+      "pack_index": 8,
+      "sample_id": "ksdd2:test:20403",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20403.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:electrical commutators"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.925943,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.847051,
+          "y_cls": 0.694998,
+          "topk_mean": 0.999104,
+          "map_min": 1.4e-05,
+          "map_max": 0.999825
+        },
+        "mrad-clip": {
+          "fused_score": 0.925943,
+          "y_cls": 0.914257,
+          "topk_mean": 0.937628,
+          "map_min": 0.001178,
+          "map_max": 0.97295
+        }
+      },
+      "npz_relpath": "samples/08_electrical_commutato_ksdd2_test_20403.npz",
+      "npz_bytes": 333534,
+      "npz_sha256": "e962362da544eccf65daf5020f21ea3aac54c12b3c5e5aa65408d338082c14c7"
+    },
+    {
+      "pack_index": 9,
+      "sample_id": "ksdd2:test:20535",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20535.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.88927,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.877066,
+          "y_cls": 0.762908,
+          "topk_mean": 0.991223,
+          "map_min": 1.5e-05,
+          "map_max": 0.998777
+        },
+        "mrad-clip": {
+          "fused_score": 0.88927,
+          "y_cls": 0.939093,
+          "topk_mean": 0.839446,
+          "map_min": 0.00115,
+          "map_max": 0.926491
+        }
+      },
+      "npz_relpath": "samples/09_electrical_commutato_ksdd2_test_20535.npz",
+      "npz_bytes": 321749,
+      "npz_sha256": "915cecc8976ff227b641db047f39d4e518e6304938cbf4067b240093fb3b8bcd"
+    },
+    {
+      "pack_index": 10,
+      "sample_id": "ksdd2:test:20857",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20857.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.887243,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.862333,
+          "y_cls": 0.735926,
+          "topk_mean": 0.988741,
+          "map_min": 1.5e-05,
+          "map_max": 0.998724
+        },
+        "mrad-clip": {
+          "fused_score": 0.887243,
+          "y_cls": 0.918247,
+          "topk_mean": 0.85624,
+          "map_min": 0.001154,
+          "map_max": 0.915175
+        }
+      },
+      "npz_relpath": "samples/10_electrical_commutato_ksdd2_test_20857.npz",
+      "npz_bytes": 316059,
+      "npz_sha256": "80a927442ede001d25613b112af4d6c0c2dc938e50e95e1fecb2b2deee324f13"
+    },
+    {
+      "pack_index": 11,
+      "sample_id": "ksdd2:test:20902",
+      "cls_name": "electrical commutators",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/ksdd2/test/20902.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.883612,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.866824,
+          "y_cls": 0.741373,
+          "topk_mean": 0.992275,
+          "map_min": 1.1e-05,
+          "map_max": 0.997159
+        },
+        "mrad-clip": {
+          "fused_score": 0.883612,
+          "y_cls": 0.927058,
+          "topk_mean": 0.840167,
+          "map_min": 0.001097,
+          "map_max": 0.898605
+        }
+      },
+      "npz_relpath": "samples/11_electrical_commutato_ksdd2_test_20902.npz",
+      "npz_bytes": 318659,
+      "npz_sha256": "024b8ffeca3a6269b62f6590be98fdf9ffb4cc9dd70579a28937570c56808d34"
+    }
+  ]
+}

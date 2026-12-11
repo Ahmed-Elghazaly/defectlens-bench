@@ -1,0 +1,487 @@
+{
+  "schema_version": "mrad_heatmap_pack_v1",
+  "generated_at_utc": "2026-12-10T07:46:12+00:00",
+  "dataset": "btad",
+  "selection_scope": "full_dataset_exact_rank_plus_category_coverage",
+  "ranking_note": "hard_fn, hard_fp, and best_tp were selected by EXACT full-dataset ranking over all 741 test samples using mrad-clip; additional per-category best/hardest anomalies fill up to max_total_samples=24.",
+  "total_dataset_samples": 741,
+  "heads_included": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "primary_rank_head": "mrad-clip",
+  "pack_size": 256,
+  "true_rgb_guaranteed": true,
+  "total_saved_samples": 15,
+  "total_pack_bytes": 4580084,
+  "samples": [
+    {
+      "pack_index": 0,
+      "sample_id": "btad:test:02:ko:0149",
+      "cls_name": "02",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/02/test/ko/0149.png",
+      "buckets": [
+        "full_set_hard_fn",
+        "cat_hard_fn:02"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.223372,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.243988,
+          "y_cls": 0.48588,
+          "topk_mean": 0.002096,
+          "map_min": 2.8e-05,
+          "map_max": 0.003136
+        },
+        "mrad-clip": {
+          "fused_score": 0.223372,
+          "y_cls": 0.40596,
+          "topk_mean": 0.040785,
+          "map_min": 0.004693,
+          "map_max": 0.050543
+        }
+      },
+      "npz_relpath": "samples/00_02_btad_test_02_ko_0149.npz",
+      "npz_bytes": 295500,
+      "npz_sha256": "deb8d58295c2ba08dbd068c941539978a7f4e97ff21ecc981cd12745fb3f687a"
+    },
+    {
+      "pack_index": 1,
+      "sample_id": "btad:test:02:ko:0169",
+      "cls_name": "02",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/02/test/ko/0169.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.226151,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.245507,
+          "y_cls": 0.484975,
+          "topk_mean": 0.006039,
+          "map_min": 5.9e-05,
+          "map_max": 0.010885
+        },
+        "mrad-clip": {
+          "fused_score": 0.226151,
+          "y_cls": 0.400752,
+          "topk_mean": 0.05155,
+          "map_min": 0.006337,
+          "map_max": 0.066611
+        }
+      },
+      "npz_relpath": "samples/01_02_btad_test_02_ko_0169.npz",
+      "npz_bytes": 294740,
+      "npz_sha256": "0a01944e4d654231b336a8d9b54c864818ede75da7b5a86b241546fa6d72a7d9"
+    },
+    {
+      "pack_index": 2,
+      "sample_id": "btad:test:02:ko:0147",
+      "cls_name": "02",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/02/test/ko/0147.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.228345,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.243655,
+          "y_cls": 0.482484,
+          "topk_mean": 0.004826,
+          "map_min": 5.5e-05,
+          "map_max": 0.01008
+        },
+        "mrad-clip": {
+          "fused_score": 0.228345,
+          "y_cls": 0.40172,
+          "topk_mean": 0.05497,
+          "map_min": 0.006052,
+          "map_max": 0.068217
+        }
+      },
+      "npz_relpath": "samples/02_02_btad_test_02_ko_0147.npz",
+      "npz_bytes": 293111,
+      "npz_sha256": "d563aef3221b5670329f1c37ab5f9d3e4ac62254309ca74e7c0948d9de0201ff"
+    },
+    {
+      "pack_index": 3,
+      "sample_id": "btad:test:02:ko:0158",
+      "cls_name": "02",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/02/test/ko/0158.png",
+      "buckets": [
+        "full_set_hard_fn"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.230779,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.247818,
+          "y_cls": 0.492368,
+          "topk_mean": 0.003269,
+          "map_min": 2.1e-05,
+          "map_max": 0.005904
+        },
+        "mrad-clip": {
+          "fused_score": 0.230779,
+          "y_cls": 0.424224,
+          "topk_mean": 0.037335,
+          "map_min": 0.003697,
+          "map_max": 0.047149
+        }
+      },
+      "npz_relpath": "samples/03_02_btad_test_02_ko_0158.npz",
+      "npz_bytes": 296399,
+      "npz_sha256": "82801c0e8ec04a521ba605fe3b171b87796540b5a51903eb6492eecaef502914"
+    },
+    {
+      "pack_index": 4,
+      "sample_id": "btad:test:03:ok:0331",
+      "cls_name": "03",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/03/test/ok/0331.bmp",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.523535,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.34552,
+          "y_cls": 0.52561,
+          "topk_mean": 0.165431,
+          "map_min": 7e-06,
+          "map_max": 0.230724
+        },
+        "mrad-clip": {
+          "fused_score": 0.523535,
+          "y_cls": 0.479651,
+          "topk_mean": 0.567418,
+          "map_min": 0.00294,
+          "map_max": 0.613854
+        }
+      },
+      "npz_relpath": "samples/04_03_btad_test_03_ok_0331.npz",
+      "npz_bytes": 306361,
+      "npz_sha256": "1be8c7a3458a33a858b5ac51ff1a896ad985ef6c61d2a3ad0068ad806fa92f97"
+    },
+    {
+      "pack_index": 5,
+      "sample_id": "btad:test:03:ok:0110",
+      "cls_name": "03",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/03/test/ok/0110.bmp",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.500353,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.315256,
+          "y_cls": 0.524659,
+          "topk_mean": 0.105853,
+          "map_min": 1.1e-05,
+          "map_max": 0.118278
+        },
+        "mrad-clip": {
+          "fused_score": 0.500353,
+          "y_cls": 0.475091,
+          "topk_mean": 0.525615,
+          "map_min": 0.004198,
+          "map_max": 0.549027
+        }
+      },
+      "npz_relpath": "samples/05_03_btad_test_03_ok_0110.npz",
+      "npz_bytes": 311467,
+      "npz_sha256": "2eb1f8f7becbb278af54870b25eec4b5b5a7512d00215b9d473f1bd431db1f22"
+    },
+    {
+      "pack_index": 6,
+      "sample_id": "btad:test:03:ok:0150",
+      "cls_name": "03",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/03/test/ok/0150.bmp",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.487333,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.304506,
+          "y_cls": 0.509928,
+          "topk_mean": 0.099084,
+          "map_min": 8e-06,
+          "map_max": 0.148517
+        },
+        "mrad-clip": {
+          "fused_score": 0.487333,
+          "y_cls": 0.443276,
+          "topk_mean": 0.531391,
+          "map_min": 0.003994,
+          "map_max": 0.583378
+        }
+      },
+      "npz_relpath": "samples/06_03_btad_test_03_ok_0150.npz",
+      "npz_bytes": 307876,
+      "npz_sha256": "d7c73ff85177dfafd9677543a0e241bfb1f18e220e341f628eafbc761af6aa49"
+    },
+    {
+      "pack_index": 7,
+      "sample_id": "btad:test:03:ok:0097",
+      "cls_name": "03",
+      "label": 0,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/03/test/ok/0097.bmp",
+      "buckets": [
+        "full_set_hard_fp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.486035,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.342328,
+          "y_cls": 0.527372,
+          "topk_mean": 0.157284,
+          "map_min": 9e-06,
+          "map_max": 0.18468
+        },
+        "mrad-clip": {
+          "fused_score": 0.486035,
+          "y_cls": 0.497959,
+          "topk_mean": 0.474112,
+          "map_min": 0.003189,
+          "map_max": 0.506777
+        }
+      },
+      "npz_relpath": "samples/07_03_btad_test_03_ok_0097.npz",
+      "npz_bytes": 307761,
+      "npz_sha256": "2d651eb07a064252ff9717d70f9b9f0b035febef35f5ccd6d54f42fbf00a09dd"
+    },
+    {
+      "pack_index": 8,
+      "sample_id": "btad:test:03:ko:0019",
+      "cls_name": "03",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/03/test/ko/0019.bmp",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:03"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.799961,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.77201,
+          "y_cls": 0.605175,
+          "topk_mean": 0.938844,
+          "map_min": 1.2e-05,
+          "map_max": 0.96298
+        },
+        "mrad-clip": {
+          "fused_score": 0.799961,
+          "y_cls": 0.689562,
+          "topk_mean": 0.91036,
+          "map_min": 0.006483,
+          "map_max": 0.924204
+        }
+      },
+      "npz_relpath": "samples/08_03_btad_test_03_ko_0019.npz",
+      "npz_bytes": 315787,
+      "npz_sha256": "1733fcadcc66b82443fbab1e6681122b8a95b135cfef84a6dfe84d2baa3805eb"
+    },
+    {
+      "pack_index": 9,
+      "sample_id": "btad:test:02:ko:0198",
+      "cls_name": "02",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/02/test/ko/0198.png",
+      "buckets": [
+        "full_set_best_tp",
+        "cat_best_tp:02"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.796317,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.779392,
+          "y_cls": 0.566648,
+          "topk_mean": 0.992136,
+          "map_min": 6.6e-05,
+          "map_max": 0.998552
+        },
+        "mrad-clip": {
+          "fused_score": 0.796317,
+          "y_cls": 0.633376,
+          "topk_mean": 0.959257,
+          "map_min": 0.006376,
+          "map_max": 0.984437
+        }
+      },
+      "npz_relpath": "samples/09_02_btad_test_02_ko_0198.npz",
+      "npz_bytes": 309987,
+      "npz_sha256": "ca46fa7cec14c63eb8a71ff9bb2ea58a44ed8379a8f10af7037d01d1019e5ace"
+    },
+    {
+      "pack_index": 10,
+      "sample_id": "btad:test:02:ko:0051",
+      "cls_name": "02",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/02/test/ko/0051.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.795819,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.777631,
+          "y_cls": 0.556951,
+          "topk_mean": 0.998311,
+          "map_min": 5.7e-05,
+          "map_max": 0.999465
+        },
+        "mrad-clip": {
+          "fused_score": 0.795819,
+          "y_cls": 0.617055,
+          "topk_mean": 0.974582,
+          "map_min": 0.005917,
+          "map_max": 0.987195
+        }
+      },
+      "npz_relpath": "samples/10_02_btad_test_02_ko_0051.npz",
+      "npz_bytes": 305179,
+      "npz_sha256": "c901725f91b947ff9d0621d46c3e1b8f83dab6ace177e553caf73d85e46ceba4"
+    },
+    {
+      "pack_index": 11,
+      "sample_id": "btad:test:02:ko:0076",
+      "cls_name": "02",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/02/test/ko/0076.png",
+      "buckets": [
+        "full_set_best_tp"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.767672,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.773991,
+          "y_cls": 0.549765,
+          "topk_mean": 0.998217,
+          "map_min": 5.5e-05,
+          "map_max": 0.999269
+        },
+        "mrad-clip": {
+          "fused_score": 0.767672,
+          "y_cls": 0.572143,
+          "topk_mean": 0.963202,
+          "map_min": 0.005745,
+          "map_max": 0.973809
+        }
+      },
+      "npz_relpath": "samples/11_02_btad_test_02_ko_0076.npz",
+      "npz_bytes": 306509,
+      "npz_sha256": "1ff086c4a204d71b829c399be1c19684367075a0cc487233f6a2ba4cab319773"
+    },
+    {
+      "pack_index": 12,
+      "sample_id": "btad:test:01:ko:0001",
+      "cls_name": "01",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/01/test/ko/0001.bmp",
+      "buckets": [
+        "cat_best_tp:01"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.627091,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.711947,
+          "y_cls": 0.525993,
+          "topk_mean": 0.897901,
+          "map_min": 1e-05,
+          "map_max": 0.971363
+        },
+        "mrad-clip": {
+          "fused_score": 0.627091,
+          "y_cls": 0.461322,
+          "topk_mean": 0.79286,
+          "map_min": 0.002865,
+          "map_max": 0.872448
+        }
+      },
+      "npz_relpath": "samples/12_01_btad_test_01_ko_0001.npz",
+      "npz_bytes": 310648,
+      "npz_sha256": "dc6f3410cdce9c5ca92a66c70d73acfecf638f36a6eabd3afa588bc36af1b9ac"
+    },
+    {
+      "pack_index": 13,
+      "sample_id": "btad:test:01:ko:0031",
+      "cls_name": "01",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/01/test/ko/0031.bmp",
+      "buckets": [
+        "cat_hard_fn:01"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.236721,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.257099,
+          "y_cls": 0.513207,
+          "topk_mean": 0.000992,
+          "map_min": 1e-05,
+          "map_max": 0.001312
+        },
+        "mrad-clip": {
+          "fused_score": 0.236721,
+          "y_cls": 0.449714,
+          "topk_mean": 0.023728,
+          "map_min": 0.002016,
+          "map_max": 0.028247
+        }
+      },
+      "npz_relpath": "samples/13_01_btad_test_01_ko_0031.npz",
+      "npz_bytes": 309692,
+      "npz_sha256": "63efec67c3cde8dc524d29933c5393ebafb3f05fb061c499d2dff5b5126272f4"
+    },
+    {
+      "pack_index": 14,
+      "sample_id": "btad:test:03:ko:0021",
+      "cls_name": "03",
+      "label": 1,
+      "img_path": "/content/mrad_v2_work/outputs/phase2_industrial_v2/final_eval/work_data/btad/03/test/ko/0021.bmp",
+      "buckets": [
+        "cat_hard_fn:03"
+      ],
+      "primary_rank_head": "mrad-clip",
+      "primary_score": 0.400942,
+      "per_head": {
+        "mrad-ft": {
+          "fused_score": 0.299517,
+          "y_cls": 0.522724,
+          "topk_mean": 0.076311,
+          "map_min": 7e-06,
+          "map_max": 0.099333
+        },
+        "mrad-clip": {
+          "fused_score": 0.400942,
+          "y_cls": 0.460459,
+          "topk_mean": 0.341425,
+          "map_min": 0.003007,
+          "map_max": 0.372006
+        }
+      },
+      "npz_relpath": "samples/14_03_btad_test_03_ko_0021.npz",
+      "npz_bytes": 309067,
+      "npz_sha256": "1516d770512d34be449e2ae6f0e376d02a3b6434da757e72958f7ac50f7bda5f"
+    }
+  ]
+}

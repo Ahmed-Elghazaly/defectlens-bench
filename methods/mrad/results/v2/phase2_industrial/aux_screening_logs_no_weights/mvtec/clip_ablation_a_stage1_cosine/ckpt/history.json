@@ -1,0 +1,120 @@
+{
+  "exp_tag": "p2_aux_mvtec_clip_ablation_a_stage1_cosine",
+  "model_type": "mrad-clip",
+  "aux_dataset": "mvtec",
+  "split_kind": "aux_train_only",
+  "meta": {
+    "schema_version": "mrad_phase2_ckpt_v1",
+    "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+    "exp_tag": "p2_aux_mvtec_clip_ablation_a_stage1_cosine",
+    "model_type": "mrad-clip",
+    "aux_dataset": "mvtec",
+    "split_kind": "aux_train_only",
+    "seed": 111,
+    "protocol": "paper_exact",
+    "learning_rate": 0.0005,
+    "cls_loss": "bce",
+    "ft_epochs": 1,
+    "clip_epochs": 5,
+    "batch_size": 8,
+    "image_size": 518,
+    "features_list": [
+      6,
+      12,
+      18,
+      24
+    ],
+    "feature_map_layer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "n_ctx": 12,
+    "depth": 9,
+    "t_n_ctx": 4,
+    "use_ft_scheduler": true,
+    "use_clip_scheduler": false,
+    "use_ema": false,
+    "ema_cfg": null,
+    "top_m_train": null,
+    "amp": false,
+    "memory_bank_hashes": {
+      "image_bank_sha256": "96390aee92abd494b5dab5f846b253a5eda7f9c3a6e0784db22790163a445013",
+      "patch_bank_sha256": "148a01b40fe67d4d34065a6817ae72fea2bf0997570bf33bc90c7df40bf090e2",
+      "bank_sample_ids_sha256": "80f53a6ac40c9808ceb5383dea994343f5ca502c83d57fefad35dcf8729f12ab"
+    },
+    "bank_included_categories": [
+      "bottle",
+      "cable",
+      "capsule",
+      "hazelnut",
+      "metal_nut",
+      "pill",
+      "screw",
+      "toothbrush",
+      "transistor",
+      "zipper"
+    ],
+    "bank_excluded_categories": [
+      "carpet",
+      "grid",
+      "leather",
+      "tile",
+      "wood"
+    ],
+    "dataset_manifest_hash": "unprovided",
+    "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02"
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "stage": "ft",
+      "steps": 152,
+      "mean_loss": 1.503326,
+      "lr_end": 1e-06,
+      "elapsed_s": 194.931
+    },
+    {
+      "epoch": 2,
+      "stage": "clip",
+      "steps": 152,
+      "mean_loss": 0.947736,
+      "lr_end": 0.0005,
+      "elapsed_s": 199.871
+    },
+    {
+      "epoch": 3,
+      "stage": "clip",
+      "steps": 152,
+      "mean_loss": 0.85534,
+      "lr_end": 0.0005,
+      "elapsed_s": 200.159
+    },
+    {
+      "epoch": 4,
+      "stage": "clip",
+      "steps": 152,
+      "mean_loss": 0.822875,
+      "lr_end": 0.0005,
+      "elapsed_s": 199.462
+    },
+    {
+      "epoch": 5,
+      "stage": "clip",
+      "steps": 152,
+      "mean_loss": 0.806421,
+      "lr_end": 0.0005,
+      "elapsed_s": 199.513
+    },
+    {
+      "epoch": 6,
+      "stage": "clip",
+      "steps": 152,
+      "mean_loss": 0.800064,
+      "lr_end": 0.0005,
+      "elapsed_s": 199.902
+    }
+  ],
+  "resumed_events": []
+}

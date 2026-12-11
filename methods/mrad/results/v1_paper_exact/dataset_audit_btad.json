@@ -1,0 +1,105 @@
+{
+  "audited_at_utc": "2026-12-01T04:10:33+00:00",
+  "dataset": "btad",
+  "root": "/kaggle/working/data/BTAD",
+  "dataset_manifest_hash": "03da2b62d8fbf898090b2c7708616e815b87008ffd317acc8ace1b7dbff7108e",
+  "status": "PASS",
+  "splits": {
+    "train": {
+      "num_categories": 3,
+      "normal": 1799,
+      "anomaly": 0,
+      "total": 1799,
+      "per_category": {
+        "01": {
+          "normal": 400,
+          "anomaly": 0,
+          "total": 400
+        },
+        "02": {
+          "normal": 399,
+          "anomaly": 0,
+          "total": 399
+        },
+        "03": {
+          "normal": 1000,
+          "anomaly": 0,
+          "total": 1000
+        }
+      }
+    },
+    "test": {
+      "num_categories": 3,
+      "normal": 451,
+      "anomaly": 290,
+      "total": 741,
+      "per_category": {
+        "01": {
+          "normal": 21,
+          "anomaly": 49,
+          "total": 70
+        },
+        "02": {
+          "normal": 30,
+          "anomaly": 200,
+          "total": 230
+        },
+        "03": {
+          "normal": 400,
+          "anomaly": 41,
+          "total": 441
+        }
+      }
+    }
+  },
+  "integrity_checks": {
+    "missing_images_count": 0,
+    "missing_masks_count": 0,
+    "unreadable_files_count": 0,
+    "duplicate_paths_count": 0,
+    "dim_mismatches_count": 0,
+    "empty_anomaly_masks_count": 11,
+    "non_binary_raw_masks_count": 0,
+    "duplicate_hashes_within_split_count": 0,
+    "duplicate_hashes_cross_split_count": 0,
+    "empty_categories": []
+  },
+  "exclusions": [],
+  "warnings": [
+    "11 anomalous masks have 0 positive pixels: ['02/ground_truth/ko/0145.png', '03/ground_truth/ko/0028.bmp', '03/ground_truth/ko/0029.bmp', '03/ground_truth/ko/0030.bmp', '03/ground_truth/ko/0031.bmp']"
+  ],
+  "errors": [],
+  "sample_issues": {
+    "missing_images": [],
+    "missing_masks": [],
+    "unreadable_files": [],
+    "dim_mismatches": [],
+    "duplicate_hashes_cross_split": []
+  },
+  "descriptor": {
+    "name": "btad",
+    "display_name": "BTAD (BeanTech Anomaly Detection)",
+    "benchmark_group": "Group B \u2014 Extended Cross-Domain Benchmark",
+    "domain": "industrial (3 RGB product categories)",
+    "license": "CC BY-SA (author VT-ADL repo states CC-BY-SA; secondary docs list CC BY-SA 4.0)",
+    "categories": [
+      "01",
+      "02",
+      "03"
+    ],
+    "expected_test_counts": [
+      451,
+      290
+    ],
+    "has_pixel_masks": true,
+    "protocol_notes": "2,540 RGB samples total: train 1,799 normal-only; test 741 = 451 normal ('ok') + 290 anomalous ('ko'). Extension-aware stem matching handles mixed .bmp/.png files across categories 01/02/03.",
+    "limitations_and_caveats": "Documented counting ambiguity: literature often quotes 2,830 by double-counting the 290 ground-truth mask files alongside the 2,540 RGB samples. Our audit tracks exact RGB sample counts (2,540 total; 741 test)."
+  },
+  "mask_coverage": {
+    "has_pixel_masks": true,
+    "test_anomalous_total": 290,
+    "test_anomalous_with_mask": 290,
+    "coverage_ratio": 1.0,
+    "recommended_eval_metrics_mode": "image-pixel-level"
+  }
+}

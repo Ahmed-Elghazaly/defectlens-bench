@@ -1,0 +1,353 @@
+{
+  "schema_version": "mrad_phase2_leaderboard_v1",
+  "selection_rule": {
+    "schema_version": "mrad_phase2_selection_rule_v1",
+    "metrics": [
+      "Pixel AUROC",
+      "Image AUROC",
+      "Image AP",
+      "AUPRO @30%",
+      "PRO @30% (MRAD grid)"
+    ],
+    "guardrail_max_drop_core_pts": 0.5,
+    "guardrail_max_drop_official_pro_pts": 2.0,
+    "official_pro_grid_coverage_exemption_pct": 75.0,
+    "min_meaningful_mean_gain_pts": 0.15,
+    "ranking_formula": "mean((cand[m] - base[m]) for m in SELECTION_METRICS)",
+    "tie_breakers": [
+      "1. Higher (delta_Image_AUROC + delta_Pixel_AUROC)",
+      "2. Higher delta_AUPRO_30",
+      "3. Lower inference_cost_multiplier (1.0 preferred over 2.0 TTA)",
+      "4. Fewer modified hyperparameters (simplicity / baseline preference when |mean_5_delta| < 0.15)"
+    ],
+    "reporting_mandate": "Report ALL 5 metrics (including official PRO @30% MRAD grid) plus AUPRO @5% and F2 coverage diagnostics for every candidate run, including disqualified, failed, and inconclusive runs."
+  },
+  "baseline_name": "clip_ctrl_paper_exact",
+  "selected_winner": "clip_ablation_c_hflip_tta",
+  "decision_note": "Selected 'clip_ablation_c_hflip_tta' (mean_5_delta=+0.5714, deltas={'Pixel AUROC': 0.3522, 'Image AUROC': 0.4163, 'Image AP': 0.6587, 'AUPRO @30%': 0.3173, 'PRO @30% (MRAD grid)': 1.1125}).",
+  "total_candidates": 9,
+  "eligible_candidates": 4,
+  "ranked_candidates": [
+    {
+      "candidate_name": "clip_ablation_c_hflip_tta",
+      "eligible": true,
+      "disqualify_reasons": [],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 91.926,
+        "Image AUROC": 77.7227,
+        "Image AP": 79.7747,
+        "AUPRO @30%": 79.4373,
+        "PRO @30% (MRAD grid)": 77.5553
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": 0.3522,
+        "Image AUROC": 0.4163,
+        "Image AP": 0.6587,
+        "AUPRO @30%": 0.3173,
+        "PRO @30% (MRAD grid)": 1.1125
+      },
+      "mean_5_delta": 0.5714,
+      "tie_break_i_plus_p_auroc": 0.7685,
+      "tie_break_aupro30": 0.3173,
+      "inference_cost_multiplier": 2.0,
+      "num_changed_factors": 1,
+      "pro_fpr_coverage_pct": 91.21,
+      "rank": 1
+    },
+    {
+      "candidate_name": "clip_ablation_d_multiperc_k07",
+      "eligible": true,
+      "disqualify_reasons": [],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 78.1807,
+        "Image AP": 80.1186,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": 0.0,
+        "Image AUROC": 0.8743,
+        "Image AP": 1.0026,
+        "AUPRO @30%": 0.0,
+        "PRO @30% (MRAD grid)": 0.0
+      },
+      "mean_5_delta": 0.3754,
+      "tie_break_i_plus_p_auroc": 0.8743,
+      "tie_break_aupro30": 0.0,
+      "inference_cost_multiplier": 1.0,
+      "num_changed_factors": 2,
+      "pro_fpr_coverage_pct": 87.25,
+      "rank": 2
+    },
+    {
+      "candidate_name": "clip_ctrl_paper_exact",
+      "eligible": true,
+      "disqualify_reasons": [],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": 0.0,
+        "Image AUROC": 0.0,
+        "Image AP": 0.0,
+        "AUPRO @30%": 0.0,
+        "PRO @30% (MRAD grid)": 0.0
+      },
+      "mean_5_delta": 0.0,
+      "tie_break_i_plus_p_auroc": 0.0,
+      "tie_break_aupro30": 0.0,
+      "inference_cost_multiplier": 1.0,
+      "num_changed_factors": 0,
+      "pro_fpr_coverage_pct": 87.25,
+      "rank": 3
+    },
+    {
+      "candidate_name": "clip_ablation_d_multiperc_k05",
+      "eligible": true,
+      "disqualify_reasons": [],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.2737,
+        "Image AP": 79.1128,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": 0.0,
+        "Image AUROC": -0.0327,
+        "Image AP": -0.0032,
+        "AUPRO @30%": 0.0,
+        "PRO @30% (MRAD grid)": 0.0
+      },
+      "mean_5_delta": -0.0072,
+      "tie_break_i_plus_p_auroc": -0.0327,
+      "tie_break_aupro30": 0.0,
+      "inference_cost_multiplier": 1.0,
+      "num_changed_factors": 1,
+      "pro_fpr_coverage_pct": 87.25,
+      "rank": 4
+    },
+    {
+      "candidate_name": "clip_ablation_b_warmup_ema",
+      "eligible": false,
+      "disqualify_reasons": [
+        "Image AUROC dropped by -0.5465 pts (limit -0.50)"
+      ],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 92.2932,
+        "Image AUROC": 76.7599,
+        "Image AP": 78.7553,
+        "AUPRO @30%": 80.9834,
+        "PRO @30% (MRAD grid)": 79.3384
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": 0.7194,
+        "Image AUROC": -0.5465,
+        "Image AP": -0.3607,
+        "AUPRO @30%": 1.8634,
+        "PRO @30% (MRAD grid)": 2.8956
+      },
+      "mean_5_delta": 0.9142,
+      "tie_break_i_plus_p_auroc": 0.1729,
+      "tie_break_aupro30": 1.8634,
+      "inference_cost_multiplier": 1.0,
+      "num_changed_factors": 1,
+      "pro_fpr_coverage_pct": 90.83,
+      "rank": 5
+    },
+    {
+      "candidate_name": "clip_ablation_a_stage1_cosine",
+      "eligible": false,
+      "disqualify_reasons": [
+        "Image AUROC dropped by -1.3762 pts (limit -0.50)",
+        "Image AP dropped by -3.1664 pts (limit -0.50)"
+      ],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 92.6137,
+        "Image AUROC": 75.9302,
+        "Image AP": 75.9496,
+        "AUPRO @30%": 79.5116,
+        "PRO @30% (MRAD grid)": 76.5593
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": 1.0399,
+        "Image AUROC": -1.3762,
+        "Image AP": -3.1664,
+        "AUPRO @30%": 0.3916,
+        "PRO @30% (MRAD grid)": 0.1165
+      },
+      "mean_5_delta": -0.5989,
+      "tie_break_i_plus_p_auroc": -0.3363,
+      "tie_break_aupro30": 0.3916,
+      "inference_cost_multiplier": 1.0,
+      "num_changed_factors": 1,
+      "pro_fpr_coverage_pct": 87.15,
+      "rank": 6
+    },
+    {
+      "candidate_name": "clip_ablation_e_infer_topm_256",
+      "eligible": false,
+      "disqualify_reasons": [
+        "Image AUROC dropped by -1.3273 pts (limit -0.50)",
+        "Image AP dropped by -1.3331 pts (limit -0.50)"
+      ],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 91.6836,
+        "Image AUROC": 75.9791,
+        "Image AP": 77.7829,
+        "AUPRO @30%": 78.9983,
+        "PRO @30% (MRAD grid)": 75.9152
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": 0.1098,
+        "Image AUROC": -1.3273,
+        "Image AP": -1.3331,
+        "AUPRO @30%": -0.1217,
+        "PRO @30% (MRAD grid)": -0.5276
+      },
+      "mean_5_delta": -0.64,
+      "tie_break_i_plus_p_auroc": -1.2175,
+      "tie_break_aupro30": -0.1217,
+      "inference_cost_multiplier": 1.0,
+      "num_changed_factors": 1,
+      "pro_fpr_coverage_pct": 85.53,
+      "rank": 7
+    },
+    {
+      "candidate_name": "clip_bundle_repo_default",
+      "eligible": false,
+      "disqualify_reasons": [
+        "Image AUROC dropped by -0.5935 pts (limit -0.50)",
+        "Image AP dropped by -0.8773 pts (limit -0.50)",
+        "AUPRO @30% dropped by -0.8668 pts (limit -0.50)"
+      ],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 91.1577,
+        "Image AUROC": 76.7129,
+        "Image AP": 78.2387,
+        "AUPRO @30%": 78.2532,
+        "PRO @30% (MRAD grid)": 75.8047
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": -0.4161,
+        "Image AUROC": -0.5935,
+        "Image AP": -0.8773,
+        "AUPRO @30%": -0.8668,
+        "PRO @30% (MRAD grid)": -0.6381
+      },
+      "mean_5_delta": -0.6784,
+      "tie_break_i_plus_p_auroc": -1.0096,
+      "tie_break_aupro30": -0.8668,
+      "inference_cost_multiplier": 1.0,
+      "num_changed_factors": 3,
+      "pro_fpr_coverage_pct": 89.12,
+      "rank": 8
+    },
+    {
+      "candidate_name": "clip_ablation_e_infer_topm_128",
+      "eligible": false,
+      "disqualify_reasons": [
+        "Image AUROC dropped by -1.7697 pts (limit -0.50)",
+        "Image AP dropped by -1.7036 pts (limit -0.50)"
+      ],
+      "notes": [],
+      "metrics": {
+        "Pixel AUROC": 91.6449,
+        "Image AUROC": 75.5367,
+        "Image AP": 77.4124,
+        "AUPRO @30%": 79.0223,
+        "PRO @30% (MRAD grid)": 75.6719
+      },
+      "baseline_metrics": {
+        "Pixel AUROC": 91.5738,
+        "Image AUROC": 77.3064,
+        "Image AP": 79.116,
+        "AUPRO @30%": 79.12,
+        "PRO @30% (MRAD grid)": 76.4428
+      },
+      "deltas": {
+        "Pixel AUROC": 0.0711,
+        "Image AUROC": -1.7697,
+        "Image AP": -1.7036,
+        "AUPRO @30%": -0.0977,
+        "PRO @30% (MRAD grid)": -0.7709
+      },
+      "mean_5_delta": -0.8542,
+      "tie_break_i_plus_p_auroc": -1.6986,
+      "tie_break_aupro30": -0.0977,
+      "inference_cost_multiplier": 1.0,
+      "num_changed_factors": 1,
+      "pro_fpr_coverage_pct": 84.86,
+      "rank": 9
+    }
+  ]
+}

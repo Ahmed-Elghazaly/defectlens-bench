@@ -1,0 +1,105 @@
+{
+  "schema_version": "mrad_phase2_shared_backbone_gate_v1",
+  "checked_at_utc": "2026-12-10T06:19:42+00:00",
+  "status": "PASS",
+  "active_heads": [
+    "mrad-ft",
+    "mrad-clip"
+  ],
+  "selected_8_images": [
+    {
+      "dataset_index": 0,
+      "cls_name": "Class1",
+      "anomaly": 0,
+      "img_path": "Class1/Test/0001.PNG",
+      "sample_id": "dagm:test:Class1:0001"
+    },
+    {
+      "dataset_index": 1,
+      "cls_name": "Class1",
+      "anomaly": 1,
+      "img_path": "Class1/Test/0002.PNG",
+      "sample_id": "dagm:test:Class1:0002"
+    },
+    {
+      "dataset_index": 575,
+      "cls_name": "Class2",
+      "anomaly": 0,
+      "img_path": "Class2/Test/0001.PNG",
+      "sample_id": "dagm:test:Class2:0001"
+    },
+    {
+      "dataset_index": 577,
+      "cls_name": "Class2",
+      "anomaly": 1,
+      "img_path": "Class2/Test/0003.PNG",
+      "sample_id": "dagm:test:Class2:0003"
+    },
+    {
+      "dataset_index": 1150,
+      "cls_name": "Class3",
+      "anomaly": 0,
+      "img_path": "Class3/Test/0001.PNG",
+      "sample_id": "dagm:test:Class3:0001"
+    },
+    {
+      "dataset_index": 1156,
+      "cls_name": "Class3",
+      "anomaly": 1,
+      "img_path": "Class3/Test/0007.PNG",
+      "sample_id": "dagm:test:Class3:0007"
+    },
+    {
+      "dataset_index": 1725,
+      "cls_name": "Class4",
+      "anomaly": 0,
+      "img_path": "Class4/Test/0001.PNG",
+      "sample_id": "dagm:test:Class4:0001"
+    },
+    {
+      "dataset_index": 1746,
+      "cls_name": "Class4",
+      "anomaly": 1,
+      "img_path": "Class4/Test/0022.PNG",
+      "sample_id": "dagm:test:Class4:0022"
+    }
+  ],
+  "max_feature_abs_diff": 0.0,
+  "per_head": {
+    "mrad-ft": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": 0.0,
+      "inference_config": {
+        "k": 0.5,
+        "top_m": null,
+        "use_hflip_tta": true,
+        "top_percentiles": [
+          0.01
+        ],
+        "percentile_weights": [
+          1.0
+        ]
+      }
+    },
+    "mrad-clip": {
+      "max_map_abs_diff": 0.0,
+      "max_fused_score_abs_diff": 0.0,
+      "max_y_cls_abs_diff": 0.0,
+      "official_pro_canary_abs_diff": 0.0,
+      "inference_config": {
+        "k": 0.5,
+        "top_m": null,
+        "use_hflip_tta": true,
+        "top_percentiles": [
+          0.01
+        ],
+        "percentile_weights": [
+          1.0
+        ]
+      }
+    }
+  },
+  "failures": []
+}
