@@ -1,4 +1,4 @@
-# T0b · fresh-data test of label-free fusion fixes (backlog TASK-60, registry EXP-T0b-gated)
+# T0b · fresh-data test of label-free fusion fixes (registry EXP-T0b-gated)
 
 Purpose: T0 (zero-shot AnomalyVFM + 1-shot SubspaceAD) failed its rule because SubspaceAD is miscalibrated on MPDD's
 shiny brackets and fixed weights cannot notice (ENHANCE.md §5, `../t0_fusion/diagnose.py`). The fixes found there were

@@ -1,8 +1,8 @@
-# V2 · sharper AnomalyVFM maps (backlog TASK-58, ENHANCE.md §7-§8, registry EXP-V2-maps)
+# V2 · sharper AnomalyVFM maps (ENHANCE.md §7-§8, registry EXP-V2-maps)
 
 Purpose: AnomalyVFM leads zero-shot image AUROC but draws weak maps (team comparison: MVTec AD pixel AUROC 92.0 vs
 SubspaceAD 1-shot 97.4; BTAD AU-PRO 61.9). Owner 2026-12-08 chose this as the second tweak ("decoder reads 4 layers
-plus an edge branch, pixel-exact masks, overlap loss"). AGENTS.md §5: one change per run, combined only after each
+plus an edge branch, pixel-exact masks, overlap loss"). Rule: one change per run, combined only after each
 is judged alone.
 
 ## Fixed before running (2026-12-08)

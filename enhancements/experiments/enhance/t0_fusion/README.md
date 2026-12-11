@@ -1,6 +1,6 @@
 # T0: zero-shot + few-shot fusion test (exploratory)
 
-Purpose: the first free test of `research/synthesis/ENHANCE.md` (E1, section 5 T0; backlog TASK-54). Does adding the
+Purpose: the first free test of `enhancements/docs/ENHANCE.md` (E1, section 5 T0). Does adding the
 evidence of AnomalyVFM (zero-shot) and SubspaceAD (one good photo) beat both on MPDD and VisA?
 
 - `main.py`: the whole Kaggle script (one file, as Kaggle script kernels require). Its header says what it does.

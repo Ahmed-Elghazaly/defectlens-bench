@@ -9,3 +9,8 @@ enhancements/tests/enhance/test_v1_w1_analyse.py,2026-12-11,"the two real-output
 methods/anomalyvfm/.gitignore,2026-12-11,"!reference/paper/ appended: the original kept paper files out of git (copyright, public repo); this private repo keeps them on the owner's request (PDFs on Hugging Face)"
 methods/adaptclip/.gitignore,2026-12-11,"!reference/paper/ appended: the original kept paper files out of git (copyright, public repo); this private repo keeps them on the owner's request (PDFs on Hugging Face)"
 enhancements/docs/enhancements_guide.md,2026-12-11,"one pointer to a decision log outside this repo removed (owner: no references to the separate research)"
+enhancements/experiments/enhance/t0_fusion/README.md,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
+enhancements/experiments/enhance/t0b_gated/README.md,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
+enhancements/experiments/enhance/v1_goodphoto/README.md,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
+enhancements/experiments/enhance/v2_maps/README.md,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
+enhancements/experiments/registry.yaml,2026-12-11,"pointers to the separate research project's task list / decision log / rules removed (owner); experiment content unchanged"
