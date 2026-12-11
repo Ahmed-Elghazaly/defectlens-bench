@@ -1,0 +1,128 @@
+{
+ "tolerance_pp": 0.2,
+ "n_compared": 12,
+ "missing": [],
+ "n_fail": 0,
+ "max_abs_delta": 4.550569029504459e-05,
+ "worst": {
+  "shots": 0,
+  "category": "mean",
+  "metric": "I-AUPR",
+  "recorded": 95.9569,
+  "now": 95.95685449430971,
+  "delta": -4.550569029504459e-05,
+  "pass": true
+ },
+ "pass": true,
+ "rows": [
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "I-AUPR",
+   "recorded": 95.9569,
+   "now": 95.95685449430971,
+   "delta": -4.550569029504459e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "I-AUROC",
+   "recorded": 95.552,
+   "now": 95.552,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "I-F1max",
+   "recorded": 90.5686,
+   "now": 90.56860741754231,
+   "delta": 7.4175423065980794e-06,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "I-AUPR",
+   "recorded": 91.656,
+   "now": 91.65601353021218,
+   "delta": 1.3530212171986022e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "I-AUROC",
+   "recorded": 92.8458,
+   "now": 92.84577037037036,
+   "delta": -2.9629629636929167e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "I-F1max",
+   "recorded": 87.0511,
+   "now": 87.0510715207867,
+   "delta": -2.8479213298737704e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "I-AUPR",
+   "recorded": 92.5956,
+   "now": 92.59556165284609,
+   "delta": -3.834715391803911e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "I-AUROC",
+   "recorded": 94.4588,
+   "now": 94.45879259259259,
+   "delta": -7.407407409232292e-06,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "I-F1max",
+   "recorded": 89.2262,
+   "now": 89.22618433691713,
+   "delta": -1.5663082876926637e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "I-AUPR",
+   "recorded": 91.615,
+   "now": 91.61502913225233,
+   "delta": 2.9132252336694364e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "I-AUROC",
+   "recorded": 94.2847,
+   "now": 94.2846962962963,
+   "delta": -3.7037036975107185e-06,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "I-F1max",
+   "recorded": 89.6759,
+   "now": 89.67588462501963,
+   "delta": -1.5374980364413204e-05,
+   "pass": true
+  }
+ ],
+ "reference_run": "gpu8-v1-P5nref-ours-mvtec2br35h"
+}

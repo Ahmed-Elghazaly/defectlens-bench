@@ -1,0 +1,15 @@
+bottle/train/good/179.png
+cable/train/good/005.png
+capsule/train/good/081.png
+carpet/train/good/117.png
+grid/train/good/069.png
+hazelnut/train/good/157.png
+leather/train/good/117.png
+metal_nut/train/good/157.png
+pill/train/good/162.png
+screw/train/good/037.png
+tile/train/good/157.png
+toothbrush/train/good/057.png
+transistor/train/good/189.png
+wood/train/good/027.png
+zipper/train/good/117.png

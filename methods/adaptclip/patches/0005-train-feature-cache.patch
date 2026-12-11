@@ -1,0 +1,74 @@
+AdaptCLIP-Repro patch 0005 for gaobb/AdaptCLIP @ 354d9e3332ec5348b3d8e4439111d34f8e94c0a9 (apply with: git apply, after 0001-0004)
+What: train.py --feature_cache DIR: take the frozen image encoder's outputs for each batch's query and reference images from a cache built once before training (adaptclip_repro.feature_cache) instead of recomputing them every epoch; dataset.py returns the chosen reference's path ('prompt_path') so it can be looked up.
+Why: Phase 6 A1. The encoder is frozen and run under no_grad, and the transform has no randomness, so every epoch recomputes the same features; they are most of the training time (two ViT-L passes per sample).
+Number-neutral: without --feature_cache nothing changes except one extra string in each batch (no random number is drawn, the image pipeline is untouched). With it, data order and reference choices are unchanged (the cache draws no random numbers; images are still loaded so the workers' random calls are the same); the features equal live ones up to GPU floating-point noise, measured by `feature_cache check` before use.
+Text above the first "diff --git" line is ignored by git apply.
+
+diff --git a/dataset/dataset.py b/dataset/dataset.py
+index c1d27c3..f4578ee 100644
+--- a/dataset/dataset.py
++++ b/dataset/dataset.py
+@@ -161,6 +161,7 @@ class Dataset(data.Dataset):
+ 
+         # normal image --> for few shot setting
+         prompt_image_list = []
++        prompt_data_path = ''  # AdaptCLIP-Repro patch 0005: returned below so cached features can be looked up
+         if self.mode == 'train':
+             prompt_data = random.choice(self.prompt_data_all[cls_name])
+             prompt_data_path = prompt_data['img_path']
+@@ -181,7 +182,8 @@ class Dataset(data.Dataset):
+ 
+         return {'img': img, 'img_mask': img_mask, 'cls_name': cls_name, 'anomaly': anomaly, \
+                 'view_id': view_id, 'sample_id': sample_id, 'prompt_img': prompt_image_list, \
+-                'img_path': os.path.join(self.root, img_path), "cls_id": self.class_name_map_class_id[cls_name]}
++                'img_path': os.path.join(self.root, img_path), "cls_id": self.class_name_map_class_id[cls_name],
++                'prompt_path': prompt_data_path}  # AdaptCLIP-Repro patch 0005 (relative to root, as meta.json)
+ 
+ 
+ class PromptDataset(data.Dataset):
+diff --git a/train.py b/train.py
+index eaf9f03..3094146 100644
+--- a/train.py
++++ b/train.py
+@@ -114,6 +114,16 @@ def train(args):
+     # ====================== forward and backward ======================
+     textual_learner.prepare_static_text_feature(model)
+ 
++    # AdaptCLIP-Repro patch 0005: optional cache of the frozen image encoder's outputs. Opened here, after every
++    # random number of the set-up has been drawn, and it draws none itself, so data order and reference choices
++    # stay those of the uncached run. It refuses a cache built with other settings (FeatureCache checks).
++    feature_cache = None
++    if args.feature_cache:
++        from adaptclip_repro.feature_cache import FeatureCache
++        feature_cache = FeatureCache(args.feature_cache, data_root=args.train_data_path, model_name=args.pretrained_model,
++                                     image_size=args.image_size, features_list=args.features_list, dpam_layer=DPAM_layer)
++        logger.info(f'feature cache: {args.feature_cache} ({len(feature_cache)} images)')
++
+     # AdaptCLIP-Repro patch 0004: resume after a finished epoch. The adapters come from epoch_<n>.pth; the
+     # optimizer and every random-number state come from state_<n>.pth, saved at the end of epoch n. Nothing
+     # draws random numbers between the end of one epoch and the start of the next, so restoring them here makes
+@@ -153,8 +163,14 @@ def train(args):
+             gt[gt <= 0.5] = 0
+ 
+             with torch.no_grad():
+-                query_feats, query_patch_feats = model.encode_image(image, args.features_list, DPAM_layer = DPAM_layer)
+-                prompt_feats, prompt_patch_feats = model.encode_image(prompt_image, args.features_list, DPAM_layer = DPAM_layer)
++                if feature_cache is not None:
++                    # AdaptCLIP-Repro patch 0005: the frozen encoder's outputs for these exact images, computed once
++                    # before training by adaptclip_repro.feature_cache (same model, transform and DPAM layer)
++                    query_feats, query_patch_feats = feature_cache.get(items['img_path'], device)
++                    prompt_feats, prompt_patch_feats = feature_cache.get(items['prompt_path'], device)
++                else:
++                    query_feats, query_patch_feats = model.encode_image(image, args.features_list, DPAM_layer = DPAM_layer)
++                    prompt_feats, prompt_patch_feats = model.encode_image(prompt_image, args.features_list, DPAM_layer = DPAM_layer)
+ 
+                 prompt_feats = prompt_feats.reshape(b, s, -1)
+                 for idx in range(len(args.features_list)):
+@@ -252,6 +268,7 @@ if __name__ == '__main__':
+     parser.add_argument("--pq_mid_dim", type=int, default=128, help="the number of the first hidden layer in pqadapter")
+     parser.add_argument("--pq_context", action="store_true", help="Enable context feature")
+     parser.add_argument("--resume_epoch", type=int, default=0, help="AdaptCLIP-Repro patch 0004: resume after this epoch")
++    parser.add_argument("--feature_cache", type=str, default="", help="AdaptCLIP-Repro patch 0005: cached encoder outputs")
+ 
+     args = parser.parse_args()
+     setup_seed(args.seed)

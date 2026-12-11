@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "electrical commutators": {
+   "bytes": 1117718,
+   "file": "electrical_commutators.npz",
+   "n": 8,
+   "sha256": "3548b7d91322ea340622e5fead21219320fc23e50e15131141d1d9f2b2f274da"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "ksdd",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 2
+ },
+ "map_size": 256
+}

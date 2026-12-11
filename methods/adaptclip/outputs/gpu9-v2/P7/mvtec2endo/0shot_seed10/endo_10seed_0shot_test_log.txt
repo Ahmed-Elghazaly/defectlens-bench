@@ -1,0 +1,6 @@
+26-12-07 07:30:57.450 - INFO: 
+loading model from: /kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-12-07 07:30:57.451 - INFO: 
+|  Name  |  P-AUROC  |  P-AP  |  P-F1max  |
+|:------:|:---------:|:------:|:---------:|
+|  endo  |   86.6    |  51.8  |   54.9    |

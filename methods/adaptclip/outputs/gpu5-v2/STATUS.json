@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "phase": "done",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "environment": {
+   "start_s": 329
+  },
+  "data": {
+   "start_s": 423
+  },
+  "G2_gate": {
+   "start_s": 535
+  },
+  "evaluation": {
+   "start_s": 950
+  },
+  "done": {
+   "start_s": 1689
+  }
+ },
+ "notes": [],
+ "elapsed_s": 1689,
+ "repo_commit": "9db17fd0ac3bf798c321d41360504fefaad9612b",
+ "checkpoint": {
+  "path": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "sha256": "2ba2f60eda87a36ddf5ad674fd62f150b1f9a5f5f92bfa7f14b5cd6e8b7db9bc"
+ },
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "counts": {
+  "btad": {
+   "classes": 3,
+   "train_normal": 1799,
+   "test_normal": 451,
+   "test_anomaly": 290,
+   "train_anomaly": 0
+  },
+  "dtd": {
+   "classes": 12,
+   "train_normal": 1200,
+   "test_normal": 357,
+   "test_anomaly": 947,
+   "train_anomaly": 0
+  },
+  "ksdd": {
+   "classes": 1,
+   "train_normal": 857,
+   "test_normal": 286,
+   "test_anomaly": 54,
+   "train_anomaly": 0
+  },
+  "mpdd": {
+   "classes": 6,
+   "train_normal": 888,
+   "test_normal": 176,
+   "test_anomaly": 282,
+   "train_anomaly": 0
+  }
+ },
+ "G2": {
+  "mvtec2btad": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "mvtec2mpdd": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  }
+ },
+ "engine": "single-pass",
+ "done": [
+  "mvtec2mpdd",
+  "mvtec2btad"
+ ]
+}

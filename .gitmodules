@@ -7,3 +7,6 @@
 [submodule "methods/anomalyvfm/third_party/dinov2"]
 	path = methods/anomalyvfm/third_party/dinov2
 	url = https://github.com/facebookresearch/dinov2.git
+[submodule "methods/adaptclip/third_party/AdaptCLIP"]
+	path = methods/adaptclip/third_party/AdaptCLIP
+	url = https://github.com/gaobb/AdaptCLIP.git

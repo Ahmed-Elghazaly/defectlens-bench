@@ -1,0 +1,22 @@
+{
+  "id": "nanonanite/adaptclip-repro-gpu7",
+  "title": "adaptclip-repro-gpu7",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "nanonanite/adaptclip-repro-code",
+    "nanonanite/anomalyvfm-repro-polyp"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "nanonanite/adaptclip-repro-data",
+    "nanonanite/adaptclip-repro-gpu2",
+    "nanonanite/anomalyvfm-repro-medical"
+  ],
+  "model_sources": []
+}

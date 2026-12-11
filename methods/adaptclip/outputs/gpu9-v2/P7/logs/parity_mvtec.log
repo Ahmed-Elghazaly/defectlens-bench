@@ -1,0 +1,1 @@
+{"reference_run": "gpu3-v1-B3-visa2mvtec", "n_compared": 384, "n_fail": 0, "max_abs_delta": 0.0009766756324935955, "pass": true}

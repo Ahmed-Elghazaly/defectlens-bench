@@ -1,0 +1,14 @@
+[{"stream_name":"stdout","time":21.101833929,"data":"[     20 s] code bundle OK: repo c24bda761483b80c6e9fecf173f59f35482915a8\n"}
+,{"stream_name":"stdout","time":21.101882735,"data":"[     20 s] downloading KSDD2 (0.85 GB)\n"}
+,{"stream_name":"stdout","time":30.946301263,"data":"[     30 s]   ok: sha256 edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8\n"}
+,{"stream_name":"stdout","time":38.17682582,"data":"[     37 s]   ksdd2 counts {'classes': 1, 'train_normal': 2085, 'test_normal': 894, 'test_anomaly': 110, 'train_anomaly': 0}\n"}
+,{"stream_name":"stdout","time":72.488712535,"data":"[     71 s] DAGM root /kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload\n"}
+,{"stream_name":"stdout","time":80.321221965,"data":"[     79 s]   dagm counts {'classes': 10, 'train_normal': 7004, 'test_normal': 6996, 'test_anomaly': 1054, 'train_anomaly': 0}; 18232 files\n"}
+,{"stream_name":"stdout","time":80.32315604,"data":"[     79 s] DONE: {\"ksdd2\": {\"classes\": 1, \"train_normal\": 2085, \"test_normal\": 894, \"test_anomaly\": 110, \"train_anomaly\": 0}, \"dagm\": {\"classes\": 10, \"train_normal\": 7004, \"test_normal\": 6996, \"test_anomaly\": 1054, \"train_anomaly\": 0}}\n"}
+,{"stream_name":"stderr","time":83.362911691,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":83.362951638,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":83.767928994,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":83.767962461,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":86.019130586,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":87.464586211,"data":"[NbConvertApp] Writing 294645 bytes to __results__.html\n"}
+]

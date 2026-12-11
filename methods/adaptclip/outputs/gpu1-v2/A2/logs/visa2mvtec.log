@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/runner.py", line 324, in <module>
+    main()
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/runner.py", line 320, in main
+    {"eval": cmd_eval, "train": cmd_train}[args.cmd](args)
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/runner.py", line 242, in cmd_eval
+    raise RuntimeError(f"multi_eval failed (exit {rec['returncode']}); see {save_root}/single_pass_console.log")
+RuntimeError: multi_eval failed (exit 1); see /kaggle/working/A2/visa2mvtec/single_pass_console.log

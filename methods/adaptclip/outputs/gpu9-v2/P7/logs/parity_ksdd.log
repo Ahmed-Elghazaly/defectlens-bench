@@ -1,0 +1,1 @@
+{"reference_run": "gpu5-v1-P5-mvtec2ksdd", "n_compared": 24, "n_fail": 0, "max_abs_delta": 0.0006407703857789215, "pass": true}

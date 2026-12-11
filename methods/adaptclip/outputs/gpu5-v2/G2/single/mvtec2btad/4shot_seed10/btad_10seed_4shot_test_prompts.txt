@@ -1,0 +1,4 @@
+02/train/ok/0086.png
+02/train/ok/0169.png
+02/train/ok/0313.png
+02/train/ok/0296.png

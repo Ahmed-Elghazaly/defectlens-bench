@@ -1,0 +1,97 @@
+{
+ "ok": true,
+ "phase": "done",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "environment": {
+   "start_s": 75
+  },
+  "data": {
+   "start_s": 138
+  },
+  "G2_gate": {
+   "start_s": 201
+  },
+  "B2_resume_discovery": {
+   "start_s": 612
+  },
+  "A2_B2_B3_parallel": {
+   "start_s": 622
+  },
+  "done": {
+   "start_s": 38847
+  }
+ },
+ "notes": [],
+ "elapsed_s": 38847,
+ "repo_commit": "3efef6e55d787850e2e7d388a6cf8062b8a4fcf3",
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "G2": {
+  "mvtec2visa": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "visa2mvtec": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  }
+ },
+ "engine": "single-pass",
+ "B2": {
+  "mvtec": {
+   "epoch_seconds": [
+    2067,
+    2033,
+    2038,
+    2041,
+    2027,
+    2038,
+    2036,
+    2036,
+    2025,
+    2030,
+    2034,
+    2028,
+    2026,
+    2030,
+    2030
+   ],
+   "epochs_done": 15,
+   "complete": true
+  },
+  "visa": {
+   "epoch_seconds": [
+    2804,
+    2803,
+    2798,
+    2800,
+    2793,
+    2795,
+    2792,
+    2790,
+    2788,
+    2791,
+    2785,
+    2768,
+    2770
+   ],
+   "epochs_done": 13,
+   "stopped_for_deadline": true
+  }
+ },
+ "A2_done": [
+  "visa2mvtec"
+ ],
+ "B3_done": [
+  "mvtec2visa"
+ ]
+}

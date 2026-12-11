@@ -1,0 +1,25 @@
+[{"stream_name":"stdout","time":36.879961915,"data":"\n"}
+,{"stream_name":"stdout","time":36.880021377,"data":"===== [      0 s] inputs =====\n"}
+,{"stream_name":"stdout","time":248.695129567,"data":"\n"}
+,{"stream_name":"stdout","time":248.695169149,"data":"===== [    212 s] environment =====\n"}
+,{"stream_name":"stdout","time":317.563131716,"data":"\n"}
+,{"stream_name":"stdout","time":317.56317635,"data":"===== [    281 s] data =====\n"}
+,{"stream_name":"stdout","time":460.754013165,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":460.754067235,"data":"  File \"/kaggle/src/script.py\", line 55, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":460.754073699,"data":"    data_root, gate_root, counts = nb.medical_datasets(up, TMP, OUT)\n"}
+,{"stream_name":"stdout","time":460.754078407,"data":"                                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":460.75408316,"data":"  File \"/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/src/adaptclip_repro/notebook.py\", line 188, in medical_datasets\n"}
+,{"stream_name":"stdout","time":460.754087995,"data":"    counts[ds] = dict(meta.check_meta(ds, info, data_root / ds), image_modes=image_modes(data_root / ds, info))\n"}
+,{"stream_name":"stdout","time":460.754092287,"data":"                                                                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":460.754096782,"data":"  File \"/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/src/adaptclip_repro/notebook.py\", line 208, in image_modes\n"}
+,{"stream_name":"stdout","time":460.75410146,"data":"    raise ValueError(f\"{root}: image modes {modes}; test.py handles only RGB and L\")\n"}
+,{"stream_name":"stdout","time":460.754105877,"data":"ValueError: /tmp/r/med/br35h: image modes {'RGB': 2891, 'L': 105, 'RGBA': 3, 'P': 1}; test.py handles only RGB and L\n"}
+,{"stream_name":"stdout","time":460.754110677,"data":"\n"}
+,{"stream_name":"stdout","time":460.754531635,"data":"{\"ok\": false, \"phase\": \"data\"}\n"}
+,{"stream_name":"stderr","time":462.84778983,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":462.847821123,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":463.076071046,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":463.076108211,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":463.942507175,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":466.79967817,"data":"[NbConvertApp] Writing 297091 bytes to __results__.html\n"}
+]

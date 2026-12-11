@@ -1,0 +1,12 @@
+26-12-07 06:06:06.548 - INFO: 
+loading model from: /kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-12-07 06:06:06.549 - INFO: 
+|     Name      |  I-AUROC  |  I-AP  |  I-F1max  |  P-AUROC  |  P-AP  |  P-F1max  |
+|:-------------:|:---------:|:------:|:---------:|:---------:|:------:|:---------:|
+| bracket_black |   68.6    |  70.8  |   79.6    |   97.1    |  7.1   |   16.0    |
+| bracket_brown |   60.1    |  69.5  |   81.3    |   93.5    |  3.6   |    7.0    |
+| bracket_white |   87.9    |  88.6  |   82.2    |   99.8    |  16.3  |   30.7    |
+|   connector   |   90.0    |  83.4  |   77.4    |   96.8    |  16.2  |   24.7    |
+|  metal_plate  |   100.0   |  99.8  |   100.0   |   98.7    |  92.4  |   83.9    |
+|     tubes     |   98.0    |  99.2  |   96.3    |   99.0    |  68.9  |   67.5    |
+|      Avg      |   84.1    |  85.2  |   86.1    |   97.5    |  34.1  |   38.3    |

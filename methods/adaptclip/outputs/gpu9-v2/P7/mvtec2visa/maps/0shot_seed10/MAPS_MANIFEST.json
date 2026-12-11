@@ -1,0 +1,87 @@
+{
+ "classes": {
+  "candle": {
+   "bytes": 27895030,
+   "file": "candle.npz",
+   "n": 200,
+   "sha256": "d934ff571799facdb3322e94e51f070be836332d26fb01218c613d81c8214500"
+  },
+  "capsules": {
+   "bytes": 22317550,
+   "file": "capsules.npz",
+   "n": 160,
+   "sha256": "b29c096cc5014bff6407c347f92fa96bc421dbea66ca930fd72699a5c1c70568"
+  },
+  "cashew": {
+   "bytes": 20921580,
+   "file": "cashew.npz",
+   "n": 150,
+   "sha256": "f737f665f084aa54e3c8e94edf82e01b54d33b7ecf0b495d6d79a65083056a89"
+  },
+  "chewinggum": {
+   "bytes": 20923980,
+   "file": "chewinggum.npz",
+   "n": 150,
+   "sha256": "560b7b2b4a49c6ca2736c3363e6e83f77a1957e0b3bc9bd802902096623cbb04"
+  },
+  "fryum": {
+   "bytes": 20920980,
+   "file": "fryum.npz",
+   "n": 150,
+   "sha256": "4026b6ed61d1d313a9c7614f95151388a3ec902b18309e7aff08a2fc3b596dbb"
+  },
+  "macaroni1": {
+   "bytes": 27897430,
+   "file": "macaroni1.npz",
+   "n": 200,
+   "sha256": "29657bd86a50454817cfbe8118c119b73d71c0848ea9f50a28e2a7a3733dcee0"
+  },
+  "macaroni2": {
+   "bytes": 27897430,
+   "file": "macaroni2.npz",
+   "n": 200,
+   "sha256": "23f4a57f39966f0c60ddd8522dd28112cb60f62042bb0779f3ec363eef511254"
+  },
+  "pcb1": {
+   "bytes": 27893430,
+   "file": "pcb1.npz",
+   "n": 200,
+   "sha256": "aee0353d0435c1fec7e26ab82b9e5c4a9a01b98e40f869a6412f282c4539b7cb"
+  },
+  "pcb2": {
+   "bytes": 27893430,
+   "file": "pcb2.npz",
+   "n": 200,
+   "sha256": "1a41bd8c0601e40d163be0a7f3ce051bd0e9aec4cbf9033e96416baeda732dd6"
+  },
+  "pcb3": {
+   "bytes": 28032891,
+   "file": "pcb3.npz",
+   "n": 201,
+   "sha256": "b2c3bf042783a81ffe302d22999e934cd276b9cbc2a6294e6367d3df52ac5c5c"
+  },
+  "pcb4": {
+   "bytes": 28032891,
+   "file": "pcb4.npz",
+   "n": 201,
+   "sha256": "78dce95206bb79be5fca4967270b6008369ab99c0665fc74f7d92294501a54be"
+  },
+  "pipe_fryum": {
+   "bytes": 20923980,
+   "file": "pipe_fryum.npz",
+   "n": 150,
+   "sha256": "576d1bbe6dafb422e70b6e6850c87eb97b4bc646d873b2670b51f19d4c8485fb"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "visa",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 0
+ },
+ "map_size": 256
+}

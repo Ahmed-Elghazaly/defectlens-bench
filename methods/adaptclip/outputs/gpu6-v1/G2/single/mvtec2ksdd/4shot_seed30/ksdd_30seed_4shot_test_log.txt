@@ -1,0 +1,6 @@
+26-11-30 15:34:40.322 - INFO: 
+loading model from: /tmp/r/bundle/checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-11-30 15:34:40.322 - INFO: 
+|          Name          |  I-AUROC  |  I-AP  |  I-F1max  |  P-AUROC  |  P-AP  |  P-F1max  |  P-AUPRO  |
+|:----------------------:|:---------:|:------:|:---------:|:---------:|:------:|:---------:|:---------:|
+| electrical commutators |   68.8    |  67.1  |   80.0    |   96.4    |  24.3  |   34.1    |   66.4    |

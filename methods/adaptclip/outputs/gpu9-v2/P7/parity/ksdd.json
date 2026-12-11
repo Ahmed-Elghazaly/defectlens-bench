@@ -1,0 +1,236 @@
+{
+ "tolerance_pp": 0.2,
+ "n_compared": 24,
+ "missing": [],
+ "n_fail": 0,
+ "max_abs_delta": 0.0006407703857789215,
+ "worst": {
+  "shots": 4,
+  "category": "electrical commutators",
+  "metric": "P-F1max",
+  "recorded": 58.4503,
+  "now": 58.44965922961422,
+  "delta": -0.0006407703857789215,
+  "pass": true
+ },
+ "pass": true,
+ "rows": [
+  {
+   "shots": 0,
+   "category": "electrical commutators",
+   "metric": "I-AUPR",
+   "recorded": 95.3995,
+   "now": 95.39945935252312,
+   "delta": -4.064747687948511e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "electrical commutators",
+   "metric": "I-AUROC",
+   "recorded": 98.2064,
+   "now": 98.20642320642318,
+   "delta": 2.32064231795448e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "electrical commutators",
+   "metric": "I-F1max",
+   "recorded": 95.2381,
+   "now": 95.23809523309932,
+   "delta": -4.766900687513953e-06,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "electrical commutators",
+   "metric": "P-AUPR",
+   "recorded": 59.0389,
+   "now": 59.03894315431258,
+   "delta": 4.3154312578508325e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "electrical commutators",
+   "metric": "P-AUROC",
+   "recorded": 98.2129,
+   "now": 98.21292163733236,
+   "delta": 2.163733235249765e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "electrical commutators",
+   "metric": "P-F1max",
+   "recorded": 57.3942,
+   "now": 57.39408149565284,
+   "delta": -0.00011850434715654501,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "electrical commutators",
+   "metric": "I-AUPR",
+   "recorded": 94.8151,
+   "now": 94.8151184506638,
+   "delta": 1.8450663802127565e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "electrical commutators",
+   "metric": "I-AUROC",
+   "recorded": 97.2891,
+   "now": 97.28913062246396,
+   "delta": 3.0622463953022816e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "electrical commutators",
+   "metric": "I-F1max",
+   "recorded": 93.128,
+   "now": 93.12795661205469,
+   "delta": -4.338794531122403e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "electrical commutators",
+   "metric": "P-AUPR",
+   "recorded": 59.9751,
+   "now": 59.975120358404304,
+   "delta": 2.0358404306364264e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "electrical commutators",
+   "metric": "P-AUROC",
+   "recorded": 98.3004,
+   "now": 98.30040444587554,
+   "delta": 4.4458755468212985e-06,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "electrical commutators",
+   "metric": "P-F1max",
+   "recorded": 59.3079,
+   "now": 59.30751682774107,
+   "delta": -0.0003831722589282549,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "electrical commutators",
+   "metric": "I-AUPR",
+   "recorded": 94.7984,
+   "now": 94.7983894693541,
+   "delta": -1.0530645894846202e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "electrical commutators",
+   "metric": "I-AUROC",
+   "recorded": 97.7553,
+   "now": 97.75533108866443,
+   "delta": 3.108866442858016e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "electrical commutators",
+   "metric": "I-F1max",
+   "recorded": 92.5098,
+   "now": 92.50976092435796,
+   "delta": -3.907564203586844e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "electrical commutators",
+   "metric": "P-AUPR",
+   "recorded": 59.1331,
+   "now": 59.13307885745325,
+   "delta": -2.1142546749786106e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "electrical commutators",
+   "metric": "P-AUROC",
+   "recorded": 98.4136,
+   "now": 98.41358238893422,
+   "delta": -1.7611065786127256e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "electrical commutators",
+   "metric": "P-F1max",
+   "recorded": 58.7897,
+   "now": 58.789200038965895,
+   "delta": -0.0004999610341087646,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "electrical commutators",
+   "metric": "I-AUPR",
+   "recorded": 94.8234,
+   "now": 94.8233603218664,
+   "delta": -3.9678133603615606e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "electrical commutators",
+   "metric": "I-AUROC",
+   "recorded": 97.7618,
+   "now": 97.76180609513942,
+   "delta": 6.095139426065543e-06,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "electrical commutators",
+   "metric": "I-F1max",
+   "recorded": 92.6979,
+   "now": 92.69795193823938,
+   "delta": 5.1938239380433515e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "electrical commutators",
+   "metric": "P-AUPR",
+   "recorded": 58.8525,
+   "now": 58.85247687769206,
+   "delta": -2.3122307936773723e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "electrical commutators",
+   "metric": "P-AUROC",
+   "recorded": 98.4544,
+   "now": 98.45435214197414,
+   "delta": -4.785802586582122e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "electrical commutators",
+   "metric": "P-F1max",
+   "recorded": 58.4503,
+   "now": 58.44965922961422,
+   "delta": -0.0006407703857789215,
+   "pass": true
+  }
+ ],
+ "reference_run": "gpu5-v1-P5-mvtec2ksdd"
+}

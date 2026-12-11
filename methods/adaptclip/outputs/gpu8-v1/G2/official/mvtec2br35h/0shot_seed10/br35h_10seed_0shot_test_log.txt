@@ -1,0 +1,6 @@
+26-12-01 17:50:55.207 - INFO: 
+loading model from: /tmp/r/bundle/checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-12-01 17:51:01.251 - INFO: 
+|  Name  |  I-AUROC  |  I-AP  |  I-F1max  |
+|:------:|:---------:|:------:|:---------:|
+| br35h  |   100.0   |  93.8  |   100.0   |

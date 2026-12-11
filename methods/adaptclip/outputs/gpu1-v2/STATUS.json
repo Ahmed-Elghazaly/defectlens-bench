@@ -1,0 +1,86 @@
+{
+ "ok": false,
+ "phase": "A2_full",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "G1_environment": {
+   "start_s": 58
+  },
+  "data": {
+   "start_s": 125
+  },
+  "G2_gate": {
+   "start_s": 185
+  },
+  "G3_training": {
+   "start_s": 601
+  },
+  "A2_full": {
+   "start_s": 773
+  }
+ },
+ "notes": [],
+ "elapsed_s": 3032,
+ "repo_commit": "77f718436777ea67224d42cd40be085dca97b97e",
+ "data_counts": {
+  "visa": {
+   "classes": 12,
+   "train_normal": 8659,
+   "test_normal": 962,
+   "test_anomaly": 1200,
+   "train_anomaly": 0
+  },
+  "mvtec": {
+   "classes": 15,
+   "train_normal": 3629,
+   "test_normal": 467,
+   "test_anomaly": 1258,
+   "train_anomaly": 0
+  }
+ },
+ "free_gib": {
+  "/tmp": 2514.6,
+  "/kaggle/working": 19.5
+ },
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "cuda": "12.6",
+  "cudnn": 90501,
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ],
+  "arch_list": [
+   "sm_50",
+   "sm_60",
+   "sm_70",
+   "sm_75",
+   "sm_80",
+   "sm_86",
+   "sm_90"
+  ],
+  "numpy": "1.26.2",
+  "torchmetrics": "1.7.3",
+  "nvidia_smi": "Tesla T4, 580.178.04, 15360 MiB\nTesla T4, 580.178.04, 15360 MiB\n"
+ },
+ "G2": {
+  "mvtec2visa": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "visa2mvtec": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  }
+ },
+ "A2_engine": "single-pass",
+ "G3": {
+  "same_structure": true,
+  "max_abs_diff": 0.0011473894119262695
+ },
+ "error": "RuntimeError: parallel jobs failed: {\n \"1\": \"command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.runner eval --direction visa2mvtec --data-root /tmp/r/data --checkpoint /tmp/r/bundle/checkpoints/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth --clip-weights /kaggle/input/notebooks/nanonanite/adaptclip-repro-data/clip/ViT-L-14-336px.pt --upstream /tmp/r/upstream_patched --out /kaggle/working/A2 --engine single-pass --metrics I-AUROC I-AP I-F1max P-AUROC P-AP P-F1max\\n--- /kaggle/working/A2/logs/visa2mvtec.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"<frozen runpy>\\\", line 198, in _run_module_as_main\\n  File \\\"<frozen runpy>\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 324, in <module>\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 320, in main\\n    {\\\"eval\\\": cmd_eval, \\\"train\\\": cmd_train}[args.cmd](args)\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 242, in cmd_eval\\n    raise RuntimeError(f\\\"multi_eval failed (exit {rec['returncode']}); see {save_root}/single_pass_console.log\\\")\\nRuntimeError: multi_eval failed (exit 1); see /kaggle/working/A2/visa2mvtec/single_pass_console.log\\n\"\n}",
+ "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 220, in <module>\n    parallel(jobs, env)\n    ~~~~~~~~^^^^^^^^^^^\n  File \"/kaggle/src/script.py\", line 75, in parallel\n    raise RuntimeError(\"parallel jobs failed: \" + json.dumps(errors, indent=1))\nRuntimeError: parallel jobs failed: {\n \"1\": \"command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.runner eval --direction visa2mvtec --data-root /tmp/r/data --checkpoint /tmp/r/bundle/checkpoints/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth --clip-weights /kaggle/input/notebooks/nanonanite/adaptclip-repro-data/clip/ViT-L-14-336px.pt --upstream /tmp/r/upstream_patched --out /kaggle/working/A2 --engine single-pass --metrics I-AUROC I-AP I-F1max P-AUROC P-AP P-F1max\\n--- /kaggle/working/A2/logs/visa2mvtec.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"<frozen runpy>\\\", line 198, in _run_module_as_main\\n  File \\\"<frozen runpy>\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 324, in <module>\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 320, in main\\n    {\\\"eval\\\": cmd_eval, \\\"train\\\": cmd_train}[args.cmd](args)\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 242, in cmd_eval\\n    raise RuntimeError(f\\\"multi_eval failed (exit {rec['returncode']}); see {save_root}/single_pass_console.log\\\")\\nRuntimeError: multi_eval failed (exit 1); see /kaggle/working/A2/visa2mvtec/single_pass_console.log\\n\"\n}\n"
+}

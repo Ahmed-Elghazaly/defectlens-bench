@@ -1,0 +1,91 @@
+{
+ "ok": false,
+ "phase": "evaluation",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "environment": {
+   "start_s": 164
+  },
+  "data": {
+   "start_s": 241
+  },
+  "G2_gate": {
+   "start_s": 325
+  },
+  "evaluation": {
+   "start_s": 1138
+  }
+ },
+ "notes": [],
+ "elapsed_s": 2792,
+ "repo_commit": "654e01bd29b91b419d51c22044752eb3d4d39644",
+ "checkpoint": {
+  "path": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "sha256": "2ba2f60eda87a36ddf5ad674fd62f150b1f9a5f5f92bfa7f14b5cd6e8b7db9bc"
+ },
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "counts": {
+  "btad": {
+   "classes": 3,
+   "train_normal": 1799,
+   "test_normal": 451,
+   "test_anomaly": 290,
+   "train_anomaly": 0
+  },
+  "dtd": {
+   "classes": 12,
+   "train_normal": 1200,
+   "test_normal": 357,
+   "test_anomaly": 947,
+   "train_anomaly": 0
+  },
+  "ksdd": {
+   "classes": 1,
+   "train_normal": 857,
+   "test_normal": 286,
+   "test_anomaly": 54,
+   "train_anomaly": 0
+  },
+  "mpdd": {
+   "classes": 6,
+   "train_normal": 888,
+   "test_normal": 176,
+   "test_anomaly": 282,
+   "train_anomaly": 0
+  }
+ },
+ "G2": {
+  "mvtec2dtd": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "mvtec2ksdd": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "mvtec2btad": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "mvtec2mpdd": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  }
+ },
+ "engine": "single-pass",
+ "done": [
+  "mvtec2dtd",
+  "mvtec2ksdd"
+ ],
+ "error": "RuntimeError: evaluation jobs failed: {\n \"1\": \"RuntimeError: command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.runner eval --direction mvtec2btad --data-root /tmp/r/data2 --checkpoint /kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth --clip-weights /kaggle/input/notebooks/nanonanite/adaptclip-repro-data/clip/ViT-L-14-336px.pt --upstream /tmp/r/upstream_patched --out /kaggle/working/P5 --engine single-pass --metrics I-AUROC I-AP I-F1max P-AUROC P-AP P-F1max\\n--- /kaggle/working/P5/logs/mvtec2btad.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"<frozen runpy>\\\", line 198, in _run_module_as_main\\n  File \\\"<frozen runpy>\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 341, in <module>\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 337, in main\\n    {\\\"eval\\\": cmd_eval, \\\"train\\\": cmd_train}[args.cmd](args)\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 253, in cmd_eval\\n    raise RuntimeError(f\\\"multi_eval failed (exit {rec['returncode']}); see {save_root}/single_pass_console.log\\\")\\nRuntimeError: multi_eval failed (exit 1); see /kaggle/working/P5/mvtec2btad/single_pass_console.log\\n\"\n}",
+ "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 67, in <module>\n    raise RuntimeError(\"evaluation jobs failed: \" + json.dumps(errors, indent=1))\nRuntimeError: evaluation jobs failed: {\n \"1\": \"RuntimeError: command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.runner eval --direction mvtec2btad --data-root /tmp/r/data2 --checkpoint /kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth --clip-weights /kaggle/input/notebooks/nanonanite/adaptclip-repro-data/clip/ViT-L-14-336px.pt --upstream /tmp/r/upstream_patched --out /kaggle/working/P5 --engine single-pass --metrics I-AUROC I-AP I-F1max P-AUROC P-AP P-F1max\\n--- /kaggle/working/P5/logs/mvtec2btad.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"<frozen runpy>\\\", line 198, in _run_module_as_main\\n  File \\\"<frozen runpy>\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 341, in <module>\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 337, in main\\n    {\\\"eval\\\": cmd_eval, \\\"train\\\": cmd_train}[args.cmd](args)\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 253, in cmd_eval\\n    raise RuntimeError(f\\\"multi_eval failed (exit {rec['returncode']}); see {save_root}/single_pass_console.log\\\")\\nRuntimeError: multi_eval failed (exit 1); see /kaggle/working/P5/mvtec2btad/single_pass_console.log\\n\"\n}\n"
+}

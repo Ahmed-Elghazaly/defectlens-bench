@@ -1,0 +1,3 @@
+01/train/ok/0197.bmp
+02/train/ok/0370.png
+03/train/ok/0397.bmp

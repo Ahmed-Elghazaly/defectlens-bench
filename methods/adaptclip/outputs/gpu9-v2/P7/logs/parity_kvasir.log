@@ -1,0 +1,1 @@
+{"reference_run": "gpu7-v2-P5-ours-mvtec2kvasir", "n_compared": 3, "n_fail": 0, "max_abs_delta": 6.124587908118428e-05, "pass": true}

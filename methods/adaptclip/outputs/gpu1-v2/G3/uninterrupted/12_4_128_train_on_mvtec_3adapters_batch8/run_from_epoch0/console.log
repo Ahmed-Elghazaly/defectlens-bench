@@ -1,0 +1,25 @@
+/tmp/r/venv/lib/python3.12/site-packages/einops/einops.py:827: SyntaxWarning: invalid escape sequence '\s'
+  """
+/tmp/r/upstream_patched/adaptcliplib/adaptclip.py:3: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import packaging
+26-11-22 12:31:01.692 - INFO: 
+
+26-11-22 12:31:01.692 - INFO: Namespace(train_data_path='/tmp/r/train_data/mvtec', save_path='/kaggle/working/G3/uninterrupted/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=2, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=0)
+name ViT-L/14@336px
+Initializing class-specific contexts
+embedding_pos torch.Size([1, 77, 768])
+tokenized_prompts shape torch.Size([1, 1, 77]) torch.Size([1, 1, 77])
+textual_learner params:18432 visual_learner params:0.6M pq_learner params:1.2M learned all parameters:1.8M fixed params:427.9M all params:429.7M
+  0%|          | 0/2 [00:00<?, ?it/s]
+  0%|          | 0/2 [00:00<?, ?it/s][A
+ 50%|█████     | 1/2 [00:10<00:10, 10.63s/it][A
+100%|██████████| 2/2 [00:20<00:00,  9.96s/it][A100%|██████████| 2/2 [00:20<00:00, 10.09s/it]
+26-11-22 12:31:36.484 - INFO: epoch [1/2], global_loss:3.8314, local_loss:8.7658
+26-11-22 12:31:36.484 - INFO: repro epoch=1 global_loss=3.831371784210205 local_loss=8.765809535980225 seconds=20.2 peak_mem_bytes=5890956288
+ 50%|█████     | 1/2 [00:20<00:20, 20.21s/it]
+  0%|          | 0/2 [00:00<?, ?it/s][A
+ 50%|█████     | 1/2 [00:10<00:10, 10.93s/it][A
+100%|██████████| 2/2 [00:21<00:00, 10.79s/it][A100%|██████████| 2/2 [00:21<00:00, 10.84s/it]
+26-11-22 12:31:58.205 - INFO: epoch [2/2], global_loss:2.4163, local_loss:7.3068
+26-11-22 12:31:58.205 - INFO: repro epoch=2 global_loss=2.4162527322769165 local_loss=7.306838750839233 seconds=21.7 peak_mem_bytes=5889993728
+100%|██████████| 2/2 [00:41<00:00, 21.10s/it]100%|██████████| 2/2 [00:41<00:00, 20.97s/it]

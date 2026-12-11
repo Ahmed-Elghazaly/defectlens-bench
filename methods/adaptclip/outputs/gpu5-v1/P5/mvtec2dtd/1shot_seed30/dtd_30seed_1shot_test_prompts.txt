@@ -1,0 +1,12 @@
+Blotchy_099/train/good/097.png
+Fibrous_183/train/good/097.png
+Marbled_078/train/good/097.png
+Matted_069/train/good/097.png
+Mesh_114/train/good/097.png
+Perforated_037/train/good/097.png
+Stratified_154/train/good/097.png
+Woven_001/train/good/097.png
+Woven_068/train/good/097.png
+Woven_104/train/good/097.png
+Woven_125/train/good/097.png
+Woven_127/train/good/097.png

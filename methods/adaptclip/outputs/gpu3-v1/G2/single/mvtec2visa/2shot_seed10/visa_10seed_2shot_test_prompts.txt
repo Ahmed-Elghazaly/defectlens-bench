@@ -1,0 +1,2 @@
+candle/Data/Images/Normal/0207.JPG
+candle/Data/Images/Normal/0211.JPG

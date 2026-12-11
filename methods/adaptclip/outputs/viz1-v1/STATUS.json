@@ -1,0 +1,49 @@
+{
+ "ok": true,
+ "phase": "done",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "environment": {
+   "start_s": 115
+  },
+  "data": {
+   "start_s": 176
+  },
+  "checkpoints": {
+   "start_s": 235
+  },
+  "pictures": {
+   "start_s": 266
+  },
+  "done": {
+   "start_s": 335
+  }
+ },
+ "notes": [],
+ "elapsed_s": 335,
+ "repo_commit": "6cfd2e4c65660303b5cbde26e6cf093c92632a11",
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "checkpoints": {
+  "visa": {
+   "authors": "/tmp/r/bundle/checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+   "ours": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth"
+  },
+  "mvtec": {
+   "authors": "/tmp/r/bundle/checkpoints/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth",
+   "ours": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth"
+  }
+ },
+ "pictures": [
+  "viz/mvtec2visa_grid.png",
+  "viz/visa2mvtec_grid.png"
+ ]
+}

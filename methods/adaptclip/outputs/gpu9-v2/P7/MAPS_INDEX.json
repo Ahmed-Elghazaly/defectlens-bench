@@ -1,0 +1,202 @@
+{
+ "P7/mvtec2br35h/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "5dda9c7a96c31e49b179156f2233b752ca26070069b3452997768495c097da7d",
+  "bytes": 418168230
+ },
+ "P7/mvtec2br35h/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "786f093b43822af0bbb78cd24b491f2d1fad97e6f6275b20ff278ed6d3390446",
+  "bytes": 418168230
+ },
+ "P7/mvtec2br35h/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "d696824c94ff2fea23422a93e805c87decadba307665ba3f648b453ed219362a",
+  "bytes": 418168230
+ },
+ "P7/mvtec2br35h/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "d77467a212fcc60e58bf3aff64ed1226b7598a12874a5cac1775aa37018d400a",
+  "bytes": 418168230
+ },
+ "P7/mvtec2brainmri/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "72e8450a6f5feddfbd89ddfa7aa3714ac7becbdc858d403e0e9005db575eb394",
+  "bytes": 35269683
+ },
+ "P7/mvtec2brainmri/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "c7ea823ad6ab399fd5efe4cdb6eebec8c736289688350107242aa7dceb70f54d",
+  "bytes": 35269683
+ },
+ "P7/mvtec2brainmri/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "f7162fc5ae0f07ad846459d198d34d6e25e350923ac03a11cefe4c2267fcc868",
+  "bytes": 35269683
+ },
+ "P7/mvtec2brainmri/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "f5bf5c3930399c300d62a864a00bb7497e345ee3cf90eea1c0d7dfac5eefd111",
+  "bytes": 35269683
+ },
+ "P7/mvtec2btad/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "292f4dca8a493f17e58bafb9d3e92889784e29993bc9e7f772542344388d012d",
+  "bytes": 103305759
+ },
+ "P7/mvtec2btad/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "f79c74b31bb12b32c0e58df629d81577302094a5b5399d724099cf7740a07ed8",
+  "bytes": 103305759
+ },
+ "P7/mvtec2btad/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "623b5fb9f0acaebeb50cbbbb83988a5f229f999470db95d809d1d1774b4bef24",
+  "bytes": 103305759
+ },
+ "P7/mvtec2btad/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "7a619f31a5e8bc3e58bf7640d5d4f8825df755bc6a0275d78c7545548d881d0f",
+  "bytes": 103305759
+ },
+ "P7/mvtec2clinicdb/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "0c0076e2eacc123e73e18ada33612a7703e7026fcc44b3d8c345cd9fb6a22922",
+  "bytes": 85317090
+ },
+ "P7/mvtec2colondb/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "c56aed1e8dab7aa021a7290d79fe719d3a5e89223159deea1d28fa8aa20b81a9",
+  "bytes": 52973610
+ },
+ "P7/mvtec2dagm/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "0e6aa216701f48d06543055086a79e07f4b1de26bd3910109c5e4286ca3f854b",
+  "bytes": 1122291550
+ },
+ "P7/mvtec2dagm/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "98d9ac4251fee3947a1c9b585aebd6f7e767a5402af464e2d3bad1863d5b60f8",
+  "bytes": 1122291550
+ },
+ "P7/mvtec2dagm/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "d24ff0d0a11ff2d7f90b5160390ee38968354714d9d920aac0282657cb2a1caf",
+  "bytes": 1122291550
+ },
+ "P7/mvtec2dagm/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "8176af465e24f86b97976c7e273051cc411e7085c535e8584bb228a7d6edddba",
+  "bytes": 1122291550
+ },
+ "P7/mvtec2dtd/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "84d02801476fc9b88dd95e610e3adc63cb9d22b3d9878a919eceddf7c7a7202d",
+  "bytes": 181849540
+ },
+ "P7/mvtec2dtd/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "b904af29c0316f9948f29da9206ada5ee3978fe96ca47ee728e0dc427d732945",
+  "bytes": 181849540
+ },
+ "P7/mvtec2dtd/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "6aebddaa29ae9fe7f82b41748e6985721b52584518fbdcb2859bd2510efa8f5b",
+  "bytes": 181849540
+ },
+ "P7/mvtec2dtd/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "df8a5eef6627dd488127a51a82a96f69c05857ab46f5049ed6c2a51d4dbff043",
+  "bytes": 181849540
+ },
+ "P7/mvtec2endo/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "5c65aa74272ef931bc2e2187d267296e196c5041dfeb1f8d92cbca0e40f0a6e0",
+  "bytes": 27905430
+ },
+ "P7/mvtec2headct/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "d927b91209d45e3fae17a901ac25f1904873f5770293632d0eb7c68112508599",
+  "bytes": 27887830
+ },
+ "P7/mvtec2headct/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "468589965f875789792a93f1cfa396d21a0cfc96b54fe2987d5fbe9fecbdc43d",
+  "bytes": 27887830
+ },
+ "P7/mvtec2headct/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "cfe92901cf0b3f3c75b14bc9c685db84b2935d4d5677cd5cdbde2ea1b6069a2a",
+  "bytes": 27887830
+ },
+ "P7/mvtec2headct/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "c305fbf5dfe1c1ad4921c6b558da35d78e234312245c96771c62d906c7a596d6",
+  "bytes": 27887830
+ },
+ "P7/mvtec2isic/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "c3335b5d8a2c1ceb2d0fbc22a6b1ce61fad8cb9dc6b969478e1c64fa617b8f0c",
+  "bytes": 52878173
+ },
+ "P7/mvtec2ksdd/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "753d313d002a72ed1712610547ad02ce6e52e1dd50139ca7f5681a970821c277",
+  "bytes": 47445170
+ },
+ "P7/mvtec2ksdd/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "0fa2a51fec57eee30000d61ea902a058d11327eacc90a4f8080978eba26215a1",
+  "bytes": 47445170
+ },
+ "P7/mvtec2ksdd/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "a8b2b61ef16ad3acd19dd9f0f4c47bce8fd35365855d0b4ee6e7c28522ff8631",
+  "bytes": 47445170
+ },
+ "P7/mvtec2ksdd/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "7557f2c712b69d41c157085bc5a7ac39d18cd6c0ba2e74f04e023d034888d8c6",
+  "bytes": 47445170
+ },
+ "P7/mvtec2ksdd2/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "12ca48f25b69d2d688f38dd483233933ffdaec2e3c48dfacb11877749f6e538e",
+  "bytes": 139951802
+ },
+ "P7/mvtec2ksdd2/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "8f37f874b4b92eb5deae08c7d948af31b4a1ef58235ca0ca69fa4cfd80f6722c",
+  "bytes": 139951802
+ },
+ "P7/mvtec2ksdd2/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "d286e5c71058b1e28c0a309b3ff1cb1e3c2fed328a43786679b17a001dcd11e2",
+  "bytes": 139951802
+ },
+ "P7/mvtec2ksdd2/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "4ea4f2b30b20d31d68f893f026fd823b8a2ef2da2e3bbe0513cf0af67c1c9828",
+  "bytes": 139951802
+ },
+ "P7/mvtec2kvasir/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "0683f21dc4fecf353c7bebe57f2c5defe0cd1c3665622a4c91a90596b6fb34c1",
+  "bytes": 139486230
+ },
+ "P7/mvtec2mpdd/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "21f24a0155db7f764a6e3aeb05fd4b66f5bb9e11d4b0d199186152f4424a9b1d",
+  "bytes": 63890874
+ },
+ "P7/mvtec2mpdd/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "71f12521a01bdfc0780744b43062c401ff32c3efe554d5453397fd769cd16916",
+  "bytes": 63890874
+ },
+ "P7/mvtec2mpdd/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "bcfed6a3346e316f1c672f2b3d21ecd1e7acdc58fc708be5482f0e5fb268c02e",
+  "bytes": 63890874
+ },
+ "P7/mvtec2mpdd/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "ca17353423ed3fa5f3900f16e42bb47e206b0ae1c1a2b39164d0977e7304d378",
+  "bytes": 63890874
+ },
+ "P7/mvtec2tn3k/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "9bbb6319e3fd0f3e1b6188ede44ea8edcdccf558e590ef88331e9eb27a743aad",
+  "bytes": 85598356
+ },
+ "P7/mvtec2visa/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "b02015b159980d4191a83981fb8208cb239ee51de63290ab414285769ebdbb1a",
+  "bytes": 301550602
+ },
+ "P7/mvtec2visa/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "9cb2d9c6da5a74759a71a8d071919c0c475d8b4c45578859b28e12a9ae83cc21",
+  "bytes": 301550602
+ },
+ "P7/mvtec2visa/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "cad2ae884a030ce00d29dd9f07edf81e626dd1c1d4b40a1ecbeba1dc1295d332",
+  "bytes": 301550602
+ },
+ "P7/mvtec2visa/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "0631cd5a7daebbd374126386e0505040cf83bb157dc5a0c86921608a31aef7d9",
+  "bytes": 301550602
+ },
+ "P7/visa2mvtec/maps/0shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "3f40337c224d8b02b3f76fa8ef9009a1143029666dee4a76fb59b20a968845b1",
+  "bytes": 240603271
+ },
+ "P7/visa2mvtec/maps/1shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "11a8379b758a4f036f4118c7c4f58d51ed938a73db507a1d75160bcb8ddeaa92",
+  "bytes": 240603271
+ },
+ "P7/visa2mvtec/maps/2shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "73b30ef6400097cddb539aedfb2f12d3b65fa8f1aad6a55e7bbe83bc89edc231",
+  "bytes": 240603271
+ },
+ "P7/visa2mvtec/maps/4shot_seed10/MAPS_MANIFEST.json": {
+  "sha256": "c4a9a5113ed8734f2f0c885f0e9af2339c93cf11cf90c38e340b02feff536891",
+  "bytes": 240603271
+ }
+}

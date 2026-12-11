@@ -1,0 +1,15 @@
+[{"stream_name":"stdout","time":1.040815569,"data":"\n"}
+,{"stream_name":"stdout","time":1.040856246,"data":"===== [      0 s] inputs =====\n"}
+,{"stream_name":"stdout","time":47.615148216,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":47.615194142,"data":"  File \"/kaggle/src/script.py\", line 93, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":47.615222225,"data":"    raise RuntimeError(f\"expected one DATA_MANIFEST.json under /kaggle/input, found {data_manifests}\")\n"}
+,{"stream_name":"stdout","time":47.615229873,"data":"RuntimeError: expected one DATA_MANIFEST.json under /kaggle/input, found [PosixPath('/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/DATA_MANIFEST.json'), PosixPath('/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/outputs/D1-data-v1/DATA_MANIFEST.json')]\n"}
+,{"stream_name":"stdout","time":47.615237225,"data":"\n"}
+,{"stream_name":"stdout","time":47.615510774,"data":"{\"ok\": false, \"phase\": \"inputs\"}\n"}
+,{"stream_name":"stderr","time":50.090164227,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":50.090195393,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":50.376705673000004,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":50.376738702,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":52.042583296,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":53.12646754,"data":"[NbConvertApp] Writing 341018 bytes to __results__.html\n"}
+]

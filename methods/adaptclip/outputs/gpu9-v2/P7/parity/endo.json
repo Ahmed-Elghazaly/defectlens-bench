@@ -1,0 +1,47 @@
+{
+ "tolerance_pp": 0.2,
+ "n_compared": 3,
+ "missing": [],
+ "n_fail": 0,
+ "max_abs_delta": 3.9618507479133314e-05,
+ "worst": {
+  "shots": 0,
+  "category": "mean",
+  "metric": "P-AUPR",
+  "recorded": 51.7804,
+  "now": 51.78043961850748,
+  "delta": 3.9618507479133314e-05,
+  "pass": true
+ },
+ "pass": true,
+ "rows": [
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "P-AUPR",
+   "recorded": 51.7804,
+   "now": 51.78043961850748,
+   "delta": 3.9618507479133314e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "P-AUROC",
+   "recorded": 86.6423,
+   "now": 86.64232219970602,
+   "delta": 2.219970600947363e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "P-F1max",
+   "recorded": 54.9227,
+   "now": 54.92266356856739,
+   "delta": -3.643143261200521e-05,
+   "pass": true
+  }
+ ],
+ "reference_run": "gpu7-v2-P5-ours-mvtec2endo"
+}

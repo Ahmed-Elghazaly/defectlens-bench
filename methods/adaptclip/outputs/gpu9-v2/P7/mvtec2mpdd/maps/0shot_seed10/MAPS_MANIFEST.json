@@ -1,0 +1,51 @@
+{
+ "classes": {
+  "bracket_black": {
+   "bytes": 11019913,
+   "file": "bracket_black.npz",
+   "n": 79,
+   "sha256": "776fc06c9224c290f946b63bbd63612b06510ea68cbc74d391b73efa411b8295"
+  },
+  "bracket_brown": {
+   "bytes": 10745271,
+   "file": "bracket_brown.npz",
+   "n": 77,
+   "sha256": "ffb02f120396cd5ba5bdcf88e63ecde58ed67db8801dfe33c9f3c41e5f2f7ccd"
+  },
+  "bracket_white": {
+   "bytes": 8372010,
+   "file": "bracket_white.npz",
+   "n": 60,
+   "sha256": "4e7a19da96256cd0a8c645fc62244a515e354152fbccf57d3f9878712214dbf4"
+  },
+  "connector": {
+   "bytes": 6138394,
+   "file": "connector.npz",
+   "n": 44,
+   "sha256": "e63a6e1c60ad7efd1b73deba9fdbfef99adeeb67920313335527b0f99fe0e84e"
+  },
+  "metal_plate": {
+   "bytes": 13530111,
+   "file": "metal_plate.npz",
+   "n": 97,
+   "sha256": "5ee91b01b1b5bad4db0ada74a584f36ccbcefc578ee0e918e0c641ffb6ddbeb4"
+  },
+  "tubes": {
+   "bytes": 14085175,
+   "file": "tubes.npz",
+   "n": 101,
+   "sha256": "d460f1e513ba943ef0c27cfe2f0cbe4c59dd0e41f881bf16f46ecf17cde3f035"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "mpdd",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 0
+ },
+ "map_size": 256
+}

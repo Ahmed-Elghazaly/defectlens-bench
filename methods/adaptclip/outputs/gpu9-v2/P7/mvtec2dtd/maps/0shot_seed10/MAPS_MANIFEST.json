@@ -1,0 +1,87 @@
+{
+ "classes": {
+  "Blotchy_099": {
+   "bytes": 13945730,
+   "file": "Blotchy_099.npz",
+   "n": 100,
+   "sha256": "2107ce0411f5977203968ad859214e90811946ad839fd426c9a84a245abcc750"
+  },
+  "Fibrous_183": {
+   "bytes": 13945730,
+   "file": "Fibrous_183.npz",
+   "n": 100,
+   "sha256": "37cab63b08025bf3da76d519c030baedb980d5218e26b26998771c0e533c31e0"
+  },
+  "Marbled_078": {
+   "bytes": 13945730,
+   "file": "Marbled_078.npz",
+   "n": 100,
+   "sha256": "9bc5e2041b71ae0090b14b162abc9a6ee9ed2feaf9fde3d876227bd092862695"
+  },
+  "Matted_069": {
+   "bytes": 13805889,
+   "file": "Matted_069.npz",
+   "n": 99,
+   "sha256": "83a0fc8c0ab0e9fe6e2df48c437b526736378f8f2579e4604dc4b06cbb72c6c0"
+  },
+  "Mesh_114": {
+   "bytes": 16175458,
+   "file": "Mesh_114.npz",
+   "n": 116,
+   "sha256": "e55ee88e791ef070f91aed890aa5584af900dfa3569abca87267a7dc7907927e"
+  },
+  "Perforated_037": {
+   "bytes": 13946930,
+   "file": "Perforated_037.npz",
+   "n": 100,
+   "sha256": "dcded6a6f3f472621f437a6d24edd6469a84a1ba3da51e776ee54c2aefadc286"
+  },
+  "Stratified_154": {
+   "bytes": 13946930,
+   "file": "Stratified_154.npz",
+   "n": 100,
+   "sha256": "4aab108b2d5920b418918dca33e092616f786e706294af704c5966a76e7c8c30"
+  },
+  "Woven_001": {
+   "bytes": 13944930,
+   "file": "Woven_001.npz",
+   "n": 100,
+   "sha256": "2df1bfb69ddef3a0005bc114aa3468bf64b13e7549118eae9a82fd167cd26ae3"
+  },
+  "Woven_068": {
+   "bytes": 18130640,
+   "file": "Woven_068.npz",
+   "n": 130,
+   "sha256": "d8f1e6c2bcf9566dd5af3cbfb5761ac8021857599f269da27b1998543d4b0d00"
+  },
+  "Woven_104": {
+   "bytes": 13944930,
+   "file": "Woven_104.npz",
+   "n": 100,
+   "sha256": "a0f8cc5d08ca7195fbb277260dd0c814d2d84b10aedb36c0a98ce0551137059d"
+  },
+  "Woven_125": {
+   "bytes": 13805493,
+   "file": "Woven_125.npz",
+   "n": 99,
+   "sha256": "5af78f2fdd27d5f650545992e0ddc686b2e34bbc23273da7043ff413104049df"
+  },
+  "Woven_127": {
+   "bytes": 22311150,
+   "file": "Woven_127.npz",
+   "n": 160,
+   "sha256": "dff8231396ab53cc4dfe174012fe0799052a7bc0dba40dd4dd0f3ad5e437ff0b"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "dtd",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 0
+ },
+ "map_size": 256
+}

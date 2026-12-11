@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "headct": {
+   "bytes": 1116854,
+   "file": "headct.npz",
+   "n": 8,
+   "sha256": "d812f9071a156ecc71ee070a681e5310a092f151da557a014d82661161c991ba"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "headct",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 1
+ },
+ "map_size": 256
+}

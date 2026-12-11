@@ -1,0 +1,4 @@
+tubes/train/good/063.png
+tubes/train/good/101.png
+tubes/train/good/043.png
+tubes/train/good/099.png

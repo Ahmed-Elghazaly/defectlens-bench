@@ -1,0 +1,16 @@
+AdaptCLIP-Repro patch 0003 for gaobb/AdaptCLIP @ 354d9e3332ec5348b3d8e4439111d34f8e94c0a9 (apply with: git apply)
+What: tools/compute_fs_mean_std.py: add the missing 'from pathlib import Path'.
+Why: the module uses Path in a signature annotation and fails with NameError at import (KNOWLEDGE §2.4 item 14); it is the authors' mean +- std script.
+Number-neutral: yes: an import only.
+Text above the first "diff --git" line is ignored by git apply.
+
+diff --git a/tools/compute_fs_mean_std.py b/tools/compute_fs_mean_std.py
+index 446ce75..6db9a3a 100644
+--- a/tools/compute_fs_mean_std.py
++++ b/tools/compute_fs_mean_std.py
+@@ -1,4 +1,5 @@
+ import os
++from pathlib import Path  # AdaptCLIP-Repro patch 0003: used below but never imported upstream
+ from typing import List, Union
+ import pandas as pd
+ from tabulate import tabulate

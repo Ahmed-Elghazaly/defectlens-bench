@@ -1,0 +1,14 @@
+{
+  "id": "nanonanite/adaptclip-repro-data3",
+  "title": "adaptclip-repro-data3",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": ["nanonanite/adaptclip-repro-code", "mhskjelvareid/dagm-2007-competition-dataset-optical-inspection"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,884 @@
+{
+ "tolerance_pp": 0.2,
+ "n_compared": 96,
+ "missing": [],
+ "n_fail": 0,
+ "max_abs_delta": 0.0007766780704230314,
+ "worst": {
+  "shots": 1,
+  "category": "03",
+  "metric": "P-F1max",
+  "recorded": 52.5233,
+  "now": 52.522523321929576,
+  "delta": -0.0007766780704230314,
+  "pass": true
+ },
+ "pass": true,
+ "rows": [
+  {
+   "shots": 0,
+   "category": "01",
+   "metric": "I-AUPR",
+   "recorded": 98.6575,
+   "now": 98.6574761680653,
+   "delta": -2.38319346976823e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "01",
+   "metric": "I-AUROC",
+   "recorded": 96.2099,
+   "now": 96.20991253644316,
+   "delta": 1.2536443151134335e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "01",
+   "metric": "I-F1max",
+   "recorded": 96.8421,
+   "now": 96.84210525816287,
+   "delta": 5.258162872223693e-06,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "01",
+   "metric": "P-AUPR",
+   "recorded": 50.979,
+   "now": 50.97896913480029,
+   "delta": -3.0865199711627156e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "01",
+   "metric": "P-AUROC",
+   "recorded": 93.9584,
+   "now": 93.9584309447575,
+   "delta": 3.094475749776393e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "01",
+   "metric": "P-F1max",
+   "recorded": 53.9183,
+   "now": 53.918160013263496,
+   "delta": -0.0001399867365066143,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "02",
+   "metric": "I-AUPR",
+   "recorded": 97.401,
+   "now": 97.40101429919049,
+   "delta": 1.4299190496558367e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "02",
+   "metric": "I-AUROC",
+   "recorded": 83.95,
+   "now": 83.95,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "02",
+   "metric": "I-F1max",
+   "recorded": 93.2401,
+   "now": 93.24009323511609,
+   "delta": -6.764883906384966e-06,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "02",
+   "metric": "P-AUPR",
+   "recorded": 61.4142,
+   "now": 61.414246267332,
+   "delta": 4.626733199586397e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "02",
+   "metric": "P-AUROC",
+   "recorded": 93.3446,
+   "now": 93.3446166205478,
+   "delta": 1.662054779671962e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "02",
+   "metric": "P-F1max",
+   "recorded": 62.6343,
+   "now": 62.6342291083851,
+   "delta": -7.089161490370088e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "03",
+   "metric": "I-AUPR",
+   "recorded": 84.237,
+   "now": 84.23701025625007,
+   "delta": 1.025625007855524e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "03",
+   "metric": "I-AUROC",
+   "recorded": 96.5976,
+   "now": 96.59756097560977,
+   "delta": -3.90243902330667e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "03",
+   "metric": "I-F1max",
+   "recorded": 82.5,
+   "now": 82.49999999500312,
+   "delta": -4.996877578378189e-09,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "03",
+   "metric": "P-AUPR",
+   "recorded": 20.2128,
+   "now": 20.21274596868095,
+   "delta": -5.40313190526831e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "03",
+   "metric": "P-AUROC",
+   "recorded": 95.8126,
+   "now": 95.81259622808982,
+   "delta": -3.7719101868560756e-06,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "03",
+   "metric": "P-F1max",
+   "recorded": 30.6437,
+   "now": 30.643386273149297,
+   "delta": -0.0003137268507025226,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "I-AUPR",
+   "recorded": 93.4318,
+   "now": 93.43183357450195,
+   "delta": 3.357450195551337e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "I-AUROC",
+   "recorded": 92.2525,
+   "now": 92.25249117068431,
+   "delta": -8.829315689240502e-06,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "I-F1max",
+   "recorded": 90.8607,
+   "now": 90.86073282942736,
+   "delta": 3.282942736859695e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "P-AUPR",
+   "recorded": 44.202,
+   "now": 44.20198712360441,
+   "delta": -1.287639558711362e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "P-AUROC",
+   "recorded": 94.3719,
+   "now": 94.37188126446505,
+   "delta": -1.8735534951019872e-05,
+   "pass": true
+  },
+  {
+   "shots": 0,
+   "category": "mean",
+   "metric": "P-F1max",
+   "recorded": 49.0654,
+   "now": 49.06525846493263,
+   "delta": -0.0001415350673639182,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "01",
+   "metric": "I-AUPR",
+   "recorded": 99.0151,
+   "now": 99.01506892396179,
+   "delta": -3.1076038212063395e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "01",
+   "metric": "I-AUROC",
+   "recorded": 97.8944,
+   "now": 97.89439585357952,
+   "delta": -4.146420479855806e-06,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "01",
+   "metric": "I-F1max",
+   "recorded": 95.9456,
+   "now": 95.9455782262932,
+   "delta": -2.1773706805561233e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "01",
+   "metric": "P-AUPR",
+   "recorded": 60.7414,
+   "now": 60.74135658477158,
+   "delta": -4.341522841855294e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "01",
+   "metric": "P-AUROC",
+   "recorded": 96.5592,
+   "now": 96.55916398278623,
+   "delta": -3.6017213773220647e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "01",
+   "metric": "P-F1max",
+   "recorded": 60.0009,
+   "now": 60.00064653411573,
+   "delta": -0.00025346588427055394,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "02",
+   "metric": "I-AUPR",
+   "recorded": 98.0917,
+   "now": 98.091670875026,
+   "delta": -2.9124974005867443e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "02",
+   "metric": "I-AUROC",
+   "recorded": 87.7556,
+   "now": 87.75555555555555,
+   "delta": -4.444444445539375e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "02",
+   "metric": "I-F1max",
+   "recorded": 94.0258,
+   "now": 94.0258114456348,
+   "delta": 1.1445634797269122e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "02",
+   "metric": "P-AUPR",
+   "recorded": 71.4653,
+   "now": 71.4652720671052,
+   "delta": -2.793289479541272e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "02",
+   "metric": "P-AUROC",
+   "recorded": 96.5557,
+   "now": 96.55568479679515,
+   "delta": -1.5203204853264651e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "02",
+   "metric": "P-F1max",
+   "recorded": 64.8414,
+   "now": 64.8413205684951,
+   "delta": -7.943150488642914e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "03",
+   "metric": "I-AUPR",
+   "recorded": 91.2658,
+   "now": 91.2657920363697,
+   "delta": -7.963630295648727e-06,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "03",
+   "metric": "I-AUROC",
+   "recorded": 98.4695,
+   "now": 98.46951219512196,
+   "delta": 1.2195121968261446e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "03",
+   "metric": "I-F1max",
+   "recorded": 86.2521,
+   "now": 86.25208265216725,
+   "delta": -1.7347832752534487e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "03",
+   "metric": "P-AUPR",
+   "recorded": 51.5569,
+   "now": 51.55693027159364,
+   "delta": 3.02715936442155e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "03",
+   "metric": "P-AUROC",
+   "recorded": 97.4418,
+   "now": 97.44181872269293,
+   "delta": 1.8722692928463402e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "03",
+   "metric": "P-F1max",
+   "recorded": 52.5233,
+   "now": 52.522523321929576,
+   "delta": -0.0007766780704230314,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "I-AUPR",
+   "recorded": 96.1242,
+   "now": 96.12417727845248,
+   "delta": -2.2721547523474328e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "I-AUROC",
+   "recorded": 94.7065,
+   "now": 94.70648786808567,
+   "delta": -1.2131914331803273e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "I-F1max",
+   "recorded": 92.0745,
+   "now": 92.0744907746984,
+   "delta": -9.225301596416102e-06,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "P-AUPR",
+   "recorded": 61.2545,
+   "now": 61.254519641156804,
+   "delta": 1.9641156804084403e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "P-AUROC",
+   "recorded": 96.8522,
+   "now": 96.8522225007581,
+   "delta": 2.250075810650287e-05,
+   "pass": true
+  },
+  {
+   "shots": 1,
+   "category": "mean",
+   "metric": "P-F1max",
+   "recorded": 59.1219,
+   "now": 59.12149680818013,
+   "delta": -0.00040319181986347985,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "01",
+   "metric": "I-AUPR",
+   "recorded": 99.1094,
+   "now": 99.10938241367738,
+   "delta": -1.75863226132833e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "01",
+   "metric": "I-AUROC",
+   "recorded": 98.1212,
+   "now": 98.12115322319403,
+   "delta": -4.6776805973536284e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "01",
+   "metric": "I-F1max",
+   "recorded": 96.14,
+   "now": 96.14003981085709,
+   "delta": 3.9810857089150886e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "01",
+   "metric": "P-AUPR",
+   "recorded": 61.1244,
+   "now": 61.12435075635458,
+   "delta": -4.924364542091553e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "01",
+   "metric": "P-AUROC",
+   "recorded": 96.6875,
+   "now": 96.68752813565892,
+   "delta": 2.8135658922678886e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "01",
+   "metric": "P-F1max",
+   "recorded": 60.2381,
+   "now": 60.237929601923504,
+   "delta": -0.0001703980764986568,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "02",
+   "metric": "I-AUPR",
+   "recorded": 98.0527,
+   "now": 98.05268288200637,
+   "delta": -1.7117993635906714e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "02",
+   "metric": "I-AUROC",
+   "recorded": 87.6222,
+   "now": 87.62222222222222,
+   "delta": 2.222222221348602e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "02",
+   "metric": "I-F1max",
+   "recorded": 94.1281,
+   "now": 94.12813600994006,
+   "delta": 3.600994006092151e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "02",
+   "metric": "P-AUPR",
+   "recorded": 71.2515,
+   "now": 71.25149293002418,
+   "delta": -7.069975808349227e-06,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "02",
+   "metric": "P-AUROC",
+   "recorded": 96.5819,
+   "now": 96.58192327332385,
+   "delta": 2.327332384766123e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "02",
+   "metric": "P-F1max",
+   "recorded": 64.7597,
+   "now": 64.75957510877835,
+   "delta": -0.00012489122164538458,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "03",
+   "metric": "I-AUPR",
+   "recorded": 91.7618,
+   "now": 91.76178537321414,
+   "delta": -1.4626785855398339e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "03",
+   "metric": "I-AUROC",
+   "recorded": 98.7439,
+   "now": 98.7439024390244,
+   "delta": 2.439024399336631e-06,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "03",
+   "metric": "I-F1max",
+   "recorded": 86.5672,
+   "now": 86.56723393067678,
+   "delta": 3.393067677848194e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "03",
+   "metric": "P-AUPR",
+   "recorded": 52.5131,
+   "now": 52.513070290988175,
+   "delta": -2.9709011826639653e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "03",
+   "metric": "P-AUROC",
+   "recorded": 97.6601,
+   "now": 97.66011775241418,
+   "delta": 1.7752414180449705e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "03",
+   "metric": "P-F1max",
+   "recorded": 53.0574,
+   "now": 53.05691778645534,
+   "delta": -0.0004822135446644893,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "I-AUPR",
+   "recorded": 96.3079,
+   "now": 96.30795022296597,
+   "delta": 5.022296596735032e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "I-AUROC",
+   "recorded": 94.8291,
+   "now": 94.8290926281469,
+   "delta": -7.371853101290071e-06,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "I-F1max",
+   "recorded": 92.2785,
+   "now": 92.27846991715796,
+   "delta": -3.0082842030765278e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "P-AUPR",
+   "recorded": 61.6296,
+   "now": 61.62963799245565,
+   "delta": 3.7992455645508016e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "P-AUROC",
+   "recorded": 96.9765,
+   "now": 96.97652305379899,
+   "delta": 2.3053798983596607e-05,
+   "pass": true
+  },
+  {
+   "shots": 2,
+   "category": "mean",
+   "metric": "P-F1max",
+   "recorded": 59.3517,
+   "now": 59.35147416571906,
+   "delta": -0.00022583428093980729,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "01",
+   "metric": "I-AUPR",
+   "recorded": 98.9422,
+   "now": 98.94219025172747,
+   "delta": -9.748272532306146e-06,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "01",
+   "metric": "I-AUROC",
+   "recorded": 97.4733,
+   "now": 97.47327502429543,
+   "delta": -2.4975704562280043e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "01",
+   "metric": "I-F1max",
+   "recorded": 95.8605,
+   "now": 95.86047184331682,
+   "delta": -2.8156683185898146e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "01",
+   "metric": "P-AUPR",
+   "recorded": 61.5792,
+   "now": 61.579190060931076,
+   "delta": -9.939068924325056e-06,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "01",
+   "metric": "P-AUROC",
+   "recorded": 96.8209,
+   "now": 96.82094560735851,
+   "delta": 4.560735851555364e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "01",
+   "metric": "P-F1max",
+   "recorded": 60.589,
+   "now": 60.588790763508506,
+   "delta": -0.00020923649149295898,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "02",
+   "metric": "I-AUPR",
+   "recorded": 98.1087,
+   "now": 98.10874376577401,
+   "delta": 4.3765774009330016e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "02",
+   "metric": "I-AUROC",
+   "recorded": 87.9889,
+   "now": 87.9888888888889,
+   "delta": -1.111111110674301e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "02",
+   "metric": "I-F1max",
+   "recorded": 94.0155,
+   "now": 94.01544803949245,
+   "delta": -5.1960507548187707e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "02",
+   "metric": "P-AUPR",
+   "recorded": 71.5813,
+   "now": 71.58131851342692,
+   "delta": 1.8513426923050247e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "02",
+   "metric": "P-AUROC",
+   "recorded": 96.6129,
+   "now": 96.61288337628793,
+   "delta": -1.6623712070895635e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "02",
+   "metric": "P-F1max",
+   "recorded": 65.0073,
+   "now": 65.00727634913177,
+   "delta": -2.365086822919693e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "03",
+   "metric": "I-AUPR",
+   "recorded": 92.5193,
+   "now": 92.51931301502741,
+   "delta": 1.3015027406027002e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "03",
+   "metric": "I-AUROC",
+   "recorded": 99.061,
+   "now": 99.0609756097561,
+   "delta": -2.4390243908101183e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "03",
+   "metric": "I-F1max",
+   "recorded": 87.5,
+   "now": 87.49999999500312,
+   "delta": -4.996877578378189e-09,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "03",
+   "metric": "P-AUPR",
+   "recorded": 55.782,
+   "now": 55.78204809315009,
+   "delta": 4.809315009168813e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "03",
+   "metric": "P-AUROC",
+   "recorded": 97.8102,
+   "now": 97.8101482823157,
+   "delta": -5.171768430045631e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "03",
+   "metric": "P-F1max",
+   "recorded": 55.2366,
+   "now": 55.236391421261466,
+   "delta": -0.0002085787385368576,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "I-AUPR",
+   "recorded": 96.5234,
+   "now": 96.52341567750962,
+   "delta": 1.5677509622946673e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "I-AUROC",
+   "recorded": 94.841,
+   "now": 94.84104650764681,
+   "delta": 4.650764681457531e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "I-F1max",
+   "recorded": 92.4586,
+   "now": 92.45863995927078,
+   "delta": 3.995927077937722e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "P-AUPR",
+   "recorded": 62.9809,
+   "now": 62.9808522225027,
+   "delta": -4.777749730067171e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "P-AUROC",
+   "recorded": 97.0813,
+   "now": 97.08132575532072,
+   "delta": 2.57553207205774e-05,
+   "pass": true
+  },
+  {
+   "shots": 4,
+   "category": "mean",
+   "metric": "P-F1max",
+   "recorded": 60.2776,
+   "now": 60.27748617796724,
+   "delta": -0.00011382203275900338,
+   "pass": true
+  }
+ ],
+ "reference_run": "gpu5-v2-P5-mvtec2btad"
+}

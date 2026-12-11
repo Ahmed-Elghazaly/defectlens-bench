@@ -1,0 +1,75 @@
+{
+ "classes": {
+  "Class1": {
+   "bytes": 80163705,
+   "file": "Class1.npz",
+   "n": 575,
+   "sha256": "236379067076fab5961ccc630f8a1c9260a9656e57985b40ea86a1dc381eba51"
+  },
+  "Class10": {
+   "bytes": 160330780,
+   "file": "Class10.npz",
+   "n": 1150,
+   "sha256": "cd305e61a77658c4aff7d70ff0637bf2027413b4a43f24ba45b77f5522996c74"
+  },
+  "Class2": {
+   "bytes": 80163705,
+   "file": "Class2.npz",
+   "n": 575,
+   "sha256": "fde6a21485f72cc2b67f70a028fbf93b42d45b190025bee724c1c1bb1e7fb298"
+  },
+  "Class3": {
+   "bytes": 80163705,
+   "file": "Class3.npz",
+   "n": 575,
+   "sha256": "a579523fb3ee614dd5d85b46e4ff38d64daf819ccec9f1ae2eaaf36578cbbe25"
+  },
+  "Class4": {
+   "bytes": 80163705,
+   "file": "Class4.npz",
+   "n": 575,
+   "sha256": "9b9c50d33669cbb9ffaed112cc34746dfd52542af27a5b0842e27119f4ee3c4f"
+  },
+  "Class5": {
+   "bytes": 80163705,
+   "file": "Class5.npz",
+   "n": 575,
+   "sha256": "6c20d80dd0c42d134c5e6f9f4a5c5e2aebe4815cc418082ee4415ee3ac004a3d"
+  },
+  "Class6": {
+   "bytes": 80163705,
+   "file": "Class6.npz",
+   "n": 575,
+   "sha256": "fa207ab627da72dba6f88b24a7fa625d31a4a957e8401745f12cc4460da2dbea"
+  },
+  "Class7": {
+   "bytes": 160326180,
+   "file": "Class7.npz",
+   "n": 1150,
+   "sha256": "65eaf910b428b1aa0bf9688ae86e14914ced9ca2a6b46410a831f08f793fed0d"
+  },
+  "Class8": {
+   "bytes": 160326180,
+   "file": "Class8.npz",
+   "n": 1150,
+   "sha256": "8016722c8c29c16f644a186f33f0d87026232ec312ef65827852b59cc4cdd780"
+  },
+  "Class9": {
+   "bytes": 160326180,
+   "file": "Class9.npz",
+   "n": 1150,
+   "sha256": "0deb56d153528f87c5bc299a13c01cdcca39a65738f937f717e208d81ee68803"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "dagm",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 4
+ },
+ "map_size": 256
+}

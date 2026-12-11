@@ -1,0 +1,59 @@
+{
+ "0": {
+  "I-AUROC": {
+   "ours": 95.5,
+   "paper": 96.0,
+   "delta": -0.5,
+   "pass": true
+  },
+  "P-AUPR": {
+   "ours": 67.3,
+   "paper": 68.7,
+   "delta": -1.4,
+   "pass": false
+  }
+ },
+ "1": {
+  "I-AUROC": {
+   "ours": 97.9,
+   "paper": 98.0,
+   "delta": -0.1,
+   "pass": true
+  },
+  "P-AUPR": {
+   "ours": 76.2,
+   "paper": 76.9,
+   "delta": -0.7,
+   "pass": true
+  }
+ },
+ "2": {
+  "I-AUROC": {
+   "ours": 98.1,
+   "paper": 98.3,
+   "delta": -0.2,
+   "pass": true
+  },
+  "P-AUPR": {
+   "ours": 77.0,
+   "paper": 77.4,
+   "delta": -0.4,
+   "pass": true
+  }
+ },
+ "4": {
+  "I-AUROC": {
+   "ours": 98.4,
+   "paper": 98.5,
+   "delta": -0.1,
+   "pass": true
+  },
+  "P-AUPR": {
+   "ours": 78.0,
+   "paper": 78.2,
+   "delta": -0.2,
+   "pass": true
+  }
+ },
+ "pass": false
+}

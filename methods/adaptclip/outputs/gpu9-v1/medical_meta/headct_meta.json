@@ -1,0 +1,2110 @@
+{
+    "train": {
+        "headct": [
+            {
+                "img_path": "head_ct/head_ct/100.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/101.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/102.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/103.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/104.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/105.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/106.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/107.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/108.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/109.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/110.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/111.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/112.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/113.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/114.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/115.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/116.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/117.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/118.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/119.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/120.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/121.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/122.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/123.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/124.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/125.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/126.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/127.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/128.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/129.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/130.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/131.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/132.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/133.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/134.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/135.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/136.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/137.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/138.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/139.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/140.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/141.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/142.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/143.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/144.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/145.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/146.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/147.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/148.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/149.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/150.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/151.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/152.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/153.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/154.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/155.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/156.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/157.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/158.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/159.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/160.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/161.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/162.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/163.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/164.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/165.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/166.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/167.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/168.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/169.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/170.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/171.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/172.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/173.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/174.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/175.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/176.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/177.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/178.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/179.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/180.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/181.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/182.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/183.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/184.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/185.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/186.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/187.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/188.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/189.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/190.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/191.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/192.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/193.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/194.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/195.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/196.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/197.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/198.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/199.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            }
+        ]
+    },
+    "test": {
+        "headct": [
+            {
+                "img_path": "head_ct/head_ct/000.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/001.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/002.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/003.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/004.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/005.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/006.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/007.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/008.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/009.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/010.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/011.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/012.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/013.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/014.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/015.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/016.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/017.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/018.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/019.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/020.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/021.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/022.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/023.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/024.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/025.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/026.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/027.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/028.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/029.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/030.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/031.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/032.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/033.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/034.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/035.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/036.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/037.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/038.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/039.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/040.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/041.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/042.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/043.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/044.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/045.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/046.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/047.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/048.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/049.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/050.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/051.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/052.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/053.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/054.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/055.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/056.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/057.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/058.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/059.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/060.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/061.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/062.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/063.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/064.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/065.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/066.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/067.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/068.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/069.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/070.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/071.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/072.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/073.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/074.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/075.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/076.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/077.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/078.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/079.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/080.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/081.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/082.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/083.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/084.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/085.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/086.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/087.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/088.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/089.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/090.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/091.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/092.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/093.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/094.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/095.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/096.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/097.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/098.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/099.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "hemorrhage",
+                "anomaly": 1
+            },
+            {
+                "img_path": "head_ct/head_ct/100.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/101.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/102.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/103.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/104.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/105.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/106.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/107.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/108.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/109.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/110.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/111.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/112.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/113.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/114.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/115.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/116.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/117.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/118.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/119.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/120.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/121.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/122.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/123.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/124.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/125.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/126.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/127.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/128.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/129.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/130.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/131.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/132.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/133.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/134.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/135.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/136.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/137.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/138.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/139.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/140.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/141.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/142.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/143.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/144.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/145.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/146.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/147.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/148.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/149.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/150.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/151.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/152.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/153.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/154.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/155.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/156.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/157.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/158.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/159.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/160.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/161.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/162.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/163.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/164.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/165.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/166.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/167.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/168.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/169.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/170.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/171.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/172.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/173.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/174.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/175.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/176.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/177.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/178.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/179.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/180.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/181.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/182.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/183.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/184.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/185.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/186.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/187.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/188.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/189.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/190.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/191.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/192.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/193.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/194.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/195.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/196.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/197.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/198.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            },
+            {
+                "img_path": "head_ct/head_ct/199.png",
+                "mask_path": "",
+                "cls_name": "headct",
+                "specie_name": "good",
+                "anomaly": 0
+            }
+        ]
+    }
+}

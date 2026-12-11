@@ -1,0 +1,16 @@
+[{"stream_name":"stdout","time":847.468994829,"data":"[    846 s] code bundle OK: repo cde3ca541b74a9df03ab36d2f5f33c1e34789957\n"}
+,{"stream_name":"stdout","time":847.469133456,"data":"[    846 s] downloading KSDD2 (0.85 GB)\n"}
+,{"stream_name":"stdout","time":889.918315096,"data":"[    889 s]   ok: sha256 edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8\n"}
+,{"stream_name":"stderr","time":895.259855045,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":895.259890771,"data":"  File \"/kaggle/src/script.py\", line 54, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":895.259899201,"data":"    info = meta.write_ksdd2_meta(root)\n"}
+,{"stream_name":"stderr","time":895.259905028,"data":"  File \"/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/src/adaptclip_repro/meta.py\", line 154, in write_ksdd2_meta\n"}
+,{"stream_name":"stderr","time":895.259910948,"data":"    raise ValueError(f\"ksdd2: no mask {mask}\")\n"}
+,{"stream_name":"stderr","time":895.259916522,"data":"ValueError: ksdd2: no mask train/10301 (copy)_GT.png\n"}
+,{"stream_name":"stderr","time":901.204243571,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":901.204290591,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":902.80437869,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":902.804414533,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":904.976237503,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":906.350920019,"data":"[NbConvertApp] Writing 295390 bytes to __results__.html\n"}
+]

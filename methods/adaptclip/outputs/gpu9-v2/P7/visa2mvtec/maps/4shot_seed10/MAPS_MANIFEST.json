@@ -1,0 +1,105 @@
+{
+ "classes": {
+  "bottle": {
+   "bytes": 11577157,
+   "file": "bottle.npz",
+   "n": 83,
+   "sha256": "6662fccbc9d8a36a973e118a4f1b2fd66155d8beab0c5d558b2eaaade68840a8"
+  },
+  "cable": {
+   "bytes": 20925180,
+   "file": "cable.npz",
+   "n": 150,
+   "sha256": "e9ab911eb55e884ea58b9ddac268526989757d9eb2d116102ac385676ab2e5a4"
+  },
+  "capsule": {
+   "bytes": 18412194,
+   "file": "capsule.npz",
+   "n": 132,
+   "sha256": "53bc51d9a0b390824e3c15c3202f077c111b6cfcbb5ed32f4e77d41b190f67d2"
+  },
+  "carpet": {
+   "bytes": 16321911,
+   "file": "carpet.npz",
+   "n": 117,
+   "sha256": "9994e02e8f804b49ab8ab4bd94e75f77e007e7417303c4b5d5f97efe45cf70a5"
+  },
+  "grid": {
+   "bytes": 10881060,
+   "file": "grid.npz",
+   "n": 78,
+   "sha256": "621d798f3793139768b7e216a41b2582efcdfeec0dad58941de891a649ce89cf"
+  },
+  "hazelnut": {
+   "bytes": 15340180,
+   "file": "hazelnut.npz",
+   "n": 110,
+   "sha256": "789d3c0d2b0dcd03a5d11e2b04cd25c80ee0beb506b11ebce988b37ef96539ac"
+  },
+  "leather": {
+   "bytes": 17291914,
+   "file": "leather.npz",
+   "n": 124,
+   "sha256": "95efe2dd957bafc8a9d18c0f5dcde38129be5f88e8500030207faee4e0811afa"
+  },
+  "metal_nut": {
+   "bytes": 16038785,
+   "file": "metal_nut.npz",
+   "n": 115,
+   "sha256": "d863b5f81667a7b2002db56da9553ddc4cdb6218ae8bdeff4bea4c97163428da"
+  },
+  "pill": {
+   "bytes": 23291885,
+   "file": "pill.npz",
+   "n": 167,
+   "sha256": "c1348e8dfb40d2e1c0484af995de29f74c8f31daaf72e96d33bb92097f9e2caf"
+  },
+  "screw": {
+   "bytes": 22318190,
+   "file": "screw.npz",
+   "n": 160,
+   "sha256": "c4370712ff13614a5a3f2b1acee957051a4ad376002750190496324d8d47c562"
+  },
+  "tile": {
+   "bytes": 16317231,
+   "file": "tile.npz",
+   "n": 117,
+   "sha256": "54e3ac86f1778b20ffe9345af9b234deca63cdac76f3350469ffed66c612899d"
+  },
+  "toothbrush": {
+   "bytes": 5858928,
+   "file": "toothbrush.npz",
+   "n": 42,
+   "sha256": "68a0cf28f930bf35e3d02ff4bedcf044b02ce447f4d515140ee4bea566ffd422"
+  },
+  "transistor": {
+   "bytes": 13949330,
+   "file": "transistor.npz",
+   "n": 100,
+   "sha256": "041f7088f8f0ecbd45f52f08098715d88546e5260b0c7cf0197d9fa407ffa9fe"
+  },
+  "wood": {
+   "bytes": 11017069,
+   "file": "wood.npz",
+   "n": 79,
+   "sha256": "4f36e6d867bdeab7b15aeb5bb7ba09901b1333fc87898c7e869e97d5643458fe"
+  },
+  "zipper": {
+   "bytes": 21062257,
+   "file": "zipper.npz",
+   "n": 151,
+   "sha256": "d1c93c77b2a0a6e94d194222d05bb95bad7970f226db62c3680b719300854715"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth",
+  "dataset": "mvtec",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 4
+ },
+ "map_size": 256
+}

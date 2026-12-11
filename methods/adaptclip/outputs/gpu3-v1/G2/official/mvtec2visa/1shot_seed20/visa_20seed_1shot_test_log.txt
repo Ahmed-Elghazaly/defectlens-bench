@@ -1,0 +1,6 @@
+26-11-23 06:54:10.338 - INFO: 
+loading model from: /tmp/r/bundle/checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-11-23 06:54:17.705 - INFO: 
+|  Name  |  I-AUROC  |  I-AP  |  I-F1max  |  P-AUROC  |  P-AP  |  P-F1max  |  P-AUPRO  |
+|:------:|:---------:|:------:|:---------:|:---------:|:------:|:---------:|:---------:|
+| candle |   93.8    |  90.6  |   88.9    |   99.7    |  61.0  |   59.0    |   98.3    |

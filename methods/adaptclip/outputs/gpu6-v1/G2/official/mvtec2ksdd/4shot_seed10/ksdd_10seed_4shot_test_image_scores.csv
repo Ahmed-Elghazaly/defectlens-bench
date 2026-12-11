@@ -1,0 +1,9 @@
+img_path,cls_name,label,score,va_score,ta_score,pqa_score,map_max
+/tmp/r/gate_data2/ksdd/electrical commutators/test/good/kos01_Part0_2.png,electrical commutators,0,0.187723308801651,0.9576064944267273,0.7748697400093079,0.5182996988296509,0.10728342086076736
+/tmp/r/gate_data2/ksdd/electrical commutators/test/good/kos01_Part1_0.png,electrical commutators,0,0.31492188572883606,0.9720840454101562,0.9671334624290466,0.8045051693916321,0.19020895659923553
+/tmp/r/gate_data2/ksdd/electrical commutators/test/good/kos01_Part2_0.png,electrical commutators,0,0.13772530853748322,0.8973657488822937,0.745549201965332,0.5239256620407104,0.07611998170614243
+/tmp/r/gate_data2/ksdd/electrical commutators/test/good/kos01_Part3_1.png,electrical commutators,0,0.1372561901807785,0.9484621286392212,0.8065446615219116,0.5815144777297974,0.07525965571403503
+/tmp/r/gate_data2/ksdd/electrical commutators/test/defect/kos01_Part5_1.png,electrical commutators,1,0.35016632080078125,0.9737703800201416,0.9951598048210144,0.9561262130737305,0.2134038656949997
+/tmp/r/gate_data2/ksdd/electrical commutators/test/defect/kos02_Part6_1.png,electrical commutators,1,0.3126067817211151,0.97350013256073,0.9858897924423218,0.9103966951370239,0.18683068454265594
+/tmp/r/gate_data2/ksdd/electrical commutators/test/defect/kos03_Part2_0.png,electrical commutators,1,0.11264677345752716,0.9670823812484741,0.9157968163490295,0.50749272108078,0.06060761213302612
+/tmp/r/gate_data2/ksdd/electrical commutators/test/defect/kos03_Part2_1.png,electrical commutators,1,0.1568821221590042,0.9712268710136414,0.9301927089691162,0.8353036642074585,0.0858205258846283

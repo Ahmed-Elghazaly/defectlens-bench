@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":17.630172239,"data":"[     16 s] code bundle OK: repo 80e9d7a4cf2127f471eb350fa7930676030a287c\n"}
+,{"stream_name":"stdout","time":17.630236725,"data":"[     16 s] downloading KSDD2 (0.85 GB)\n"}
+,{"stream_name":"stdout","time":345.565901031,"data":"[    344 s]   ok: sha256 edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8\n"}
+,{"stream_name":"stdout","time":353.171984064,"data":"[    352 s]   ksdd2 counts {'classes': 1, 'train_normal': 2085, 'test_normal': 894, 'test_anomaly': 110, 'train_anomaly': 0}\n"}
+,{"stream_name":"stderr","time":356.521886345,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":356.523964636,"data":"  File \"/kaggle/src/script.py\", line 64, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":356.524015552,"data":"    droot = data.find_root_with(Path(\"/kaggle/input\"), (\"Class1\", \"Class10\"))\n"}
+,{"stream_name":"stderr","time":356.524023424,"data":"  File \"/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/src/adaptclip_repro/data.py\", line 62, in find_root_with\n"}
+,{"stream_name":"stderr","time":356.524029901,"data":"    raise FileNotFoundError(f\"need one folder holding {children} under {search_root}; found {found}\")\n"}
+,{"stream_name":"stderr","time":356.524036585,"data":"FileNotFoundError: need one folder holding ('Class1', 'Class10') under /kaggle/input; found [PosixPath('/kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload'), PosixPath('/kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/dagm_kaggleupload/DAGM_KaggleUpload')]\n"}
+,{"stream_name":"stderr","time":362.271625395,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":362.27166737699997,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":362.718312576,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":362.718346696,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":364.983180909,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":366.42627056,"data":"[NbConvertApp] Writing 293854 bytes to __results__.html\n"}
+]

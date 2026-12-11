@@ -1,0 +1,6 @@
+26-11-30 09:22:53.751 - INFO: 
+loading model from: /kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-11-30 09:23:01.582 - INFO: 
+|   Name    |  I-AUROC  |  I-AP  |  I-F1max  |  P-AUROC  |  P-AP  |  P-F1max  |  P-AUPRO  |
+|:---------:|:---------:|:------:|:---------:|:---------:|:------:|:---------:|:---------:|
+| Woven_001 |   100.0   |  93.8  |   100.0   |   99.5    |  39.7  |   59.9    |   99.0    |

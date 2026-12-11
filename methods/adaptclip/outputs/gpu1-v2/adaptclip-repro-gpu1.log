@@ -1,0 +1,30 @@
+[{"stream_name":"stdout","time":0.755287723,"data":"\n"}
+,{"stream_name":"stdout","time":0.755359564,"data":"===== [      0 s] inputs =====\n"}
+,{"stream_name":"stdout","time":59.101233323,"data":"\n"}
+,{"stream_name":"stdout","time":59.10126333,"data":"===== [     58 s] G1_environment =====\n"}
+,{"stream_name":"stdout","time":125.62080353,"data":"\n"}
+,{"stream_name":"stdout","time":125.620840116,"data":"===== [    125 s] data =====\n"}
+,{"stream_name":"stdout","time":185.305535569,"data":"\n"}
+,{"stream_name":"stdout","time":185.305570697,"data":"===== [    185 s] G2_gate =====\n"}
+,{"stream_name":"stdout","time":601.298155039,"data":"\n"}
+,{"stream_name":"stdout","time":601.298227152,"data":"===== [    601 s] G3_training =====\n"}
+,{"stream_name":"stdout","time":773.557755066,"data":"\n"}
+,{"stream_name":"stdout","time":773.557787432,"data":"===== [    773 s] A2_full =====\n"}
+,{"stream_name":"stdout","time":3033.137241613,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":3033.13728581,"data":"  File \"/kaggle/src/script.py\", line 220, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":3033.137290721,"data":"    parallel(jobs, env)\n"}
+,{"stream_name":"stdout","time":3033.137293824,"data":"    ~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":3033.137296789,"data":"  File \"/kaggle/src/script.py\", line 75, in parallel\n"}
+,{"stream_name":"stdout","time":3033.13729984,"data":"    raise RuntimeError(\"parallel jobs failed: \" + json.dumps(errors, indent=1))\n"}
+,{"stream_name":"stdout","time":3033.137346791,"data":"RuntimeError: parallel jobs failed: {\n"}
+,{"stream_name":"stdout","time":3033.137355182,"data":" \"1\": \"command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.runner eval --direction visa2mvtec --data-root /tmp/r/data --checkpoint /tmp/r/bundle/checkpoints/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth --clip-weights /kaggle/input/notebooks/nanonanite/adaptclip-repro-data/clip/ViT-L-14-336px.pt --upstream /tmp/r/upstream_patched --out /kaggle/working/A2 --engine single-pass --metrics I-AUROC I-AP I-F1max P-AUROC P-AP P-F1max\\n--- /kaggle/working/A2/logs/visa2mvtec.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"\u003cfrozen runpy\u003e\\\", line 198, in _run_module_as_main\\n  File \\\"\u003cfrozen runpy\u003e\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 324, in \u003cmodule\u003e\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 320, in main\\n    {\\\"eval\\\": cmd_eval, \\\"train\\\": cmd_train}[args.cmd](args)\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 242, in cmd_eval\\n    raise RuntimeError(f\\\"multi_eval failed (exit {rec['returncode']}); see {save_root}/single_pass_console.log\\\")\\nRuntimeError: multi_eval failed (exit 1); see /kaggle/working/A2/visa2mvtec/single_pass_console.log\\n\"\n"}
+,{"stream_name":"stdout","time":3033.137373496,"data":"}\n"}
+,{"stream_name":"stdout","time":3033.137381346,"data":"\n"}
+,{"stream_name":"stdout","time":3033.13770402,"data":"{\"ok\": false, \"phase\": \"A2_full\"}\n"}
+,{"stream_name":"stderr","time":3035.267156525,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3035.267192659,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3035.514556904,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3035.514581118,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3036.41106462,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3037.359522868,"data":"[NbConvertApp] Writing 340509 bytes to __results__.html\n"}
+]

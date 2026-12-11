@@ -1,0 +1,103 @@
+{
+ "ok": true,
+ "phase": "done",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "environment": {
+   "start_s": 591
+  },
+  "data": {
+   "start_s": 655
+  },
+  "G2_gate": {
+   "start_s": 980
+  },
+  "evaluation": {
+   "start_s": 1760
+  },
+  "done": {
+   "start_s": 8495
+  }
+ },
+ "notes": [],
+ "elapsed_s": 8495,
+ "repo_commit": "6cce100fffe09711a076493645440185aa4f3d97",
+ "checkpoints": {
+  "authors": {
+   "path": "/tmp/r/bundle/checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+   "sha256": "90b95703879af490b6ce841e141625516db63d23fdaef4cf86731b3d7bb3b1bb"
+  },
+  "ours": {
+   "path": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+   "sha256": "2ba2f60eda87a36ddf5ad674fd62f150b1f9a5f5f92bfa7f14b5cd6e8b7db9bc"
+  }
+ },
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "counts": {
+  "br35h": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 1500,
+   "test_anomaly": 1500,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 2891,
+    "L": 105,
+    "RGBA": 3,
+    "P": 1
+   }
+  },
+  "kvasir": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 0,
+   "test_anomaly": 1000,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 1000
+   }
+  },
+  "endo": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 0,
+   "test_anomaly": 200,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 200
+   }
+  }
+ },
+ "G2": {
+  "mvtec2br35h": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "mvtec2endo": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "mvtec2kvasir": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  }
+ },
+ "engine": "single-pass",
+ "done": [
+  "authors/mvtec2br35h",
+  "authors/mvtec2endo",
+  "ours/mvtec2kvasir",
+  "ours/mvtec2endo",
+  "ours/mvtec2br35h",
+  "authors/mvtec2kvasir"
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "br35h": {
+   "bytes": 418168230,
+   "file": "br35h.npz",
+   "n": 3000,
+   "sha256": "e1c99901fb10d9e1a036482c9427f5799552410b9da0ecde4bd206fa0d6f425e"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "br35h",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 2
+ },
+ "map_size": 256
+}

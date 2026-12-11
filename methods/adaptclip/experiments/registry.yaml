@@ -1,0 +1,169 @@
+# One entry per experiment, written BEFORE running (AGENTS.md §5). Template:
+# - id: A2-official-mvtec2visa
+#   unit: A2
+#   purpose: official MVTec-trained checkpoint evaluated on VisA test, shots 0/1/2/4
+#   checkpoint: hf csgaobb/AdaptCLIP 12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth (sha256 ...)
+#   train_dataset: mvtec (test split)
+#   test_dataset: visa (test split; references from train split)
+#   shots_seeds: {0: [10], 1: [10, 20, 30], 2: [10, 20, 30], 4: [10, 20, 30]}
+#   command: <exact runner command>
+#   env_lock_sha256: <hash of env lock file>
+#   pass_rule: <decided before running, with its reason>
+#   stop_rule: <e.g. stop if the rehearsal differs from the patched/unpatched equality check>
+- id: G2-gate
+  unit: "G2"
+  purpose: "prove on the GPU, before any full run, that (a) the single-pass engine equals official test.py and (b) patch 0001 changes no number"
+  checkpoint: "authors' epoch_15.pth of each direction (bundle; SHA-256 = Hub values, ledgers/DATA.csv)"
+  data: "1 class per test set (visa candle, mvtec bottle), first 4 normal + first 4 anomalous test images; references from the full train split"
+  settings: "all 10 (shots, seed) for (a); 0:10 and 1:10 for (b); test.py's 7 metrics"
+  command: "kaggle/gpu1/main.py phase G2_gate (runner eval --engine official / single-pass; upstream copy without 0001 for (b))"
+  env_lock_sha256: "sha256 of env/requirements.lock.txt in the bundle (recorded in every run.json)"
+  pass_rule: "(a) and (b) byte-identical metrics_full.csv, image_scores.csv, prompt lists and logged tables (results.compare_runs) for every setting and both directions"
+  stop_rule: "(b) fails -> stop the notebook; (a) fails -> A2 runs with the official engine and the mismatch is reported"
+- id: G3-resume
+  unit: "G3"
+  purpose: "training runs on Kaggle, and resume after epoch 1 continues correctly (patch 0004)"
+  data: "mvtec bottle, first 8 normal + 8 anomalous test images (train uses the test split, as the official recipe)"
+  command: "runner train --epochs 2 (uninterrupted) vs --epochs 1 then --epochs 2 --resume-epoch 1"
+  pass_rule: "both finish; epoch_2.pth has the same keys and shapes; max parameter difference reported (not gated: GPU backward uses non-deterministic atomics)"
+  stop_rule: "different structure or a failed run -> stop before A2"
+- id: A2-official-checkpoints
+  unit: "A2"
+  purpose: "the authors' released checkpoints, official protocol, both directions (MVTec-trained -> VisA test; VisA-trained -> MVTec test)"
+  checkpoint: "hf csgaobb/AdaptCLIP rev e9f5c06, 12_4_128_train_on_{mvtec,visa}_3adapters_batch8/epoch_15.pth"
+  shots_seeds: {0: [10], 1: [10, 20, 30], 2: [10, 20, 30], 4: [10, 20, 30]}
+  metrics: "the paper's six (I-AUROC, I-AP, I-F1max, P-AUROC, P-AP = P-AUPR, P-F1max); P-AUPRO skipped (not in the paper, slow)"
+  command: "runner eval --engine single-pass (official if G2 (a) failed) --metrics <six>, one direction per T4"
+  pass_rule: "for each direction and shot count, the dataset mean I-AUROC and P-AUPR are within 1.0 point of Tables 1-2 (few-shot: mean over seeds 10/20/30 vs the printed mean). Reason: same weights and code, only GPU/library versions differ, which should move means by well under 1 point; a larger gap points to a real difference to investigate. Per-class values and all six metrics are reported against Tables 13-14 whatever the outcome, and one-shot is also compared with Tables 5-6 (KNOWLEDGE §1.3)."
+  stop_rule: "none (results are reported as they are; no retuning)"
+
+- id: B2-B3-retrain-seed10
+  unit: "B2+B3"
+  purpose: "retrain both checkpoints with the official recipe (train.py, 15 epochs, batch 8, seed 10) and evaluate each exactly as A2"
+  note: "entry written 2026-11-23, after session gpu2 had run B2 (both) and B3 (mvtec2visa); the plan (PLAN.md B2/B3 done-criteria) fixed the procedure and that B3 has no pass/fail. Recorded late: a process slip, no choice depended on the results"
+  checkpoint: "ours: B2/12_4_128_train_on_{mvtec,visa}_3adapters_batch8/epoch_15.pth (Kaggle outputs of adaptclip-repro-gpu2 / -gpu3)"
+  shots_seeds: {0: [10], 1: [10, 20, 30], 2: [10, 20, 30], 4: [10, 20, 30]}
+  metrics: "the paper's six, as A2"
+  command: "runner train (one epoch per call, resume via patch 0004 state files); runner eval --engine single-pass --metrics <six>"
+  pass_rule: "none (B3 reports the gap to the paper and to the authors' checkpoints, per class; gaps are stated with hypotheses, never retuned). For orientation only, the A2 tolerance (1.0 point) is shown next to the numbers"
+  stop_rule: "a failed epoch stops that direction; the next session resumes from the last complete epoch"
+- id: determinism-phase-A
+  unit: "AGENTS §5 determinism check"
+  purpose: "re-run one zero-shot evaluation (authors' MVTec checkpoint -> VisA, seed 10) in a new session; outputs must equal run gpu1-v2's"
+  command: "kaggle/gpu3/main.py determinism(): runner eval --direction mvtec2visa --shots 0 --engine single-pass"
+  pass_rule: "metrics_full.csv, image_scores.csv and the logged table byte-identical (results.compare_runs)"
+  stop_rule: "none; a difference is reported with what differs"
+- id: A1-proof
+  unit: "Phase 6 A1"
+  purpose: "show that training from the feature cache (patch 0005) is the official training, only faster"
+  data: "(a)+(b) subset: first 8 normal + 8 anomalous test images of one class (visa candle, mvtec bottle), first 16 train normals; (c) full datasets"
+  command: "kaggle/gpu4/main.py: feature_cache build/check; runner train --epochs 2 (uncached twice, cached once) on the subset; then runner train --feature-cache, seed 10, 15 epochs; runner eval --engine single-pass"
+  pass_rule: "(a) feature_cache check: max |cached - live| <= 1e-4 x max |live| on 2 build-aligned and 2 shifted batches, subset and full cache. (b) per epoch and loss: |cached - live_a| <= 3 x |live_b - live_a| + 1e-4 x |live_a| (live_b measures the GPU's own run-to-run noise). (c) decided now, judged on the Mac: cached seed-10 retraining vs the uncached Step B run of the same dataset: every dataset-mean metric (six metrics x 4 shot counts) within 1.0 point, and the per-epoch losses reported side by side. Reason: same data order, references and features up to float noise; training on the GPU is not bit-reproducible, so only noise-level gaps are expected; 1.0 point is the Step A tolerance. A1 is used for later Phase 6 training only if (a), (b) and (c) pass"
+  stop_rule: "(a) or (b) fails for a dataset -> that dataset trains nothing from the cache in this session; (c) fails -> seeds 20/30 from gpu4 are not reported as Phase 6 B3 results until the gap is understood"
+- id: P6-B3-training-seeds
+  unit: "Phase 6 B3"
+  purpose: "training seeds 10/20/30 (official recipe, from the feature cache) for both datasets: how much of a Step B gap is training luck"
+  checkpoint: "ours: P6/seed{10,20,30}/12_4_128_train_on_{mvtec,visa}_3adapters_batch8/epoch_15.pth (gpu4 output)"
+  shots_seeds: {0: [10], 1: [10, 20, 30], 2: [10, 20, 30], 4: [10, 20, 30]}
+  metrics: "the paper's six"
+  command: "runner train --feature-cache C --seed S; runner eval --engine single-pass --metrics <six>"
+  pass_rule: "none (a measurement): report per seed and mean +- std over the three training seeds, per class, next to the paper and the authors' checkpoints; valid only if A1-proof passes"
+  stop_rule: "deadline-aware; unfinished seeds or evaluations continue in a later session (evaluation needs no cache)"
+- id: viz1-examples
+  unit: "report pictures (owner request 2026-11-24)"
+  purpose: "example anomaly maps for the guide and slides: authors' and our retrained checkpoints, 0-shot and 1-shot"
+  data: "per test set 4 classes (visa candle/capsules/pcb1/fryum; mvtec bottle/hazelnut/metal_nut/screw), first 1 normal + first 2 defective test images each (meta.json order, not hand-picked)"
+  command: "kaggle/viz1/main.py: visualize capture (multi_eval.run with an on_batch hook) then visualize compose"
+  pass_rule: "none: pictures only; no number from this run is reported (subsets of 12 images)"
+  stop_rule: "any failure -> no pictures; nothing else depends on it"
+- id: P5-industrial-data
+  unit: "Phase 5 data (owner decision 2026-11-30: BTAD, MPDD, KSDD, DTD-Synthetic first; original sources)"
+  purpose: "download the four datasets from their original publishers, build the paper's KSDD strips, write and check meta.json"
+  data: "BTAD avires.dimi.uniud.it btad.zip (1,229,193,337 B, CC BY-SA 4.0); MPDD authors' OneDrive folder (1,628 PNG, 1,824,764,281 B, CC BY-NC-SA 4.0); KolektorSDD data.vicos.si (101,831,129 B, CC BY-NC-SA 4.0); DTD-Synthetic authors' Google Drive (356,827,011 B, licence not stated)"
+  command: "kaggle/data2/main.py (CPU notebook nanonanite/adaptclip-repro-data2), code bundle at the commit recorded in DATA2_MANIFEST.json"
+  pass_rule: "every size check passes and each meta.json equals Table 7 counts (btad 3/1799/451/290, mpdd 6/888/176/282, dtd 12/1200/357/947, ksdd 1/857/286/54) with every mask named after its image"
+  stop_rule: "any failed check stops the notebook; fix the cause (no count is ever adjusted to fit)"
+  known_difference: "KSDD: AdaCLIP's sdd-pre.py splits normal strips in os.listdir order (undefined); we use sorted order, so which strips are test differs from the authors' (counts identical)"
+- id: P5-industrial-ours
+  unit: "Phase 5 evaluation with our weights (owner 2026-11-30: ours first, authors' later)"
+  purpose: "does our retrained MVTec checkpoint generalise to four new industrial datasets like the paper's?"
+  checkpoint: "ours, Step B seed 10, 12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth, SHA-256 2ba2f60eda87a36ddf5ad674fd62f150b1f9a5f5f92bfa7f14b5cd6e8b7db9bc (run gpu2-v1)"
+  train_dataset: mvtec
+  test_datasets: [btad, mpdd, ksdd, dtd]
+  shots_seeds: "0-shot seed 10; 1/2/4-shot seeds 10/20/30 (official)"
+  command: "kaggle/gpu5/main.py: G2 gate on 4+4 images of one class per dataset, then runner eval --direction mvtec2<dataset> with the six paper metrics, then session aggregate"
+  rehearsal: "the G2 gate (tiny subsets, all 10 settings, both engines) runs first in the same session"
+  pass_rule: "none for the comparison (our weights, like Step B): reported next to Tables 1-2 and 16/17/20/21 with per-class numbers. Gate: single-pass identical to test.py (else full runs use test.py), patch 0001 changes no number (else stop)"
+  stop_rule: "gate failure on patch 0001, a missing/mismatched input hash, or any evaluation error stops the run"
+  note_2026_11_30: "gpu5-v1 finished DTD and KSDD; BTAD ran out of GPU memory (single-pass held 10 settings' pixel maps on the GPU). Fix (commit afa6530, bundle 9db17fd): maps wait in host memory, each setting's go to the GPU only while scored (exact copies; the G2 gate re-checks identity). gpu5-v2 reruns the gate and evaluates BTAD (GPU 0) and MPDD (GPU 1) only; same pass/stop rules."
+- id: P5-industrial-authors
+  unit: "Phase 5 evaluation with the authors' weights (owner 2026-11-30: 'yes go ahead pls')"
+  purpose: "do the authors' own MVTec-trained weights give the paper's numbers on BTAD, MPDD, KSDD and DTD-Synthetic?"
+  checkpoint: "authors, hf csgaobb/AdaptCLIP rev e9f5c06, 12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth, SHA-256 90b95703879af490b6ce841e141625516db63d23fdaef4cf86731b3d7bb3b1bb (in the code bundle)"
+  train_dataset: mvtec
+  test_datasets: [btad, mpdd, ksdd, dtd]
+  shots_seeds: "0-shot seed 10; 1/2/4-shot seeds 10/20/30 (official)"
+  command: "kaggle/gpu6/main.py: G2 gate on 4+4 images of one class per dataset, then runner eval --direction mvtec2<dataset> (GPU 0: DTD then KSDD; GPU 1: BTAD then MPDD)"
+  rehearsal: "the G2 gate (tiny subsets, all 10 settings, both engines) runs first in the same session"
+  pass_rule: "as Step A (A2): for each shot count the dataset mean I-AUROC and P-AUPR within 1.0 point of Tables 1-2 (authors' arithmetic). Exception decided in advance: KSDD's normal train/test split cannot be the authors' (file-system order in sdd-pre.py; ours is sorted), so a KSDD miss is reported, not counted as a failure of the checkpoint"
+  stop_rule: "gate failure on patch 0001, a missing/mismatched input hash, or any evaluation error stops the run"
+  estimate: "~45-50 min wall on T4 x2 [E, from gpu5-v1/v2 times]"
+- id: P5-medical
+  unit: "Phase 5 medical sets with both checkpoints (owner 2026-12-01: 'just do both weights')"
+  purpose: "do the authors' and our MVTec-trained weights give the paper's Br35H, Kvasir and Endo numbers (Tables 1, 2, 22)?"
+  checkpoint: "authors: hf csgaobb/AdaptCLIP e9f5c06 mvtec epoch 15, SHA-256 90b95703...b3b1bb (code bundle); ours: B2 seed 10 gpu2-v1 mvtec epoch 15, SHA-256 2ba2f60e...db9bc"
+  train_dataset: mvtec
+  test_datasets: [br35h, kvasir, endo]
+  data: "AnomalyVFM-Repro's verified copies on this Kaggle account, read only (DATA.csv rows *_anomalyvfm): Br35H yes/no folders, EndoTect test zip, figshare Polyp DataSet.zip (Kvasir). Covid not available (no source yet)."
+  shots_seeds: "0-shot seed 10; 1/2/4-shot seeds 10/20/30 (official); references from the test split (no train split: dataset.py fallback, as the paper states for Kvasir/Endo; Br35H likewise has no train split in Table 7)"
+  metrics: "Br35H: I-AUROC, I-AUPR, I-F1max; Kvasir, Endo: P-AUROC, P-AUPR, P-F1max (Table 22 defines only these)"
+  command: "kaggle/gpu7/main.py: data checks (hashes, Table 7 counts, image modes), G2 gate per direction, then runner eval per (checkpoint, direction): GPU 0 authors br35h, endo, kvasir; GPU 1 ours kvasir, endo, br35h; Kvasir in two passes (shots 0-1, 2-4), pixel metrics on the CPU"
+  rehearsal: "the G2 gate (tiny subsets, all 10 settings, both engines) runs first in the same session"
+  pass_rule: "authors' checkpoint only, as Step A: for each shot count the dataset mean of the set's headline metric (Br35H I-AUROC, Table 1; Kvasir and Endo P-AUPR, Table 2) within 1.0 point of the paper (authors' arithmetic). Ours: reported, no pass rule. Known caveat written in advance: few-shot references are drawn from the test split, so reference choice depends on the image order in meta.json (ours sorted; the authors' unknown); a few-shot miss with a zero-shot match is reported as such"
+  stop_rule: "a missing/mismatched input hash or count, an image mode test.py cannot read, a gate failure on patch 0001, or any evaluation error stops the run"
+  estimate: "~1.75-2.25 h wall on T4 x2 [E: ~0.9 s per image forward from gpu5/gpu6; Kvasir twice; CPU pixel metrics unmeasured on Kaggle]"
+  outcome: "gpu7-v2: zero-shot PASS on all three (within 0.1), few-shot FAIL (DECISIONS 2026-12-01)"
+
+- id: P5-medical-br35h-normal-refs
+  unit: "Br35H few-shot with normal-only references (owner 2026-12-01: 'Yes, rerun Br35H')"
+  purpose: "is the Br35H few-shot gap of gpu7-v2 (I-AUROC -8 to -13) caused by tumour scans drawn as references? A diagnosis chosen after seeing the result, labelled as such: the paper's text speaks only of normal image prompts for Br35H, and AdaCLIP's Br35H writer expects a train/ folder"
+  checkpoint: "authors (GPU 0) and ours (GPU 1), as P5-medical"
+  train_dataset: mvtec
+  test_datasets: [br35h]
+  data: "as P5-medical; meta.json 'train' = the 1,500 normal test scans in test order (meta.write_medical_meta normal_references); queries unchanged; equal to the anomaly == 0 filter the authors recommend in issue #14"
+  shots_seeds: "0-shot seed 10; 1/2/4-shot seeds 10/20/30 (official)"
+  metrics: "I-AUROC, I-AUPR, I-F1max"
+  command: "kaggle/gpu8/main.py: data checks, G2 gate (authors), runner eval of mvtec2br35h on both GPUs, outputs in P5_normal_refs/<authors|ours>"
+  rehearsal: "the G2 gate runs first in the same session, on the new meta.json"
+  pass_rule: "authors' checkpoint: few-shot dataset mean I-AUROC within 1.0 of Table 1 (93.7/94.0/93.7). Zero-shot uses no references, so its results must be byte-identical to gpu7-v2 (determinism check). Ours: reported. A pass shows the paper's numbers are reachable with normal references; it does not prove which images the authors used"
+  stop_rule: "as P5-medical"
+  estimate: "~1.25 h wall [E: gpu7-v2 setup 29 min incl. gate; Br35H 44-49 min per checkpoint, both GPUs in parallel]"
+  outcome: "gpu8-v1: authors few-shot I-AUROC 93.0/94.6/94.6 vs 93.7/94.0/93.7 PASS; zero-shot byte-identical to gpu7-v2 (DECISIONS 2026-12-01)"
+
+- id: P7-data
+  unit: "Phase 7 data: KSDD2 download and DAGM meta (owner 2026-12-07, DECISIONS 2026-12-07 x2)"
+  purpose: "make KSDD2 and DAGM available on Kaggle with checked counts and mask pairing before any GPU time"
+  data: "KSDD2: data.vicos.si/datasets/KSDD/KolektorSDD2.zip (853,126,555 B, CC BY-NC-SA 4.0); DAGM: attached Kaggle dataset mhskjelvareid/dagm-2007-competition-dataset-optical-inspection (read only)"
+  command: "kaggle/data3/main.py (CPU, internet on)"
+  pass_rule: "KSDD2 counts = vicos.si page (test 894 normal + 110 defective; 2,085 train normals); DAGM counts = the dataset description (test 7,000 + 1,050; 7,000 train normals, 10 classes); every defective image has its own mask; zip has no unsafe member"
+  stop_rule: "any count, size or pairing mismatch stops the notebook"
+  estimate: "~10-15 min CPU [E]"
+
+- id: P7-parity
+  unit: "Phase 7 parity gate (owner 2026-12-07 item 2), fixed before any Phase 7 run"
+  purpose: "does the shared 10-metric evaluator (fullmetrics.py) reproduce the metrics AdaptCLIP already recorded for our checkpoints?"
+  rule: "parity.py: for every dataset in parity.REFERENCE_RUNS the new run's seed-mean x100 of I-AUROC, I-F1max, P-AUROC, P-F1max and the trapezoid I-AUPR/P-AUPR columns must be within 0.2 points of ledgers/RESULTS.csv on every class row and the mean row, for every shot count the new run covers; no recorded value may be missing. In the same runs the official evaluator still runs on these datasets, so its metrics_full.csv must also match RESULTS.csv (determinism)."
+  on_fail: "stop, report per-class numbers; no retuning"
+
+- id: P7-adaptclip
+  unit: "Phase 7 AdaptCLIP benchmark, our checkpoints (owner 2026-12-07 items 1-5)"
+  checkpoint: "ours: B2 seed 10 epoch 15; MVTec-trained (SHA-256 2ba2f60e...db9bc) for every set but MVTec AD; VisA-trained for MVTec AD (DATA.csv)"
+  test_datasets: [mvtec, visa, btad, mpdd, ksdd, dtd, br35h, headct, brainmri, ksdd2, dagm, isic, clinicdb, colondb, kvasir, endo, tn3k]
+  shots_seeds: "0-shot seed 10 everywhere; 1/2/4-shot seeds 10/20/30 on mvtec, visa, btad, mpdd, ksdd, dtd, br35h, headct, brainmri, ksdd2, dagm (normal-only references: train normals, or the normal test scans for br35h/headct/brainmri as gpu8-v1); zero-shot only on isic, clinicdb, colondb, kvasir, endo, tn3k"
+  metrics: "fullmetrics.py 10 metrics at each set's levels (image-only: br35h, headct, brainmri; pixel-only: isic, clinicdb, colondb, kvasir, endo, tn3k); official evaluator too on the 9 sets with earlier results"
+  maps: "256x256 float16 maps + scores + ids for 0-shot seed 10 and 1/2/4-shot seed 10, private Kaggle output"
+  command: "kaggle/gpu9.. notebooks (to be written): runner eval --direction ... --map-runs 0:10 1:10 2:10 4:10 [--no-official]"
+  rehearsal: "smoke run on a tiny subset first (one class, a few images, all settings) in the same session"
+  pass_rule: "P7-parity on the 9 measured sets; new sets: reported, no pass rule"
+  stop_rule: "a parity failure, a missing/mismatched input hash or count, or any evaluation error stops the run"
+  estimate: "~6 GPU-h of T4 work incl. DAGM ~2.7 h [E, ~20 min per 1,000 images for 10 settings], split over sessions using both GPUs"

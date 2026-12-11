@@ -1,0 +1,68 @@
+{
+ "kind": "adaptclip-repro-data",
+ "repo_commit": "e1e1068124d1183813fbd67cef3942c6a27f1919",
+ "files": {
+  "visa": {
+   "url": "https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar",
+   "file": "VisA_20220922.tar",
+   "bytes": 1929840640,
+   "sha256": "2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362",
+   "attempts": 1,
+   "seconds": 57.3
+  },
+  "visa_split": {
+   "url": "https://raw.githubusercontent.com/amazon-science/spot-diff/2a692ab575001cbde74d402d897a7286086c6199/split_csv/1cls.csv",
+   "file": "1cls.csv",
+   "bytes": 660329,
+   "sha256": "a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995",
+   "attempts": 1,
+   "seconds": 0.3
+  },
+  "mvtec": {
+   "url": "https://www.mydrive.ch/shares/163178/c8212c2166a9e4dfe22dd1bed476a345/download/420938113-1629960298/mvtec_anomaly_detection.tar.xz",
+   "file": "mvtec_anomaly_detection.tar.xz",
+   "bytes": 5264982680,
+   "sha256": "cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d",
+   "attempts": 1,
+   "seconds": 171.9
+  },
+  "clip": {
+   "url": "https://openaipublic.azureedge.net/clip/models/3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02/ViT-L-14-336px.pt",
+   "file": "ViT-L-14-336px.pt",
+   "bytes": 934088680,
+   "sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+   "attempts": 1,
+   "seconds": 8.0
+  },
+  "visa_meta": {
+   "file": "visa/meta.json",
+   "sha256": "238609b36f47d4a87772b90697ebdf43edb6067d81d4893008b02fc5575b8451",
+   "root_inside_archive": "."
+  },
+  "mvtec_meta": {
+   "file": "mvtec/meta.json",
+   "sha256": "3b612708e6ca13eb0ac4cd8aba1d26579b754c7aadc06b9076485ef8971d040a",
+   "root_inside_archive": "."
+  }
+ },
+ "counts": {
+  "visa": {
+   "classes": 12,
+   "train_normal": 8659,
+   "test_normal": 962,
+   "test_anomaly": 1200,
+   "train_anomaly": 0
+  },
+  "mvtec": {
+   "classes": 15,
+   "train_normal": 3629,
+   "test_normal": 467,
+   "test_anomaly": 1258,
+   "train_anomaly": 0
+  }
+ },
+ "python": "3.13.18",
+ "meta_venv_pandas": "2.2.1",
+ "finished_utc": "2026-11-22T12:03:17Z",
+ "seconds": 315
+}

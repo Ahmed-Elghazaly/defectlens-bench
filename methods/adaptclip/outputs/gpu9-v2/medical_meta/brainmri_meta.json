@@ -1,0 +1,2467 @@
+{
+    "train": {
+        "brainmri": [
+            {
+                "img_path": "no/1 no.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/10 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/11 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/12 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/13 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/14 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/15 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/17 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/18 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/19 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/2 no.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/20 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/21 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/22 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/23 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/24 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/25 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/26 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/27 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/28 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/29 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/3 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/30 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/31 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/32 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/33 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/34 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/35 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/36 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/37 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/38 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/39 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/4 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/40 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/41 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/42 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/43 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/44no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/45 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/46 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/47 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/48 no.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/49 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/5 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/50 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/6 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/7 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/8 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/9 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N1.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N11.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N15.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N16.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N17.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N19.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N2.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N20.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N21.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N22.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N26.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N3.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N5.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N6.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No11.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No12.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No13.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No14.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No15.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No16.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No17.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No18.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No19.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No20.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No21.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No22.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 1.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 10.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 100.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 2.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 3.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 4.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 5.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 6.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 7.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 8.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 89.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 9.png",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 90.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 91.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 92.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 923.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 94.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 95.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 96.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 97.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 98.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 99.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            }
+        ]
+    },
+    "test": {
+        "brainmri": [
+            {
+                "img_path": "no/1 no.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/10 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/11 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/12 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/13 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/14 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/15 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/17 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/18 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/19 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/2 no.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/20 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/21 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/22 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/23 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/24 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/25 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/26 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/27 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/28 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/29 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/3 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/30 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/31 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/32 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/33 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/34 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/35 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/36 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/37 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/38 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/39 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/4 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/40 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/41 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/42 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/43 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/44no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/45 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/46 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/47 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/48 no.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/49 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/5 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/50 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/6 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/7 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/8 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/9 no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N1.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N11.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N15.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N16.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N17.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N19.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N2.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N20.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N21.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N22.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N26.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N3.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N5.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/N6.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No11.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No12.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No13.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No14.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No15.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No16.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No17.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No18.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No19.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No20.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No21.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/No22.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 1.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 10.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 100.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 2.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 3.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 4.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 5.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 6.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 7.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 8.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 89.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 9.png",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 90.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 91.jpeg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 92.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 923.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 94.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 95.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 96.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 97.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 98.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no 99.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "no/no.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "no",
+                "anomaly": 0
+            },
+            {
+                "img_path": "yes/Y1.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y10.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y100.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y101.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y102.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y103.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y104.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y105.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y106.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y107.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y108.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y109.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y11.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y111.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y112.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y113.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y114.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y115.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y116.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y117.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y12.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y120.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y13.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y14.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y146.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y147.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y148.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y15.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y153.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y154.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y155.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y156.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y157.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y158.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y159.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y16.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y160.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y161.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y162.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y163.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y164.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y165.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y166.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y167.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y168.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y169.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y17.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y170.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y18.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y180.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y181.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y182.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y183.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y184.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y185.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y186.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y187.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y188.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y19.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y192.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y193.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y194.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y195.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y2.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y20.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y21.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y22.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y23.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y24.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y242.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y243.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y244.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y245.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y246.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y247.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y248.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y249.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y25.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y250.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y251.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y252.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y253.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y254.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y255.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y256.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y257.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y258.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y259.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y26.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y27.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y28.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y29.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y3.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y30.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y31.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y32.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y33.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y34.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y35.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y36.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y37.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y38.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y39.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y4.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y40.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y41.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y42.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y44.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y45.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y46.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y47.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y49.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y50.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y51.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y52.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y53.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y54.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y55.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y56.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y58.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y59.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y6.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y60.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y61.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y62.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y65.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y66.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y67.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y69.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y7.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y70.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y71.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y73.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y74.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y75.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y76.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y77.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y78.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y79.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y8.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y81.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y82.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y85.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y86.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y89.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y9.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y90.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y91.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y92.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y92.png",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y95.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y96.jpg",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y97.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y98.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            },
+            {
+                "img_path": "yes/Y99.JPG",
+                "mask_path": "",
+                "cls_name": "brainmri",
+                "specie_name": "yes",
+                "anomaly": 1
+            }
+        ]
+    }
+}

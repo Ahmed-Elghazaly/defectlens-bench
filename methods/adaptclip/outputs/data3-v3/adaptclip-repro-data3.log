@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":15.199282199,"data":"[     14 s] code bundle OK: repo efe124bc603a0c012cb9abe9e3fbe1661d17a0e6\n"}
+,{"stream_name":"stdout","time":15.199376649,"data":"[     14 s] downloading KSDD2 (0.85 GB)\n"}
+,{"stream_name":"stdout","time":77.561382562,"data":"[     77 s]   ok: sha256 edcdb486809b24f1d17b785e30c52fafc5999554dd5fe18ddf77b61ceb6f36a8\n"}
+,{"stream_name":"stdout","time":82.95243165,"data":"[     82 s]   ksdd2 counts {'classes': 1, 'train_normal': 2085, 'test_normal': 894, 'test_anomaly': 110, 'train_anomaly': 0}\n"}
+,{"stream_name":"stdout","time":114.065278536,"data":"[    113 s] DAGM root /kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload\n"}
+,{"stream_name":"stderr","time":115.49656297,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":115.49690906,"data":"  File \"/kaggle/src/script.py\", line 68, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":115.49692438,"data":"    counts[\"dagm\"] = meta.check_meta(\"dagm\", info, linked)\n"}
+,{"stream_name":"stderr","time":115.496930109,"data":"                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":115.49693478,"data":"  File \"/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/src/adaptclip_repro/meta.py\", line 254, in check_meta\n"}
+,{"stream_name":"stderr","time":115.496940549,"data":"    raise ValueError(f\"{dataset} meta.json counts {counts} != expected {expected}\")\n"}
+,{"stream_name":"stderr","time":115.496945709,"data":"ValueError: dagm meta.json counts {'classes': 10, 'train_normal': 7004, 'test_normal': 6996, 'test_anomaly': 1054, 'train_anomaly': 0} != expected {'classes': 10, 'train_normal': 7000, 'test_normal': 7000, 'test_anomaly': 1050, 'train_anomaly': 0}\n"}
+,{"stream_name":"stderr","time":117.702866868,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":117.702903148,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":118.000085748,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":118.000123738,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":119.534076301,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":120.592010289,"data":"[NbConvertApp] Writing 293961 bytes to __results__.html\n"}
+]

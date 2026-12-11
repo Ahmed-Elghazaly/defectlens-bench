@@ -1,0 +1,6 @@
+26-11-30 09:33:12.931 - INFO: 
+loading model from: /kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-11-30 09:33:20.493 - INFO: 
+|          Name          |  I-AUROC  |  I-AP  |  I-F1max  |  P-AUROC  |  P-AP  |  P-F1max  |  P-AUPRO  |
+|:----------------------:|:---------:|:------:|:---------:|:---------:|:------:|:---------:|:---------:|
+| electrical commutators |   62.5    |  65.8  |   72.7    |   97.5    |  21.6  |   31.1    |   75.8    |

@@ -1,0 +1,6 @@
+26-12-01 18:46:22.359 - INFO: 
+loading model from: /kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-12-01 18:46:22.360 - INFO: 
+|  Name  |  I-AUROC  |  I-AP  |  I-F1max  |
+|:------:|:---------:|:------:|:---------:|
+| br35h  |   88.5    |  86.7  |   82.3    |

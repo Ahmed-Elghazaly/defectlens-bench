@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":19.85424717,"data":"\n"}
+,{"stream_name":"stdout","time":19.85428781,"data":"===== [      0 s] inputs =====\n"}
+,{"stream_name":"stdout","time":98.342356725,"data":"\n"}
+,{"stream_name":"stdout","time":98.342388496,"data":"===== [     78 s] environment =====\n"}
+,{"stream_name":"stdout","time":158.540617714,"data":"\n"}
+,{"stream_name":"stdout","time":158.540669845,"data":"===== [    139 s] data =====\n"}
+,{"stream_name":"stdout","time":645.212591963,"data":"\n"}
+,{"stream_name":"stdout","time":645.21264415,"data":"===== [    625 s] G2_gate =====\n"}
+,{"stream_name":"stdout","time":1055.738777114,"data":"\n"}
+,{"stream_name":"stdout","time":1055.738929358,"data":"===== [   1036 s] smoke =====\n"}
+,{"stream_name":"stdout","time":1546.012547335,"data":"\n"}
+,{"stream_name":"stdout","time":1546.012584579,"data":"===== [   1526 s] evaluation =====\n"}
+,{"stream_name":"stdout","time":11760.745147723,"data":"\n"}
+,{"stream_name":"stdout","time":11760.74842889,"data":"===== [  11741 s] maps_index =====\n"}
+,{"stream_name":"stdout","time":11760.795539471,"data":"\n"}
+,{"stream_name":"stdout","time":11760.795558902,"data":"===== [  11741 s] done =====\n"}
+,{"stream_name":"stdout","time":11760.795937344,"data":"{\"ok\": true, \"phase\": \"done\"}\n"}
+,{"stream_name":"stderr","time":11763.155004394,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":11763.155042726,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":11763.416248227,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":11763.416279032,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11764.798031432,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":11765.734840118,"data":"[NbConvertApp] Writing 318190 bytes to __results__.html\n"}
+]

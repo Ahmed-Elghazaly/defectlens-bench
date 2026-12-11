@@ -1,0 +1,45 @@
+[{"stream_name":"stdout","time":11.968264471,"data":"[     11 s] code bundle OK: repo e1e1068124d1183813fbd67cef3942c6a27f1919, upstream 354d9e3332ec5348b3d8e4439111d34f8e94c0a9\n"}
+,{"stream_name":"stdout","time":11.968378682,"data":"[     11 s] downloading visa (1.93 GB)\n"}
+,{"stream_name":"stdout","time":69.22899418,"data":"[     68 s]   ok visa: sha256 2eb8690c803ab37de0324772964100169ec8ba1fa3f7e94291c9ca673f40f362\n"}
+,{"stream_name":"stdout","time":69.229040002,"data":"[     68 s] downloading visa_split (0.00 GB)\n"}
+,{"stream_name":"stdout","time":69.524063585,"data":"[     68 s]   ok visa_split: sha256 a48557e6033318cb90556f706196bc9d247a776a23ea51aecee5a80dd0332995\n"}
+,{"stream_name":"stdout","time":69.524119994,"data":"[     68 s] downloading mvtec (5.26 GB)\n"}
+,{"stream_name":"stdout","time":241.381718536,"data":"[    240 s]   ok mvtec: sha256 cf4313b13603bec67abb49ca959488f7eedce2a9f7795ec54446c649ac98cd3d\n"}
+,{"stream_name":"stdout","time":241.381766784,"data":"[    240 s] downloading clip (0.93 GB)\n"}
+,{"stream_name":"stdout","time":249.401550821,"data":"[    248 s]   ok clip: sha256 3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02\n"}
+,{"stream_name":"stderr","time":256.659967166,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":257.055929647,"data":"Using CPython 3.12.3 interpreter at: /usr/bin/python3.12\n"}
+,{"stream_name":"stderr","time":257.05596336,"data":"Creating virtual environment at: /tmp/adaptclip_data/venv\n"}
+,{"stream_name":"stderr","time":257.056951051,"data":"Activate with: source /tmp/adaptclip_data/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":257.132600807,"data":"Using Python 3.12.3 environment at: /tmp/adaptclip_data/venv\n"}
+,{"stream_name":"stderr","time":257.42355094,"data":"Resolved 6 packages in 289ms\n"}
+,{"stream_name":"stderr","time":257.491928116,"data":"Downloading numpy (17.1MiB)\n"}
+,{"stream_name":"stderr","time":257.519199476,"data":"Downloading pandas (12.2MiB)\n"}
+,{"stream_name":"stderr","time":257.914129502,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":257.923548847,"data":" Downloaded pandas\n"}
+,{"stream_name":"stderr","time":257.924144706,"data":"Prepared 6 packages in 500ms\n"}
+,{"stream_name":"stderr","time":257.969768098,"data":"Installed 6 packages in 45ms\n"}
+,{"stream_name":"stderr","time":257.969937164,"data":" + numpy==1.26.2\n"}
+,{"stream_name":"stderr","time":257.969991572,"data":" + pandas==2.2.1\n"}
+,{"stream_name":"stderr","time":257.97000263,"data":" + python-dateutil==2.9.0.post0\n"}
+,{"stream_name":"stderr","time":257.970009085,"data":" + pytz==2025.2\n"}
+,{"stream_name":"stderr","time":257.970013812,"data":" + six==1.17.0\n"}
+,{"stream_name":"stderr","time":257.970092952,"data":" + tzdata==2025.3\n"}
+,{"stream_name":"stdout","time":257.974931363,"data":"[    257 s] extracting visa\n"}
+,{"stream_name":"stdout","time":266.417185069,"data":"[    265 s] writing meta.json for visa at root /tmp/adaptclip_data/extract/visa\n"}
+,{"stream_name":"stdout","time":270.896134694,"data":"normal_samples 962 anomaly_samples 1200\n"}
+,{"stream_name":"stdout","time":270.896176337,"data":"meta.json OK: {'classes': 12, 'train_normal': 8659, 'test_normal': 962, 'test_anomaly': 1200, 'train_anomaly': 0}\n"}
+,{"stream_name":"stdout","time":270.896183462,"data":"\n"}
+,{"stream_name":"stdout","time":271.611329904,"data":"[    270 s] extracting mvtec\n"}
+,{"stream_name":"stdout","time":314.353276608,"data":"[    313 s] writing meta.json for mvtec at root /tmp/adaptclip_data/extract/mvtec\n"}
+,{"stream_name":"stdout","time":314.59459104,"data":"normal_samples 467 anomaly_samples 1258\n"}
+,{"stream_name":"stdout","time":314.594630294,"data":"meta.json OK: {'classes': 15, 'train_normal': 3629, 'test_normal': 467, 'test_anomaly': 1258, 'train_anomaly': 0}\n"}
+,{"stream_name":"stdout","time":314.594642348,"data":"\n"}
+,{"stream_name":"stdout","time":316.350448852,"data":"[    315 s] DONE: {\"visa\": {\"classes\": 12, \"train_normal\": 8659, \"test_normal\": 962, \"test_anomaly\": 1200, \"train_anomaly\": 0}, \"mvtec\": {\"classes\": 15, \"train_normal\": 3629, \"test_normal\": 467, \"test_anomaly\": 1258, \"train_anomaly\": 0}}\n"}
+,{"stream_name":"stderr","time":319.142942963,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":319.143004239,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":319.509081039,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":319.509108144,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":320.675493963,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":322.070746272,"data":"[NbConvertApp] Writing 298722 bytes to __results__.html\n"}
+]

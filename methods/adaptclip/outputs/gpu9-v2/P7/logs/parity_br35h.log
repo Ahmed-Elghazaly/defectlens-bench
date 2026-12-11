@@ -1,0 +1,1 @@
+{"reference_run": "gpu8-v1-P5nref-ours-mvtec2br35h", "n_compared": 12, "n_fail": 0, "max_abs_delta": 4.550569029504459e-05, "pass": true}

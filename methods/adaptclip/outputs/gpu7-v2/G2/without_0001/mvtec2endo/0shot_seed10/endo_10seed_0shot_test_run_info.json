@@ -1,0 +1,11 @@
+{
+  "n_images": 8,
+  "n_classes": 1,
+  "k_shots": 0,
+  "seed": 10,
+  "forward_seconds": 4.884864113999811,
+  "metric_seconds": 0.11975449800002025,
+  "device": "Tesla T4",
+  "peak_gpu_mem_allocated_bytes": 5231263744,
+  "peak_gpu_mem_reserved_bytes": 5333057536
+}

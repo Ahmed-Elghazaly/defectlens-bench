@@ -1,0 +1,3 @@
+Name,I-AUROC,I-AP,I-F1max,P-AUROC,P-AP,P-F1max,P-AUPRO
+electrical commutators,62.5,68.9,75.0,96.3,22.1,31.1,56.6
+Mean,62.5,68.9,75.0,96.3,22.1,31.1,56.6

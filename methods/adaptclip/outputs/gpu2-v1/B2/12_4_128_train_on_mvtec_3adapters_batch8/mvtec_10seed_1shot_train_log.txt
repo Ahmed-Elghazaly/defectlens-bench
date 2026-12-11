@@ -1,0 +1,89 @@
+26-11-22 19:38:42.056 - INFO: 
+
+26-11-22 19:38:42.056 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=1, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=0)
+26-11-22 20:12:54.956 - INFO: epoch [1/1], global_loss:2.9755, local_loss:5.0919
+26-11-22 20:12:54.957 - INFO: repro epoch=1 global_loss=2.9755127407886364 local_loss=5.091882795095444 seconds=2037.7 peak_mem_bytes=5886283264
+26-11-22 20:13:09.444 - INFO: 
+
+26-11-22 20:13:09.445 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=2, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=1)
+26-11-22 20:13:25.055 - INFO: resumed after epoch 1 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-22 20:46:48.476 - INFO: epoch [2/2], global_loss:2.4849, local_loss:4.2721
+26-11-22 20:46:48.477 - INFO: repro epoch=2 global_loss=2.48493586535807 local_loss=4.272076378266017 seconds=2003.4 peak_mem_bytes=5893777408
+26-11-22 20:47:02.777 - INFO: 
+
+26-11-22 20:47:02.777 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=3, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=2)
+26-11-22 20:47:18.293 - INFO: resumed after epoch 2 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-22 21:20:46.942 - INFO: epoch [3/3], global_loss:2.3132, local_loss:3.9987
+26-11-22 21:20:46.943 - INFO: repro epoch=3 global_loss=2.3132157245719873 local_loss=3.9987141876309007 seconds=2008.6 peak_mem_bytes=5893777408
+26-11-22 21:21:00.892 - INFO: 
+
+26-11-22 21:21:00.893 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=4, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=3)
+26-11-22 21:21:16.366 - INFO: resumed after epoch 3 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-22 21:54:47.463 - INFO: epoch [4/4], global_loss:2.1549, local_loss:3.8237
+26-11-22 21:54:47.463 - INFO: repro epoch=4 global_loss=2.15490359592217 local_loss=3.82367620755125 seconds=2011.1 peak_mem_bytes=5893777408
+26-11-22 21:55:01.554 - INFO: 
+
+26-11-22 21:55:01.554 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=5, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=4)
+26-11-22 21:55:17.003 - INFO: resumed after epoch 4 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-22 22:28:34.228 - INFO: epoch [5/5], global_loss:2.1553, local_loss:3.7002
+26-11-22 22:28:34.230 - INFO: repro epoch=5 global_loss=2.1553389598374015 local_loss=3.7002213409653417 seconds=1997.2 peak_mem_bytes=5893777408
+26-11-22 22:28:48.606 - INFO: 
+
+26-11-22 22:28:48.606 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=6, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=5)
+26-11-22 22:29:04.021 - INFO: resumed after epoch 5 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-22 23:02:32.152 - INFO: epoch [6/6], global_loss:2.0042, local_loss:3.5746
+26-11-22 23:02:32.152 - INFO: repro epoch=6 global_loss=2.0041781158910856 local_loss=3.574649766639427 seconds=2008.1 peak_mem_bytes=5893777408
+26-11-22 23:02:46.626 - INFO: 
+
+26-11-22 23:02:46.626 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=7, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=6)
+26-11-22 23:03:01.907 - INFO: resumed after epoch 6 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-22 23:36:28.481 - INFO: epoch [7/7], global_loss:1.9403, local_loss:3.5386
+26-11-22 23:36:28.482 - INFO: repro epoch=7 global_loss=1.9402764298849635 local_loss=3.5386202931404114 seconds=2006.6 peak_mem_bytes=5893777408
+26-11-22 23:36:42.256 - INFO: 
+
+26-11-22 23:36:42.256 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=8, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=7)
+26-11-22 23:36:57.642 - INFO: resumed after epoch 7 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-23 00:10:24.033 - INFO: epoch [8/8], global_loss:1.9119, local_loss:3.5069
+26-11-23 00:10:24.033 - INFO: repro epoch=8 global_loss=1.9119106716027967 local_loss=3.506917718384001 seconds=2006.4 peak_mem_bytes=5893777408
+26-11-23 00:10:37.789 - INFO: 
+
+26-11-23 00:10:37.789 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=9, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=8)
+26-11-23 00:10:53.732 - INFO: resumed after epoch 8 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-23 00:44:09.431 - INFO: epoch [9/9], global_loss:1.8176, local_loss:3.4299
+26-11-23 00:44:09.431 - INFO: repro epoch=9 global_loss=1.8175790997015104 local_loss=3.4299210906028748 seconds=1995.7 peak_mem_bytes=5893777408
+26-11-23 00:44:23.240 - INFO: 
+
+26-11-23 00:44:23.240 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=10, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=9)
+26-11-23 00:44:39.022 - INFO: resumed after epoch 9 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-23 01:17:59.946 - INFO: epoch [10/10], global_loss:1.8032, local_loss:3.3654
+26-11-23 01:17:59.946 - INFO: repro epoch=10 global_loss=1.8031841040485435 local_loss=3.3654346377761275 seconds=2000.9 peak_mem_bytes=5893777408
+26-11-23 01:18:13.675 - INFO: 
+
+26-11-23 01:18:13.675 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=11, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=10)
+26-11-23 01:18:29.228 - INFO: resumed after epoch 10 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-23 01:51:53.997 - INFO: epoch [11/11], global_loss:1.7951, local_loss:3.3374
+26-11-23 01:51:53.998 - INFO: repro epoch=11 global_loss=1.795149783845301 local_loss=3.3373697808495275 seconds=2004.8 peak_mem_bytes=5893777408
+26-11-23 01:52:07.695 - INFO: 
+
+26-11-23 01:52:07.695 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=12, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=11)
+26-11-23 01:52:23.018 - INFO: resumed after epoch 11 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-23 02:25:41.749 - INFO: epoch [12/12], global_loss:1.7334, local_loss:3.3023
+26-11-23 02:25:41.750 - INFO: repro epoch=12 global_loss=1.73338097665045 local_loss=3.302253735286218 seconds=1998.7 peak_mem_bytes=5893777408
+26-11-23 02:25:55.260 - INFO: 
+
+26-11-23 02:25:55.260 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=13, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=12)
+26-11-23 02:26:10.501 - INFO: resumed after epoch 12 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-23 02:59:28.207 - INFO: epoch [13/13], global_loss:1.7507, local_loss:3.2930
+26-11-23 02:59:28.208 - INFO: repro epoch=13 global_loss=1.7506620406552598 local_loss=3.2930024431811438 seconds=1997.7 peak_mem_bytes=5893777408
+26-11-23 02:59:41.248 - INFO: 
+
+26-11-23 02:59:41.248 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=14, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=13)
+26-11-23 02:59:56.445 - INFO: resumed after epoch 13 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-23 03:33:18.093 - INFO: epoch [14/14], global_loss:1.7292, local_loss:3.2333
+26-11-23 03:33:18.094 - INFO: repro epoch=14 global_loss=1.729240817880189 local_loss=3.2332874955954374 seconds=2001.6 peak_mem_bytes=5893777408
+26-11-23 03:33:31.973 - INFO: 
+
+26-11-23 03:33:31.973 - INFO: Namespace(train_data_path='/tmp/r/data/mvtec', save_path='/kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8', dataset='mvtec', pretrained_model='ViT-L/14@336px', n_ctx=12, features_list=[6, 12, 18, 24], epoch=15, learning_rate=0.001, batch_size=8, image_size=518, print_freq=1, save_freq=1, seed=10, k_shots=1, visual_learner=True, textual_learner=True, pq_learner=True, vl_reduction=4, pq_mid_dim=128, pq_context=True, resume_epoch=14)
+26-11-23 03:33:47.484 - INFO: resumed after epoch 14 from /kaggle/working/B2/12_4_128_train_on_mvtec_3adapters_batch8
+26-11-23 04:07:07.397 - INFO: epoch [15/15], global_loss:1.7643, local_loss:3.2073
+26-11-23 04:07:07.398 - INFO: repro epoch=15 global_loss=1.764294343000209 local_loss=3.2073291076554193 seconds=1999.9 peak_mem_bytes=5893777408

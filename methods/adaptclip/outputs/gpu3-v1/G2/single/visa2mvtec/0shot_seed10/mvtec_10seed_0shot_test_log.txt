@@ -1,0 +1,6 @@
+26-11-23 06:58:29.334 - INFO: 
+loading model from: /tmp/r/bundle/checkpoints/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth
+26-11-23 06:58:29.335 - INFO: 
+|  Name  |  I-AUROC  |  I-AP  |  I-F1max  |  P-AUROC  |  P-AP  |  P-F1max  |  P-AUPRO  |
+|:------:|:---------:|:------:|:---------:|:---------:|:------:|:---------:|:---------:|
+| bottle |   100.0   |  93.8  |   100.0   |   99.0    |  81.1  |   76.6    |   97.7    |

@@ -1,0 +1,13 @@
+{
+  "engine": "single_pass",
+  "n_images": 741,
+  "n_classes": 3,
+  "k_shots": 4,
+  "seed": 20,
+  "shared_forward_seconds": 671.8553101550001,
+  "n_settings_sharing_forward": 10,
+  "metric_seconds": 2.2551537130002544,
+  "device": "Tesla T4",
+  "peak_gpu_mem_allocated_bytes": 10018066432,
+  "peak_gpu_mem_reserved_bytes": 12371099648
+}

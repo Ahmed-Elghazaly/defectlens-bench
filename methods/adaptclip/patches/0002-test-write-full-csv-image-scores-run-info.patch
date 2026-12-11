@@ -1,0 +1,93 @@
+AdaptCLIP-Repro patch 0002 for gaobb/AdaptCLIP @ 354d9e3332ec5348b3d8e4439111d34f8e94c0a9 (apply with: git apply)
+What: test.py: after the official table is logged, also write <dataset>_<seed>seed_<k>shot_test_metrics_full.csv (the same table, unrounded), ..._image_scores.csv (per image: path, class, label, final score, VA/TA/PQA scores, map maximum) and ..._run_info.json (forward and metric seconds, peak GPU memory, device).
+Why: the official script only logs a 1-decimal table; per-image scores let us recompute and cross-check image metrics, study seed variance and the branches' share, and the run record feeds ledgers/RUNS.csv.
+Number-neutral: yes: only adds collection of already computed values and writes files after the evaluation; nothing that computes a metric reads them; checked by G2 (logged table identical with and without the patch).
+Text above the first "diff --git" line is ignored by git apply.
+
+diff --git a/test.py b/test.py
+index ccba3b3..010c124 100644
+--- a/test.py
++++ b/test.py
+@@ -1,7 +1,11 @@
+ """Testing script for AdaptCLIP anomaly detection model."""
+ 
+ import argparse
++import csv
++import json
++import os
+ import pickle
++import time
+ import random
+ from collections import defaultdict
+ 
+@@ -206,6 +210,11 @@ def test(args):
+ 
+     # ====================== Visual and Learner forward ======================
+     sample_ids, gt_masks, pr_masks, cls_names, gt_anomalys, pr_anomalys, query_paths = [], [], [], [], [], [], []
++    # AdaptCLIP-Repro patch 0002: per-image branch scores (CPU) for the per-image CSV, and timing of the forward loop
++    branch_rows = []
++    if torch.cuda.is_available():
++        torch.cuda.synchronize()
++    forward_start = time.perf_counter()
+     # nums = 0
+     # total_time = 0
+     for idx, items in enumerate(tqdm(test_dataloader)):
+@@ -312,6 +321,16 @@ def test(args):
+         pixel_anomaly_map  = torch.nan_to_num(pixel_anomaly_map,  nan=0.0, posinf=0.0, neginf=0.0)
+         image_anomaly_pred = torch.nan_to_num(image_anomaly_pred, nan=0.0, posinf=0.0, neginf=0.0)
+ 
++        # AdaptCLIP-Repro patch 0002: keep this batch's image-level scores (final, per branch, map maximum)
++        for i in range(current_batchsize):
++            branch_rows.append({
++                'img_path': query_path[i], 'cls_name': cls_name[i], 'label': int(gt_anomaly[i]),
++                'score': float(image_anomaly_pred[i]), 'va_score': float(global_vl_score[i]),
++                'ta_score': float(global_tl_score[i]),
++                'pqa_score': float(global_pq_score[i]) if k_shots > 0 else '',
++                'map_max': float(anomaly_map_max[i]),
++            })
++
+         sample_ids.append(np.array(sample_id))
+         cls_names.append(np.array(cls_name))
+         query_paths.append(np.array(query_path))
+@@ -329,6 +348,12 @@ def test(args):
+             gt_anomalys.append(gt_anomaly.int())
+             pr_anomalys.append(image_anomaly_pred)
+ 
++    # AdaptCLIP-Repro patch 0002: end of the forward loop (synchronised so the time covers all GPU work)
++    if torch.cuda.is_available():
++        torch.cuda.synchronize()
++    forward_seconds = time.perf_counter() - forward_start
++    metric_start = time.perf_counter()
++
+     # ====================== Evaluation ======================
+     results_eval = dict(sample_ids=sample_ids, gt_masks=gt_masks, pr_masks=pr_masks, cls_names=cls_names, gt_anomalys=gt_anomalys, pr_anomalys=pr_anomalys, query_paths=query_paths)
+     results_eval = {k: np.concatenate(v, axis=0) if k in ['cls_names', 'query_paths', 'sample_ids']  else torch.cat(v, dim=0) for k, v in results_eval.items()}
+@@ -356,6 +381,28 @@ def test(args):
+     tab = tabulate(msg, headers='keys', tablefmt="pipe", floatfmt='.1f', numalign="center", stralign="center", )
+     logger.info('\n' + tab)
+ 
++    # AdaptCLIP-Repro patch 0002: the same table at full precision, the per-image scores and a run record.
++    # Outputs only: nothing above this line reads them, so no reported number can change.
++    prefix = os.path.join(save_path, f'{dataset_name}_{seed}seed_{k_shots}shot_{mode}')
++    with open(prefix + '_metrics_full.csv', 'w', newline='') as f:
++        writer = csv.writer(f)
++        writer.writerow(['Name'] + list(eval_metrics))
++        for row_idx, name in enumerate(msg['Name']):
++            writer.writerow([name] + [repr(float(msg[metric][row_idx])) for metric in eval_metrics])
++    with open(prefix + '_image_scores.csv', 'w', newline='') as f:
++        writer = csv.DictWriter(f, fieldnames=list(branch_rows[0].keys()))
++        writer.writeheader()
++        writer.writerows(branch_rows)
++    run_info = {
++        'n_images': len(branch_rows), 'n_classes': len(obj_list), 'k_shots': k_shots, 'seed': seed,
++        'forward_seconds': forward_seconds, 'metric_seconds': time.perf_counter() - metric_start,
++        'device': torch.cuda.get_device_name() if torch.cuda.is_available() else 'cpu',
++        'peak_gpu_mem_allocated_bytes': torch.cuda.max_memory_allocated() if torch.cuda.is_available() else None,
++        'peak_gpu_mem_reserved_bytes': torch.cuda.max_memory_reserved() if torch.cuda.is_available() else None,
++    }
++    with open(prefix + '_run_info.json', 'w') as f:
++        json.dump(run_info, f, indent=2)
++
+ 
+ 
+ if __name__ == '__main__':

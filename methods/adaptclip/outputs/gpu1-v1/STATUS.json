@@ -1,0 +1,14 @@
+{
+ "ok": false,
+ "phase": "inputs",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  }
+ },
+ "notes": [],
+ "elapsed_s": 47,
+ "repo_commit": "74c6b9994ec5103892724c0133cb962dac48a086",
+ "error": "RuntimeError: expected one DATA_MANIFEST.json under /kaggle/input, found [PosixPath('/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/DATA_MANIFEST.json'), PosixPath('/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/outputs/D1-data-v1/DATA_MANIFEST.json')]",
+ "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 93, in <module>\n    raise RuntimeError(f\"expected one DATA_MANIFEST.json under /kaggle/input, found {data_manifests}\")\nRuntimeError: expected one DATA_MANIFEST.json under /kaggle/input, found [PosixPath('/kaggle/input/notebooks/nanonanite/adaptclip-repro-data/DATA_MANIFEST.json'), PosixPath('/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/outputs/D1-data-v1/DATA_MANIFEST.json')]\n"
+}

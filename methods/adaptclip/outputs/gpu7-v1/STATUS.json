@@ -1,0 +1,38 @@
+{
+ "ok": false,
+ "phase": "data",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "environment": {
+   "start_s": 212
+  },
+  "data": {
+   "start_s": 281
+  }
+ },
+ "notes": [],
+ "elapsed_s": 424,
+ "repo_commit": "7b10dc7ee2f1cc47f190340179c8c02800c7cb15",
+ "checkpoints": {
+  "authors": {
+   "path": "/tmp/r/bundle/checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+   "sha256": "90b95703879af490b6ce841e141625516db63d23fdaef4cf86731b3d7bb3b1bb"
+  },
+  "ours": {
+   "path": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+   "sha256": "2ba2f60eda87a36ddf5ad674fd62f150b1f9a5f5f92bfa7f14b5cd6e8b7db9bc"
+  }
+ },
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "error": "ValueError: /tmp/r/med/br35h: image modes {'RGB': 2891, 'L': 105, 'RGBA': 3, 'P': 1}; test.py handles only RGB and L",
+ "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 55, in <module>\n    data_root, gate_root, counts = nb.medical_datasets(up, TMP, OUT)\n                                   ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/src/adaptclip_repro/notebook.py\", line 188, in medical_datasets\n    counts[ds] = dict(meta.check_meta(ds, info, data_root / ds), image_modes=image_modes(data_root / ds, info))\n                                                                             ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/input/datasets/nanonanite/adaptclip-repro-code/repo/src/adaptclip_repro/notebook.py\", line 208, in image_modes\n    raise ValueError(f\"{root}: image modes {modes}; test.py handles only RGB and L\")\nValueError: /tmp/r/med/br35h: image modes {'RGB': 2891, 'L': 105, 'RGBA': 3, 'P': 1}; test.py handles only RGB and L\n"
+}

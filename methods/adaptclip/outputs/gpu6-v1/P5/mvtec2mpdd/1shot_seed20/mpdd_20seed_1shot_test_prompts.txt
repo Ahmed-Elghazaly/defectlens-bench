@@ -1,0 +1,6 @@
+bracket_black/train/good/054.png
+bracket_brown/train/good/136.png
+bracket_white/train/good/041.png
+connector/train/good/099.png
+metal_plate/train/good/035.png
+tubes/train/good/095.png

@@ -1,0 +1,4 @@
+bottle/train/good/010.png
+bottle/train/good/111.png
+bottle/train/good/046.png
+bottle/train/good/200.png

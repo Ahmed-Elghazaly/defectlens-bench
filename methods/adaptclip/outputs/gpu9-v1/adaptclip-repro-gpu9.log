@@ -1,0 +1,25 @@
+[{"stream_name":"stdout","time":27.948045739,"data":"\n"}
+,{"stream_name":"stdout","time":27.948087297,"data":"===== [      0 s] inputs =====\n"}
+,{"stream_name":"stdout","time":129.523975906,"data":"\n"}
+,{"stream_name":"stdout","time":129.524006104,"data":"===== [    102 s] environment =====\n"}
+,{"stream_name":"stdout","time":268.285238017,"data":"\n"}
+,{"stream_name":"stdout","time":268.285290159,"data":"===== [    240 s] data =====\n"}
+,{"stream_name":"stdout","time":764.121692239,"data":"\n"}
+,{"stream_name":"stdout","time":764.121761899,"data":"===== [    736 s] G2_gate =====\n"}
+,{"stream_name":"stdout","time":1179.559002962,"data":"\n"}
+,{"stream_name":"stdout","time":1179.559133499,"data":"===== [   1152 s] smoke =====\n"}
+,{"stream_name":"stdout","time":1440.646566739,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":1440.646597746,"data":"  File \"/kaggle/src/script.py\", line 110, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":1440.646604591,"data":"    raise RuntimeError(\"smoke runs failed: \" + json.dumps(errors, indent=1))\n"}
+,{"stream_name":"stdout","time":1440.646609871,"data":"RuntimeError: smoke runs failed: {\n"}
+,{"stream_name":"stdout","time":1440.646616924,"data":" \"1\": \"RuntimeError: command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.session aggregate --root /kaggle/working/smoke --direction mvtec2kvasir --upstream /tmp/r/upstream_patched --out /kaggle/working/smoke/mvtec2kvasir/summary\\n--- /kaggle/working/smoke/logs/aggregate_mvtec2kvasir.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"\u003cfrozen runpy\u003e\\\", line 198, in _run_module_as_main\\n  File \\\"\u003cfrozen runpy\u003e\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 117, in \u003cmodule\u003e\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 108, in main\\n    for path in aggregate(args.root, args.direction, args.upstream, args.out):\\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 49, in aggregate\\n    shutil.copyfile(f, out / f.name)\\n  File \\\"/usr/lib/python3.12/shutil.py\\\", line 260, in copyfile\\n    with open(src, 'rb') as fsrc:\\n         ^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/smoke/mvtec2kvasir/1shot_seed10/kvasir_10seed_1shot.csv'\\n\"\n"}
+,{"stream_name":"stdout","time":1440.646633613,"data":"}\n"}
+,{"stream_name":"stdout","time":1440.64663773,"data":"\n"}
+,{"stream_name":"stdout","time":1440.647008151,"data":"{\"ok\": false, \"phase\": \"smoke\"}\n"}
+,{"stream_name":"stderr","time":1443.392043369,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1443.392077103,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1443.710205653,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1443.710232317,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1445.744840992,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1446.809674808,"data":"[NbConvertApp] Writing 318190 bytes to __results__.html\n"}
+]

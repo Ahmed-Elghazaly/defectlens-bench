@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "endo": {
+   "bytes": 1117558,
+   "file": "endo.npz",
+   "n": 8,
+   "sha256": "83d837ecb1cf2dc1a90a689d3c1eb21da24c9aa9fcac3da2cb79a4ede9396066"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "endo",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 0
+ },
+ "map_size": 256
+}

@@ -1,0 +1,88 @@
+{
+ "ok": true,
+ "phase": "done",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "environment": {
+   "start_s": 126
+  },
+  "data": {
+   "start_s": 277
+  },
+  "G2_gate": {
+   "start_s": 348
+  },
+  "B2_resume_discovery": {
+   "start_s": 761
+  },
+  "parallel": {
+   "start_s": 819
+  },
+  "done": {
+   "start_s": 7485
+  }
+ },
+ "notes": [],
+ "elapsed_s": 7485,
+ "repo_commit": "5a67e22daa2401469c8eaa6a3952ea91db87d40c",
+ "plan": {
+  "run_gate": true,
+  "engine": null,
+  "run_a2": false,
+  "b3_done": [
+   "mvtec2visa"
+  ]
+ },
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "G2": {
+  "mvtec2visa": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "visa2mvtec": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  }
+ },
+ "engine": "single-pass",
+ "resumed_from": {
+  "mvtec": {
+   "path": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8",
+   "epoch": 15
+  },
+  "visa": {
+   "path": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_visa_3adapters_batch8",
+   "epoch": 13
+  }
+ },
+ "B2": {
+  "mvtec": {
+   "epoch_seconds": [],
+   "complete": true
+  },
+  "visa": {
+   "epoch_seconds": [
+    2475,
+    2472
+   ],
+   "epochs_done": 15,
+   "complete": true
+  }
+ },
+ "determinism": {
+  "identical": true,
+  "problems": []
+ },
+ "B3_done": [
+  "visa2mvtec"
+ ]
+}

@@ -1,0 +1,67 @@
+/tmp/r/upstream_patched/adaptcliplib/adaptclip.py:3: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import packaging
+name ViT-L/14@336px
+Initializing class-specific contexts
+embedding_pos torch.Size([1, 77, 768])
+tokenized_prompts shape torch.Size([1, 1, 77]) torch.Size([1, 1, 77])
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  2.21it/s]100%|██████████| 1/1 [00:00<00:00,  2.20it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  8.59it/s]100%|██████████| 1/1 [00:00<00:00,  8.57it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  8.38it/s]100%|██████████| 1/1 [00:00<00:00,  8.36it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  4.45it/s]100%|██████████| 1/1 [00:00<00:00,  4.44it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  4.54it/s]100%|██████████| 1/1 [00:00<00:00,  4.54it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  3.58it/s]100%|██████████| 1/1 [00:00<00:00,  3.58it/s]
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:00<00:00,  3.00it/s]100%|██████████| 2/2 [00:04<00:00,  2.67s/it]100%|██████████| 2/2 [00:04<00:00,  2.32s/it]
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:00<00:00,  3.13it/s]100%|██████████| 2/2 [00:04<00:00,  2.74s/it]100%|██████████| 2/2 [00:04<00:00,  2.38s/it]
+  0%|          | 0/2 [00:00<?, ?it/s] 50%|█████     | 1/2 [00:00<00:00,  3.10it/s]100%|██████████| 2/2 [00:04<00:00,  2.75s/it]100%|██████████| 2/2 [00:04<00:00,  2.39s/it]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/multi_eval.py", line 397, in <module>
+    main()
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/multi_eval.py", line 392, in main
+    run(args.upstream.resolve(), args.dataset, args.data_path, args.checkpoint, parse_runs(args.runs),
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/multi_eval.py", line 352, in run
+    done += collect(items["cls_name"], gt_mask, gt_anomaly, outputs, settings, counts, gt_masks, gt_anomalys,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/multi_eval.py", line 266, in collect
+    finish_class(cls, gt_masks, gt_anomalys, settings, evaluator)
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/multi_eval.py", line 244, in finish_class
+    s.class_results[cls] = evaluator.run(results, cls)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/upstream_patched/tools/effecient_metric.py", line 94, in run
+    eval_results[metric] = self._value(self.auroc, pr_px.ravel(), gt_px.ravel()).item()
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/upstream_patched/tools/effecient_metric.py", line 45, in _value
+    value = metric(preds, target)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/venv/lib/python3.12/site-packages/torchmetrics/metric.py", line 315, in forward
+    self._forward_cache = self._forward_reduce_state_update(*args, **kwargs)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/venv/lib/python3.12/site-packages/torchmetrics/metric.py", line 385, in _forward_reduce_state_update
+    batch_val = self.compute()
+                ^^^^^^^^^^^^^^
+  File "/tmp/r/venv/lib/python3.12/site-packages/torchmetrics/metric.py", line 699, in wrapped_func
+    value = _squeeze_if_scalar(compute(*args, **kwargs))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/upstream_patched/metrics/auroc.py", line 51, in compute
+    fpr, tpr = self._compute()
+               ^^^^^^^^^^^^^^^
+  File "/tmp/r/upstream_patched/metrics/auroc.py", line 73, in _compute
+    fpr, tpr, _thresholds = super().compute()
+                            ^^^^^^^^^^^^^^^^^
+  File "/tmp/r/venv/lib/python3.12/site-packages/torchmetrics/classification/roc.py", line 123, in compute
+    return _binary_roc_compute(state, self.thresholds)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/venv/lib/python3.12/site-packages/torchmetrics/functional/classification/roc.py", line 54, in _binary_roc_compute
+    fps, tps, thres = _binary_clf_curve(preds=state[0], target=state[1], pos_label=pos_label)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/venv/lib/python3.12/site-packages/torchmetrics/functional/classification/precision_recall_curve.py", line 60, in _binary_clf_curve
+    desc_score_indices = torch.argsort(preds, descending=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.36 GiB. GPU 0 has a total capacity of 14.56 GiB of which 888.81 MiB is free. Including non-PyTorch memory, this process has 13.69 GiB memory in use. Of the allocated memory 12.24 GiB is allocated by PyTorch, and 1.32 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,197 @@
+{
+ "ok": false,
+ "phase": "smoke",
+ "phases": {
+  "inputs": {
+   "start_s": 0
+  },
+  "environment": {
+   "start_s": 102
+  },
+  "data": {
+   "start_s": 240
+  },
+  "G2_gate": {
+   "start_s": 736
+  },
+  "smoke": {
+   "start_s": 1152
+  }
+ },
+ "notes": [],
+ "elapsed_s": 1413,
+ "repo_commit": "c24bda761483b80c6e9fecf173f59f35482915a8",
+ "checkpoints": {
+  "mvtec": {
+   "path": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+   "sha256": "2ba2f60eda87a36ddf5ad674fd62f150b1f9a5f5f92bfa7f14b5cd6e8b7db9bc"
+  },
+  "visa": {
+   "path": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth",
+   "sha256": "6d370961c84eb0da21ce5554ac27fa8e762b47c0699283b0cb52581290f88224"
+  }
+ },
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "counts": {
+  "btad": {
+   "classes": 3,
+   "train_normal": 1799,
+   "test_normal": 451,
+   "test_anomaly": 290,
+   "train_anomaly": 0
+  },
+  "dtd": {
+   "classes": 12,
+   "train_normal": 1200,
+   "test_normal": 357,
+   "test_anomaly": 947,
+   "train_anomaly": 0
+  },
+  "ksdd": {
+   "classes": 1,
+   "train_normal": 857,
+   "test_normal": 286,
+   "test_anomaly": 54,
+   "train_anomaly": 0
+  },
+  "mpdd": {
+   "classes": 6,
+   "train_normal": 888,
+   "test_normal": 176,
+   "test_anomaly": 282,
+   "train_anomaly": 0
+  },
+  "br35h": {
+   "classes": 1,
+   "train_normal": 1500,
+   "test_normal": 1500,
+   "test_anomaly": 1500,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 2891,
+    "L": 105,
+    "RGBA": 3,
+    "P": 1
+   }
+  },
+  "headct": {
+   "classes": 1,
+   "train_normal": 100,
+   "test_normal": 100,
+   "test_anomaly": 100,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 188,
+    "RGBA": 12
+   }
+  },
+  "brainmri": {
+   "classes": 1,
+   "train_normal": 98,
+   "test_normal": 98,
+   "test_anomaly": 155,
+   "train_anomaly": 0,
+   "image_modes": {
+    "L": 30,
+    "RGB": 217,
+    "RGBA": 5,
+    "P": 1
+   }
+  },
+  "kvasir": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 0,
+   "test_anomaly": 1000,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 1000
+   }
+  },
+  "endo": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 0,
+   "test_anomaly": 200,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 200
+   }
+  },
+  "isic": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 0,
+   "test_anomaly": 379,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 379
+   }
+  },
+  "clinicdb": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 0,
+   "test_anomaly": 612,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 612
+   }
+  },
+  "colondb": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 0,
+   "test_anomaly": 380,
+   "train_anomaly": 0,
+   "image_modes": {
+    "RGB": 380
+   }
+  },
+  "tn3k": {
+   "classes": 1,
+   "train_normal": 0,
+   "test_normal": 0,
+   "test_anomaly": 614,
+   "train_anomaly": 0,
+   "image_modes": {
+    "L": 614
+   }
+  },
+  "ksdd2": {
+   "classes": 1,
+   "train_normal": 2085,
+   "test_normal": 894,
+   "test_anomaly": 110,
+   "train_anomaly": 0
+  },
+  "dagm": {
+   "classes": 10,
+   "train_normal": 7004,
+   "test_normal": 6996,
+   "test_anomaly": 1054,
+   "train_anomaly": 0
+  }
+ },
+ "disk_free_gb": 2674.2,
+ "G2": {
+  "visa2mvtec": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  },
+  "mvtec2visa": {
+   "single_pass_identical": true,
+   "patch_0001_identical": true
+  }
+ },
+ "engine": "single-pass",
+ "error": "RuntimeError: smoke runs failed: {\n \"1\": \"RuntimeError: command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.session aggregate --root /kaggle/working/smoke --direction mvtec2kvasir --upstream /tmp/r/upstream_patched --out /kaggle/working/smoke/mvtec2kvasir/summary\\n--- /kaggle/working/smoke/logs/aggregate_mvtec2kvasir.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"<frozen runpy>\\\", line 198, in _run_module_as_main\\n  File \\\"<frozen runpy>\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 117, in <module>\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 108, in main\\n    for path in aggregate(args.root, args.direction, args.upstream, args.out):\\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 49, in aggregate\\n    shutil.copyfile(f, out / f.name)\\n  File \\\"/usr/lib/python3.12/shutil.py\\\", line 260, in copyfile\\n    with open(src, 'rb') as fsrc:\\n         ^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/smoke/mvtec2kvasir/1shot_seed10/kvasir_10seed_1shot.csv'\\n\"\n}",
+ "traceback": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 110, in <module>\n    raise RuntimeError(\"smoke runs failed: \" + json.dumps(errors, indent=1))\nRuntimeError: smoke runs failed: {\n \"1\": \"RuntimeError: command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.session aggregate --root /kaggle/working/smoke --direction mvtec2kvasir --upstream /tmp/r/upstream_patched --out /kaggle/working/smoke/mvtec2kvasir/summary\\n--- /kaggle/working/smoke/logs/aggregate_mvtec2kvasir.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"<frozen runpy>\\\", line 198, in _run_module_as_main\\n  File \\\"<frozen runpy>\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 117, in <module>\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 108, in main\\n    for path in aggregate(args.root, args.direction, args.upstream, args.out):\\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/session.py\\\", line 49, in aggregate\\n    shutil.copyfile(f, out / f.name)\\n  File \\\"/usr/lib/python3.12/shutil.py\\\", line 260, in copyfile\\n    with open(src, 'rb') as fsrc:\\n         ^^^^^^^^^^^^^^^\\nFileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/smoke/mvtec2kvasir/1shot_seed10/kvasir_10seed_1shot.csv'\\n\"\n}\n"
+}

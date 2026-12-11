@@ -1,0 +1,6 @@
+26-12-01 13:07:48.676 - INFO: 
+loading model from: /tmp/r/bundle/checkpoints/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth
+26-12-01 13:07:57.374 - INFO: 
+|  Name  |  P-AUROC  |  P-AP  |  P-F1max  |
+|:------:|:---------:|:------:|:---------:|
+|  endo  |   56.7    |  27.7  |   32.9    |

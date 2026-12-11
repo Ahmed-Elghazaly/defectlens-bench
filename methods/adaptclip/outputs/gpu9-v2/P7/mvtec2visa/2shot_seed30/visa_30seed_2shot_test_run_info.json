@@ -1,0 +1,19 @@
+{
+  "engine": "single_pass",
+  "n_images": 2162,
+  "n_classes": 12,
+  "k_shots": 2,
+  "seed": 30,
+  "shared_forward_seconds": 1981.1818172239998,
+  "n_settings_sharing_forward": 10,
+  "metric_seconds": 6.698628304000749,
+  "cpu_metric_classes": [],
+  "pixel_maps_kept": true,
+  "official_metrics": true,
+  "fullmetrics": true,
+  "maps_written": false,
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "device": "Tesla T4",
+  "peak_gpu_mem_allocated_bytes": 7618494464,
+  "peak_gpu_mem_reserved_bytes": 10106175488
+}

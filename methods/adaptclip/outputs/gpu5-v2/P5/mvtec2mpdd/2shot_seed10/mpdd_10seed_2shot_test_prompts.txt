@@ -1,0 +1,12 @@
+bracket_black/train/good/052.png
+bracket_black/train/good/157.png
+bracket_brown/train/good/087.png
+bracket_brown/train/good/155.png
+bracket_white/train/good/087.png
+bracket_white/train/good/045.png
+connector/train/good/009.png
+connector/train/good/125.png
+metal_plate/train/good/023.png
+metal_plate/train/good/021.png
+tubes/train/good/031.png
+tubes/train/good/001.png

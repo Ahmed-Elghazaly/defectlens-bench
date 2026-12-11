@@ -1,0 +1,98 @@
+AdaptCLIP-Repro patch 0001 for gaobb/AdaptCLIP @ 354d9e3332ec5348b3d8e4439111d34f8e94c0a9 (apply with: git apply)
+What: tools/effecient_metric.py: every metric call goes through Evaluator._value(), which resets the metric object before and after the call.
+Why: torchmetrics forward() appends each call's inputs to the metric's stored state, which is never cleared; AUROC/AUPR/AUPRO keep every class's pixels on the GPU (VisA: several GB per metric), a likely out-of-memory on a 16 GB T4 (KNOWLEDGE §2.4 items 3 and 15).
+Number-neutral: yes by construction (the value forward() returns is computed from this call's inputs only); proven by tests/test_patch_0001_evaluator.py (identical floats vs the unpatched Evaluator on random multi-class data) and to be re-proven on GPU in G2.
+Text above the first "diff --git" line is ignored by git apply.
+
+diff --git a/tools/effecient_metric.py b/tools/effecient_metric.py
+index 390de0e..7332ebb 100644
+--- a/tools/effecient_metric.py
++++ b/tools/effecient_metric.py
+@@ -33,6 +33,19 @@ class Evaluator:
+         self.overkill_escape_5 = OverkillEscape(escape_rate=5).to(device)
+         self.overkill_escape_10 = OverkillEscape(escape_rate=10).to(device)
+ 
++    @staticmethod
++    def _value(metric, preds, target):
++        """Value of `metric` on exactly these inputs, leaving no stored state behind (AdaptCLIP-Repro patch 0001).
++
++        torchmetrics' forward() returns the value of this call's inputs but also appends them to the metric's
++        stored state, which the original code never clears, so the pixels of every class pile up on the GPU.
++        The returned value never depends on that stored state, so resetting before and after is number-neutral.
++        """
++        metric.reset()
++        value = metric(preds, target)
++        metric.reset()
++        return value
++
+     def run(self, results, cls_name, logger=None):
+         """Run evaluation metrics for a specific class.
+ 
+@@ -72,51 +85,51 @@ class Evaluator:
+         eval_results = {}
+         for metric in self.metrics:
+             if metric.startswith('S-AUROC'):
+-                eval_results[metric] = self.auroc(pr_s, gt_s).item()
++                eval_results[metric] = self._value(self.auroc, pr_s, gt_s).item()
+ 
+             if metric.startswith('I-AUROC'):
+-                eval_results[metric] = self.auroc(pr_sp, gt_sp).item()
++                eval_results[metric] = self._value(self.auroc, pr_sp, gt_sp).item()
+ 
+             elif metric.startswith('P-AUROC'):
+-                eval_results[metric] = self.auroc(pr_px.ravel(), gt_px.ravel()).item()
++                eval_results[metric] = self._value(self.auroc, pr_px.ravel(), gt_px.ravel()).item()
+ 
+             elif metric.startswith('S-AP'):
+-                eval_results[metric] = self.aupr(pr_s, gt_s).item()
++                eval_results[metric] = self._value(self.aupr, pr_s, gt_s).item()
+ 
+             elif metric.startswith('I-AP'):
+-                eval_results[metric] = self.aupr(pr_sp, gt_sp).item()
++                eval_results[metric] = self._value(self.aupr, pr_sp, gt_sp).item()
+ 
+             elif metric.startswith('P-AP'):
+-                eval_results[metric] = self.aupr(pr_px.ravel(), gt_px.ravel()).item()
++                eval_results[metric] = self._value(self.aupr, pr_px.ravel(), gt_px.ravel()).item()
+ 
+             elif metric.startswith('S-F1max'):
+-                eval_results[metric] = self.f1max(pr_s, gt_s).item()
++                eval_results[metric] = self._value(self.f1max, pr_s, gt_s).item()
+ 
+             elif metric.startswith('I-F1max'):
+-                eval_results[metric] = self.f1max(pr_sp, gt_sp).item()
++                eval_results[metric] = self._value(self.f1max, pr_sp, gt_sp).item()
+ 
+             elif metric.startswith('P-F1max'):
+-                eval_results[metric] = self.f1max(pr_px.ravel(), gt_px.ravel()).item()
++                eval_results[metric] = self._value(self.f1max, pr_px.ravel(), gt_px.ravel()).item()
+ 
+             elif metric.startswith('P-AUPRO'):
+-                eval_results[metric] = self.aupro(pr_px, gt_px).item()
++                eval_results[metric] = self._value(self.aupro, pr_px, gt_px).item()
+ 
+             elif metric.startswith('I-Overkill@2'):
+-                eval_results[metric] = self.overkill_escape_2(pr_sp, gt_sp).item()
++                eval_results[metric] = self._value(self.overkill_escape_2, pr_sp, gt_sp).item()
+ 
+             elif metric.startswith('I-Overkill@5'):
+-                eval_results[metric] = self.overkill_escape_5(pr_sp, gt_sp).item()
++                eval_results[metric] = self._value(self.overkill_escape_5, pr_sp, gt_sp).item()
+ 
+             elif metric.startswith('I-Overkill@10'):
+-                eval_results[metric] = self.overkill_escape_10(pr_sp, gt_sp).item()
++                eval_results[metric] = self._value(self.overkill_escape_10, pr_sp, gt_sp).item()
+ 
+             elif metric.startswith('S-Overkill@2'):
+-                eval_results[metric] = self.overkill_escape_2(pr_s, gt_s).item()
++                eval_results[metric] = self._value(self.overkill_escape_2, pr_s, gt_s).item()
+ 
+             elif metric.startswith('S-Overkill@5'):
+-                eval_results[metric] = self.overkill_escape_5(pr_s, gt_s).item()
++                eval_results[metric] = self._value(self.overkill_escape_5, pr_s, gt_s).item()
+ 
+             elif metric.startswith('S-Overkill@10'):
+-                eval_results[metric] = self.overkill_escape_10(pr_s, gt_s).item()
++                eval_results[metric] = self._value(self.overkill_escape_10, pr_s, gt_s).item()
+ 
+         return eval_results

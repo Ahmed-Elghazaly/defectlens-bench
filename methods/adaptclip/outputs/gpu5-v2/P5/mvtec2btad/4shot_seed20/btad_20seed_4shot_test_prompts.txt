@@ -1,0 +1,12 @@
+01/train/ok/0131.bmp
+01/train/ok/0250.bmp
+01/train/ok/0287.bmp
+01/train/ok/0303.bmp
+02/train/ok/0165.png
+02/train/ok/0242.png
+02/train/ok/0373.png
+02/train/ok/0311.png
+03/train/ok/0531.bmp
+03/train/ok/0250.bmp
+03/train/ok/0087.bmp
+03/train/ok/0503.bmp

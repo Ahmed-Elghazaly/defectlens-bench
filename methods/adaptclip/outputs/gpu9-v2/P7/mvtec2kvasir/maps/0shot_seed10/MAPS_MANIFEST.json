@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "kvasir": {
+   "bytes": 139486230,
+   "file": "kvasir.npz",
+   "n": 1000,
+   "sha256": "f719d2baa0b6230a7a80a1d8bad68e332eae84a48cf29d9ab4be02978d202544"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "kvasir",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 0
+ },
+ "map_size": 256
+}

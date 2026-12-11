@@ -1,0 +1,33 @@
+{
+ "classes": {
+  "01": {
+   "bytes": 9759860,
+   "file": "01.npz",
+   "n": 70,
+   "sha256": "19ad4e774e2a56c500c8cd8fa5afc04459f38bb8f75ad2fe2054171678bb5aa5"
+  },
+  "02": {
+   "bytes": 32065300,
+   "file": "02.npz",
+   "n": 230,
+   "sha256": "a3a242d8675b74bd4a0fa76d3d08ae8dee7ddd6371baad414b304983ad922850"
+  },
+  "03": {
+   "bytes": 61480599,
+   "file": "03.npz",
+   "n": 441,
+   "sha256": "31cd06341f1381a6e01dc32210834587aa64bb77c5a5f61bacb76bbe36d662d3"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "btad",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 2
+ },
+ "map_size": 256
+}

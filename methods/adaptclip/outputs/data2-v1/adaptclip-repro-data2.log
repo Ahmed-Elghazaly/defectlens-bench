@@ -1,0 +1,57 @@
+[{"stream_name":"stdout","time":270.54347248,"data":"[    269 s] code bundle OK: repo 654e01bd29b91b419d51c22044752eb3d4d39644, upstream 354d9e3332ec5348b3d8e4439111d34f8e94c0a9\n"}
+,{"stream_name":"stdout","time":270.543567269,"data":"[    269 s] downloading btad (1.23 GB)\n"}
+,{"stream_name":"stdout","time":341.140864672,"data":"[    340 s]   ok btad: sha256 461c9387e515bfed41ecaae07c50cf6b10def647b36c9e31d239ab2736b10d2a\n"}
+,{"stream_name":"stdout","time":341.141085385,"data":"[    340 s] downloading ksdd (0.10 GB)\n"}
+,{"stream_name":"stdout","time":348.217231858,"data":"[    347 s]   ok ksdd: sha256 65dc621693418585de9c4467d1340ea7958a6181816f0dc2883a1e8b61f9d4dc\n"}
+,{"stream_name":"stdout","time":348.21726799,"data":"[    347 s] downloading dtd (0.36 GB)\n"}
+,{"stream_name":"stdout","time":351.007975415,"data":"[    350 s]   ok dtd: sha256 4103033d31dda230129d077f22017a4faa6ddf9a654660f21fc66200d1a0a9d9\n"}
+,{"stream_name":"stdout","time":351.008016546,"data":"[    350 s] copying MPDD from its shared folder (1.82 GB)\n"}
+,{"stream_name":"stdout","time":1296.363212307,"data":"[   1295 s]   ok mpdd: 1628 files, tar sha256 940cc8b1ed2a23663a87bbba46483251d479a324e54e6a524a3cceb11c448715\n"}
+,{"stream_name":"stderr","time":1305.023222466,"data":"warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stderr","time":1305.521000437,"data":"Using CPython 3.12.3 interpreter at: /usr/bin/python3.12\n"}
+,{"stream_name":"stderr","time":1305.522528901,"data":"Creating virtual environment at: /tmp/adaptclip_data2/venv\n"}
+,{"stream_name":"stderr","time":1305.523712774,"data":"Activate with: source /tmp/adaptclip_data2/venv/bin/activate\n"}
+,{"stream_name":"stderr","time":1305.625638025,"data":"Using Python 3.12.3 environment at: /tmp/adaptclip_data2/venv\n"}
+,{"stream_name":"stderr","time":1305.88129897,"data":"Resolved 6 packages in 254ms\n"}
+,{"stream_name":"stderr","time":1305.920984631,"data":"Downloading numpy (17.1MiB)\n"}
+,{"stream_name":"stderr","time":1305.933748687,"data":"Downloading opencv-python-headless (47.7MiB)\n"}
+,{"stream_name":"stderr","time":1305.934041923,"data":"Downloading scipy (36.4MiB)\n"}
+,{"stream_name":"stderr","time":1305.934599976,"data":"Downloading scikit-learn (9.0MiB)\n"}
+,{"stream_name":"stderr","time":1306.612114574,"data":" Downloaded scikit-learn\n"}
+,{"stream_name":"stderr","time":1306.856363484,"data":" Downloaded numpy\n"}
+,{"stream_name":"stderr","time":1307.858035554,"data":" Downloaded scipy\n"}
+,{"stream_name":"stderr","time":1310.34759031,"data":" Downloaded opencv-python-headless\n"}
+,{"stream_name":"stderr","time":1310.948816544,"data":"Prepared 6 packages in 5.06s\n"}
+,{"stream_name":"stderr","time":1311.03429533,"data":"Installed 6 packages in 85ms\n"}
+,{"stream_name":"stderr","time":1311.034914223,"data":" + joblib==1.5.3\n"}
+,{"stream_name":"stderr","time":1311.035334897,"data":" + numpy==1.26.2\n"}
+,{"stream_name":"stderr","time":1311.036362166,"data":" + opencv-python-headless==4.11.0.86\n"}
+,{"stream_name":"stderr","time":1311.036382069,"data":" + scikit-learn==1.7.2\n"}
+,{"stream_name":"stderr","time":1311.036387706,"data":" + scipy==1.13.1\n"}
+,{"stream_name":"stderr","time":1311.03643768,"data":" + threadpoolctl==3.6.0\n"}
+,{"stream_name":"stdout","time":1311.045465119,"data":"[   1310 s] cutting KolektorSDD into KSDD strips\n"}
+,{"stream_name":"stdout","time":1337.841028489,"data":"[   1337 s]   ok ksdd strips: {'source_images': 399, 'train_normal': 857, 'test_normal': 286, 'test_anomaly': 54}\n"}
+,{"stream_name":"stdout","time":1337.841099322,"data":"[   1337 s] extracting btad\n"}
+,{"stream_name":"stdout","time":1377.922471685,"data":"[   1377 s] writing meta.json for btad at root /tmp/adaptclip_data2/extract/btad/BTech_Dataset_transformed\n"}
+,{"stream_name":"stdout","time":1378.0656881,"data":"meta.json OK: {'classes': 3, 'train_normal': 1799, 'test_normal': 451, 'test_anomaly': 290, 'train_anomaly': 0}\n"}
+,{"stream_name":"stdout","time":1378.06572416,"data":"\n"}
+,{"stream_name":"stdout","time":1378.551135155,"data":"[   1377 s] extracting mpdd\n"}
+,{"stream_name":"stdout","time":1380.723127416,"data":"[   1380 s] writing meta.json for mpdd at root /tmp/adaptclip_data2/extract/mpdd/MPDD\n"}
+,{"stream_name":"stdout","time":1380.828894577,"data":"meta.json OK: {'classes': 6, 'train_normal': 888, 'test_normal': 176, 'test_anomaly': 282, 'train_anomaly': 0}\n"}
+,{"stream_name":"stdout","time":1380.828956919,"data":"\n"}
+,{"stream_name":"stdout","time":1381.274965696,"data":"[   1380 s] extracting dtd\n"}
+,{"stream_name":"stdout","time":1383.976969897,"data":"[   1383 s] writing meta.json for dtd at root /tmp/adaptclip_data2/extract/dtd/DTD-Synthetic\n"}
+,{"stream_name":"stdout","time":1384.130472613,"data":"meta.json OK: {'classes': 12, 'train_normal': 1200, 'test_normal': 357, 'test_anomaly': 947, 'train_anomaly': 0}\n"}
+,{"stream_name":"stdout","time":1384.130512011,"data":"\n"}
+,{"stream_name":"stdout","time":1384.244373179,"data":"[   1383 s] extracting ksdd\n"}
+,{"stream_name":"stdout","time":1384.629588029,"data":"[   1384 s] writing meta.json for ksdd at root /tmp/adaptclip_data2/extract/ksdd/ksdd\n"}
+,{"stream_name":"stdout","time":1384.723392204,"data":"meta.json OK: {'classes': 1, 'train_normal': 857, 'test_normal': 286, 'test_anomaly': 54, 'train_anomaly': 0}\n"}
+,{"stream_name":"stdout","time":1384.723456612,"data":"\n"}
+,{"stream_name":"stdout","time":1385.772595711,"data":"[   1385 s] DONE: {\"btad\": {\"classes\": 3, \"train_normal\": 1799, \"test_normal\": 451, \"test_anomaly\": 290, \"train_anomaly\": 0}, \"mpdd\": {\"classes\": 6, \"train_normal\": 888, \"test_normal\": 176, \"test_anomaly\": 282, \"train_anomaly\": 0}, \"dtd\": {\"classes\": 12, \"train_normal\": 1200, \"test_normal\": 357, \"test_anomaly\": 947, \"train_anomaly\": 0}, \"ksdd\": {\"classes\": 1, \"train_normal\": 857, \"test_normal\": 286, \"test_anomaly\": 54, \"train_anomaly\": 0}}\n"}
+,{"stream_name":"stderr","time":1388.666469915,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1388.666511618,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1389.054753457,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1389.05479091,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1390.210528997,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1391.576613562,"data":"[NbConvertApp] Writing 311813 bytes to __results__.html\n"}
+]

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/session.py", line 117, in <module>
+    main()
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/session.py", line 108, in main
+    for path in aggregate(args.root, args.direction, args.upstream, args.out):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/r/bundle/repo/src/adaptclip_repro/session.py", line 49, in aggregate
+    shutil.copyfile(f, out / f.name)
+  File "/usr/lib/python3.12/shutil.py", line 260, in copyfile
+    with open(src, 'rb') as fsrc:
+         ^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/kaggle/working/smoke/mvtec2kvasir/1shot_seed10/kvasir_10seed_1shot.csv'

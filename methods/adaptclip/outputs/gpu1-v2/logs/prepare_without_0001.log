@@ -1,0 +1,4 @@
+applied 0002-test-write-full-csv-image-scores-run-info.patch:15b34fdaa9fbab0fb84f663052b9fd01bab2309a3a5f9370e5b1398d46be94e9
+applied 0003-compute-fs-mean-std-import-path.patch:37576ddcbcbc918f958180457a77a462f86a9ae5b845ba09d2db0c3a970e07bf
+applied 0004-train-resume-and-epoch-log.patch:2f8b97328396ff55e80055c1a118e343e5b56e481fa7eed9117ed6bf4224ca7a
+ready: /tmp/r/upstream_without_0001

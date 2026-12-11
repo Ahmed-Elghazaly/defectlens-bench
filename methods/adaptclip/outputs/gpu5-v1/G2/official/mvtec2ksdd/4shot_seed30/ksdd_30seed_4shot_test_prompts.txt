@@ -1,0 +1,4 @@
+electrical commutators/train/good/kos18_Part0_2.png
+electrical commutators/train/good/kos39_Part5_0.png
+electrical commutators/train/good/kos37_Part6_2.png
+electrical commutators/train/good/kos47_Part6_1.png

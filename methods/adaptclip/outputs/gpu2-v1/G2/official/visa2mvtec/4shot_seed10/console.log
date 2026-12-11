@@ -1,0 +1,17 @@
+/tmp/r/upstream_patched/adaptcliplib/adaptclip.py:3: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import packaging
+26-11-22 19:35:11.096 - INFO: 
+loading model from: /tmp/r/bundle/checkpoints/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth
+Namespace(test_data_path='/tmp/r/gate_data/mvtec', save_path='/kaggle/working/G2/official/visa2mvtec/4shot_seed10', pretrained_model='ViT-L/14@336px', checkpoint_path='/tmp/r/bundle/checkpoints/12_4_128_train_on_visa_3adapters_batch8/epoch_15.pth', dataset='mvtec', features_list=[6, 12, 18, 24], batch_size=8, image_size=518, n_ctx=12, seed=10, sigma=4, k_shots=4, visual_learner=True, textual_learner=True, pq_learner=True, eval_metrics=['I-AUROC', 'I-AP', 'I-F1max', 'P-AUROC', 'P-AP', 'P-F1max', 'P-AUPRO'], fusion_type='average_mean', vl_reduction=4, pq_mid_dim=128, pq_context=True, class_name=None)
+name ViT-L/14@336px
+Initializing class-specific contexts
+embedding_pos torch.Size([1, 77, 768])
+tokenized_prompts shape torch.Size([1, 1, 77]) torch.Size([1, 1, 77])
+textual_learner params:18432 visual_learner params:0.6M pq_learner params:1.2M learned all parameters:1.8M fixed params:427.9M all params:429.7M
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  1.75it/s]100%|██████████| 1/1 [00:00<00:00,  1.75it/s]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:05<00:00,  5.20s/it]100%|██████████| 1/1 [00:05<00:00,  5.29s/it]
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  1.86it/s]100%|██████████| 1/1 [00:00<00:00,  1.86it/s]
+26-11-22 19:35:20.596 - INFO: 
+|  Name  |  I-AUROC  |  I-AP  |  I-F1max  |  P-AUROC  |  P-AP  |  P-F1max  |  P-AUPRO  |
+|:------:|:---------:|:------:|:---------:|:---------:|:------:|:---------:|:---------:|
+| bottle |   100.0   |  93.8  |   100.0   |   99.7    |  90.8  |   84.3    |   98.9    |

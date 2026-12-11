@@ -1,0 +1,25 @@
+[{"stream_name":"stdout","time":21.724765198,"data":"\n"}
+,{"stream_name":"stdout","time":21.724813924,"data":"===== [      0 s] inputs =====\n"}
+,{"stream_name":"stdout","time":185.848775789,"data":"\n"}
+,{"stream_name":"stdout","time":185.848812199,"data":"===== [    164 s] environment =====\n"}
+,{"stream_name":"stdout","time":262.295917765,"data":"\n"}
+,{"stream_name":"stdout","time":262.295999862,"data":"===== [    241 s] data =====\n"}
+,{"stream_name":"stdout","time":346.826943542,"data":"\n"}
+,{"stream_name":"stdout","time":346.826981608,"data":"===== [    325 s] G2_gate =====\n"}
+,{"stream_name":"stdout","time":1160.108758969,"data":"\n"}
+,{"stream_name":"stdout","time":1160.108811752,"data":"===== [   1138 s] evaluation =====\n"}
+,{"stream_name":"stdout","time":2814.126860093,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":2814.126895211,"data":"  File \"/kaggle/src/script.py\", line 67, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":2814.126902631,"data":"    raise RuntimeError(\"evaluation jobs failed: \" + json.dumps(errors, indent=1))\n"}
+,{"stream_name":"stdout","time":2814.12690723,"data":"RuntimeError: evaluation jobs failed: {\n"}
+,{"stream_name":"stdout","time":2814.126913541,"data":" \"1\": \"RuntimeError: command failed (exit 1): /tmp/r/venv/bin/python -m adaptclip_repro.runner eval --direction mvtec2btad --data-root /tmp/r/data2 --checkpoint /kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu2/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth --clip-weights /kaggle/input/notebooks/nanonanite/adaptclip-repro-data/clip/ViT-L-14-336px.pt --upstream /tmp/r/upstream_patched --out /kaggle/working/P5 --engine single-pass --metrics I-AUROC I-AP I-F1max P-AUROC P-AP P-F1max\\n--- /kaggle/working/P5/logs/mvtec2btad.log (tail) ---\\nTraceback (most recent call last):\\n  File \\\"\u003cfrozen runpy\u003e\\\", line 198, in _run_module_as_main\\n  File \\\"\u003cfrozen runpy\u003e\\\", line 88, in _run_code\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 341, in \u003cmodule\u003e\\n    main()\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 337, in main\\n    {\\\"eval\\\": cmd_eval, \\\"train\\\": cmd_train}[args.cmd](args)\\n  File \\\"/tmp/r/bundle/repo/src/adaptclip_repro/runner.py\\\", line 253, in cmd_eval\\n    raise RuntimeError(f\\\"multi_eval failed (exit {rec['returncode']}); see {save_root}/single_pass_console.log\\\")\\nRuntimeError: multi_eval failed (exit 1); see /kaggle/working/P5/mvtec2btad/single_pass_console.log\\n\"\n"}
+,{"stream_name":"stdout","time":2814.126927066,"data":"}\n"}
+,{"stream_name":"stdout","time":2814.126934381,"data":"\n"}
+,{"stream_name":"stdout","time":2814.12723462,"data":"{\"ok\": false, \"phase\": \"evaluation\"}\n"}
+,{"stream_name":"stderr","time":2816.547930978,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2816.54796221,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2816.880191569,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2816.880217945,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2818.125655148,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2819.238310771,"data":"[NbConvertApp] Writing 291153 bytes to __results__.html\n"}
+]

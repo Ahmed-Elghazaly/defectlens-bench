@@ -1,0 +1,3 @@
+Name,I-AUROC,I-AP,I-F1max,P-AUROC,P-AP,P-F1max,P-AUPRO
+candle,87.5,83.3,88.9,99.8,58.7,56.9,98.7
+Mean,87.5,83.3,88.9,99.8,58.7,56.9,98.7

@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":43.613620058,"data":"\n"}
+,{"stream_name":"stdout","time":43.613668573,"data":"===== [      0 s] inputs =====\n"}
+,{"stream_name":"stdout","time":169.312118456,"data":"\n"}
+,{"stream_name":"stdout","time":169.312166633,"data":"===== [    126 s] environment =====\n"}
+,{"stream_name":"stdout","time":320.760160849,"data":"\n"}
+,{"stream_name":"stdout","time":320.760228987,"data":"===== [    277 s] data =====\n"}
+,{"stream_name":"stdout","time":391.869219342,"data":"\n"}
+,{"stream_name":"stdout","time":391.869255361,"data":"===== [    348 s] G2_gate =====\n"}
+,{"stream_name":"stdout","time":804.200282255,"data":"\n"}
+,{"stream_name":"stdout","time":804.200317234,"data":"===== [    761 s] B2_resume_discovery =====\n"}
+,{"stream_name":"stdout","time":862.284373991,"data":"\n"}
+,{"stream_name":"stdout","time":862.284418734,"data":"===== [    819 s] parallel =====\n"}
+,{"stream_name":"stdout","time":7528.943158431,"data":"\n"}
+,{"stream_name":"stdout","time":7528.94325994,"data":"===== [   7485 s] done =====\n"}
+,{"stream_name":"stdout","time":7528.94362934,"data":"{\"ok\": true, \"phase\": \"done\"}\n"}
+,{"stream_name":"stderr","time":7531.806308763,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7531.806342408,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7532.148965421,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7532.148992151,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7533.565930868,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7534.657648281,"data":"[NbConvertApp] Writing 305619 bytes to __results__.html\n"}
+]

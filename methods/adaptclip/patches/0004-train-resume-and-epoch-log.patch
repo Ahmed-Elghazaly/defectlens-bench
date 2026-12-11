@@ -1,0 +1,84 @@
+AdaptCLIP-Repro patch 0004 for gaobb/AdaptCLIP @ 354d9e3332ec5348b3d8e4439111d34f8e94c0a9 (apply with: git apply)
+What: train.py: save state_<n>.pth (Adam state + torch/CUDA/numpy/python RNG states) next to each official epoch_<n>.pth; --resume_epoch N restores both and continues at epoch N+1; log unrounded losses, epoch seconds and peak GPU memory.
+Why: a Kaggle session can die (12 h limit, preemption); without the optimizer and RNG states a resumed run would differ from an uninterrupted one.
+Number-neutral: yes for a run without --resume_epoch (only extra saving/logging; no random number is drawn); a resumed run should match an uninterrupted one up to GPU non-determinism; checked in G3.
+Text above the first "diff --git" line is ignored by git apply.
+
+diff --git a/train.py b/train.py
+index 9a6cd03..eaf9f03 100644
+--- a/train.py
++++ b/train.py
+@@ -3,6 +3,7 @@
+ import argparse
+ import os
+ import random
++import time
+ 
+ import numpy as np
+ import torch
+@@ -112,7 +113,30 @@ def train(args):
+ 
+     # ====================== forward and backward ======================
+     textual_learner.prepare_static_text_feature(model)
+-    for epoch in tqdm(range(args.epoch)):
++
++    # AdaptCLIP-Repro patch 0004: resume after a finished epoch. The adapters come from epoch_<n>.pth; the
++    # optimizer and every random-number state come from state_<n>.pth, saved at the end of epoch n. Nothing
++    # draws random numbers between the end of one epoch and the start of the next, so restoring them here makes
++    # the data order and reference choice of epoch n+1 the same as in an uninterrupted run.
++    start_epoch = 0
++    if args.resume_epoch > 0:
++        start_epoch = args.resume_epoch
++        checkpoint = torch.load(os.path.join(args.save_path, f'epoch_{start_epoch}.pth'))
++        textual_learner.load_state_dict(checkpoint["textual_learner"])
++        visual_learner.load_state_dict(checkpoint["visual_learner"])
++        pq_learner.load_state_dict(checkpoint["pq_learner"])
++        # weights_only=False: this file holds numpy/python RNG states and was written by this script itself
++        state = torch.load(os.path.join(args.save_path, f'state_{start_epoch}.pth'), weights_only=False)
++        optimizer.load_state_dict(state["optimizer"])
++        torch.set_rng_state(state["torch_rng"])
++        torch.cuda.set_rng_state_all(state["cuda_rng"])
++        np.random.set_state(state["numpy_rng"])
++        random.setstate(state["python_rng"])
++        logger.info(f'resumed after epoch {start_epoch} from {args.save_path}')
++
++    for epoch in tqdm(range(start_epoch, args.epoch)):
++        epoch_start = time.perf_counter()  # AdaptCLIP-Repro patch 0004: per-epoch wall time
++        torch.cuda.reset_peak_memory_stats()
+         local_loss_list = []
+         global_loss_list = []
+ 
+@@ -183,6 +207,10 @@ def train(args):
+         # logs
+         if (epoch + 1) % args.print_freq == 0:
+             logger.info('epoch [{}/{}], global_loss:{:.4f}, local_loss:{:.4f}'.format(epoch + 1, args.epoch, np.mean(global_loss_list), np.mean(local_loss_list)))
++            # AdaptCLIP-Repro patch 0004: unrounded losses, wall time and peak GPU memory of this epoch
++            logger.info('repro epoch={} global_loss={!r} local_loss={!r} seconds={:.1f} peak_mem_bytes={}'.format(
++                epoch + 1, float(np.mean(global_loss_list)), float(np.mean(local_loss_list)),
++                time.perf_counter() - epoch_start, torch.cuda.max_memory_allocated()))
+ 
+         # save model
+         if (epoch + 1) % args.save_freq == 0:
+@@ -191,6 +219,14 @@ def train(args):
+                         "visual_learner": visual_learner.state_dict(),
+                         "pq_learner": pq_learner.state_dict(),
+                         }, ckp_path)
++            # AdaptCLIP-Repro patch 0004: what a resume needs beyond the official checkpoint (separate file, so
++            # epoch_<n>.pth keeps the official format)
++            torch.save({"optimizer": optimizer.state_dict(),
++                        "torch_rng": torch.get_rng_state(),
++                        "cuda_rng": torch.cuda.get_rng_state_all(),
++                        "numpy_rng": np.random.get_state(),
++                        "python_rng": random.getstate(),
++                        }, os.path.join(args.save_path, 'state_' + str(epoch + 1) + '.pth'))
+ 
+ 
+ if __name__ == '__main__':
+@@ -215,6 +251,7 @@ if __name__ == '__main__':
+     parser.add_argument("--vl_reduction", type=int, default=4, help="the reduction number of visual learner")
+     parser.add_argument("--pq_mid_dim", type=int, default=128, help="the number of the first hidden layer in pqadapter")
+     parser.add_argument("--pq_context", action="store_true", help="Enable context feature")
++    parser.add_argument("--resume_epoch", type=int, default=0, help="AdaptCLIP-Repro patch 0004: resume after this epoch")
+ 
+     args = parser.parse_args()
+     setup_seed(args.seed)
