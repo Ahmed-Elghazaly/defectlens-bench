@@ -3,25 +3,42 @@
 Updated 2026-12-11 (session 1, Mac). Owner request 2026-12-11: combine all reproduction and enhancement work into this
 one private repo, standardized and checked. Decisions: DECISIONS.md 2026-12-11. Rules: AGENTS.md.
 
-## Plan (steps; status)
-1. Inventory every source — DONE (ledgers/SOURCES.csv).
-2. Skeleton, rules, import tool with tests (tools/import_git.py, 14 tests) — DONE.
-3. Import AnomalyVFM-Repro and AdaptCLIP-Repro — DONE. AdaptCLIP 269/269 pass (= the original's 269 non-hook tests);
-   AnomalyVFM fast set 233 passed + 1 skipped, full suite running. Changes logged in ledgers/ADAPTATIONS.csv.
-   AdaptCLIP's kaggle/data notebook source was never committed in the original (hidden by data/) -> imported from
-   its working tree.
-4. MRAD — DONE (GitHub fcc3847 + Drive-export-only files; upstream submodule 1fedf0e6; tests_v2 34 passed + 1 skipped:
-   the skip needs a local snapshot from the original machine). SubspaceAD — NEXT.
-5. Import our enhancements (experiments/enhance + tests + enhancement guide) into enhancements/.
-6. Notebooks: one index (ledgers/NOTEBOOKS.csv: account, URL, version, purpose, GPU hours, local copy); local copies
-   with outputs stripped; executed copies to Hugging Face.
-7. Results: each method's recorded numbers kept as-is under methods/<name>/results/; one summary table that cites them.
-8. Datasets: one matrix (name, version, split, counts, source, which method used which copy) from both teams' audits.
-9. Big files to HF (NanoPhotonic/defectlens-bench-artifacts, private) + ledgers/ARTIFACTS.csv.
-10. Push to GitHub (private Ahmed-Elghazaly/defectlens-bench); full verification pass.
-Later (owner): shared evaluator (merge our 10-metric fullmetrics.py and the team's 14-metric unified_metrics.py, cross-
-checked on the same inputs), then re-score every method; old numbers stay until then.
+## Done (all committed; provenance check passes: `python3 tools/check_provenance.py`)
+1. Inventory: ledgers/SOURCES.csv (+ new: HF Ahmed03Ayman/mrad-clip-v2 = MRAD v2 weights, add to SOURCES).
+2. Tools (57 tests: `uv run --no-project --python 3.12 --with pytest pytest tests -q`): tools/import_git.py (git commit /
+   working tree / plain folder; big files -> staging ../defectlens-bench-artifacts + ledgers/ARTIFACTS.csv; notebooks
+   stay whole unless outputs make them big), tools/check_provenance.py, tools/fetch_artifacts.py (+ .gitignore block),
+   tools/import_mrad.py, tools/import_subspacead.py (records of the one-off mappings).
+3. methods/anomalyvfm (AnomalyVFM-Repro 173d1ad; 3 submodules at the same pins): full suite 278 passed + 1 skipped
+   (network) = the original's 279 non-hook tests. Env: `MACOSX_DEPLOYMENT_TARGET=13.0 uv run --locked
+   --python-platform aarch64-apple-darwin pytest -q` inside the folder.
+4. methods/adaptclip (AdaptCLIP-Repro d687114; submodule 354d9e3): 269/269 = the original's non-hook tests
+   (`uv run --locked pytest -q`). kaggle/data notebook source was never committed in the original -> imported.
+5. methods/mrad (EzzKhaled/MRAD_Anamoly fcc3847 + Drive-only files; layout v0_initial / v1_paper_exact / v2; upstream
+   CROVO1026/MRAD 1fedf0e6 as submodule = their ref_repo copy apart from CRLF): tests_v2 34 passed + 1 skipped (needs a
+   snapshot from the original machine). Run: `uv run --no-project --python 3.12 --with-requirements requirements_v2.txt
+   python -B -m pytest tests_v2 -q`.
+6. methods/subspacead (EzzKhaled/Subspace_Anamoly 8a548eb + Drive-only files; official / benchmark_6datasets /
+   all_metrics; code = notebooks, no tests). docs/team = Ezz Khaled's team documents.
+7. enhancements/ (DefectLens HEAD, enhancement files only: experiments/enhance, tests/enhance, registry, guide, run
+   outputs): 287 passed + 3 skipped with score files fetched (= before the move). Run inside enhancements/:
+   `uv run --no-project --python 3.12 --with pytest --with pyyaml --with numpy --with torch --with torchvision
+   --with scikit-learn --with scipy --with pillow --with safetensors python -B -m pytest tests/enhance -q`.
+Every post-import change: ledgers/ADAPTATIONS.csv (all test / ignore / requirements fixes caused by the move).
+
+## Next (in order)
+a. Papers: reference/paper of both originals (PDF + text + LaTeX, untracked there) -> methods/*/reference/paper (PDFs
+   to HF); AdaptCLIP outputs/viz1-v1 (untracked images) -> HF.
+b. Secret scan of everything in git (logs, notebooks) before the first push.
+c. GitHub: `gh repo create Ahmed-Elghazaly/defectlens-bench --private`, push (submodules included).
+d. HF: create private dataset NanoPhotonic/defectlens-bench-artifacts; upload staging (~2 GB; upload_large_folder);
+   mark ARTIFACTS.csv uploaded; verify one fetch from HF.
+e. READMEs: root README (what, layout, how to run each suite, where big files are) + one README per method/enhancements
+   from docs/templates/METHOD_README.md; docs index; notebooks index (ledgers/NOTEBOOKS.csv from the link documents);
+   datasets matrix (datasets/DATASETS.csv from both teams' audits).
+f. Owner questions: include ENHANCE.md (enhancement design + results log; ~13 lines cite research files)? Drive
+   "Week 11" folder (MRAD) not opened.
+Later (owner): shared evaluator (merge fullmetrics.py 10 metrics + MRAD unified_metrics.py 14), then re-score.
 
 ## Not done / open
-- Google Drive "Week 11" folder (MRAD) not opened yet.
-- Friends' Colab notebooks: only links (from their Sessions_and_Links documents).
+- Colab notebooks: links only. Kaggle executed outputs: in the run records / HF backups, not re-downloaded here.
