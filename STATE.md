@@ -31,7 +31,9 @@ a. DONE papers (PDFs on HF; text + LaTeX in git) and AdaptCLIP viz images.
 b. DONE secret scan (git + staging text files): 0 real hits (4 'AIza' matches are inside embedded PNG data).
 c. DONE GitHub: private Ahmed-Elghazaly/defectlens-bench, main pushed (50e0fc6 and later).
 d. RUNNING (2026-12-11 ~13:20 local): HF private dataset NanoPhotonic/defectlens-bench-artifacts created, staging
-   (~2 GB) uploading with upload_large_folder (resumable: re-run the same command). Then: mark ARTIFACTS.csv
+   (~2 GB) uploading with HfApi().upload_folder (huggingface_hub 2.7 has no upload_large_folder; upload_folder
+   splits commits and resumes: re-run `HfApi().upload_folder(repo_id=..., repo_type='dataset',
+   folder_path='~/Downloads/defectlens-bench-artifacts')`). Then: mark ARTIFACTS.csv
    'uploaded' after listing the repo's files and sizes; verify one fetch from HF (tools/fetch_artifacts.py).
 e. READMEs: root README (what, layout, how to run each suite, where big files are) + one README per method/enhancements
    from docs/templates/METHOD_README.md; docs index; notebooks index (ledgers/NOTEBOOKS.csv from the link documents);
