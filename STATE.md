@@ -51,3 +51,22 @@ Later (owner): shared evaluator (merge fullmetrics.py 10 metrics + MRAD unified_
 
 ## Not done / open
 - Colab notebooks: links only. Kaggle executed outputs: in the run records / HF backups, not re-downloaded here.
+
+## 2026-12-11 ~11:45 UTC: version check DONE (facts; restructure NOT done yet; 5-hour window hit 98%)
+- ENHANCE.md added trimmed (enhancements/docs/ENHANCE.md; 0 research references); enhancement READMEs/registry trimmed;
+  enhancement tests still 287 passed + 3 skipped. HF upload (upload_folder, task bzse0lavy) was still running: verify with
+  /private/tmp/.../scratchpad/verify_hf.py (re-create if gone: list repo tree, compare path+size per ARTIFACTS row,
+  download 5 and check SHA-256, then set 'uploaded'); re-run upload_folder if incomplete (it resumes).
+- MRAD (by hash and value): v2 uses v1's trained checkpoints (v1 final ckpts cited in 46 v2 files); v0's ckpts only in
+  an inventory -> v0_initial = superseded earlier run -> REMOVE (log ledgers/REMOVED.csv). v2 phase1 values == v1 values
+  to 4 decimals (e.g. MVTec MRAD-CLIP I-AUROC 92.3254) -> v1 evaluation tables are a subset; KEEP v1 training notebooks,
+  checkpoints_metadata and analyses not in v2 (check each: efficiency, PRO diagnostics, hardest, heatmaps,
+  MRAD-vs-SubspaceAD, FINAL_AUDIT_REPORT). Target layout = one pipeline: 1_reproduction (v1 training) /
+  2_full_benchmark (v2 phase1) / 3_improvements (v2 phase2) / 4_tables_figures (v2 phase3); docs merged.
+- SubspaceAD (by value, 0 differences): official 432 runs ⊂ benchmark_6datasets 784 runs ⊂ all_metrics/old_6datasets
+  (same 784 runs, +img_aupr, pix_aupr, pix_pr_area_adeval, pro30_mrad). Complete form = all_metrics (old 6 + new 9).
+  REMOVE official + benchmark_6datasets results/notebooks as superseded, EXCEPT move benchmark_6datasets'
+  notebook_results/subspacead_ckpt (PCA stat cache, only there) into all_metrics/old_6datasets/; check official notebook
+  code vs all_metrics notebooks before removing (all_metrics reproduces official numbers exactly).
+- Then: update import records (REMOVED.csv: path, reason, superseded_by), PROVENANCE/ARTIFACTS rows of moved files,
+  check_provenance, then READMEs / notebook index / dataset matrix, push.
