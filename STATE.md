@@ -32,16 +32,17 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   results), draws.csv (standard few-shot refs), testsets/ (18 sets, counts = DATASETS.csv; make_testsets.py),
   results/p7_maps (Kaggle defectlens-bench-rescore-p7 v3 + recheck_p7.py), results/image_scores
   (score_image_scores.py), summary.csv (204 rows), STATUS.csv (build_table.py). Image metrics = recorded values.
-- FOUND (pixel fairness): each method's compact masks differ (BTAD 01: 21,990 of 150,137 defect px differ between
-  AdaptCLIP (518 px masks) and AnomalyVFM (96 px masks)). NEXT 1 = canonical masks from the native GT: Kaggle CPU
-  job reading the data copies (inputs as AnomalyVFM p7_eval: anomalyvfm-repro-evalsets, adaptclip-repro-data2/3,
-  anomalyvfm-repro-medical, anomalyvfm-repro-polyp, dagm public; reuse p7_eval's data preparation), native mask ->
-  256 px nearest-exact, keyed by norm_id; then score pixel metrics against canonical masks for every method (change
-  score_file: masks from benchmark canonical store, not the method's file) and rerun rescore_p7 v4.
-- NEXT 2 (GPU, Kaggle quota 30 h to 12-19): MRAD re-run with map export (hook: src_v2/eval_all_heads.py after
-  each category, amaps_np 518 px -> compact.resize_maps); SubspaceAD re-run with benchmark/draws.csv (hook:
-  load_or_fit_models perms -> draws; maps via postprocess at 256); AdaptCLIP few-shot seeds 20/30 maps (gpu9 with
-  MAP_RUNS); enhancements V1 + add-on with standard draws. Then summary + README + final checks.
+- Canonical masks: Kaggle nanonanite/defectlens-bench-canonical-masks v2 RUNNING (CPU; p7_eval data steps 1-3,
+  official loaders with identity mask transform, one bilinear(antialias) resize to 256 + >0.5). score.MaskStore +
+  mask_source column done (182 tests). rescore_p7 now attaches the masks output -> push v4 after the masks job
+  (rehearsed locally OK), then recheck_p7 + build_table; import masks output (HF store) with provenance.
+- NEXT MRAD (GPU): team datasets mrad-v2-code-bundles / mrad-med-and-sdd are NOT public (only mrad-ksdd2-results,
+  defectlens-subspacead-final). Build our own run: code = repo src/src_v2/ref_repo + KAGGLE_READY_V2/
+  mrad_v2_bundles.json (SHA a3fa53f4...), stage-1 weights+banks HF ezzkeleg/mrad-visa-to-mvtec (public),
+  stage-3 FT+/CLIP+ from our HF store -> private Kaggle dataset, data = our verified copies; export hook = wrap
+  BoundedAsyncCategoryEvaluator.submit_category (maps 518 -> compact.resize_maps; ids from scores json order).
+- NEXT SubspaceAD (GPU): run its notebook code with CFG SEEDS [10,20,30], sampler perms -> benchmark/draws.csv,
+  compact maps from postprocess; AdaptCLIP gpu9 MAP_RUNS seeds 20/30; enhancements V1 + add-on with draws.
 
 ## Next (in order)
 See "In progress" (NEXT 1, NEXT 2). Unification steps a-c are done (git history 2026-12-11).
