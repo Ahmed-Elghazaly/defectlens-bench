@@ -1,0 +1,118 @@
+{
+ "ok": false,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 0
+  },
+  "inputs": {
+   "start_s": 144
+  },
+  "prepare": {
+   "start_s": 850
+  },
+  "masks": {
+   "start_s": 1981
+  },
+  "done": {
+   "start_s": 2640
+  }
+ },
+ "notes": [],
+ "elapsed_s": 2640,
+ "repo_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "upstream": {
+  "AnomalyVFM": "4da96b493a0b12e4e380fa5bf6573c126342855c",
+  "RADIO": "fbd19ec1e68483482d7d96a59cb639880a8b33ed",
+  "dinov2": "7b187bd4df8efce2cbcbbb67bd01532c19bf4c9c"
+ },
+ "inputs": {
+  "evalsets": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-evalsets",
+  "data2": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2",
+  "medical": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-medical/medical",
+  "polyp": "/kaggle/input/datasets/nanonanite/anomalyvfm-repro-polyp/DataSet.zip.raw",
+  "data3": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data3",
+  "dagm": "/kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload",
+  "all_verified": true
+ },
+ "data_check": {
+  "btad": {
+   "ok": true,
+   "normal": 451,
+   "anomalous": 290,
+   "problems": []
+  },
+  "mpdd": {
+   "ok": true,
+   "normal": 176,
+   "anomalous": 282,
+   "problems": []
+  },
+  "ksdd": {
+   "ok": true,
+   "normal": 347,
+   "anomalous": 52,
+   "problems": []
+  },
+  "dtd": {
+   "ok": true,
+   "normal": 357,
+   "anomalous": 947,
+   "problems": []
+  },
+  "isic": {
+   "ok": true,
+   "normal": 190,
+   "anomalous": 189,
+   "problems": []
+  },
+  "cvc_clinicdb": {
+   "ok": true,
+   "normal": 306,
+   "anomalous": 306,
+   "problems": []
+  },
+  "cvc_colondb": {
+   "ok": true,
+   "normal": 190,
+   "anomalous": 190,
+   "problems": []
+  },
+  "kvasir": {
+   "ok": true,
+   "normal": 500,
+   "anomalous": 500,
+   "problems": []
+  },
+  "endo": {
+   "ok": true,
+   "normal": 100,
+   "anomalous": 100,
+   "problems": []
+  },
+  "thyro": {
+   "ok": true,
+   "normal": 307,
+   "anomalous": 307,
+   "problems": []
+  },
+  "ksdd2": {
+   "ok": true,
+   "normal": 894,
+   "anomalous": 110,
+   "problems": []
+  },
+  "dagm": {
+   "ok": true,
+   "normal": 6996,
+   "anomalous": 1054,
+   "problems": []
+  }
+ },
+ "masks": {
+  "classes": 66,
+  "images": 19028,
+  "vanished": 23
+ },
+ "wall_min": 44.6
+}
