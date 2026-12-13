@@ -77,9 +77,22 @@ def canonical(dataset: str, cls: str) -> tuple[str, str]:
     return d, by_lower[c.lower()]
 
 
-def norm_id(raw: str) -> str:
-    """Image id comparable across methods: the last three path parts ('01/test/ko/0000.bmp' -> 'test/ko/0000.bmp').
+# How many trailing path parts identify an image in each dataset, the same in every method's copy (checked on the
+# saved ids of AnomalyVFM, AdaptCLIP, MRAD and SubspaceAD, 2026-12-13): 3 where the layout is <split>/<defect>/<file>
+# or Data/Images/<kind>/<file>; 2 where the folder is the label (yes / no); 1 where the file name alone is unique
+# and the copies use different folders (KSDD2 test/ vs images/test/, ISIC, the polyp sets, TN3K, HeadCT).
+ID_DEPTH = {"mvtec": 3, "visa": 3, "mpdd": 3, "btad": 3, "dtd_synthetic": 3, "dagm": 3, "br35h": 2, "brainmri": 2}
 
-    Three parts are unique within every class of the 18 datasets (split / defect type or folder / file name)."""
+
+def norm_id(raw: str, dataset: str | None = None) -> str:
+    """Image id comparable across methods: the dataset's trailing path parts (ID_DEPTH, default 1 for a known dataset,
+    3 if the dataset is not given), lower case, file extension dropped (copies differ: Kvasir .png / .jpg).
+
+    'C:/x/01/test/ko/0000.bmp', 'btad' -> 'test/ko/0000'; '/w/ksdd2/test/21003.png', 'ksdd2' -> '21003'."""
     parts = [p for p in str(raw).replace("\\", "/").split("/") if p]
-    return "/".join(parts[-3:])
+    depth = 3 if dataset is None else ID_DEPTH.get(dataset, 1)
+    tail = parts[-depth:]
+    if tail:
+        stem, dot, ext = tail[-1].rpartition(".")
+        tail[-1] = stem if dot and ext.isalnum() and len(ext) <= 4 else tail[-1]
+    return "/".join(tail).lower()

@@ -125,6 +125,16 @@ def main() -> None:
     with ProcessPoolExecutor(4) as ex:
         rows = list(ex.map(score_job, [(j, testsets) for j in jobs], chunksize=1))
     write_csv(OUT / "per_class.csv", rows, ROW_FIELDS)
+    # every scored file's raw ids: test-set checks can be redone off Kaggle if a matching rule changes
+    from defectlens_bench.eval import compact
+
+    id_rows = []
+    for j in jobs:
+        d = compact.load(Path(j["path"]))
+        id_rows += [{"source": j["source"], "variant": j["variant"], "dataset": j["dataset"], "class": j["class"],
+                     "shots": j["shots"], "seed": j["seed"], "id": i, "label": int(lab)}
+                    for i, lab in zip(d["ids"].tolist(), d["labels"].tolist(), strict=True)]
+    write_csv(OUT / "ids.csv", id_rows, ["source", "variant", "dataset", "class", "shots", "seed", "id", "label"])
     write_csv(OUT / "summary.csv", aggregate(rows), SUMMARY_FIELDS)
     manifests = sorted({(j["manifest"].split("/input/", 1)[-1], j["manifest_sha256"]) for j in jobs})
     (OUT / "RUN.json").write_text(json.dumps({

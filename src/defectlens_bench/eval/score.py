@@ -25,18 +25,19 @@ from pathlib import Path
 import numpy as np
 
 from . import compact
-from .metrics import EVALUATOR_VERSION, METRICS, evaluate_class, reason
+from .metrics import EVALUATOR_VERSION, IMAGE_METRICS, METRICS, PIXEL_METRICS, evaluate_class, reason
 from .protocol import DATASETS, canonical, norm_id
 
 ROW_FIELDS = ["source", "variant", "dataset", "class", "shots", "seed", "n_test", "n_normal", "n_anomalous",
               "testset", "ids_sha256", "file", "file_sha256", *METRICS, "reason", "note", "evaluator_version"]
-SUMMARY_FIELDS = ["source", "variant", "dataset", "shots", "n_seeds", "seeds", "n_classes", "testset",
+SUMMARY_FIELDS = ["source", "variant", "dataset", "shots", "n_seeds", "n_seeds_image", "n_seeds_pixel", "seeds",
+                  "n_classes", "testset",
                   *[f"{m}{s}" for m in METRICS for s in ("", "_sd")], "note", "evaluator_version"]
 
 
-def ids_digest(ids, labels) -> str:
+def ids_digest(ids, labels, dataset: str) -> str:
     """SHA-256 of the sorted (normalized id, label) pairs: equal digests = the same test images and labels."""
-    pairs = sorted(f"{norm_id(i)}\t{int(lab)}" for i, lab in zip(ids, labels, strict=True))
+    pairs = sorted(f"{norm_id(i, dataset)}\t{int(lab)}" for i, lab in zip(ids, labels, strict=True))
     return hashlib.sha256("\n".join(pairs).encode()).hexdigest()
 
 
@@ -52,11 +53,11 @@ def load_testsets(folder: Path | None) -> dict[tuple[str, str], dict[str, int]]:
     return out
 
 
-def compare_testset(ids, labels, canon: dict[str, int] | None) -> str:
+def compare_testset(ids, labels, canon: dict[str, int] | None, dataset: str) -> str:
     """'canonical' if the normalized ids and labels equal the canonical test set; else what differs."""
     if not canon:
         return "no canonical list"
-    mine = {norm_id(i): int(lab) for i, lab in zip(ids, labels, strict=True)}
+    mine = {norm_id(i, dataset): int(lab) for i, lab in zip(ids, labels, strict=True)}
     if mine == canon:
         return "canonical"
     common = set(mine) & set(canon)
@@ -72,7 +73,7 @@ def score_file(path: Path, *, source: str, variant: str, dataset: str, cls: str,
     ds, c = canonical(dataset, cls)
     spec = DATASETS[ds]
     ids, labels = d["ids"], d["labels"]
-    if len({norm_id(i) for i in ids}) != len(ids):
+    if len({norm_id(i, ds) for i in ids}) != len(ids):
         raise ValueError(f"{path}: image ids are not unique after normalization")
     has_maps = spec.has_masks and "maps" in d and "masks" in d
     image_ok = spec.has_normal_test and labels.any() and not labels.all()
@@ -84,16 +85,16 @@ def score_file(path: Path, *, source: str, variant: str, dataset: str, cls: str,
         why = (why + "; " if why else "") + "maps not saved (pixel metrics not computed)"
     return {"source": source, "variant": variant, "dataset": ds, "class": c, "shots": int(shots), "seed": seed,
             "n_test": len(labels), "n_normal": len(labels) - n_anom, "n_anomalous": n_anom,
-            "testset": compare_testset(ids, labels, (testsets or {}).get((ds, c))),
-            "ids_sha256": ids_digest(ids, labels), "file": str(path), "file_sha256": compact.sha256_of(path),
+            "testset": compare_testset(ids, labels, (testsets or {}).get((ds, c)), ds),
+            "ids_sha256": ids_digest(ids, labels, ds), "file": str(path), "file_sha256": compact.sha256_of(path),
             **res, "reason": why, "note": note, "evaluator_version": EVALUATOR_VERSION}
 
 
 def testset_rows(path: Path, dataset: str, cls: str) -> list[dict]:
     """(class, normalized id, label) rows of one file, sorted: the content of a canonical test-set list."""
     d = compact.load(path)
-    _, c = canonical(dataset, cls)
-    return sorted(({"class": c, "id": norm_id(i), "label": int(lab)} for i, lab in zip(d["ids"], d["labels"],
+    ds, c = canonical(dataset, cls)
+    return sorted(({"class": c, "id": norm_id(i, ds), "label": int(lab)} for i, lab in zip(d["ids"], d["labels"],
                                                                                         strict=True)),
                   key=lambda r: r["id"])
 
@@ -133,6 +134,9 @@ def aggregate(rows: list[dict]) -> list[dict]:
             vals = [s[m] for _, s in seeds if not math.isnan(s[m])]
             row[m] = float(np.mean(vals)) if vals else math.nan
             row[f"{m}_sd"] = float(np.std(vals, ddof=1)) if len(vals) > 1 else math.nan
+        # seeds that carry image / pixel metrics (a run may have saved maps for one seed only)
+        row["n_seeds_image"] = sum(any(not math.isnan(s[m]) for m in IMAGE_METRICS) for _, s in seeds)
+        row["n_seeds_pixel"] = sum(any(not math.isnan(s[m]) for m in PIXEL_METRICS) for _, s in seeds)
         out.append(row)
     return out
 

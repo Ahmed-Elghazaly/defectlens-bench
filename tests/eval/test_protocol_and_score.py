@@ -45,12 +45,20 @@ def test_registry_matches_the_dataset_ledger():
     assert set(protocol.FEW_SHOT_DATASETS) == {"mvtec", "visa", "mpdd", "btad", "dtd_synthetic", "ksdd2", "dagm"}
 
 
-@pytest.mark.parametrize("raw, expected", [
-    ("/tmp/r/all/btad/01/test/ko/0000.bmp", "test/ko/0000.bmp"), ("/01/test/ko/0000.bmp", "test/ko/0000.bmp"),
-    ("images\\test\\20000.png", "images/test/20000.png"), ("a.png", "a.png"),
+@pytest.mark.parametrize("raw, dataset, expected", [
+    ("/tmp/r/all/btad/01/test/ko/0000.bmp", "btad", "test/ko/0000"), ("/01/test/ko/0000.bmp", "btad", "test/ko/0000"),
+    ("images\\test\\20000.png", "ksdd2", "20000"), ("/w/work_data/ksdd2/test/21003.png", "ksdd2", "21003"),
+    ("Kvasir-SEG/images/ck2da7.jpg", "kvasir", "ck2da7"), ("kvasir/Kvasir/images/ck2da7.png", "kvasir", "ck2da7"),
+    ("work_data/br35h/yes/y999.jpg", "br35h", "yes/y999"),
+    ("Data/Images/Anomaly/099.JPG", "visa", "images/anomaly/099"),
+    ("a/b/c/d.png", None, "b/c/d"), ("dir.v2/file", "isic", "file"),
 ])
-def test_norm_id(raw, expected):
-    assert protocol.norm_id(raw) == expected
+def test_norm_id(raw, dataset, expected):
+    assert protocol.norm_id(raw, dataset) == expected
+
+
+def test_every_dataset_has_a_matching_rule():
+    assert set(protocol.ID_DEPTH) <= set(protocol.DATASETS)
 
 
 def make_file(path, n=8, seed=0, with_maps=True, labels=None):
@@ -89,9 +97,9 @@ def test_score_file_row(tmp_path):
 
 def test_testset_difference_is_reported(tmp_path):
     make_file(tmp_path / "a.npz")
-    canon = {f"test/good/{k:03d}.png": 0 for k in range(4)} | {f"test/bad/{k:03d}.png": 1 for k in range(4, 9)}
-    msg = score.compare_testset(compact.load(tmp_path / "a.npz")["ids"], compact.load(tmp_path / "a.npz")["labels"],
-                                canon)
+    canon = {f"test/good/{k:03d}": 0 for k in range(4)} | {f"test/bad/{k:03d}": 1 for k in range(4, 9)}
+    d = compact.load(tmp_path / "a.npz")
+    msg = score.compare_testset(d["ids"], d["labels"], canon, "mvtec")
     assert msg.startswith("different: 8 of 9")
 
 
@@ -127,6 +135,19 @@ def test_aggregate_means_over_classes_then_seeds():
     assert out[0]["I-AUROC"] == pytest.approx(75.0)  # mean(85, 65)
     assert out[0]["I-AUROC_sd"] == pytest.approx(np.std([85, 65], ddof=1))
     assert out[0]["P-AP"] == pytest.approx((80 + 65) / 2)
+    assert out[0]["n_seeds_image"] == 2 and out[0]["n_seeds_pixel"] == 2
+
+
+def test_aggregate_counts_seeds_with_pixel_metrics_separately():
+    base = {"source": "s", "variant": "v", "dataset": "btad", "shots": 1, "class": "01", "testset": "canonical"}
+    rows = [{**base, "seed": "10", **dict.fromkeys(METRICS, 90.0)},
+            {**base, "seed": "20", **dict.fromkeys(METRICS, 80.0)}]
+    for m in METRICS:
+        if m.startswith(("P-", "AUPRO", "PRO")):
+            rows[1][m] = math.nan  # seed 20: image scores only
+    out = score.aggregate(rows)[0]
+    assert out["n_seeds_image"] == 2 and out["n_seeds_pixel"] == 1
+    assert out["P-AUROC"] == pytest.approx(90.0) and math.isnan(out["P-AUROC_sd"])
 
 
 def test_cli_round_trip(tmp_path):
