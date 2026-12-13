@@ -56,6 +56,5 @@ unified_metrics.py 14) re-scoring every method, adding columns and keeping recor
 ## Open / flagged for the owner
 - KSDD2 is evaluated twice for SubspaceAD on different data copies (raw release in industrial_6datasets; 512-px
   processed copy with the official split in ksdd2_dagm): 4-shot I-AP 68.75 vs 74.31. Shared evaluator must pick one.
-- MRAD Google Drive "Week 11" folder not opened (stage 1 is on GitHub; weights on HF ezzkeleg/mrad-visa-to-mvtec).
 - Colab notebooks: links only. Later (owner): shared evaluator (fullmetrics.py 10 metrics + MRAD unified_metrics.py
   14), then re-score every method, keeping recorded numbers.
