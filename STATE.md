@@ -26,9 +26,20 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
 7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private NanoPhotonic/defectlens-bench-artifacts: 1,351
    files verified 12-11 (path+size, 5 SHA-256 downloads); after consolidation the mirror = 907 files.
 
-## In progress
-- none. HF store synced 12-11 ~19:00 UTC: 907 files = ARTIFACTS.csv (path + size all match, 0 extra, 5 SHA-256
-  downloads OK, private); all rows marked uploaded.
+## In progress (2026-12-13, owner: "do the shared evaluator and everything next till perfect completion")
+- DONE: evaluator src/defectlens_bench/eval (metrics 14, compact format, protocol registry, score + aggregate; 175
+  root tests incl. parity with sklearn, adeval 1.1.0, MRAD, fullmetrics, SubspaceAD). Protocol benchmark/README.md,
+  standard draws benchmark/draws.csv (1,239 refs from AdaptCLIP P7 lists), DECISIONS 2026-12-13.
+- Kaggle: private dataset nanonanite/defectlens-bench-eval-code (code bundle, make_code_bundle.py) + kernel
+  nanonanite/defectlens-bench-rescore-p7 (CPU; reads anomalyvfm-repro-gpu8 + adaptclip-repro-gpu9 outputs).
+  v1 (code 94af73e): 396 class files in 285 s; image metrics = recorded P7 table exactly; pixel metrics differ
+  from P7 because P7 used native maps (96 / 518 px) and the standard is 256 px compact maps (on the same 256 px
+  files ours = fullmetrics within 1e-5: checked on BTAD 01 of both). v2 RUNNING (code 2fe09f2: per-dataset id rule
+  incl. KSDD kos-folders, ids.csv export).
+- Image-only adapter benchmark/adapters/image_scores.py: 1,722 class files (AdaptCLIP seeds 20/30, MRAD stage 1
+  (TF/FT/CLIP, 18 sets) + stage 3 (FT+/CLIP+, 8 sets), SubspaceAD R own draws + T). Score after v2's testsets.
+- NEXT: score image-only jobs; results to benchmark/results/{p7_maps,image_scores}/; combined table + STATUS.csv;
+  then re-runs for missing pixel maps / standard draws (SubspaceAD, MRAD, AdaptCLIP seeds 20/30, enhancements).
 
 ## Next (in order)
 a. DONE: one README per method + enhancements/ + root README.md + docs/README.md (numbers copied from named files,
