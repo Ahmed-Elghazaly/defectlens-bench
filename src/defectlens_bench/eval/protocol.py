@@ -81,7 +81,10 @@ def canonical(dataset: str, cls: str) -> tuple[str, str]:
 # saved ids of AnomalyVFM, AdaptCLIP, MRAD and SubspaceAD, 2026-12-13): 3 where the layout is <split>/<defect>/<file>
 # or Data/Images/<kind>/<file>; 2 where the folder is the label (yes / no); 1 where the file name alone is unique
 # and the copies use different folders (KSDD2 test/ vs images/test/, ISIC, the polyp sets, TN3K, HeadCT).
-ID_DEPTH = {"mvtec": 3, "visa": 3, "mpdd": 3, "btad": 3, "dtd_synthetic": 3, "dagm": 3, "br35h": 2, "brainmri": 2}
+ID_DEPTH = {"mvtec": 3, "visa": 2, "mpdd": 3, "btad": 3, "dtd_synthetic": 3, "dagm": 3, "br35h": 2, "brainmri": 2}
+# VisA comes in its original layout (Data/Images/Anomaly|Normal/<file>) and converted to MVTec style (test/bad|good/
+# <file>, same file names); anomaly and normal images can share a file name (capsules 011.JPG), so the folder stays
+FOLDER_ALIASES = {"visa": {"Anomaly": "bad", "Normal": "good"}}
 
 
 DROP_EXTENSION = {"kvasir"}  # the copies store the same Kvasir images as .png and .jpg; elsewhere the extension
@@ -93,7 +96,8 @@ def norm_id(raw: str, dataset: str | None = None) -> str:
     3 if the dataset is not given), case kept, extension kept except for DROP_EXTENSION.
 
     'C:/x/01/test/ko/0000.bmp', 'btad' -> 'test/ko/0000.bmp'; '/w/ksdd2/test/21003.png', 'ksdd2' -> '21003.png';
-    KSDD: 'kos01/Part0.jpg' and 'sdd/test/good/kos01_Part0.jpg' -> 'kos01_Part0.jpg'."""
+    KSDD: 'kos01/Part0.jpg' and 'sdd/test/good/kos01_Part0.jpg' -> 'kos01_Part0.jpg'; VisA:
+    'candle/Data/Images/Anomaly/000.JPG' and 'candle/test/bad/000.JPG' -> 'bad/000.JPG'."""
     parts = [p for p in str(raw).replace("\\", "/").split("/") if p]
     depth = 3 if dataset is None else ID_DEPTH.get(dataset, 1)
     tail = parts[-depth:]
@@ -101,6 +105,8 @@ def norm_id(raw: str, dataset: str | None = None) -> str:
         if dataset in DROP_EXTENSION:
             stem, dot, _ = tail[-1].rpartition(".")
             tail[-1] = stem if dot else tail[-1]
+        aliases = FOLDER_ALIASES.get(dataset or "", {})
+        tail[:-1] = [aliases.get(x, x) for x in tail[:-1]]
         if dataset == "ksdd" and not tail[-1].lower().startswith("kos") and len(parts) > 1:
             tail[-1] = f"{parts[-2]}_{tail[-1]}"  # KolektorSDD: kos01/Part0.jpg and a flat kos01_Part0.jpg agree
     return "/".join(tail)

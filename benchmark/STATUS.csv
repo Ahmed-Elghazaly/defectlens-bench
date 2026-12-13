@@ -1,0 +1,205 @@
+source,variant,dataset,shots,seeds,image_metrics,pixel_metrics,test_set,few_shot_draws,note
+adaptclip,retrain-b2-seed10-aux-mvtec,br35h,0,10,yes (1 seeds),no,canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,br35h,1,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,br35h,2,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,br35h,4,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,brainmri,0,10,yes (1 seeds),no,canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,brainmri,1,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,brainmri,2,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,brainmri,4,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,btad,0,10,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,btad,1,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,btad,2,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,btad,4,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,cvc_clinicdb,0,10,no,yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,cvc_colondb,0,10,no,yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,dagm,0,10,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,dagm,1,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,dagm,2,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,dagm,4,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,dtd_synthetic,0,10,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,dtd_synthetic,1,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,dtd_synthetic,2,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,dtd_synthetic,4,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,endo,0,10,no,yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,headct,0,10,yes (1 seeds),no,canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,headct,1,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,headct,2,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,headct,4,10 20 30,yes (3 seeds),no,canonical,not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; references from the test set (no train split)"
+adaptclip,retrain-b2-seed10-aux-mvtec,isic,0,10,no,yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,ksdd,0,10,yes (1 seeds),yes (1 seeds),"other: different: 0 of 399 canonical images present, 340 extra, 0 labels differ",n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; KSDD as 340 strips (AdaCLIP's sdd-pre.py, its paper's protocol)"
+adaptclip,retrain-b2-seed10-aux-mvtec,ksdd,1,10 20 30,yes (3 seeds),yes (1 seeds),"other: different: 0 of 399 canonical images present, 340 extra, 0 labels differ",not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; KSDD as 340 strips (AdaCLIP's sdd-pre.py, its paper's protocol)"
+adaptclip,retrain-b2-seed10-aux-mvtec,ksdd,2,10 20 30,yes (3 seeds),yes (1 seeds),"other: different: 0 of 399 canonical images present, 340 extra, 0 labels differ",not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; KSDD as 340 strips (AdaCLIP's sdd-pre.py, its paper's protocol)"
+adaptclip,retrain-b2-seed10-aux-mvtec,ksdd,4,10 20 30,yes (3 seeds),yes (1 seeds),"other: different: 0 of 399 canonical images present, 340 extra, 0 labels differ",not canonical (no train split),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec; KSDD as 340 strips (AdaCLIP's sdd-pre.py, its paper's protocol)"
+adaptclip,retrain-b2-seed10-aux-mvtec,ksdd2,0,10,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,ksdd2,1,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,ksdd2,2,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,ksdd2,4,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,kvasir,0,10,no,yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,mpdd,0,10,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,mpdd,1,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,mpdd,2,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,mpdd,4,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,tn3k,0,10,no,yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,visa,0,10,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,visa,1,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,visa,2,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-mvtec,visa,4,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on mvtec"
+adaptclip,retrain-b2-seed10-aux-visa,mvtec,0,10,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our B2 checkpoint (seed 10, epoch 15) trained on visa"
+adaptclip,retrain-b2-seed10-aux-visa,mvtec,1,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on visa"
+adaptclip,retrain-b2-seed10-aux-visa,mvtec,2,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on visa"
+adaptclip,retrain-b2-seed10-aux-visa,mvtec,4,10 20 30,yes (3 seeds),yes (1 seeds),canonical,standard (benchmark/draws.csv),"our B2 checkpoint (seed 10, epoch 15) trained on visa"
+anomalyvfm,released-radio,br35h,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,brainmri,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,btad,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,cvc_clinicdb,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,cvc_colondb,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,dagm,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,dtd_synthetic,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,endo,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,headct,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,isic,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,ksdd,0,0,yes (1 seeds),yes (1 seeds),"other: different: 399 of 399 canonical images present, 0 extra, 2 labels differ",n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,kvasir,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,tn3k,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,retrain-code-seed12,br35h,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,brainmri,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,btad,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,cvc_clinicdb,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,cvc_colondb,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,dagm,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,dtd_synthetic,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,endo,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,headct,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,isic,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,ksdd,0,0,yes (1 seeds),yes (1 seeds),"other: different: 399 of 399 canonical images present, 0 extra, 2 labels differ",n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,kvasir,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,tn3k,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+mrad,stage1-models-clip,br35h,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,brainmri,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,btad,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,cvc_clinicdb,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,cvc_colondb,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,dagm,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,dtd_synthetic,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,endo,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,headct,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,isic,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,ksdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,ksdd2,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,kvasir,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,liver_ct,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,mpdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,mvtec,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,tn3k,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-clip,visa,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,br35h,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,brainmri,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,btad,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,cvc_clinicdb,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,cvc_colondb,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,dagm,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,dtd_synthetic,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,endo,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,headct,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,isic,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,ksdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,ksdd2,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,kvasir,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,liver_ct,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,mpdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,mvtec,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,tn3k,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-ft,visa,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,br35h,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,brainmri,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,btad,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,cvc_clinicdb,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,cvc_colondb,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,dagm,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,dtd_synthetic,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,endo,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,headct,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,isic,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,ksdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,ksdd2,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,kvasir,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,liver_ct,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,mpdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,mvtec,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,tn3k,0,0,no,no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage1-models-tf,visa,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"
+mrad,stage3-clip-plus,btad,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-clip-plus,dagm,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-clip-plus,dtd_synthetic,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-clip-plus,ksdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-clip-plus,ksdd2,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-clip-plus,mpdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-clip-plus,mvtec,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-clip-plus,visa,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-ft-plus,btad,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-ft-plus,dagm,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-ft-plus,dtd_synthetic,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-ft-plus,ksdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-ft-plus,ksdd2,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-ft-plus,mpdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-ft-plus,mvtec,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+mrad,stage3-ft-plus,visa,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)
+subspacead,R-own-draws,br35h,1,0 1 2 3 4,yes (5 seeds),no,"other: different: 2990 of 3000 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,br35h,2,0 1 2 3 4,yes (5 seeds),no,"other: different: 2990 of 3000 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,br35h,4,0 1 2 3 4,yes (5 seeds),no,"other: different: 2990 of 3000 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,brainmri,1,0 1 2 3 4,yes (5 seeds),no,"other: different: 243 of 253 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,brainmri,2,0 1 2 3 4,yes (5 seeds),no,"other: different: 243 of 253 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,brainmri,4,0 1 2 3 4,yes (5 seeds),no,"other: different: 243 of 253 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,btad,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,btad,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,btad,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,dagm,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,dagm,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,dagm,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,dtd_synthetic,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,dtd_synthetic,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,dtd_synthetic,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,headct,1,0 1 2 3 4,yes (5 seeds),no,"other: different: 190 of 200 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,headct,2,0 1 2 3 4,yes (5 seeds),no,"other: different: 190 of 200 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,headct,4,0 1 2 3 4,yes (5 seeds),no,"other: different: 190 of 200 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
+subspacead,R-own-draws,ksdd2,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,ksdd2,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,ksdd2,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,mpdd,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,mpdd,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,mpdd,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,mvtec,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,mvtec,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,mvtec,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,visa,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,visa,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws,visa,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws"
+subspacead,R-own-draws-512px-copy,ksdd2,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws; KSDD2 512-px resized copy (official split), not the official release"
+subspacead,R-own-draws-512px-copy,ksdd2,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws; KSDD2 512-px resized copy (official split), not the official release"
+subspacead,R-own-draws-512px-copy,ksdd2,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws; KSDD2 512-px resized copy (official split), not the official release"
+subspacead,T-batch-zero-shot,br35h,0,0,yes (1 seeds),no,"other: different: 2990 of 3000 canonical images present, 0 extra, 0 labels differ",n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,brainmri,0,0,yes (1 seeds),no,"other: different: 243 of 253 canonical images present, 0 extra, 0 labels differ",n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,btad,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,cvc_clinicdb,0,0,no,no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,cvc_colondb,0,0,no,no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,dagm,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,dtd_synthetic,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,endo,0,0,no,no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,headct,0,0,yes (1 seeds),no,"other: different: 190 of 200 canonical images present, 0 extra, 0 labels differ",n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,isic,0,0,no,no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,ksdd2,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,kvasir,0,0,no,no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,mpdd,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,mvtec,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,tn3k,0,0,no,no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot,visa,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),batch zero-shot: PCA fitted on the unlabeled test set
+subspacead,T-batch-zero-shot-512px-copy,ksdd2,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"batch zero-shot: PCA fitted on the unlabeled test set; KSDD2 512-px resized copy (official split), not the official release"
