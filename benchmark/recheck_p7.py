@@ -1,11 +1,11 @@
 """Redo the test-set checks of the phase-7 re-score from its exported image ids.
 
-What: reads benchmark/results/p7_maps/kaggle_v3/ (the Kaggle run's per_class.csv and ids.csv, imported unchanged) and
+What: reads benchmark/results/p7_maps/kaggle_vN/ (the Kaggle run's per_class.csv and ids.csv, imported unchanged) and
 writes benchmark/results/p7_maps/per_class.csv: the Kaggle rows with `testset` and `ids_sha256` recomputed with the
 current id rule (protocol.norm_id) against benchmark/testsets (benchmark/make_testsets.py).
 The metrics are not touched (they do not depend on how ids are matched).
 Why: the id rule was refined after the run (VisA's two folder layouts); redoing only the id checks needs no new run.
-Usage: PYTHONPATH=src python benchmark/recheck_p7.py
+Usage: PYTHONPATH=src python benchmark/recheck_p7.py [kaggle_vN]   (the imported run folder; default kaggle_v4)
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ from defectlens_bench.eval.score import (  # noqa: E402
     write_csv,
 )
 
-RUN = ROOT / "benchmark/results/p7_maps/kaggle_v3"
+RUN = ROOT / "benchmark/results/p7_maps/" / (sys.argv[1] if len(sys.argv) > 1 else "kaggle_v4")
 STAGING = ROOT.parent / "defectlens-bench-artifacts"
 
 
