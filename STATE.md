@@ -27,31 +27,24 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
    files verified 12-11 (path+size, 5 SHA-256 downloads); after consolidation the mirror = 907 files.
 
 ## In progress (2026-12-13, owner: "do the shared evaluator and everything next till perfect completion")
-- DONE: evaluator src/defectlens_bench/eval (metrics 14, compact format, protocol registry, score + aggregate; 175
-  root tests incl. parity with sklearn, adeval 1.1.0, MRAD, fullmetrics, SubspaceAD). Protocol benchmark/README.md,
-  standard draws benchmark/draws.csv (1,239 refs from AdaptCLIP P7 lists), DECISIONS 2026-12-13.
-- Kaggle: private dataset nanonanite/defectlens-bench-eval-code (code bundle, make_code_bundle.py) + kernel
-  nanonanite/defectlens-bench-rescore-p7 (CPU; reads anomalyvfm-repro-gpu8 + adaptclip-repro-gpu9 outputs).
-  v1 (code 94af73e): 396 class files in 285 s; image metrics = recorded P7 table exactly; pixel metrics differ
-  from P7 because P7 used native maps (96 / 518 px) and the standard is 256 px compact maps (on the same 256 px
-  files ours = fullmetrics within 1e-5: checked on BTAD 01 of both). v2 RUNNING (code 2fe09f2: per-dataset id rule
-  incl. KSDD kos-folders, ids.csv export).
-- Image-only adapter benchmark/adapters/image_scores.py: 1,722 class files (AdaptCLIP seeds 20/30, MRAD stage 1
-  (TF/FT/CLIP, 18 sets) + stage 3 (FT+/CLIP+, 8 sets), SubspaceAD R own draws + T). Score after v2's testsets.
-- NEXT: score image-only jobs; results to benchmark/results/{p7_maps,image_scores}/; combined table + STATUS.csv;
-  then re-runs for missing pixel maps / standard draws (SubspaceAD, MRAD, AdaptCLIP seeds 20/30, enhancements).
+- DONE: evaluator src/defectlens_bench/eval (14 metrics, compact format, protocol + id rules, score/aggregate; 179
+  root tests: parity with sklearn, adeval 1.1.0, MRAD, fullmetrics, SubspaceAD). benchmark/: README (protocol +
+  results), draws.csv (standard few-shot refs), testsets/ (18 sets, counts = DATASETS.csv; make_testsets.py),
+  results/p7_maps (Kaggle defectlens-bench-rescore-p7 v3 + recheck_p7.py), results/image_scores
+  (score_image_scores.py), summary.csv (204 rows), STATUS.csv (build_table.py). Image metrics = recorded values.
+- FOUND (pixel fairness): each method's compact masks differ (BTAD 01: 21,990 of 150,137 defect px differ between
+  AdaptCLIP (518 px masks) and AnomalyVFM (96 px masks)). NEXT 1 = canonical masks from the native GT: Kaggle CPU
+  job reading the data copies (inputs as AnomalyVFM p7_eval: anomalyvfm-repro-evalsets, adaptclip-repro-data2/3,
+  anomalyvfm-repro-medical, anomalyvfm-repro-polyp, dagm public; reuse p7_eval's data preparation), native mask ->
+  256 px nearest-exact, keyed by norm_id; then score pixel metrics against canonical masks for every method (change
+  score_file: masks from benchmark canonical store, not the method's file) and rerun rescore_p7 v4.
+- NEXT 2 (GPU, Kaggle quota 30 h to 12-19): MRAD re-run with map export (hook: src_v2/eval_all_heads.py after
+  each category, amaps_np 518 px -> compact.resize_maps); SubspaceAD re-run with benchmark/draws.csv (hook:
+  load_or_fit_models perms -> draws; maps via postprocess at 256); AdaptCLIP few-shot seeds 20/30 maps (gpu9 with
+  MAP_RUNS); enhancements V1 + add-on with standard draws. Then summary + README + final checks.
 
 ## Next (in order)
-a. DONE: one README per method + enhancements/ + root README.md + docs/README.md (numbers copied from named files,
-   each checked). Enhancement registry made valid YAML; enhancement source recorded as "owner's private working
-   repository" (no link to the separate research). AnomalyVFM: KSDD2 + DAGM were measured (P7-gpu8; REPORT C.4 predates).
-b. DONE: ledgers/NOTEBOOKS.csv (90 notebooks, incl. friends' accounts listed via the Kaggle API) and
-   ledgers/DATASETS.csv (18 datasets; MRAD "sdd" = KolektorSDD = "ksdd").
-c. DONE 12-11 ~19:40 UTC: all suites (tools 75; AnomalyVFM 278 + 1 skipped; AdaptCLIP 269; MRAD 34 + 1 skipped;
-   enhancements 287 + 3 skipped), provenance OK, 0 secrets in git, 0 research pointers (paper notes' sections 10-12
-   and reference READMEs trimmed). Consolidation decision: DECISIONS.md 2026-12-11.
-Next (owner): invite teammates (owner sends invitations); shared evaluator (fullmetrics.py 10 metrics + MRAD
-unified_metrics.py 14) re-scoring every method, adding columns and keeping recorded numbers.
+See "In progress" (NEXT 1, NEXT 2). Unification steps a-c are done (git history 2026-12-11).
 
 ## Open / flagged for the owner
 - KSDD2 is evaluated twice for SubspaceAD on different data copies (raw release in industrial_6datasets; 512-px
