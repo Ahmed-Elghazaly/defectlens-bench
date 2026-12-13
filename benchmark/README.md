@@ -36,8 +36,10 @@ Where the teams' earlier code differed, the evaluator follows one reference and 
 
 ## 3. Datasets, test sets and few-shot references
 - **18 test datasets** (`ledgers/DATASETS.csv`; canonical names in `protocol.py`).
-- **Canonical test sets** (`testsets/<dataset>.csv`: class, normalized id, label) come from AnomalyVFM's released-
-  checkpoint run, whose loaders read the authors' data copies with the expected counts on all 17 shared sets. Every
+- **Canonical test sets** (`testsets/<dataset>.csv`: class, normalized id, label; `make_testsets.py`) come from
+  AnomalyVFM's released-checkpoint run (its loaders read the authors' data copies with the expected counts), except
+  the KSDD labels (the dataset's own 52 defective images) and Liver CT (MRAD only); every list matches the counts of
+  `ledgers/DATASETS.csv`. Image ids are matched across methods by `protocol.norm_id` (per-dataset rule). Every
   result row says whether its images and labels equal the canonical list (`testset` column).
 - **KSDD:** the 399 whole images. AdaptCLIP's KSDD rows use its paper's 340 strips and are marked as another test set.
 - **KSDD2:** the official release (1,004 test images). SubspaceAD's second KSDD2 run used a 512-px resized copy of the
@@ -48,8 +50,22 @@ Where the teams' earlier code differed, the evaluator follows one reference and 
   drew references from the test set and are marked.
 
 ## 4. Results
-`results/<run>/per_class.csv` (one row per class file: counts, test-set check, SHA-256 of the scored file, the 14
-metrics, reason) and `results/<run>/summary.csv` (per dataset). Runs so far and what is still missing: `STATUS.csv`.
+| Run folder | What was scored | Class files |
+|---|---|---|
+| `results/p7_maps/` | AnomalyVFM (released RADIO, code-config retrain) and AdaptCLIP (our B2 retrain) saved 256 px maps of their phase-7 runs: 17 sets zero-shot, 11 sets few-shot seed 10 (Kaggle `defectlens-bench-rescore-p7` v3, CPU, 2.5 min; outputs imported unchanged in `kaggle_v3/`, test-set checks redone by `recheck_p7.py`) | 396 |
+| `results/image_scores/` | every saved image-score file without maps: AdaptCLIP few-shot seeds 20 and 30, MRAD stage-1 models (TF / FT / CLIP, 18 sets) and stage-3 FT+ / CLIP+ (8 sets), SubspaceAD (own few-shot draws, batch zero-shot); pixel metrics empty ("maps not saved") | 1,722 |
+
+`summary.csv` merges them (one row per method, variant, dataset and shot count; 204 rows) and `STATUS.csv` lists
+per row whether image and pixel metrics exist, whether the test set is canonical and which few-shot draws were used
+(`build_table.py`). Checks so far: every re-scored image metric equals the method's own recorded value (AdaptCLIP,
+AnomalyVFM, MRAD, SubspaceAD spot-checked); pixel metrics from the 256 px maps equal fullmetrics on the same files
+(within 1e-5) and differ from AdaptCLIP's / AnomalyVFM's recorded pixel numbers because those used native map sizes
+(96 / 518 px). Rows marked not canonical: AdaptCLIP KSDD (340 strips), AnomalyVFM KSDD (2 small defects labelled
+normal by its 96 px mask resize), SubspaceAD HeadCT / BrainMRI / Br35H (10 normal images held out as references).
+
+Still missing (next runs): pixel metrics of MRAD (no maps saved), SubspaceAD few-shot and part of batch zero-shot
+(maps not cached), AdaptCLIP few-shot seeds 20 / 30; few-shot runs with the standard draws for SubspaceAD and the
+enhancements; MRAD and SubspaceAD on KSDD, AnomalyVFM / AdaptCLIP on Liver CT.
 
 ## 5. Run it
 ```bash
