@@ -28,8 +28,8 @@ TMP = Path("/tmp/vfm")
 SETS = TMP / "sets7"
 RUN = TMP / "run"
 OUT = WORK / "canonical_masks"
-PIXEL_SETS = ["mvtec_ad", "visa", "btad", "mpdd", "ksdd", "dtd", "isic", "cvc_clinicdb", "cvc_colondb", "kvasir", "endo",
-              "thyro", "ksdd2", "dagm"]  # the loaders' names; HeadCT, BrainMRI, Br35H have no masks
+PIXEL_SETS = ["mvtec_ad", "visa", "btad", "mpdd", "ksdd", "dtd", "isic", "cvc_clinicdb", "cvc_colondb", "kvasir",
+              "endo", "thyro", "ksdd2", "dagm"]  # the loaders' names; HeadCT, BrainMRI, Br35H have no masks
 CHECKED = [d for d in PIXEL_SETS if d not in ("mvtec_ad", "visa")]
 ARCHIVES = {"btad": ("btad", "btad/btad.zip", "BTech_Dataset_transformed", "BTech_Dataset_transformed"),
             "mpdd": ("mpdd", "mpdd/mpdd.tar", "MPDD", "MPDD"),
@@ -92,7 +92,8 @@ for name in names:
         f.parent.mkdir(parents=True, exist_ok=True)
         np.savez(f, ids=np.array(ids, dtype=str), labels=np.array(labels, dtype=np.uint8),
                  masks=np.packbits(np.stack(masks), axis=-1))
-        manifest[f"{name}/{cls}"] = {"file": str(f.relative_to(out)), "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
+        manifest[f"{name}/{cls}"] = {"file": str(f.relative_to(out)),
+                                     "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
                                      "images": len(ids), "anomalous": int(sum(labels)), "native_sizes": native,
                                      "defect_px_native": px_native, "defect_px_256": px_256,
                                      "anomalous_with_no_defect_px_at_256": vanished}
