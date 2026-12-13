@@ -1,14 +1,14 @@
-# Root project: shared tools and checks only (tools/, tests/). Each method has its own pinned environment in
+# Root project: the shared evaluator (src/defectlens_bench) and the repo tools (tools/, tests/). Each method has its own pinned environment in
 # methods/<name>/ (AGENTS.md section 3), because the upstream pins conflict.
 [project]
 name = "defectlens-bench-tools"
 version = "0.1.0"
 description = "Shared tools and checks of defectlens-bench"
 requires-python = ">=3.12,<3.13"
-dependencies = []
+dependencies = ["numpy>=2", "scipy>=1.13"]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "ruff>=0.6", "scikit-learn>=1.6", "ADEval==1.1.0"]
 
 [tool.ruff]
 line-length = 120
@@ -19,3 +19,4 @@ select = ["E", "F", "I", "B", "SIM", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
