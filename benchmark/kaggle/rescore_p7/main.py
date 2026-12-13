@@ -5,6 +5,7 @@ Inputs (/kaggle/input, mount paths found by manifest, never assumed):
   nanonanite/defectlens-bench-eval-code   the evaluator (MANIFEST.json: commit + SHA-256 of every file, checked)
   nanonanite/anomalyvfm-repro-gpu8        maps/{released,code}/<dataset>/<class>.npz + MAPS_MANIFEST.json
   nanonanite/adaptclip-repro-gpu9         P7/<aux>2<target>/maps/<k>shot_seed<s>/<class>.npz + MAPS_MANIFEST.json
+  nanonanite/defectlens-bench-canonical-masks  canonical 256 px masks: pixel metrics use these, not the files' own
 Every class file's SHA-256 is checked against its MAPS_MANIFEST.json before it is scored.
 Outputs (/kaggle/working/rescore_p7/):
   testsets/<dataset>.csv   canonical test sets (class, normalized id, label) from AnomalyVFM's released-checkpoint
@@ -89,12 +90,19 @@ def check_file(job: dict) -> str:
     return "" if sha256(Path(job["path"])) == job["sha256"] else job["path"]
 
 
-def score_job(args: tuple[dict, dict]) -> dict:
-    job, testsets = args
-    from defectlens_bench.eval.score import score_file
+_STORE = None
 
+
+def score_job(args: tuple[dict, dict, str]) -> dict:
+    job, testsets, masks_root = args
+    from defectlens_bench.eval.score import MaskStore, score_file
+
+    global _STORE
+    if _STORE is None:  # one canonical-mask store per worker process (it caches the classes it has read)
+        _STORE = MaskStore(Path(masks_root))
     return score_file(Path(job["path"]), source=job["source"], variant=job["variant"], dataset=job["dataset"],
-                      cls=job["class"], shots=job["shots"], seed=job["seed"], note=job["note"], testsets=testsets)
+                      cls=job["class"], shots=job["shots"], seed=job["seed"], note=job["note"], testsets=testsets,
+                      masks=_STORE)
 
 
 def main() -> None:
@@ -122,8 +130,11 @@ def main() -> None:
     for ds, rows in per_dataset.items():
         write_csv(OUT / "testsets" / f"{ds}.csv", rows, ["class", "id", "label"])
     print(f"canonical test sets: {len(per_dataset)} datasets, {len(testsets)} classes", flush=True)
+    found = [p.parent for p in INPUT.rglob("MASKS_MANIFEST.json")]
+    if len(found) != 1:
+        raise SystemExit(f"expected one canonical-mask store, found {found}")
     with ProcessPoolExecutor(4) as ex:
-        rows = list(ex.map(score_job, [(j, testsets) for j in jobs], chunksize=1))
+        rows = list(ex.map(score_job, [(j, testsets, str(found[0])) for j in jobs], chunksize=1))
     write_csv(OUT / "per_class.csv", rows, ROW_FIELDS)
     # every scored file's raw ids: test-set checks can be redone off Kaggle if a matching rule changes
     from defectlens_bench.eval import compact

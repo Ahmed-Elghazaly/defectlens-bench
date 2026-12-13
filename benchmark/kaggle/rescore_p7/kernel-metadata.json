@@ -9,6 +9,7 @@
   "enable_internet": "false",
   "dataset_sources": ["nanonanite/defectlens-bench-eval-code"],
   "competition_sources": [],
-  "kernel_sources": ["nanonanite/anomalyvfm-repro-gpu8", "nanonanite/adaptclip-repro-gpu9"],
+  "kernel_sources": ["nanonanite/anomalyvfm-repro-gpu8", "nanonanite/adaptclip-repro-gpu9",
+                     "nanonanite/defectlens-bench-canonical-masks"],
   "model_sources": []
 }

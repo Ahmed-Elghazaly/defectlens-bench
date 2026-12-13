@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 from defectlens_bench.eval import compact, protocol, score
+from defectlens_bench.eval import metrics as M
 from defectlens_bench.eval.metrics import METRICS
 
 
@@ -172,3 +173,56 @@ def test_cli_round_trip(tmp_path):
         summ = list(csv.DictReader(f))
     assert len(rows) == 2 and len(summ) == 1
     assert float(summ[0]["I-AUROC"]) == pytest.approx(np.mean([float(r["I-AUROC"]) for r in rows]), abs=1e-5)
+
+
+def make_mask_store(root, files):
+    """A canonical-mask store like benchmark/kaggle/canonical_masks writes: <dataset>/<class>.npz + manifest."""
+    import hashlib
+    import json
+
+    man = {}
+    for (name, cls), (ids, labels, masks) in files.items():
+        f = root / name / f"{cls.replace(' ', '_')}.npz"
+        f.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(f, ids=np.array(ids, dtype=str), labels=np.array(labels, dtype=np.uint8),
+                 masks=np.packbits(masks, axis=-1))
+        man[f"{name}/{cls}"] = {"file": str(f.relative_to(root)), "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+    (root / "MASKS_MANIFEST.json").write_text(json.dumps(man))
+    return score.MaskStore(root)
+
+
+def test_canonical_masks_replace_the_methods_own(tmp_path):
+    make_file(tmp_path / "bottle.npz")
+    d = compact.load(tmp_path / "bottle.npz")
+    own = score.score_file(tmp_path / "bottle.npz", source="m", variant="v", dataset="mvtec", cls="bottle",
+                           shots=0, seed=0)
+    order = np.arange(len(d["ids"]))[::-1]  # the store keeps another image order: lookup must go by id
+    moved = d["masks"].copy()
+    moved[:, :, :40] = False  # canonical masks differ from the file's (half of every defect removed)
+    store = make_mask_store(tmp_path / "store", {("mvtec_ad", "bottle"): (
+        ["/x" + str(i) for i in d["ids"][order]], d["labels"][order], moved[order])})
+    row = score.score_file(tmp_path / "bottle.npz", source="m", variant="v", dataset="mvtec", cls="bottle",
+                           shots=0, seed=0, masks=store)
+    assert row["mask_source"] == "canonical" and own["mask_source"] == "method's own (no canonical masks given)"
+    ref = M.evaluate_class(d["scores"], d["labels"], d["maps"], moved)
+    assert row["P-AP"] == pytest.approx(ref["P-AP"]) and row["P-AP"] != pytest.approx(own["P-AP"])
+    assert row["I-AUROC"] == pytest.approx(own["I-AUROC"])  # image metrics do not depend on masks
+
+
+def test_images_outside_the_canonical_set_fall_back_to_own_masks(tmp_path):
+    make_file(tmp_path / "k.npz")
+    d = compact.load(tmp_path / "k.npz")
+    store = make_mask_store(tmp_path / "store", {("ksdd", "electrical commutators"): (
+        ["kos01/Part0.jpg"], [0], np.zeros((1, 256, 256), bool))})
+    row = score.score_file(tmp_path / "k.npz", source="m", variant="v", dataset="ksdd", cls="x", shots=0, seed=0,
+                           masks=store)
+    assert row["mask_source"].startswith("method's own") and not math.isnan(row["P-AUROC"])
+    assert len(d["ids"]) == 8
+
+
+def test_tampered_mask_file_is_refused(tmp_path):
+    make_mask_store(tmp_path / "store", {("btad", "01"): (["a/b/c.bmp"], [1], np.ones((1, 256, 256), bool))})
+    f = tmp_path / "store/btad/01.npz"
+    f.write_bytes(f.read_bytes() + b"x")
+    with pytest.raises(ValueError, match="differs"):
+        score.MaskStore(tmp_path / "store")
