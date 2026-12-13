@@ -46,14 +46,16 @@ def test_registry_matches_the_dataset_ledger():
 
 
 @pytest.mark.parametrize("raw, dataset, expected", [
-    ("/tmp/r/all/btad/01/test/ko/0000.bmp", "btad", "test/ko/0000"), ("/01/test/ko/0000.bmp", "btad", "test/ko/0000"),
-    ("images\\test\\20000.png", "ksdd2", "20000"), ("/w/work_data/ksdd2/test/21003.png", "ksdd2", "21003"),
+    ("/tmp/r/all/btad/01/test/ko/0000.bmp", "btad", "test/ko/0000.bmp"),
+    ("/01/test/ko/0000.bmp", "btad", "test/ko/0000.bmp"),
+    ("images\\test\\20000.png", "ksdd2", "20000.png"), ("/w/work_data/ksdd2/test/21003.png", "ksdd2", "21003.png"),
     ("Kvasir-SEG/images/ck2da7.jpg", "kvasir", "ck2da7"), ("kvasir/Kvasir/images/ck2da7.png", "kvasir", "ck2da7"),
-    ("work_data/br35h/yes/y999.jpg", "br35h", "yes/y999"),
-    ("Data/Images/Anomaly/099.JPG", "visa", "images/anomaly/099"),
-    ("a/b/c/d.png", None, "b/c/d"), ("dir.v2/file", "isic", "file"),
-    ("ksdd/kos01/Part0.jpg", "ksdd", "kos01_part0"), ("w/sdd/test/good/kos01_Part0.jpg", "ksdd", "kos01_part0"),
-    ("electrical commutators/test/good/kos50_Part5_2.png", "ksdd", "kos50_part5_2"),
+    ("work_data/br35h/yes/y999.jpg", "br35h", "yes/y999.jpg"),
+    ("all/brainmri/yes/Y92.jpg", "brainmri", "yes/Y92.jpg"), ("all/brainmri/yes/Y92.png", "brainmri", "yes/Y92.png"),
+    ("Data/Images/Anomaly/099.JPG", "visa", "Images/Anomaly/099.JPG"),
+    ("a/b/c/d.png", None, "b/c/d.png"), ("dir.v2/file", "isic", "file"),
+    ("ksdd/kos01/Part0.jpg", "ksdd", "kos01_Part0.jpg"), ("w/sdd/test/good/kos01_Part0.jpg", "ksdd", "kos01_Part0.jpg"),
+    ("electrical commutators/test/good/kos50_Part5_2.png", "ksdd", "kos50_Part5_2.png"),
 ])
 def test_norm_id(raw, dataset, expected):
     assert protocol.norm_id(raw, dataset) == expected
@@ -99,7 +101,7 @@ def test_score_file_row(tmp_path):
 
 def test_testset_difference_is_reported(tmp_path):
     make_file(tmp_path / "a.npz")
-    canon = {f"test/good/{k:03d}": 0 for k in range(4)} | {f"test/bad/{k:03d}": 1 for k in range(4, 9)}
+    canon = {f"test/good/{k:03d}.png": 0 for k in range(4)} | {f"test/bad/{k:03d}.png": 1 for k in range(4, 9)}
     d = compact.load(tmp_path / "a.npz")
     msg = score.compare_testset(d["ids"], d["labels"], canon, "mvtec")
     assert msg.startswith("different: 8 of 9")

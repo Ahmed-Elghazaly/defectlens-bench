@@ -94,6 +94,8 @@ def testset_rows(path: Path, dataset: str, cls: str) -> list[dict]:
     """(class, normalized id, label) rows of one file, sorted: the content of a canonical test-set list."""
     d = compact.load(path)
     ds, c = canonical(dataset, cls)
+    if len({norm_id(i, ds) for i in d["ids"]}) != len(d["ids"]):
+        raise ValueError(f"{path}: image ids are not unique after normalization")
     return sorted(({"class": c, "id": norm_id(i, ds), "label": int(lab)} for i, lab in zip(d["ids"], d["labels"],
                                                                                         strict=True)),
                   key=lambda r: r["id"])
