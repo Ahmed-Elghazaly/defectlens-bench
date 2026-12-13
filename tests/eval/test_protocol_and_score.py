@@ -1,0 +1,148 @@
+"""Tests of protocol.py (names, ids) and score.py (one file -> one row, test-set check, aggregation, CLI)."""
+
+from __future__ import annotations
+
+import csv
+import math
+
+import numpy as np
+import pytest
+
+from defectlens_bench.eval import compact, protocol, score
+from defectlens_bench.eval.metrics import METRICS
+
+
+@pytest.mark.parametrize("given, expected", [
+    (("mvtec_ad", "metal nut"), ("mvtec", "metal_nut")), (("mvtec", "bottle"), ("mvtec", "bottle")),
+    (("thyro", "tn3k"), ("tn3k", "tn3k")), (("br35h", "brain"), ("br35h", "br35h")),
+    (("clinicdb", "polyp"), ("cvc_clinicdb", "cvc_clinicdb")), (("dtd", "Woven_001"), ("dtd_synthetic", "Woven_001")),
+    (("ksdd", "electrical commutators"), ("ksdd", "ksdd")), (("sdd", "x"), ("ksdd", "ksdd")),
+    (("DAGM", "class3"), ("dagm", "Class3")),
+])
+def test_canonical_names(given, expected):
+    assert protocol.canonical(*given) == expected
+
+
+def test_unknown_names_are_refused():
+    with pytest.raises(KeyError):
+        protocol.canonical("nope", "x")
+    with pytest.raises(KeyError):
+        protocol.canonical("mvtec", "spaceship")
+
+
+def test_registry_matches_the_dataset_ledger():
+    """18 datasets; the mask / normal-image flags agree with ledgers/DATASETS.csv."""
+    from pathlib import Path
+
+    with open(Path(__file__).resolve().parents[2] / "ledgers/DATASETS.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert {r["dataset"] for r in rows} == set(protocol.DATASETS)
+    for r in rows:
+        d = protocol.DATASETS[r["dataset"]]
+        assert d.has_masks == r["pixel_masks"].startswith("True"), r["dataset"]
+        if r["test_normal"].isdigit():
+            assert d.has_normal_test == (int(r["test_normal"]) > 0), r["dataset"]
+    assert set(protocol.FEW_SHOT_DATASETS) == {"mvtec", "visa", "mpdd", "btad", "dtd_synthetic", "ksdd2", "dagm"}
+
+
+@pytest.mark.parametrize("raw, expected", [
+    ("/tmp/r/all/btad/01/test/ko/0000.bmp", "test/ko/0000.bmp"), ("/01/test/ko/0000.bmp", "test/ko/0000.bmp"),
+    ("images\\test\\20000.png", "images/test/20000.png"), ("a.png", "a.png"),
+])
+def test_norm_id(raw, expected):
+    assert protocol.norm_id(raw) == expected
+
+
+def make_file(path, n=8, seed=0, with_maps=True, labels=None):
+    rng = np.random.default_rng(seed)
+    labels = np.array([0, 0, 0, 0, 1, 1, 1, 1][:n]) if labels is None else np.asarray(labels)
+    masks = np.zeros((len(labels), 256, 256), bool)
+    for k in np.nonzero(labels)[0]:
+        masks[k, 40:60 + 5 * k, 30:50] = True
+    maps = (rng.random(masks.shape) + masks).astype(np.float16)
+    ids = [f"/root/x/test/{'bad' if lab else 'good'}/{k:03d}.png" for k, lab in enumerate(labels)]
+    return compact.save(path, ids, maps.reshape(len(labels), -1).max(1) + rng.normal(0, .1, len(labels)), labels,
+                        maps if with_maps else None, masks if with_maps else None)
+
+
+def test_compact_round_trip(tmp_path):
+    entry = make_file(tmp_path / "c.npz")
+    d = compact.load(tmp_path / "c.npz")
+    assert entry["n"] == 8 and d["maps"].dtype == np.float16 and d["masks"].shape == (8, 256, 256)
+    assert d["labels"].sum() == 4
+
+
+def test_compact_rejects_wrong_map_format(tmp_path):
+    with pytest.raises(ValueError, match="float16"):
+        compact.save(tmp_path / "x.npz", ["a"], [0.1], [0], maps=np.zeros((1, 256, 256), np.float32))
+
+
+def test_score_file_row(tmp_path):
+    make_file(tmp_path / "bottle.npz")
+    canon = {(r["id"]): r["label"] for r in score.testset_rows(tmp_path / "bottle.npz", "mvtec", "bottle")}
+    row = score.score_file(tmp_path / "bottle.npz", source="m", variant="v", dataset="mvtec_ad", cls="bottle",
+                           shots=0, seed=0, testsets={("mvtec", "bottle"): canon})
+    assert row["dataset"] == "mvtec" and row["testset"] == "canonical" and row["reason"] == ""
+    assert row["n_normal"] == 4 and row["n_anomalous"] == 4
+    assert all(not math.isnan(row[m]) for m in METRICS)
+
+
+def test_testset_difference_is_reported(tmp_path):
+    make_file(tmp_path / "a.npz")
+    canon = {f"test/good/{k:03d}.png": 0 for k in range(4)} | {f"test/bad/{k:03d}.png": 1 for k in range(4, 9)}
+    msg = score.compare_testset(compact.load(tmp_path / "a.npz")["ids"], compact.load(tmp_path / "a.npz")["labels"],
+                                canon)
+    assert msg.startswith("different: 8 of 9")
+
+
+def test_image_only_dataset_gives_no_pixel_metrics(tmp_path):
+    make_file(tmp_path / "h.npz")
+    row = score.score_file(tmp_path / "h.npz", source="m", variant="v", dataset="headct", cls="head_ct", shots=0,
+                           seed=0)
+    assert not math.isnan(row["I-AUROC"]) and math.isnan(row["P-AUROC"]) and "no pixel masks" in row["reason"]
+
+
+def test_pixel_only_dataset_gives_no_image_metrics(tmp_path):
+    make_file(tmp_path / "k.npz", labels=[1, 1, 1, 1])
+    row = score.score_file(tmp_path / "k.npz", source="m", variant="v", dataset="kvasir", cls="polyp", shots=0,
+                           seed=0)
+    assert math.isnan(row["I-AUROC"]) and not math.isnan(row["P-AUROC"]) and "no normal" in row["reason"]
+
+
+def test_missing_maps_are_said(tmp_path):
+    make_file(tmp_path / "b.npz", with_maps=False)
+    row = score.score_file(tmp_path / "b.npz", source="m", variant="v", dataset="btad", cls="01", shots=1, seed=10)
+    assert math.isnan(row["P-AUROC"]) and "maps not saved" in row["reason"]
+
+
+def test_aggregate_means_over_classes_then_seeds():
+    base = {"source": "s", "variant": "v", "dataset": "btad", "shots": 1, "testset": "canonical", "note": ""}
+    rows = []
+    for seed, vals in (("10", (90.0, 80.0)), ("20", (70.0, 60.0))):
+        for cls, v in zip(("01", "02"), vals, strict=True):
+            rows.append({**base, "class": cls, "seed": seed, **dict.fromkeys(METRICS, v)})
+    rows[0]["P-AP"] = math.nan  # a NaN class is left out of that metric's mean
+    out = score.aggregate(rows)
+    assert len(out) == 1 and out[0]["n_seeds"] == 2 and out[0]["n_classes"] == 2
+    assert out[0]["I-AUROC"] == pytest.approx(75.0)  # mean(85, 65)
+    assert out[0]["I-AUROC_sd"] == pytest.approx(np.std([85, 65], ddof=1))
+    assert out[0]["P-AP"] == pytest.approx((80 + 65) / 2)
+
+
+def test_cli_round_trip(tmp_path):
+    for cls in ("01", "02"):
+        make_file(tmp_path / f"{cls}.npz", seed=int(cls))
+    with open(tmp_path / "jobs.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["path", "source", "variant", "dataset", "class", "shots", "seed", "note"])
+        w.writeheader()
+        for cls in ("01", "02"):
+            w.writerow({"path": tmp_path / f"{cls}.npz", "source": "m", "variant": "v", "dataset": "btad",
+                        "class": cls, "shots": 0, "seed": 0, "note": ""})
+    score.main(["files", str(tmp_path / "jobs.csv"), str(tmp_path / "rows.csv")])
+    score.main(["summary", str(tmp_path / "rows.csv"), str(tmp_path / "sum.csv")])
+    with open(tmp_path / "rows.csv", newline="") as f:
+        rows = list(csv.DictReader(f))
+    with open(tmp_path / "sum.csv", newline="") as f:
+        summ = list(csv.DictReader(f))
+    assert len(rows) == 2 and len(summ) == 1
+    assert float(summ[0]["I-AUROC"]) == pytest.approx(np.mean([float(r["I-AUROC"]) for r in rows]), abs=1e-5)

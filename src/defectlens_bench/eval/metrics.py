@@ -150,7 +150,7 @@ def _trapezoid_to(x: np.ndarray, y: np.ndarray, x_max: float) -> float:
     if x[ins - 1] < x_max and ins < len(x):
         y_at = y[ins - 1] + (y[ins] - y[ins - 1]) * (x_max - x[ins - 1]) / (x[ins] - x[ins - 1])
         area += 0.5 * (y_at + y[ins - 1]) * (x_max - x[ins - 1])
-    return area
+    return float(area)
 
 
 def adeval_bins(lo: float, hi: float, nstrips: int = ADEVAL_NSTRIPS) -> np.ndarray:
