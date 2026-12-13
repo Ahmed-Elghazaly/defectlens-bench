@@ -88,11 +88,14 @@ def norm_id(raw: str, dataset: str | None = None) -> str:
     """Image id comparable across methods: the dataset's trailing path parts (ID_DEPTH, default 1 for a known dataset,
     3 if the dataset is not given), lower case, file extension dropped (copies differ: Kvasir .png / .jpg).
 
-    'C:/x/01/test/ko/0000.bmp', 'btad' -> 'test/ko/0000'; '/w/ksdd2/test/21003.png', 'ksdd2' -> '21003'."""
+    'C:/x/01/test/ko/0000.bmp', 'btad' -> 'test/ko/0000'; '/w/ksdd2/test/21003.png', 'ksdd2' -> '21003';
+    KSDD: 'kos01/Part0.jpg' and 'sdd/test/good/kos01_Part0.jpg' -> 'kos01_part0'."""
     parts = [p for p in str(raw).replace("\\", "/").split("/") if p]
     depth = 3 if dataset is None else ID_DEPTH.get(dataset, 1)
     tail = parts[-depth:]
     if tail:
         stem, dot, ext = tail[-1].rpartition(".")
         tail[-1] = stem if dot and ext.isalnum() and len(ext) <= 4 else tail[-1]
+        if dataset == "ksdd" and not tail[-1].lower().startswith("kos") and len(parts) > 1:
+            tail[-1] = f"{parts[-2]}_{tail[-1]}"  # KolektorSDD: kos01/Part0.jpg and a flat kos01_Part0.jpg agree
     return "/".join(tail).lower()

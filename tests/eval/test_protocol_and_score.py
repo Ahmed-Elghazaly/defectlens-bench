@@ -52,6 +52,8 @@ def test_registry_matches_the_dataset_ledger():
     ("work_data/br35h/yes/y999.jpg", "br35h", "yes/y999"),
     ("Data/Images/Anomaly/099.JPG", "visa", "images/anomaly/099"),
     ("a/b/c/d.png", None, "b/c/d"), ("dir.v2/file", "isic", "file"),
+    ("ksdd/kos01/Part0.jpg", "ksdd", "kos01_part0"), ("w/sdd/test/good/kos01_Part0.jpg", "ksdd", "kos01_part0"),
+    ("electrical commutators/test/good/kos50_Part5_2.png", "ksdd", "kos50_part5_2"),
 ])
 def test_norm_id(raw, dataset, expected):
     assert protocol.norm_id(raw, dataset) == expected
