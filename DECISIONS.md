@@ -41,3 +41,17 @@ Evidence: tests/eval (parity with scikit-learn, adeval 1.1.0, MRAD, fullmetrics,
 same 1,004 test ids; AdaptCLIP's KSDD = 340 strips (methods/adaptclip/docs/PHASE7_TABLE.md).
 Consequences: methods whose maps were not saved (SubspaceAD few-shot, MRAD, AdaptCLIP seeds 20/30) need re-runs for
 pixel metrics; SubspaceAD's and the enhancements' few-shot runs need re-runs with the standard draws.
+
+## 2026-12-13 Canonical masks; MRAD's missing stage-1 models
+Source: technical (masks) + owner (MRAD)   Supersedes: none
+Context: each method's saved masks were resized its own way (AnomalyVFM from 96 px, AdaptCLIP from 518 px; 15% of
+BTAD 01 defect pixels differ), so pixel metrics used different ground truth. MRAD's MVTec-trained stage-1 models
+(used on 17 datasets) are not public.
+Decision: one canonical 256 px mask per image, made from the original mask with the maps' own resize (bilinear,
+antialiased when shrinking, > 0.5) by the official loaders on our verified copies (benchmark/canonical_masks);
+every method's pixel metrics use them (score.MaskStore; rows record mask_source). MRAD: the owner asks Ahmed Ayman
+for those checkpoints; meanwhile MRAD runs where public weights exist.
+Evidence: masks job inputs all verified against the recorded manifests; ids and labels equal the canonical test
+sets; with canonical masks AdaptCLIP's 256 px numbers come within 0.05 of its native-resolution ones on MVTec AD.
+Consequences: 23 anomalous images (tiny defects in VisA macaroni1/2, chewinggum, MPDD bracket_white) have no defect
+pixel at 256 px; pixel metrics there count them as normal pixels only (image metrics unaffected).

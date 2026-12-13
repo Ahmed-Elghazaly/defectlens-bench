@@ -32,15 +32,16 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   results), draws.csv (standard few-shot refs), testsets/ (18 sets, counts = DATASETS.csv; make_testsets.py),
   results/p7_maps (Kaggle defectlens-bench-rescore-p7 v3 + recheck_p7.py), results/image_scores
   (score_image_scores.py), summary.csv (204 rows), STATUS.csv (build_table.py). Image metrics = recorded values.
-- Canonical masks: Kaggle nanonanite/defectlens-bench-canonical-masks v2 RUNNING (CPU; p7_eval data steps 1-3,
-  official loaders with identity mask transform, one bilinear(antialias) resize to 256 + >0.5). score.MaskStore +
-  mask_source column done (182 tests). rescore_p7 now attaches the masks output -> push v4 after the masks job
-  (rehearsed locally OK), then recheck_p7 + build_table; import masks output (HF store) with provenance.
-- NEXT MRAD (GPU): team datasets mrad-v2-code-bundles / mrad-med-and-sdd are NOT public (only mrad-ksdd2-results,
-  defectlens-subspacead-final). Build our own run: code = repo src/src_v2/ref_repo + KAGGLE_READY_V2/
-  mrad_v2_bundles.json (SHA a3fa53f4...), stage-1 weights+banks HF ezzkeleg/mrad-visa-to-mvtec (public),
-  stage-3 FT+/CLIP+ from our HF store -> private Kaggle dataset, data = our verified copies; export hook = wrap
-  BoundedAsyncCategoryEvaluator.submit_category (maps 518 -> compact.resize_maps; ids from scores json order).
+- DONE canonical masks (benchmark/canonical_masks: 66 classes, 19,028 images; ids+labels = testsets except the
+  6 pixel-only sets' placeholder loader labels (masks all have defect px); 23 tiny defects lost at 256 px: VisA
+  macaroni1 11, macaroni2 9, chewinggum 2, MPDD bracket_white 1). Rescore v4 (kaggle_v4) uses them: AdaptCLIP MVTec
+  P-AP 38.37 (recorded native 38.4), AUPRO@30 86.12 (86.07). summary.csv rebuilt (204 rows).
+- MRAD (owner 2026-12-13: "Ask Ahmed Ayman"): owner asks him for the MVTec-trained stage-1 mrad_ft/mrad_clip
+  checkpoints (team Kaggle dataset). Meanwhile run with public weights: HF Ahmed03Ayman/mrad-clip-v2 (FT+/CLIP+,
+  official + aux banks) for the 8 industrial sets, HF ezzkeleg/mrad-visa-to-mvtec (VisA-trained stage 1 + VisA
+  banks; mrad_export.zip = the v0 run only) for MVTec AD, TF everywhere with MVTec banks (check image parity).
+  Code = repo src/src_v2/ref_repo + KAGGLE_READY_V2/mrad_v2_bundles.json; data = our verified copies; export hook =
+  wrap BoundedAsyncCategoryEvaluator.submit_category (518 px maps -> compact.resize_maps; ids from scores order).
 - NEXT SubspaceAD (GPU): run its notebook code with CFG SEEDS [10,20,30], sampler perms -> benchmark/draws.csv,
   compact maps from postprocess; AdaptCLIP gpu9 MAP_RUNS seeds 20/30; enhancements V1 + add-on with draws.
 
