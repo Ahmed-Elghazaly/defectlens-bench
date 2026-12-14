@@ -35,9 +35,10 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 - KAGGLE 2026-12-14 ~11:55 UTC (watcher in background; hamadacghcvg read with KAGGLE_API_TOKEN=~/.kaggle-friend/access_token):
   DONE + imported: enhance (hamadacghcvg), mrad v2 (results/mrad: 318 rows; maps ~11 GB stay on Kaggle), rescore-p7 v6.
     gap-preflight v2 PASSED (all 6 steps on the real inputs).
-  RUNNING: nanonanite subspacead v3, mrad-liver v1, mask-components v1 (CPU); hamadacghcvg adaptclip-gap v1.
+  mrad-liver v1: GPU work done, summary failed (idle GPU 1); rows + maps recovered -> results/mrad_liver (fixed 6d04a12).
+  RUNNING: nanonanite subspacead v3, anomalyvfm-liver v1 (queued at Kaggle); hamadacghcvg adaptclip-gap v1.
     hamadacghcvg subspacead stuck QUEUED since ~08:00 (counts as a session there: max 2).
-  QUEUED by scratchpad push_queue2.sh (nanonanite, as slots free): gap/anomalyvfm_liver, subspacead_liver, enhance_liver.
+  QUEUED by scratchpad push_queue2.sh (nanonanite, as slots free; bundle 6d04a12): gap/subspacead_liver, enhance_liver.
   Import: kernels output --file-pattern small files; import_run.py; build_table; check_parity; make_results;
     upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
   FINDING (DECISIONS 12-14, README section 2): AUPRO@30 at 256 px is up to 17 points above native 518 px on Kvasir /
