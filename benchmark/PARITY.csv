@@ -60,6 +60,23 @@ mrad,stage3-ft-plus-rerun,"mrad stage3-ft-plus (recorded scores, same evaluator)
 mrad,stage3-ft-plus-rerun,"mrad stage3-ft-plus (recorded scores, same evaluator)",mpdd,6,6,0,0,-0.025068,0.238096,1.960784,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage3-ft-plus-rerun,"mrad stage3-ft-plus (recorded scores, same evaluator)",mvtec,15,15,0,0,-0.006370,0.125000,1.587302,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage3-ft-plus-rerun,"mrad stage3-ft-plus (recorded scores, same evaluator)",visa,12,12,0,0,0.001103,0.080000,1.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",br35h,1,0,0,0,0.135543,0.135543,0.135543,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",brainmri,1,0,0,0,1.013226,1.013226,1.075630,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",btad,3,3,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",cvc_clinicdb,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",cvc_colondb,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",dagm,10,10,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",dtd_synthetic,12,12,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",endo,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",headct,1,0,0,0,1.324444,1.324444,2.103477,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",isic,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",ksdd,0,0,1,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",ksdd2,1,1,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",kvasir,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",mpdd,6,6,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",mvtec,15,15,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",tn3k,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",visa,12,12,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),btad,18,18,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),dagm,60,60,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),dtd_synthetic,72,72,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
