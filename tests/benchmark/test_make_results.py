@@ -66,7 +66,7 @@ def test_load_significance_keeps_computed_pairs_only(tmp_path):
 
 def test_table_puts_the_mark_on_the_best_cell():
     rows = []
-    for col, variant, val in (("V1", "V1-standard-draws", 95.0), ("V1 + add-on", "V1+addon-standard-draws", 96.0)):
+    for variant, val in (("V1-standard-draws", 95.0), ("V1+addon-standard-draws", 96.0)):
         for seed in mr.STANDARD_SEEDS:
             rows.append({**{m: "" for m in mr.METRICS}, "source": "enhancements", "variant": variant,
                          "dataset": "mvtec", "class": "bottle", "shots": "1", "seed": seed, "testset": "canonical",
