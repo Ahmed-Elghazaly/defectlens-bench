@@ -38,6 +38,9 @@ SUBSPACEAD_FUNCS = {"load_view", "ViewDataset", "make_loader", "rotation_angles"
                     "load_backbone", "get_model", "extract", "fit_pca", "score_batch", "_gauss_kernel", "postprocess"}
 KEEP_SEED = "10"
 ONLY: set[str] | None = None  # canonical datasets to run (None = all); the gap-filling runs set it
+BATCH = True  # also score batch zero-shot (PCA on the class's test images): a second feature pass over them
+KEEP_ALL_SCORES = False  # also keep per-image scores (ids, scores, labels; no maps) of settings whose maps are dropped,
+#                          listed in INDEX.csv by the scored file's SHA-256 (= the row's file_sha256) for the bootstrap
 
 def bundle_dir(kind_test) -> Path:
     hits = [p.parent for p in Path("/kaggle/input").rglob("MANIFEST.json") if kind_test(p)]
@@ -137,7 +140,7 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
         # pass 1: R maps + T statistics; pass 2: T maps
         items = [(Path(f), None) for f in job["files"]]
         n_test = len(items)
-        raw = np.zeros((n_test, len(models) + 1, G, G), dtype=np.float32)
+        raw = np.zeros((n_test, len(models) + int(BATCH), G, G), dtype=np.float32)
         T1 = torch.zeros(D, dtype=torch.float64, device=dev)
         T2 = torch.zeros(D, D, dtype=torch.float64, device=dev)
         tn = 0
@@ -145,15 +148,18 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
             if models:
                 res = S["score_batch"](f, [m[0] for m in models], [m[1] for m in models])
                 raw[b, :len(models)] = res.reshape(len(b), len(models), G, G).float().cpu().numpy()
-            X = f.reshape(-1, D).double()
-            T1 += X.sum(0)
-            T2 += X.T @ X
-            tn += X.shape[0]
-        muT, CT, rT = S["fit_pca"](T1, T2, tn, CFG["TAU"], dev)
-        for b, f in feats(items):
-            raw[b, -1] = S["score_batch"](f, [muT.to(dev)], [CT.to(dev)]).reshape(len(b), G, G).float().cpu().numpy()
+            if BATCH:
+                X = f.reshape(-1, D).double()
+                T1 += X.sum(0)
+                T2 += X.T @ X
+                tn += X.shape[0]
+        if BATCH:
+            muT, CT, rT = S["fit_pca"](T1, T2, tn, CFG["TAU"], dev)
+            for b, f in feats(items):
+                res = S["score_batch"](f, [muT.to(dev)], [CT.to(dev)])
+                raw[b, -1] = res.reshape(len(b), G, G).float().cpu().numpy()
         rows = []
-        settings = [(c, *c.split("_")) for c in cfgs] + [("T", "0", "0")]
+        settings = [(c, *c.split("_")) for c in cfgs] + ([("T", "0", "0")] if BATCH else [])
         for j, (name, k, seed) in enumerate(settings):
             scores, maps = S["postprocess"](raw[:, j], dev, 256)
             variant = "T-batch-zero-shot-rerun" if name == "T" else "R-standard-draws"
@@ -174,12 +180,30 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
                 row["file"] = str(dest.relative_to(OUT))
                 row["file_sha256"] = entry["sha256"]
             else:
+                if KEEP_ALL_SCORES:  # the scored file's own ids / scores / labels, before it is deleted
+                    z = compact.load(path)
+                    sc = OUT / "scores" / path.relative_to(COMPACT)
+                    sc.parent.mkdir(parents=True, exist_ok=True)
+                    np.savez(sc, ids=z["ids"], scores=z["scores"], labels=z["labels"])
+                    row["scores_file"] = str(sc.relative_to(OUT))
                 path.unlink()
             rows.append(row)
         with open(out_rows, "a") as fh:
             for r in rows:
                 fh.write(json.dumps({**r, "_job": key}, default=float) + "\n")
         print(f"[gpu{gpu}] {key}: {n_test} images, {len(settings)} settings, {time.time() - t0:.0f} s", flush=True)
+
+
+def write_index(rows: list[dict], path: Path, write_csv) -> int:
+    """INDEX.csv of the scores kept by KEEP_ALL_SCORES, in the score extraction's format (source, input_path, sha256
+    = the scored file's SHA-256 = the row's file_sha256, n, scores_file) plus the setting; read by
+    benchmark/bootstrap_run.py. Returns the number of entries (no file when 0)."""
+    setting = ["variant", "dataset", "class", "shots", "seed"]
+    kept = [{"source": "subspacead", "input_path": r["file"], "sha256": r["file_sha256"], "n": r["n_test"],
+             "scores_file": r["scores_file"], **{k: r[k] for k in setting}} for r in rows if r.get("scores_file")]
+    if kept:
+        write_csv(path, kept, ["source", "input_path", "sha256", "n", "scores_file", *setting])
+    return len(kept)
 
 
 # ================================================================ main
@@ -204,6 +228,7 @@ def main() -> None:
     if ONLY and "liver_ct" in ONLY:
         kaggle_common.add_liver(prep, data)
     jobs = kaggle_common.build_jobs(kaggle_common.only(prep, ONLY), data)
+    status.data["flags"] = {"BATCH": BATCH, "KEEP_ALL_SCORES": KEEP_ALL_SCORES}
     status.record("jobs", {"classes": len(jobs), "images": sum(len(j["files"]) for j in jobs),
                            "few_shot_classes": sum(bool(j["refs"]) for j in jobs)})
     # two GPUs: largest classes first, each to the less loaded GPU (cost ~ test images x passes + references)
@@ -211,7 +236,7 @@ def main() -> None:
     for j in sorted(jobs, key=lambda j: -len(j["files"])):
         g = load.index(min(load))
         split[g].append(j)
-        load[g] += 2 * len(j["files"]) + 31 * len({p for ps in j["refs"].values() for p in ps})
+        load[g] += (1 + int(BATCH)) * len(j["files"]) + 31 * len({p for ps in j["refs"].values() for p in ps})
     status.phase("gpu")
     from huggingface_hub import snapshot_download  # once, before the two workers (no concurrent downloads)
 
@@ -222,7 +247,8 @@ def main() -> None:
     for g in gpus:
         jp = TMP / f"jobs_gpu{g}.json"
         jp.write_text(json.dumps(split[g]))
-        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTHONPATH=str(code))
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTHONPATH=str(code),  # workers are fresh processes:
+                   SUBSPACEAD_FLAGS=json.dumps({"BATCH": BATCH, "KEEP_ALL_SCORES": KEEP_ALL_SCORES}))  # pass flags
         log = open(LOGS / f"gpu{g}.log", "w")  # noqa: SIM115  (stays open while the worker runs; closed below)
         procs.append((subprocess.Popen([sys.executable, __file__, "--worker", str(g), str(jp), str(code), str(data),
                                         str(masks)], env=env, stdout=log, stderr=subprocess.STDOUT), log))
@@ -238,7 +264,8 @@ def main() -> None:
     missing = {j["ds"] for j in jobs} - {r["dataset"] for r in rows}
     if missing:
         raise RuntimeError(f"no result rows for {sorted(missing)}")
-    write_csv(OUT / "per_class.csv", rows, [*ROW_FIELDS, "pca_rank", "map_scale_log2", "map_kept"])
+    write_csv(OUT / "per_class.csv", rows, [*ROW_FIELDS, "pca_rank", "map_scale_log2", "map_kept", "scores_file"])
+    write_index(rows, OUT / "INDEX.csv", write_csv)
     write_csv(OUT / "summary.csv", aggregate(rows), SUMMARY_FIELDS)
     (OUT / "RUN.json").write_text(json.dumps({
         "eval_code_commit": man["commit"], "anomalyvfm_repo_commit": status.data.get("repo_commit"),
@@ -252,6 +279,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--worker":
+        flags = json.loads(os.environ["SUBSPACEAD_FLAGS"])  # main's values (a gap run may have changed them)
+        BATCH, KEEP_ALL_SCORES = bool(flags["BATCH"]), bool(flags["KEEP_ALL_SCORES"])
         worker(int(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5]), Path(sys.argv[6]))
     else:
         sys.path.insert(0, str(bundle_dir(lambda p: "anomalyvfm-repro-code-bundle" in p.read_text()) / "repo" / "src"))

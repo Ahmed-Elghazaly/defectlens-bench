@@ -15,7 +15,8 @@ import traceback
 from pathlib import Path
 
 
-def run(name: str, only: set[str], data: Path) -> None:
+def run(name: str, only: set[str], data: Path, settings: dict | None = None) -> None:
+    """settings: other runner constants to change (each must exist in the runner, e.g. SubspaceAD's BATCH)."""
     path = data / "runners" / f"{name}_main.py"
     spec = importlib.util.spec_from_file_location(f"runner_{name}", path)
     runner = importlib.util.module_from_spec(spec)
@@ -30,7 +31,12 @@ def run(name: str, only: set[str], data: Path) -> None:
 
     runner.status = _nb.Status(runner.WORK)
     runner.ONLY = set(only)
-    runner.status.data["gap_run"] = {"runner": name, "only": sorted(only), "file": str(path)}
+    for key, value in (settings or {}).items():
+        if not hasattr(runner, key):
+            raise AttributeError(f"{name} runner has no constant {key}")
+        setattr(runner, key, value)
+    runner.status.data["gap_run"] = {"runner": name, "only": sorted(only), "file": str(path),
+                                     "settings": settings or {}}
     try:
         runner.main()
     except Exception:

@@ -54,6 +54,15 @@ def test_scores_from_the_runs_own_file(results):
     assert got is not None and np.array_equal(got[1], s) and np.array_equal(got[2], own)
 
 
+def test_file_named_with_the_output_folder_in_front(results):
+    ids, s, own, _ = btad01(np.random.default_rng(6))
+    f = results / "run" / "kaggle_v1" / "sub" / "c.npz"
+    compact.save(f, ids, s, own)
+    r = row(f, s, own, file="outfolder/sub/c.npz")  # the run's folder name, dropped by the import
+    got = br.Scores([r]).get(("m", "v", "btad", "01", "0", "0"))
+    assert got is not None and np.array_equal(got[1], s)
+
+
 def test_file_with_other_sha_is_not_used(results):
     ids, s, own, _ = btad01(np.random.default_rng(1))
     f = results / "run" / "kaggle_v1" / "c.npz"
@@ -77,6 +86,46 @@ def test_scores_from_the_extraction_by_sha(results):
     r = row(original, s, own, file="")  # Kaggle-only rows name no file
     got = br.Scores([r]).get(("m", "v", "btad", "01", "0", "0"))
     assert got is not None and np.array_equal(got[1], s)
+
+
+def write_index(folder: Path, entries: list[dict]) -> None:
+    fields = ["source", "input_path", "sha256", "n", "scores_file", "variant", "dataset", "class", "shots", "seed"]
+    with open(folder / "INDEX.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(entries)
+
+
+def test_rerun_index_matched_by_setting_when_not_byte_identical(results):
+    ids, s, own, _ = btad01(np.random.default_rng(7))
+    original = results / "deleted.npz"  # the scored file, gone; its row keeps the SHA-256
+    compact.save(original, ids, s, own)
+    rerun = results / "rerun" / "kaggle_v1"
+    (rerun / "scores").mkdir(parents=True)
+    np.savez(rerun / "scores" / "c.npz", ids=ids, scores=s + 1e-12, labels=own.astype(np.uint8))  # same ranks
+    write_index(rerun, [{"source": "m", "input_path": "/tmp/c.npz", "sha256": "f" * 64, "n": len(ids),
+                         "scores_file": "scores/c.npz", "variant": "v", "dataset": "btad", "class": "01",
+                         "shots": "1", "seed": "20"}])
+    r = row(original, s, own, file="/tmp/c.npz", shots="1", seed="20")
+    got = br.Scores([r]).get(("m", "v", "btad", "01", "1", "20"))
+    assert got is not None and np.allclose(got[1], s)
+    other = row(original, s, own, file="/tmp/c.npz", shots="1", seed="30")  # no entry for seed 30
+    assert br.Scores([other]).get(("m", "v", "btad", "01", "1", "30")) is None
+
+
+def test_rerun_index_with_other_scores_fails_the_i_auroc_check(results):
+    ids, s, own, _ = btad01(np.random.default_rng(8))
+    original = results / "deleted.npz"
+    compact.save(original, ids, s, own)
+    rerun = results / "rerun" / "kaggle_v1"
+    (rerun / "scores").mkdir(parents=True)
+    np.savez(rerun / "scores" / "c.npz", ids=ids, scores=-s, labels=own.astype(np.uint8))
+    write_index(rerun, [{"source": "m", "input_path": "/tmp/c.npz", "sha256": "f" * 64, "n": len(ids),
+                         "scores_file": "scores/c.npz", "variant": "v", "dataset": "btad", "class": "01",
+                         "shots": "1", "seed": "20"}])
+    r = row(original, s, own, file="/tmp/c.npz", shots="1", seed="20")
+    sc = br.Scores([r])
+    assert sc.get(("m", "v", "btad", "01", "1", "20")) is None and len(sc.mismatch) == 1
 
 
 def test_canonical_labels_replace_the_files_own(results):
