@@ -64,16 +64,49 @@ def test_load_significance_keeps_computed_pairs_only(tmp_path):
     assert mr.load_significance(tmp_path / "missing.csv") == {}
 
 
+def few_shot_rows(cells):
+    """Rows of one MVTec AD class at k = 1, all standard seeds, from (source, variant, I-AUROC)."""
+    return [{**{m: "" for m in mr.METRICS}, "source": src, "variant": variant, "dataset": "mvtec", "class": "bottle",
+             "shots": "1", "seed": seed, "testset": "canonical", "I-AUROC": str(val)}
+            for src, variant, val in cells for seed in mr.STANDARD_SEEDS]
+
+
 def test_table_puts_the_mark_on_the_best_cell():
-    rows = []
-    for variant, val in (("V1-standard-draws", 95.0), ("V1+addon-standard-draws", 96.0)):
-        for seed in mr.STANDARD_SEEDS:
-            rows.append({**{m: "" for m in mr.METRICS}, "source": "enhancements", "variant": variant,
-                         "dataset": "mvtec", "class": "bottle", "shots": "1", "seed": seed, "testset": "canonical",
-                         "I-AUROC": str(val)})
-    s = sig(("V1 + add-on", "V1", 96.0, 95.0, True))
-    methods = [m for m in mr.FEW_SHOT if m[0] in ("V1", "V1 + add-on")]
+    rows = few_shot_rows([("adaptclip", "retrain-b2-seed10-aux-visa", 95.0),  # MVTec AD: the VisA-trained model
+                          ("enhancements", "V1+addon-standard-draws", 96.0)])
+    s = sig(("V1 + add-on", "AdaptCLIP", 96.0, 95.0, True))
+    methods = [m for m in mr.FEW_SHOT if m[0] in ("AdaptCLIP", "V1 + add-on")]
     lines = mr.table(mr.seed_means(rows), methods, "I-AUROC", 1, mr.STANDARD_SEEDS, ("mvtec",), "few-shot", s)
     assert lines[2].endswith("| 95.00 ± 0.00 | 96.00 ± 0.00 ◆ |")
     plain = mr.table(mr.seed_means(rows), methods, "I-AUROC", 1, mr.STANDARD_SEEDS, ("mvtec",))
     assert "◆" not in "\n".join(plain)
+
+
+def test_table_gives_no_mark_between_variants_of_one_method():
+    rows = few_shot_rows([("enhancements", "V1-standard-draws", 95.0),
+                          ("enhancements", "V1+addon-standard-draws", 96.0)])
+    s = sig(("V1 + add-on", "V1", 96.0, 95.0, True))
+    methods = [m for m in mr.FEW_SHOT if m[0] in ("V1", "V1 + add-on")]
+    lines = mr.table(mr.seed_means(rows), methods, "I-AUROC", 1, mr.STANDARD_SEEDS, ("mvtec",), "few-shot", s)
+    assert "◆" not in "\n".join(lines)
+
+
+def test_a_variant_of_the_same_method_does_not_block_the_mark():
+    values = {"AVFM released": 95.0, "AVFM retrain": 94.98, "Other": 90.0}
+    method = {"AVFM released": "anomalyvfm", "AVFM retrain": "anomalyvfm", "Other": "mrad"}
+    s = sig(("AVFM released", "AVFM retrain", 95.0, 94.98, False), ("AVFM released", "Other", 95.0, 90.0, True))
+    assert mr.best_mark(values, s, *KEY, method) == "AVFM released"
+    assert mr.best_mark(values, s, *KEY) is None  # without method names every column is a rival
+
+
+def test_another_method_within_noise_still_blocks_the_mark():
+    values = {"V1": 95.0, "AVFM": 94.9, "V1 + add-on": 94.0}
+    method = {"V1": "enhancements", "V1 + add-on": "enhancements", "AVFM": "anomalyvfm"}
+    s = sig(("V1", "AVFM", 95.0, 94.9, False), ("V1", "V1 + add-on", 95.0, 94.0, True))
+    assert mr.best_mark(values, s, *KEY, method) is None
+
+
+def test_only_variants_of_one_method_give_no_mark():
+    values = {"V1": 95.0, "V1 + add-on": 96.0}
+    method = {"V1": "enhancements", "V1 + add-on": "enhancements"}
+    assert mr.best_mark(values, sig(("V1 + add-on", "V1", 96.0, 95.0, True)), *KEY, method) is None

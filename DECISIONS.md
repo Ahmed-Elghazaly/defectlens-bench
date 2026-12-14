@@ -154,3 +154,15 @@ Evidence: tests (one run = paired_diff exactly; two identical runs = one run; re
 local run 2026-12-14: 40 pairs, 0 rows failing the I-AUROC check, 80 cells equal to the table within 5e-5.
 Consequences: pixel metrics carry no intervals (maps of most runs stay on Kaggle); pairs without per-image scores on
 both sides are listed with the reason rather than guessed.
+
+## 2026-12-14 ◆ compares methods, not variants of one method
+Source: technical   Supersedes: the ◆ rule in "Significance of differences" (same day)
+Context: with every other column required to lose beyond noise, rows were left unmarked only because of a sibling
+column of the best method: AnomalyVFM's released vs retrained checkpoint (within 0.1 everywhere), MRAD's FT vs CLIP
+heads, V1 with vs without the add-on (interim BOOTSTRAP.csv, 424 pairs).
+Decision: ◆ needs the best canonical cell to beat every canonical cell of the other methods (column source) in the
+row beyond noise; columns of its own method do not block it. Their differences stay in BOOTSTRAP.csv (e.g. the
+add-on's effect). V1 and AnomalyVFM are different methods, so V1 must still beat its base model to be marked.
+Evidence: interim run: 9 marked rows (was 2); tests in tests/benchmark/test_make_results.py.
+Consequences: a mark means "this method is ahead of the other methods on this test set", not "this column is ahead
+of every column".
