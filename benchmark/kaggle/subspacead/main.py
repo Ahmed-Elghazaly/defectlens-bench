@@ -22,6 +22,7 @@ import json
 import os
 import subprocess
 import sys
+import tarfile
 import time
 import traceback
 from pathlib import Path
@@ -161,7 +162,8 @@ def setup() -> dict:
     if failed:
         raise RuntimeError(f"data check failed for {failed} (see data_check.json)")
     for key in ("visa", "mvtec"):  # training images for the references (AdaptCLIP's copies, as draws.csv names them)
-        notebook.extract_archive(d1_files[key], SETS / f"d1_{key}")
+        with tarfile.open(d1_files[key]) as t:  # .tar and .tar.xz (extract_archive reads .xz as a zip)
+            t.extractall(SETS / f"d1_{key}", filter="data")  # as extract_archive: no member leaves the folder
     roots["mvtec"] = single([p.parent for p in (SETS / "d1_mvtec").rglob("bottle") if (p / "train" / "good").is_dir()],
                             "MVTec AD root")
     roots["visa"] = single([p.parent for p in (SETS / "d1_visa").rglob("candle") if (p / "Data").is_dir()],

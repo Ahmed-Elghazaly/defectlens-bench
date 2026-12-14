@@ -41,6 +41,9 @@ def main(out: Path) -> None:
     v1 = ROOT / "enhancements/experiments/enhance/v1_goodphoto"  # V1's module (SHA-256 pinned by w1) and W1's code
     shutil.copy(v1 / "train_eval/main.py", data / "v1" / "v1_main.py")
     shutil.copy(v1 / "w1/w1.py", data / "v1" / "w1.py")
+    (data / "runners").mkdir()  # the GPU runners' own code, for the CPU preflight (benchmark/kaggle/preflight)
+    shutil.copy(ROOT / "benchmark/kaggle/enhance/main.py", data / "runners" / "enhance_main.py")
+    shutil.copy(ROOT / "benchmark/kaggle/subspacead/main.py", data / "runners" / "subspacead_main.py")
     files = {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in sorted([*dest.rglob("*.py"), *data.rglob("*") ]) if p.is_file()}
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,

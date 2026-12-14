@@ -18,6 +18,7 @@ check of AdaptCLIP's CLIP weights and the extra return values (tests/benchmark/t
 import csv
 import json
 import sys
+import tarfile
 from pathlib import Path
 
 WORK = Path("/kaggle/working")
@@ -150,7 +151,8 @@ def setup(status, extract_d1: bool = True) -> dict:
         raise RuntimeError(f"data check failed for {failed} (see data_check.json)")
     if extract_d1:  # training images for the references (AdaptCLIP's copies, as draws.csv names them)
         for key in ("visa", "mvtec"):
-            notebook.extract_archive(d1_files[key], SETS / f"d1_{key}")
+            with tarfile.open(d1_files[key]) as t:  # .tar and .tar.xz (extract_archive reads .xz as a zip)
+                t.extractall(SETS / f"d1_{key}", filter="data")  # as extract_archive: no member leaves the folder
         roots["mvtec"] = single([p.parent for p in (SETS / "d1_mvtec").rglob("bottle")
                                  if (p / "train" / "good").is_dir()], "MVTec AD root")
         roots["visa"] = single([p.parent for p in (SETS / "d1_visa").rglob("candle") if (p / "Data").is_dir()],

@@ -185,37 +185,48 @@ def v1_class(w1, v1, parts, paths: list, refs4: dict, spec: dict, device, seeds=
             "zt_k": np.int64(zt_k)}
 
 
-def worker(gpu: int, jobs_path: Path, w1_path: Path, v1_path: Path, v1_weights: Path, tree: Path) -> None:
+def build_v1(w1_path: Path, v1_path: Path, v1_weights: Path, tree: Path, device):
+    """W1's module, V1's module (refused unless it is V1's file at fd8212d), and V1 run v3 on `device` in eval mode
+    with W1's zero-start head: (w1, v1, spec, parts) for v1_class."""
     import importlib.util
 
-    import numpy as np
     import torch
 
     spec_ = importlib.util.spec_from_file_location("w1_bench", w1_path)
     w1 = importlib.util.module_from_spec(spec_)
     sys.modules["w1_bench"] = w1
     spec_.loader.exec_module(w1)
-    if w1.V1_WEIGHTS_SHA256 != V1_WEIGHTS_SHA256:
-        raise RuntimeError("w1.py pins other V1 weights than this run")
-    v1 = w1.load_v1(v1_path, "v1_bench")  # refuses any file but V1's notebook file at fd8212d
+    if w1.V1_WEIGHTS_SHA256 != V1_WEIGHTS_SHA256 or sha256(v1_weights) != V1_WEIGHTS_SHA256:
+        raise RuntimeError("V1 weights differ from V1 run v3's")
+    v1 = w1.load_v1(v1_path, "v1_bench")
     spec = dict(v1.SPEC)
-    device = torch.device("cuda:0")
     model, decoder, predictor, compare, tf = v1.build_anomalyvfm(tree, spec)
     v1.load_trainable(torch.load(v1_weights, map_location="cpu"), model, decoder, predictor, compare)
     head = w1.make_head(w1.n_features(FLAG))
     for m in (model, decoder, predictor, compare, head):
         m.to(device).eval()
-    jobs = json.loads(jobs_path.read_text())
-    FULL.mkdir(parents=True, exist_ok=True)
-    for job in jobs:
+    return w1, v1, spec, (model, decoder, predictor, compare, head, tf)
+
+
+def worker(gpu: int, jobs_path: Path, w1_path: Path, v1_path: Path, v1_weights: Path, tree: Path,
+           out: Path = FULL, device_name: str = "cuda:0", seeds=SEEDS) -> None:
+    """One GPU's share: v1_class for each job, written to out/<dataset>__<class>.npz (atomically). The preflight
+    (benchmark/kaggle/preflight) calls it on the CPU with one seed."""
+    import numpy as np
+    import torch
+
+    w1, v1, spec, parts = build_v1(w1_path, v1_path, v1_weights, tree, torch.device(device_name))
+    out.mkdir(parents=True, exist_ok=True)
+    for job in json.loads(jobs_path.read_text()):
         t0 = time.time()
-        raw = v1_class(w1, v1, (model, decoder, predictor, compare, head, tf), job["files"],
-                       {int(s): p for s, p in job["refs4"].items()}, spec, device)
+        raw = v1_class(w1, v1, parts, job["files"], {int(s): p for s, p in job["refs4"].items()}, spec,
+                       torch.device(device_name), seeds=seeds)
         name = f"{job['ds']}__{job['c']}"
-        tmp = FULL / f"{name}.tmp.npz"
+        tmp = out / f"{name}.tmp.npz"
         np.savez(tmp, **raw)
-        os.replace(tmp, FULL / f"{name}.npz")  # the scorer only sees complete files
-        torch.cuda.empty_cache()
+        os.replace(tmp, out / f"{name}.npz")  # the scorer only sees complete files
+        if device_name.startswith("cuda"):
+            torch.cuda.empty_cache()
         print(json.dumps({"gpu": gpu, "done": name, "n": len(job["files"]), "seconds": round(time.time() - t0)}),
               flush=True)
 
@@ -398,6 +409,9 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--worker":
         worker(int(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5]), Path(sys.argv[6]),
                Path(sys.argv[7]))
+    elif len(sys.argv) > 1 and sys.argv[1] == "--preflight":  # CPU, one seed (benchmark/kaggle/preflight)
+        worker(0, Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5]), Path(sys.argv[6]),
+               out=Path(sys.argv[7]), device_name="cpu", seeds=(KEEP_SEED,))
     else:
         src = single([p.parent for p in Path("/kaggle/input").rglob("MANIFEST.json")
                       if "anomalyvfm-repro-code-bundle" in p.read_text()], "AnomalyVFM code bundle")
