@@ -309,3 +309,12 @@ def test_recheck_uses_the_labels_the_row_was_scored_with(tmp_path):
     assert (rep["checked"], rep["sha_checked"], row["testset"]) == (1, 1, "canonical")
     with pytest.raises(ValueError, match="ids / labels"):  # an older row (method's own labels) would not match
         import_run.recheck([{**row, "label_source": ""}], run, CANON, None)
+
+
+def test_recheck_finds_files_named_from_the_working_folder(tmp_path):
+    """adaptclip_gap names files from /kaggle/working ("adaptclip_gap/<direction>/maps/..."); the import copies the
+    adaptclip_gap folder itself, so that leading folder is dropped."""
+    run, row = run_with_one_file(tmp_path)
+    row["file"] = "adaptclip_gap/" + row["file"]
+    assert import_run.recheck([dict(row)], run, CANON, None)["file_missing"] == 1
+    assert import_run.recheck([row], run, CANON, None, prefix="adaptclip_gap/")["sha_checked"] == 1

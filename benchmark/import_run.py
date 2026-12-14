@@ -76,12 +76,13 @@ def ids_labels(path: Path) -> tuple[np.ndarray, np.ndarray, bool]:
         return z["ids"], z["labels"].astype(np.uint8), False
 
 
-def recheck(rows: list[dict], run_dir: Path, testsets: dict, staged: Path | None) -> dict:
+def recheck(rows: list[dict], run_dir: Path, testsets: dict, staged: Path | None, prefix: str = "") -> dict:
     """Re-check rows in place against their files (see the module docstring). Returns the report counts; raises
     ValueError if a file contradicts its row (wrong bytes, other images, other count)."""
     rep = {"rows": len(rows), "checked": 0, "sha_checked": 0, "file_missing": 0, "testset_changed": []}
     for r in rows:
-        path = locate(run_dir, r["file"], staged)
+        rel = r["file"].removeprefix(prefix) if prefix else r["file"]  # runners that name files from /kaggle/working
+        path = locate(run_dir, rel, staged)
         if path is None:
             rep["file_missing"] += 1
             continue
@@ -181,7 +182,7 @@ def main(argv: list[str]) -> None:
         raise SystemExit(f"{src} has no per_class.csv")
     with open(per_class, newline="") as fh:
         rows = list(csv.DictReader(fh))
-    rep = recheck(rows, run_dir, load_testsets(ROOT / "benchmark/testsets"), staged)
+    rep = recheck(rows, run_dir, load_testsets(ROOT / "benchmark/testsets"), staged, prefix=f"{src.name}/")
     f64 = mrad_float64_images(rows, run_dir, staged)
     write_csv(ROOT / "benchmark/results" / a.name / "per_class.csv", rows, ROW_FIELDS)
     print(f"{len(files)} files imported into {run_dir.relative_to(ROOT)}; {rep['rows']} rows, {rep['checked']} "
