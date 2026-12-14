@@ -24,9 +24,11 @@ folder map, how to run, differences and gaps, changes made at import.
 |---|---|
 | `methods/<name>/` | one method, laid out as its original repository (so its own paths and tests work); `docs/history/` keeps that repository's own README, plans and logs |
 | `enhancements/` | enhancement code, Kaggle notebook sources, tests, run outputs, design and results log |
+| `benchmark/` | the shared evaluator's protocol data (test sets, few-shot draws), Kaggle runners, imported runs (`results/`), the generated tables (`RESULTS.md`, `summary.csv`, `STATUS.csv`, `PARITY.csv`, `BOOTSTRAP.csv`) |
+| `src/defectlens_bench/` | the evaluator itself (metrics, compact class files, scoring, protocol) |
 | `docs/team/` | team-wide documents: the team benchmark sheet and the enhancements deck (both on Hugging Face), suggested-extension tables |
 | `docs/templates/` | the README template every method follows |
-| `ledgers/` | `SOURCES.csv` (every source: repos, Kaggle accounts, Drive, Hugging Face), `PROVENANCE.csv` (one row per file in git: source, commit, path, SHA-256), `ARTIFACTS.csv` (one row per big file on Hugging Face), `ADAPTATIONS.csv` (every change after import, with the reason), `REMOVED.csv` (every superseded file removed in the clean-up, with the reason and what replaces it), `NOTEBOOKS.csv` (all 90 Kaggle and Colab notebooks: account, link, what it ran, local copy), `DATASETS.csv` (the 18 test datasets: size, licence, which method evaluated each and how) |
+| `ledgers/` | `SOURCES.csv` (every source: repos, Kaggle accounts, Drive, Hugging Face), `PROVENANCE.csv` (one row per file in git: source, commit, path, SHA-256), `ARTIFACTS.csv` (one row per big file on Hugging Face), `ADAPTATIONS.csv` (every change after import, with the reason), `REMOVED.csv` (every superseded file removed in the clean-up, with the reason and what replaces it), `NOTEBOOKS.csv` (all 114 notebooks, Kaggle, Colab and one local: account, link, what it ran, local copy), `DATASETS.csv` (the 18 test datasets: size, licence, which method evaluated each and how) |
 | `tools/` | import, provenance check, big-file fetch, reorganise; the one-off import and clean-up scripts are kept as records |
 | `tests/tools/` | tests of the tools |
 | `AGENTS.md`, `CLAUDE.md` | working rules (truth rules, layout, big files, permissions) |
@@ -42,7 +44,7 @@ git keeps a code-only copy of each such notebook (`*.stripped.ipynb`). Fetch the
 python3 tools/fetch_artifacts.py methods/mrad/results/3_improvements/checkpoints
 ```
 
-`python3 tools/fetch_artifacts.py --all` fetches everything (about 3.6 GB).
+`python3 tools/fetch_artifacts.py --all` fetches everything (about 10.3 GB, 2,463 files).
 
 ## How to run each part
 Each method keeps its own pinned environment ([uv](https://docs.astral.sh/uv/)); run inside its folder:
@@ -54,11 +56,18 @@ Each method keeps its own pinned environment ([uv](https://docs.astral.sh/uv/));
 | MRAD | `uv run --no-project --python 3.12 --with-requirements requirements_v2.txt python -B -m pytest tests_v2 -q -p no:cacheprovider` | 34 passed, 1 skipped |
 | SubspaceAD | notebooks only (run on Kaggle) | – |
 | enhancements | see `enhancements/README.md` §5 | 287 passed, 3 skipped (score files fetched) |
-| tools, evaluator, benchmark (repo root) | `uv run --no-project --python 3.12 --with pytest --with numpy --with scipy --with scikit-learn --with ADEval==1.1.0 --with torch --with pandas --with huggingface_hub pytest tests -q` | 256 passed |
+| tools, evaluator, benchmark (repo root) | `uv run --no-project --python 3.12 --with pytest --with numpy --with scipy --with scikit-learn --with ADEval==1.1.0 --with torch --with pandas --with huggingface_hub pytest tests -q` | 313 passed |
 | provenance (repo root) | `python3 tools/check_provenance.py` | `provenance OK` |
 
 Clone with the pinned upstream code: `git clone --recurse-submodules <this repo>` (or `git submodule update --init`).
 GPU work runs on Kaggle and Colab; each method's README links its notebooks.
+
+## Results
+The comparison lives in generated files only (numbers are never copied here, so they cannot go stale):
+[`benchmark/RESULTS.md`](benchmark/RESULTS.md) (zero-shot, few-shot and transductive tables per metric; ◆ marks a
+row's best I-AUROC when it beats every other column beyond sampling noise), `benchmark/BOOTSTRAP.csv` (the paired
+intervals behind ◆), `benchmark/PARITY.csv` (re-runs against each method's recorded numbers) and
+`benchmark/summary.csv` (every variant and all 14 metrics). How they are made: [`benchmark/README.md`](benchmark/README.md).
 
 ## Rules in one paragraph
 Numbers come only from results files here, and recorded numbers are never edited (a re-score adds columns). Imported
