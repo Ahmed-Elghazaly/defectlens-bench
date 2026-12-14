@@ -4,7 +4,7 @@ Updated 2026-12-11 ~17:45 UTC (session 1, Mac; unification finished ~19:40 UTC).
 work into this one private repo, standardized and checked. Decisions: DECISIONS.md 2026-12-11. Rules: AGENTS.md.
 
 ## Done (all committed and pushed; `python3 tools/check_provenance.py` passes)
-1. Inventory: ledgers/SOURCES.csv. Tools (75 tests: `uv run --no-project --python 3.12 --with pytest pytest tests -q`):
+1. Inventory: ledgers/SOURCES.csv. Tools (root tests: README.md table, 251 passed):
    import_git.py (imports with provenance; big files -> staging ../defectlens-bench-artifacts + ARTIFACTS.csv),
    check_provenance.py, fetch_artifacts.py (+ .gitignore block), reorganize.py (moves/removals keeping every ledger
    consistent; removals -> ledgers/REMOVED.csv), records: import_mrad.py, import_subspacead.py,
@@ -33,7 +33,8 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   off; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
   image metrics within 1e-4 (70 classes). benchmark/import_run.py (copy + row re-checks; MRAD float64 image metrics
   from mrad_outputs scores json), check_parity.py (-> PARITY.csv), build_table refuses duplicate settings
-  (after p7_maps v5: re-run score_image_scores.py; it moves AdaptCLIP 20/30 to superseded.csv). 243 tests.
+  (after p7_maps v5: re-run score_image_scores.py; it moves AdaptCLIP 20/30 to superseded.csv). tools/upload_artifacts.py: upload
+  + verify on HF by SHA-256 + mark ledger.
 - KAGGLE JOBS (each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json; Kaggle allows 2 GPU jobs at a
   time: scratchpad push_queue.sh now lists subspacead, enhance; run it only after the preflight passes):
   0 nanonanite/defectlens-bench-preflight (CPU, free; pushed 2026-12-14 ~05:20): setup + build_jobs on the real inputs,

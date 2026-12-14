@@ -94,4 +94,4 @@ uv run --no-project --python 3.12 --with numpy --with scipy python -m defectlens
 ```
 (from the repo root with `PYTHONPATH=src`). Re-scoring next to big files on Kaggle: `kaggle/rescore_p7/` and
 `kaggle/make_code_bundle.py`. Tests: `uv run --no-project --python 3.12 --with pytest --with numpy --with scipy
---with scikit-learn --with ADEval==1.1.0 --with torch pytest tests -q`.
+--with scikit-learn --with ADEval==1.1.0 --with torch --with pandas --with huggingface_hub pytest tests -q`.
