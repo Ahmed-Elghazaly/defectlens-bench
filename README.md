@@ -2,8 +2,9 @@
 
 One private repository for the team's zero-shot and few-shot industrial anomaly-detection work: four reproduced
 methods, our enhancements, their notebooks, results, papers and documents. Every file traces to where it came from;
-big files live in a private Hugging Face dataset; recorded numbers are never edited. Next step: one shared evaluator
-that re-scores every method on the same benchmarks (new columns, old numbers kept).
+big files live in a private Hugging Face dataset; recorded numbers are never edited. One shared evaluator
+([`benchmark`](benchmark/README.md)) re-scores every method on the same 18 test sets with the same masks, labels and
+few-shot draws (new rows; recorded numbers kept and compared in `benchmark/PARITY.csv`).
 
 ## What is inside
 | Folder | Method | Kind | What was done | Who |
@@ -13,6 +14,7 @@ that re-scores every method on the same benchmarks (new columns, old numbers kep
 | [`methods/mrad`](methods/mrad/README.md) | MRAD (ICLR 2026) | zero-shot, memory retrieval | 4 stages: reproduction (6 sets), 18-set benchmark with 14 metrics, improved FT+ / CLIP+, final tables | Ahmed Ayman, Ezz Khaled |
 | [`methods/subspacead`](methods/subspacead/README.md) | SubspaceAD (CVPR 2026) | training-free few-shot (PCA) | official numbers matched at 4-shot and 0-shot; 6 industrial + 9 medical sets + KSDD2/DAGM | Ezz Khaled, Ahmed Ayman |
 | [`enhancements`](enhancements/README.md) | our changes on AnomalyVFM | few-shot and transductive | 14 pre-registered experiments; promoted: good-photo add-on, transductive references | Ahmed Tamer |
+| [`benchmark`](benchmark/README.md) | all of the above | one protocol, one evaluator | 14 metrics on 18 sets, zero-shot / few-shot (standard draws, 3 seeds) / transductive tables (`RESULTS.md`), parity with recorded runs, paired bootstrap intervals (`BOOTSTRAP.csv`) | Ahmed Tamer |
 
 Each folder's README has the same seven sections: what it does, what ran, headline numbers (with their source file),
 folder map, how to run, differences and gaps, changes made at import.
