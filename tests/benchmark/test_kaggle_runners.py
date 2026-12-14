@@ -159,3 +159,12 @@ def test_mrad_wrapper_saves_maps_and_gives_mrad_the_scores_only(tmp_path):
     assert variant == "stage1-models-ft-rerun" and category == "01" and z["maps"].shape == (2, 256, 256)
     assert z["maps"].dtype == np.float16 and z["scores"].tolist() == [0.2, 0.7]
     assert float(z["maps"][1].max()) > float(z["maps"][0].max())  # the defect stays where it was
+
+
+def test_scoring_runners_take_the_canonical_test_sets_from_the_bundle():
+    """Ground truth comes from benchmark/testsets (in the bundle), never from a method's files: rescore-p7 v5 built
+    its lists from AnomalyVFM's files and scored KSDD with 2 defective images labelled normal."""
+    for f in sorted(KAGGLE.glob("*/main.py")):
+        text = f.read_text()
+        if "score_file(" in text:
+            assert "load_testsets(" in text and "testset_rows(" not in text, f.relative_to(ROOT)

@@ -8,11 +8,9 @@ Inputs (/kaggle/input, mount paths found by manifest, never assumed):
   nanonanite/defectlens-bench-adaptclip-maps  P7maps/<aux>2<target>/maps/<k>shot_seed<s>/... (seeds 20, 30: gpu9's
                                           code on the 7 few-shot sets; v5 onwards)
   nanonanite/defectlens-bench-canonical-masks  canonical 256 px masks: pixel metrics use these, not the files' own
-Every class file's SHA-256 is checked against its MAPS_MANIFEST.json before it is scored.
+Every class file's SHA-256 is checked against its MAPS_MANIFEST.json before it is scored. Test sets and ground-truth
+labels: the repo's canonical lists (benchmark/testsets, shipped in the eval-code bundle), as in every runner.
 Outputs (/kaggle/working/rescore_p7/):
-  testsets/<dataset>.csv   canonical test sets (class, normalized id, label) from AnomalyVFM's released-checkpoint
-                           files: its loaders read the authors' data copies with the expected counts on all 17 sets
-                           (methods/anomalyvfm/docs/REPORT.md C.4-C.5)
   per_class.csv            one row per class file (score.ROW_FIELDS), with the test-set check
   summary.csv              per dataset: class mean, then mean and sample SD over seeds
   RUN.json                 code commit, manifests used (with their SHA-256), counts, wall time
@@ -44,8 +42,8 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
-def load_code() -> str:
-    """Find the code bundle, check every file against its manifest, put it on sys.path; returns the git commit."""
+def load_code() -> tuple[str, Path]:
+    """Find the code bundle, check every file against its manifest, put it on sys.path; returns (git commit, root)."""
     found = [p.parent for p in INPUT.rglob("MANIFEST.json") if (p.parent / "defectlens_bench").is_dir()]
     if len(found) != 1:
         raise SystemExit(f"expected one code bundle, found {found}")
@@ -55,7 +53,7 @@ def load_code() -> str:
     if bad:
         raise SystemExit(f"code bundle differs from its manifest: {bad}")
     sys.path.insert(0, str(root))
-    return man["commit"]
+    return man["commit"], root
 
 
 def find_jobs() -> list[dict]:
@@ -111,8 +109,8 @@ def score_job(args: tuple[dict, dict, str]) -> dict:
 
 def main() -> None:
     t0 = time.time()
-    commit = load_code()
-    from defectlens_bench.eval.score import ROW_FIELDS, SUMMARY_FIELDS, aggregate, testset_rows, write_csv
+    commit, code_root = load_code()
+    from defectlens_bench.eval.score import ROW_FIELDS, SUMMARY_FIELDS, aggregate, load_testsets, write_csv
 
     jobs = find_jobs()
     print(f"code {commit[:10]}; {len(jobs)} class files", flush=True)
@@ -120,20 +118,10 @@ def main() -> None:
         bad = [b for b in ex.map(check_file, jobs) if b]
     if bad:
         raise SystemExit(f"{len(bad)} files differ from their manifests, e.g. {bad[:3]}")
-    # canonical test sets from the released-checkpoint files (one per dataset and class)
-    testsets: dict[tuple[str, str], dict[str, int]] = {}
-    per_dataset: dict[str, list[dict]] = {}
-    for j in jobs:
-        if j["source"] == "anomalyvfm" and j["variant"] == "released-radio":
-            rows = testset_rows(Path(j["path"]), j["dataset"], j["class"])
-            from defectlens_bench.eval.protocol import canonical
-
-            ds, cls = canonical(j["dataset"], j["class"])
-            testsets[(ds, cls)] = {r["id"]: r["label"] for r in rows}
-            per_dataset.setdefault(ds, []).extend(rows)
-    for ds, rows in per_dataset.items():
-        write_csv(OUT / "testsets" / f"{ds}.csv", rows, ["class", "id", "label"])
-    print(f"canonical test sets: {len(per_dataset)} datasets, {len(testsets)} classes", flush=True)
+    # the canonical test sets of the repo (benchmark/testsets, in the bundle): image lists and the ground-truth labels
+    # (v5 built its own from AnomalyVFM's files, whose KSDD labels miss 2 defects: those rows were scored wrongly)
+    testsets = load_testsets(code_root / "benchmark_data" / "testsets")
+    print(f"canonical test sets: {len({d for d, _ in testsets})} datasets, {len(testsets)} classes", flush=True)
     found = [p.parent for p in INPUT.rglob("MASKS_MANIFEST.json")]
     if len(found) != 1:
         raise SystemExit(f"expected one canonical-mask store, found {found}")
