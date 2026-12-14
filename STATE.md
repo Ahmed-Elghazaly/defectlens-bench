@@ -43,6 +43,12 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
     upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
   FINDING (DECISIONS 12-14, README section 2): AUPRO@30 at 256 px is up to 17 points above native 518 px on Kvasir /
     TN3K; masks refuted as the cause (mask_components run_v1); likely map smoothing; protocol kept, sensitivity reported.
+- NEXT (owner 12-14 "keep working on everything"): paired bootstrap CIs (AGENTS 5: cluster bootstrap over test images,
+  B = 1000, paired) for method differences, image metrics first. Plan: benchmark/bootstrap.py (numpy; resample images
+  per class with the same draw for both methods; dataset value = class mean; CI of the difference) + tests; inputs =
+  per-image scores: local (enhance raw, MRAD scores json, adaptclip_gap / mrad_liver / subspacead_liver class files in
+  staging) and Kaggle-only (P7 + P7maps compact files, MRAD v2 / SubspaceAD v3 kept maps) -> a CPU kernel for those.
+  SubspaceAD seeds 20/30 per-image scores were not kept (metrics only): few-shot uncertainty there = SD over seeds.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
