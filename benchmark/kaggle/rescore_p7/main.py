@@ -5,6 +5,8 @@ Inputs (/kaggle/input, mount paths found by manifest, never assumed):
   nanonanite/defectlens-bench-eval-code   the evaluator (MANIFEST.json: commit + SHA-256 of every file, checked)
   nanonanite/anomalyvfm-repro-gpu8        maps/{released,code}/<dataset>/<class>.npz + MAPS_MANIFEST.json
   nanonanite/adaptclip-repro-gpu9         P7/<aux>2<target>/maps/<k>shot_seed<s>/<class>.npz + MAPS_MANIFEST.json
+  nanonanite/defectlens-bench-adaptclip-maps  P7maps/<aux>2<target>/maps/<k>shot_seed<s>/... (seeds 20, 30: gpu9's
+                                          code on the 7 few-shot sets; v5 onwards)
   nanonanite/defectlens-bench-canonical-masks  canonical 256 px masks: pixel metrics use these, not the files' own
 Every class file's SHA-256 is checked against its MAPS_MANIFEST.json before it is scored.
 Outputs (/kaggle/working/rescore_p7/):
@@ -63,7 +65,7 @@ def find_jobs() -> list[dict]:
         p = man_path.as_posix()
         man = json.loads(man_path.read_text())
         m_avfm = re.search(r"/maps/(released|code)/([^/]+)/MAPS_MANIFEST\.json$", p)
-        m_acl = re.search(r"/P7/([a-z0-9]+)2([a-z0-9_]+)/maps/(\d+)shot_seed(\d+)/MAPS_MANIFEST\.json$", p)
+        m_acl = re.search(r"/P7(?:maps)?/([a-z0-9]+)2([a-z0-9_]+)/maps/(\d+)shot_seed(\d+)/MAPS_MANIFEST\.json$", p)
         if m_avfm:
             variant, note = AVFM_VARIANTS[m_avfm.group(1)]
             base = {"source": "anomalyvfm", "variant": variant, "dataset": man["info"].get("dataset", m_avfm.group(2)),
