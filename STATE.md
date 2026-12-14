@@ -1,10 +1,10 @@
 # STATE (resume point; rewrite each session, <= 60 lines)
 
-Updated 2026-12-11 ~17:45 UTC (session 1, Mac; unification finished ~19:40 UTC). Owner request 2026-12-11: combine all reproduction and enhancement
-work into this one private repo, standardized and checked. Decisions: DECISIONS.md 2026-12-11. Rules: AGENTS.md.
+Updated 2026-12-14 (Mac). Owner 12-11: all reproduction + enhancement work in this one private repo; 12-13: one shared
+evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 
 ## Done (all committed and pushed; `python3 tools/check_provenance.py` passes)
-1. Inventory: ledgers/SOURCES.csv. Tools (root tests: README.md table, 251 passed):
+1. Inventory: ledgers/SOURCES.csv. Tools (root tests: README.md table, 256 passed):
    import_git.py (imports with provenance; big files -> staging ../defectlens-bench-artifacts + ARTIFACTS.csv),
    check_provenance.py, fetch_artifacts.py (+ .gitignore block), reorganize.py (moves/removals keeping every ledger
    consistent; removals -> ledgers/REMOVED.csv), records: import_mrad.py, import_subspacead.py,
@@ -23,15 +23,14 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
    docs/team_README.md = the team's README. No tests (code is notebooks).
 6. enhancements/: 287 passed + 3 skipped with score files fetched; docs/ENHANCE.md and READMEs with research
    references trimmed (owner 12-11).
-7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private NanoPhotonic/defectlens-bench-artifacts: 1,351
-   files verified 12-11 (path+size, 5 SHA-256 downloads); after consolidation the mirror = 907 files.
+7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private NanoPhotonic/defectlens-bench-artifacts: all 975
+   ledger files verified by SHA-256 on the Hub 12-14 (tools/upload_artifacts.py --verify-all).
 
-## In progress (2026-12-14 ~07:15 local; owner: "continue everything", "do what u can while waiting")
+## In progress (2026-12-14 ~07:35 local; owner: "continue everything", "do what u can while waiting")
 - DONE: evaluator, protocol, canonical test sets + masks, p7 re-score (results/p7_maps, kaggle_v4), image-only re-score
   (results/image_scores), metric-neutral float16 maps. MRAD models are ALL public (DECISIONS 12-14): nothing from Ahmed.
-- DONE 12-14: evaluator 1.2.0 (bundle 5b50634 on Kaggle) = canonical labels when images are canonical; RESULTS.md
-  (make_results.py, own rules; owner 12-14: "ignore team's layout"). Earlier: 1.1.0 = float64 image scores (float32 made MRAD ties, I-AP <= 0.021
-  off; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
+- DONE 12-14: evaluator 1.2.0 (bundle 5b50634) = canonical labels when images are canonical; RESULTS.md (make_results.py,
+  own rules; owner: "ignore team's layout"). 1.1.0 = float64 image scores (float32 made MRAD ties; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
   image metrics within 1e-4 (70 classes). benchmark/import_run.py (copy + row re-checks; MRAD float64 image metrics
   from mrad_outputs scores json), check_parity.py (-> PARITY.csv), build_table refuses duplicate settings
   (after p7_maps v5 re-run score_image_scores.py: AdaptCLIP 20/30 -> superseded.csv); tools/upload_artifacts.py.
@@ -52,8 +51,9 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   After each: `kaggle kernels output nanonanite/<k> -p DIR --file-pattern ...` (small files first; maps only if the
   total is < 5 GB, else ask the owner; Kaggle's listed sizes are wrong), import_run.py, build_table.py,
   check_parity.py, upload new artifacts + verify_hf, commit.
-- Then: build_table, README results + STATUS, final checks (all suites, provenance, HF verify), push.
+- NEXT JOB (after the imports; free Kaggle): fill the gaps no run covers: AdaptCLIP 0-shot on canonical KSDD (399
+  whole images; its runner reads meta.json, as MRAD's did) and Liver CT for AnomalyVFM, AdaptCLIP, SubspaceAD (T), V1
+  (k0, transductive). First: Liver CT licence (BMAD; data = Kaggle duongkaiba/bmad-aaclip Liver_AD, as MRAD used).
+- Then: build_table, make_results, README, final checks (all suites, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
-- KSDD2 (SubspaceAD scored on two copies, 4-shot I-AP 68.75 vs 74.31): SETTLED 12-13 by the protocol (official
-  release, benchmark/README.md section 3); the 512 px copy stays as recorded, marked "512px-copy".
-- Colab notebooks: links only.
+- None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
