@@ -226,3 +226,40 @@ def test_tampered_mask_file_is_refused(tmp_path):
     f.write_bytes(f.read_bytes() + b"x")
     with pytest.raises(ValueError, match="differs"):
         score.MaskStore(tmp_path / "store")
+
+
+@pytest.mark.parametrize("scale", [1e-13, 1e-6, 1.0, 3e4, 1e9])
+def test_to_float16_keeps_every_metric_for_any_map_scale(scale):
+    """Maps at any scale give the same 14 metrics after to_float16 as their float64 originals (up to float16
+    rounding, which the power-of-two factor does not change)."""
+    rng = np.random.default_rng(3)
+    masks = np.zeros((6, 32, 32), bool)
+    masks[2:, 8:20, 10:22] = True
+    maps = (rng.random(masks.shape) + 1.5 * masks) * scale
+    maps16, e = compact.to_float16(maps)
+    assert maps16.dtype == np.float16 and np.isfinite(maps16).all()
+    assert 2 ** 14 <= float(np.abs(maps16.astype(np.float64)).max()) < 2 ** 15 + 32
+    ref = M.pixel_metrics((maps * 2.0 ** e).astype(np.float16).astype(np.float64), masks)
+    got = M.pixel_metrics(maps16, masks)
+    for k in M.PIXEL_METRICS:
+        assert got[k] == pytest.approx(ref[k], abs=1e-9), k
+    base = M.pixel_metrics(maps, masks)  # float64 originals: only float16 rounding separates them
+    for k in ("P-AUROC", "AUPRO@30"):
+        assert got[k] == pytest.approx(base[k], abs=0.5), k
+
+
+def test_power_of_two_scaling_is_exactly_metric_neutral():
+    rng = np.random.default_rng(4)
+    masks = np.zeros((5, 24, 24), bool)
+    masks[1:, 5:12, 6:14] = True
+    maps = np.round(rng.random(masks.shape) + masks, 3)
+    a, b = M.pixel_metrics(maps, masks), M.pixel_metrics(maps * 2.0 ** 20, masks)
+    for k in M.PIXEL_METRICS:
+        assert a[k] == pytest.approx(b[k], abs=1e-12), k
+
+
+def test_to_float16_refuses_non_finite_and_keeps_zero_maps():
+    with pytest.raises(ValueError):
+        compact.to_float16(np.array([[[np.inf]]]))
+    z, e = compact.to_float16(np.zeros((1, 2, 2)))
+    assert e == 0 and not z.any()

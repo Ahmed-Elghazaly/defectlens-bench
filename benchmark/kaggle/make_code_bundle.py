@@ -1,7 +1,8 @@
 """Build the Kaggle dataset that carries the shared evaluator's code (src/defectlens_bench) to Kaggle notebooks.
 
-What: copies src/defectlens_bench into OUT/defectlens_bench, writes OUT/MANIFEST.json (git commit and SHA-256 of
-every file) and OUT/dataset-metadata.json (private dataset nanonanite/defectlens-bench-eval-code).
+What: copies src/defectlens_bench into OUT/defectlens_bench and the run data into OUT/benchmark_data (canonical
+test sets, standard draws, SubspaceAD's notebook as the source of its functions), writes OUT/MANIFEST.json (git commit
+and SHA-256 of every file) and OUT/dataset-metadata.json (private dataset nanonanite/defectlens-bench-eval-code).
 Why: re-scoring runs on Kaggle next to the saved maps (17 GB that stay off the Mac); the notebook checks the manifest
 so it scores with exactly this commit's code.
 Usage: python benchmark/kaggle/make_code_bundle.py OUT
@@ -27,14 +28,21 @@ def main(out: Path) -> None:
     if dest.exists():
         shutil.rmtree(dest)
     shutil.copytree(ROOT / "src" / "defectlens_bench", dest, ignore=shutil.ignore_patterns("__pycache__"))
+    data = out / "benchmark_data"  # what the runs need besides the code (folders are kept: upload with -r tar)
+    if data.exists():
+        shutil.rmtree(data)
+    shutil.copytree(ROOT / "benchmark" / "testsets", data / "testsets")
+    shutil.copy(ROOT / "benchmark" / "draws.csv", data / "draws.csv")
+    shutil.copy(ROOT / "methods/subspacead/notebooks/industrial_6datasets.stripped.ipynb", data / "subspacead.ipynb")
     files = {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-             for p in sorted(dest.rglob("*.py"))}
+             for p in sorted([*dest.rglob("*.py"), *data.rglob("*") ]) if p.is_file()}
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,
                             check=True).stdout.strip()
-    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "src"], capture_output=True, text=True,
+    dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "src", "benchmark"], capture_output=True,
+                           text=True,
                            check=True).stdout.strip()
     if dirty:
-        raise SystemExit("src/ has uncommitted changes: commit first, so the manifest names the code exactly")
+        raise SystemExit("src/ or benchmark/ has uncommitted changes: commit first, so the manifest names them exactly")
     (out / "MANIFEST.json").write_text(json.dumps({"commit": commit, "files": files}, indent=1))
     (out / "dataset-metadata.json").write_text(json.dumps(
         {"title": "defectlens-bench-eval-code", "id": DATASET_ID, "licenses": [{"name": "other"}]}, indent=1))
