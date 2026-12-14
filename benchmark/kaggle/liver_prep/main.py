@@ -73,7 +73,8 @@ def main() -> None:
 
     step("1 bundle", commit=man["commit"])
 
-    root = single([p for p in INPUT.rglob("hist_DIY") if p.parent.name == "Liver_AD" and p.is_dir()], "Liver_AD/hist_DIY")
+    root = single([p for p in INPUT.rglob("hist_DIY") if p.parent.name == "Liver_AD" and p.is_dir()],
+                  "Liver_AD/hist_DIY")
     files = sorted(p for p in root.rglob("*") if p.is_file())
     listing = {p.relative_to(root).as_posix(): {"bytes": p.stat().st_size, "sha256": sha256(p)} for p in files}
     (OUT / "LIVER_MANIFEST.json").write_text(json.dumps({"root": str(root), "files": listing}, indent=1))
