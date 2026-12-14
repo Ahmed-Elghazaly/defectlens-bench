@@ -46,7 +46,17 @@ INDUSTRIAL = tuple(d for d, s in DATASETS.items() if s.domain == "industrial")
 MED_IMAGE = tuple(d for d, s in DATASETS.items() if s.domain == "medical" and s.has_normal_test)
 MED_PIXEL = tuple(d for d, s in DATASETS.items() if s.domain == "medical" and s.has_masks)
 # groups follow the protocol's flags: a medical set counts where its metric is defined (image labels / masks)
-GROUPS = {f"Industrial ({len(INDUSTRIAL)})": INDUSTRIAL, f"Few-shot sets ({len(FEW_SHOT_DATASETS)})": FEW_SHOT_DATASETS,
+# Extended sets: scored like every other set here, but not the way papers score them (the caveat is shown with the
+# set's name, marked §); the core groups leave them out, so the main comparison is free of every caveat.
+EXTENDED = {"ksdd": "the 399 whole images (papers: 340 strips)", "dagm": "a team-made test split (not the paper's)",
+            "liver_ct": "BMAD copy scored with masks and few-shot (MRAD's paper: image level only)",
+            "kvasir": "AUPRO depends on the scoring resolution (README section 2)",
+            "tn3k": "AUPRO depends on the scoring resolution (README section 2)"}
+CORE_INDUSTRIAL = tuple(d for d in INDUSTRIAL if d not in EXTENDED)
+CORE_FEW_SHOT = tuple(d for d in FEW_SHOT_DATASETS if d not in EXTENDED)
+GROUPS = {f"Industrial, core ({len(CORE_INDUSTRIAL)})": CORE_INDUSTRIAL, f"Industrial ({len(INDUSTRIAL)})": INDUSTRIAL,
+          f"Few-shot sets, core ({len(CORE_FEW_SHOT)})": CORE_FEW_SHOT,
+          f"Few-shot sets ({len(FEW_SHOT_DATASETS)})": FEW_SHOT_DATASETS,
           f"Medical, image-level ({len(MED_IMAGE)})": MED_IMAGE, f"Medical, pixel-level ({len(MED_PIXEL)})": MED_PIXEL}
 
 
@@ -148,10 +158,13 @@ def table(sm: dict, methods: list, metric: str, shots: int, seeds: tuple[str, ..
             cells.append(text + ("†" if rank > 0 else "") + ("" if canonical else "‡"))
             if canonical and text != "–":
                 per_seed[col][ds] = {s: m[metric] for s, m in by_seed.items()}
-        lines.append(f"| {DATASETS[ds].name} | " + " | ".join(cells) + " |")
+        name = DATASETS[ds].name + (" §" if ds in EXTENDED else "")
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    shown: list[set] = []
     for g, members in GROUPS.items():
-        if not set(members) <= set(datasets):  # a group is shown only in tables that hold all its datasets
+        if not set(members) <= set(datasets) or set(members) in shown:  # only whole groups, each set of sets once
             continue
+        shown.append(set(members))
         cells = []
         for col, _, _ in methods:
             have = [d for d in members if d in per_seed[col]]
@@ -173,7 +186,9 @@ def render(rows: list[dict]) -> str:
            f"Evaluator {EVALUATOR_VERSION} (rows may carry older versions where scoring is unchanged; see "
            "summary.csv). Percent. Rules, regimes and markers: the docstring of make_results.py and "
            "benchmark/README.md. † recorded run (no re-run with maps); ‡ test set differs from the canonical one "
-           "(not in group means); – no result or undefined; \"– (n/N)\" group incomplete.", ""]
+           "(not in group means); – no result or undefined; \"– (n/N)\" group incomplete. § extended set: scored "
+           "like every other set here, but not the way papers score it; the core groups leave these out:", "",
+           *[f"- {DATASETS[d].name}: {why}" for d, why in EXTENDED.items()], ""]
     all_ds = tuple(DATASETS)
     for metric in METRICS:
         out += [f"## {metric}", "", "### Zero-shot", ""]
