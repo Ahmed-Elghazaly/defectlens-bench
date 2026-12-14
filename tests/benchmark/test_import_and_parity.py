@@ -318,3 +318,30 @@ def test_recheck_finds_files_named_from_the_working_folder(tmp_path):
     row["file"] = "adaptclip_gap/" + row["file"]
     assert import_run.recheck([dict(row)], run, CANON, None)["file_missing"] == 1
     assert import_run.recheck([row], run, CANON, None, prefix="adaptclip_gap/")["sha_checked"] == 1
+
+
+def test_scores_rerun_parity_counts_identical_files_and_compares_every_metric(tmp_path):
+    from defectlens_bench.eval.metrics import IMAGE_METRICS, PIXEL_METRICS
+
+    def r(seed, sha, auroc, pauroc):
+        return {"source": "subspacead", "variant": "R-standard-draws", "dataset": "btad", "class": "01",
+                "shots": "1", "seed": seed, "ids_sha256": "i", "file_sha256": sha,
+                **{m: "90.0" for m in (*IMAGE_METRICS, *PIXEL_METRICS)}, "I-AUROC": auroc, "P-AUROC": pauroc}
+
+    bench = [r("10", "aa", "91.0", "97.0"), r("20", "bb", "92.0", "97.5")]
+    run = tmp_path / "subspacead_scores" / "kaggle_v1"
+    run.mkdir(parents=True)
+    (run / "INDEX.csv").write_text("source,input_path,sha256,n,scores_file\n")
+    rerun = [r("10", "aa", "91.0", "97.0"), r("20", "cc", "92.0", "97.6")]  # seed 20: other bytes, pixel off by 0.1
+    with open(run / "per_class.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rerun[0]))
+        w.writeheader()
+        w.writerows(rerun)
+    (tmp_path / "scores_extract" / "kaggle_v1").mkdir(parents=True)  # an INDEX without rows: not compared
+    (tmp_path / "scores_extract" / "kaggle_v1" / "INDEX.csv").write_text("source,input_path,sha256,n,scores_file\n")
+    out = check_parity.scores_rerun_parity(bench, tmp_path)
+    assert len(out) == 1
+    row = out[0]
+    assert row["classes_compared"] == 2 and "1 of 2 class files byte-identical" in row["reference"]
+    assert row["max_abs_diff_I-AUROC"] == 0.0
+    assert abs(row["max_abs_diff_pixel"] - 0.1) < 1e-9

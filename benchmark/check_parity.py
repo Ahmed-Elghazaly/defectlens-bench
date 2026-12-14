@@ -15,6 +15,8 @@ What: writes benchmark/PARITY.csv, one row per (source, re-run variant, dataset)
     as a collapse, not a small shift). MRAD's own metric files written inside the re-run are not used: the runner
     gives MRAD's loader no mask paths (the benchmark scores pixels on the canonical masks), so its own pixel values
     there are computed on empty masks;
+  - runs imported only for their per-image scores (INDEX.csv beside their own per_class.csv: SubspaceAD's scores
+    re-run) against the benchmark rows of the same setting, every metric, with the count of byte-identical files;
   - the enhancement re-run against its recorded runs: V1 at k = 0 per class against V1 run v3's own
     metrics_image.csv (k = 0; VisA and MPDD; I-AUROC, I-AP, I-F1max; EXP-V1d's "rawhead" rows are a W1 variant, not
     this model), and the transductive rows (k = 8) per dataset against EXP-V1j's decision.json (V1 alone: v1_zt;
@@ -191,9 +193,37 @@ def enhancement_parity(rows: list[dict], v1_image: Path = V1_IMAGE, v1j: Path = 
     return out
 
 
+def scores_rerun_parity(rows: list[dict], results: Path = ROOT / "benchmark/results") -> list[dict]:
+    """Runs imported only for their per-image scores (an INDEX.csv next to their own per_class.csv, e.g. SubspaceAD's
+    scores re-run) against the benchmark rows of the same setting: every metric, per dataset. The reference text
+    counts the class files that are byte-identical (same file_sha256): with identical files the scores are exactly
+    the ones scored before."""
+    key = lambda r: (r["source"], r["variant"], r["dataset"], r["class"], str(r["shots"]), str(r["seed"]))  # noqa: E731
+    index = {key(r): r for r in rows}
+    out = []
+    for idx in sorted(results.glob("*/kaggle_v*/INDEX.csv")):
+        own = idx.parent / "per_class.csv"
+        if not own.exists():  # the score extraction: no rows of its own
+            continue
+        with open(own, newline="") as fh:
+            rerun = list(csv.DictReader(fh))
+        groups: dict[tuple, list[dict]] = defaultdict(list)
+        for r in rerun:
+            groups[(r["source"], r["variant"], r["dataset"])].append(r)
+        for (src, var, ds), rs in sorted(groups.items()):
+            pairs = [(r, index[key(r)]) for r in rs if key(r) in index]
+            same_file = sum(a["file_sha256"] == b["file_sha256"] for a, b in pairs)
+            out.append(compare(src, f"{var} ({idx.parent.parent.name})",
+                               f"{src} {var} benchmark rows ({same_file} of {len(pairs)} class files byte-identical)",
+                               ds, pairs, (*IMAGE_METRICS, *PIXEL_METRICS), len(rs) - len(pairs), 0,
+                               sum(a["ids_sha256"] == b["ids_sha256"] for a, b in pairs)))
+    return out
+
+
 def main() -> None:
     rows = load_rows()
-    report = rerun_vs_recorded(rows) + superseded_parity(rows) + mrad_own_parity(rows) + enhancement_parity(rows)
+    report = (rerun_vs_recorded(rows) + superseded_parity(rows) + mrad_own_parity(rows) + enhancement_parity(rows)
+              + scores_rerun_parity(rows))
     write_csv(ROOT / "benchmark/PARITY.csv", report, FIELDS)
     for r in report:
         print(f"{r['source']:12} {r['rerun_variant']:28} {r['dataset']:14} n={r['classes_compared']:>3} "
