@@ -34,7 +34,7 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   SubspaceAD on the shared setup; ONLY + gap_run for gap runs; AdaptCLIP KSDD strips = variant "-340strips".
 - KAGGLE (hamadacghcvg: KAGGLE_API_TOKEN=~/.kaggle-friend/access_token): imported = enhance, mrad v2, rescore-p7 v6,
   mrad_liver (recovered), subspacead v3, adaptclip_gap, subspacead_liver (all parity-checked; big maps on HF or Kaggle).
-  RUNNING (friend, since 17:56 UTC): enhance-liver v2, anomalyvfm-liver v1. Stuck QUEUED: nanonanite anomalyvfm-liver v3.
+  RUNNING (friend, since 17:56 UTC): enhance-liver v2, anomalyvfm-liver v1. nanonanite anomalyvfm-liver v3 cancelled.
   Import recipe: kernels output --file-pattern; import_run.py; build_table; check_parity; make_results; upload_artifacts
   (never append to ARTIFACTS.csv while an upload runs); commit. AUPRO resolution finding: DECISIONS 12-14, README 2.
 - BOOTSTRAP: benchmark/bootstrap.py (paired, stratified, I-AUROC; 11 tests) DONE. SubspaceAD seeds 20/30 have no
@@ -47,11 +47,9 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 - OWNER 12-14 "keep working while notebooks run". (a) DONE f797fce: RESULTS.md core/extended split (§ marks).
   (b) SIZED, owner decides: V1 run v3 = 11,248 s (~2.5 h training, 200 steps x ~45 s, SEED = 12 in train_eval/main.py)
   + full benchmark eval 4.7 h -> ~7 GPU h per extra training seed, ~14 h for 2; free ~11.7 h (nanonanite) + ~24 h
-  (hamadacghcvg) until 12-19. (c) NEXT: V1 zero-shot (k0 + transductive) on the 10 non-few-shot sets: enhance main
-  skips them (`if job["ds"] not in FEW_SHOT_DATASETS: continue`); plan: keep jobs without refs, run v1_class with no
-  seeds / ks for them (W1 is pinned: don't edit it; w1.class_eval / calib_class take max(plan['k']) (empty fails), so use plan draws=[] + k=[1] (keys = k0 only); still check v1_class's train_dir lookup (sets without a train split) and class_rows with no few-shot keys), gap kernel via gap_run with ONLY.
-  (d) bootstrap driver after scores-extract; (e) import hamadacghcvg enhance-liver + anomalyvfm-liver; owner to cancel
-  stuck nanonanite anomalyvfm-liver v3.
+  (hamadacghcvg) until 12-19. (c) RUNNING since 18:15 UTC: nanonanite/defectlens-bench-enhance-zeroshot
+  v1 (V1 k0 + transductive on the 10 sets without a training pool; rehearsed 27/27). Import as results/enhance_zs.
+  (d) bootstrap driver after scores-extract; (e) import hamadacghcvg enhance-liver + anomalyvfm-liver.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
