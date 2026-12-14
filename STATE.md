@@ -55,12 +55,14 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   local driver benchmark/bootstrap_run.py: per (regime, dataset) pair of make_results columns, scores by row
   file_sha256 (extract / staging class files / MRAD json / enhance raw via enhance.class_rows with masks=None)
   -> benchmark/BOOTSTRAP.csv (+ RESULTS.md marks for significant differences).
-- OWNER 12-14 18:10 UTC "keep working while notebooks run". TODO in order: (a) RESULTS.md core/extended split
-  (core = paper-standard sets; extended = KSDD whole images, DAGM team split, Liver CT, Kvasir/TN3K AUPRO caveat;
-  separate group means); (b) size the cost of 3 V1 training seeds (recorded V1 training time vs free GPU hours;
-  owner decides); (c) V1 zero-shot (k0 + transductive) on the 10 non-few-shot sets: enhance runner skips them today
-  (`if job["ds"] not in FEW_SHOT_DATASETS: continue`); (d) bootstrap driver after scores-extract; (e) import
-  hamadacghcvg enhance-liver + anomalyvfm-liver; owner to cancel stuck nanonanite anomalyvfm-liver v3.
+- OWNER 12-14 "keep working while notebooks run". (a) DONE f797fce: RESULTS.md core/extended split (§ marks).
+  (b) SIZED, owner decides: V1 run v3 = 11,248 s (~2.5 h training, 200 steps x ~45 s, SEED = 12 in train_eval/main.py)
+  + full benchmark eval 4.7 h -> ~7 GPU h per extra training seed, ~14 h for 2; free ~11.7 h (nanonanite) + ~24 h
+  (hamadacghcvg) until 12-19. (c) NEXT: V1 zero-shot (k0 + transductive) on the 10 non-few-shot sets: enhance main
+  skips them (`if job["ds"] not in FEW_SHOT_DATASETS: continue`); plan: keep jobs without refs, run v1_class with no
+  seeds / ks for them (check v1_class + class_rows + mu with empty settings first), gap kernel via gap_run with ONLY.
+  (d) bootstrap driver after scores-extract; (e) import hamadacghcvg enhance-liver + anomalyvfm-liver; owner to cancel
+  stuck nanonanite anomalyvfm-liver v3.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
