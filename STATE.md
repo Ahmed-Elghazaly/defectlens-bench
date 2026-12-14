@@ -49,7 +49,10 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   + full benchmark eval 4.7 h -> ~7 GPU h per extra training seed, ~14 h for 2; free ~11.7 h (nanonanite) + ~24 h
   (hamadacghcvg) until 12-19. (c) RUNNING since 18:15 UTC: nanonanite/defectlens-bench-enhance-zeroshot
   v1 (V1 k0 + transductive on the 10 sets without a training pool; rehearsed 27/27). Import as results/enhance_zs.
-  (d) bootstrap driver after scores-extract; (e) import hamadacghcvg enhance-liver + anomalyvfm-liver.
+  (d) bootstrap_run.py + paired_diff_runs (3 seeds, one shared resample) COMMITTED; local run OK (40 pairs, 0 I-AUROC
+  mismatches). scores-extract COMPLETE: downloading 1,407 files (Kaggle CLI re-fetches every file: own paged
+  downloader scratchpad/tools/kaggle_out.py); then import as results/scores_extract/kaggle_v1, full run, commit CSV;
+  (e) anomalyvfm-liver COMPLETE (downloading); enhance-liver running.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)

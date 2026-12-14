@@ -105,11 +105,20 @@ AnomalyVFM, MRAD, SubspaceAD spot-checked); pixel metrics from the 256 px maps e
 (96 / 518 px). Rows marked not canonical: AdaptCLIP KSDD (340 strips), AnomalyVFM KSDD (2 small defects labelled
 normal by its 96 px mask resize), SubspaceAD HeadCT / BrainMRI / Br35H (10 normal images held out as references).
 
-Still missing (Kaggle runs in progress, 2026-12-14): pixel metrics of MRAD (`kaggle/mrad`: stage-1 and stage-3
-models re-run with maps on 17 sets), SubspaceAD with the standard draws and with maps (`kaggle/subspacead`),
-AdaptCLIP's few-shot maps of seeds 20 / 30 (`kaggle/adaptclip_maps`, then `kaggle/rescore_p7`), the enhancements
-under the protocol (`kaggle/enhance`); AnomalyVFM / AdaptCLIP on Liver CT. `kaggle/preflight` (CPU) runs every
-GPU runner's setup and a few real images before a GPU job is pushed.
+Still running (2026-12-14): AnomalyVFM and the enhancement on Liver CT (`kaggle/gap/anomalyvfm_liver`,
+`kaggle/gap/enhance_liver`), and the enhancement at k = 0 and transductive on the 10 sets without a training pool
+(`kaggle/gap/enhance_zeroshot`). `kaggle/preflight` (CPU) runs every GPU runner's setup and a few real images before a
+GPU job is pushed.
+
+**Significance (`BOOTSTRAP.csv`, `bootstrap_run.py`):** for every pair of columns in a RESULTS.md table and every
+dataset, the I-AUROC difference with its paired, stratified cluster-bootstrap 95 % interval (B = 1000, the image is
+the cluster, normal and defective images resampled separately within each class; `bootstrap.py`). Few-shot pairs use
+the three standard seeds with one image resample shared by all of them, so the difference is the one the table shows
+(mean over seeds); the interval holds image sampling noise only, not seed noise (that is the table's SD). A
+difference is called significant only when its interval excludes 0. Before pairing, each row's per-image scores (from
+its class file, the score extraction of Kaggle-only files `kaggle/scores_extract`, or regenerated from saved scores)
+must give back the row's own I-AUROC to 1e-5 with the labels the evaluator used; rows that do not are left out and
+counted. Pairs without per-image scores on both sides, or without a canonical test set, are listed with the reason.
 
 **Importing a finished run:** `import_run.py NAME DOWNLOADED_DIR --kernel OWNER/SLUG --version N` copies the output
 into `results/NAME/kaggle_vN/` with provenance, re-checks every row against its class file (SHA-256, image ids,
