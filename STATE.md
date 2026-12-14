@@ -29,16 +29,17 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
 ## In progress (2026-12-14 ~07:15 local; owner: "continue everything", "do what u can while waiting")
 - DONE: evaluator, protocol, canonical test sets + masks, p7 re-score (results/p7_maps, kaggle_v4), image-only re-score
   (results/image_scores), metric-neutral float16 maps. MRAD models are ALL public (DECISIONS 12-14): nothing from Ahmed.
-- DONE 12-14 (e39e39c, bundle uploaded): evaluator 1.1.0 = float64 image scores (float32 made MRAD ties, I-AP <= 0.021
+- DONE 12-14: evaluator 1.2.0 (bundle 5b50634 on Kaggle) = canonical labels when images are canonical; RESULTS.md
+  (make_results.py, own rules; owner 12-14: "ignore team's layout"). Earlier: 1.1.0 = float64 image scores (float32 made MRAD ties, I-AP <= 0.021
   off; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
   image metrics within 1e-4 (70 classes). benchmark/import_run.py (copy + row re-checks; MRAD float64 image metrics
   from mrad_outputs scores json), check_parity.py (-> PARITY.csv), build_table refuses duplicate settings
   (after p7_maps v5: re-run score_image_scores.py; it moves AdaptCLIP 20/30 to superseded.csv). tools/upload_artifacts.py: upload
   + verify on HF by SHA-256 + mark ledger.
 - KAGGLE JOBS (each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json; Kaggle allows 2 GPU jobs at a
-  time: scratchpad push_queue.sh now lists subspacead, enhance; run it only after the preflight passes):
-  0 nanonanite/defectlens-bench-preflight (CPU, free; pushed 2026-12-14 ~05:20): setup + build_jobs on the real inputs,
-    enhancement + SubspaceAD workers on a few real photos. Push SubspaceAD v2 + enhance only after it passes.
+  time):
+  0 nanonanite/defectlens-bench-preflight: PASSED 07:20 (129 min; benchmark/kaggle/preflight/run_v1). Queue
+    (background) pushes SubspaceAD v2 then enhance when a GPU slot frees.
   1 nanonanite/defectlens-bench-subspacead (benchmark/kaggle/subspacead; v1 FAILED 0.64 h: D1 MVTec .tar.xz read as
     zip; fixed with tarfile, commit 30857c1): R-standard-draws (7 sets, k 1/2/4,
     seeds 10/20/30) + T-batch-zero-shot-rerun (17 sets); maps/ kept for seed 10 and T.
