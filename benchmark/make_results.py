@@ -1,0 +1,194 @@
+"""Write benchmark/RESULTS.md: the benchmark's comparison tables, generated from the scored rows (never edited by hand).
+
+What: reads every results/*/per_class.csv (build_table.load_rows) and writes one table per regime and metric:
+  Zero-shot     nothing from the target dataset is seen before scoring (models trained on another dataset or
+                training-free); one value per dataset.
+  Few-shot      k = 1, 2, 4 normal training images of the class as references, the standard draws only
+                (benchmark/draws.csv, seeds 10, 20, 30; the 7 datasets with a training split); mean +- sample SD
+                over the seeds.
+  Transductive  the class's unlabelled test images are used (SubspaceAD's batch zero-shot fits its PCA on them; the
+                enhancement's transductive rows take the most normal-looking ones as references).
+Regimes are never mixed in one table: their numbers answer different questions.
+Rules:
+  - one model per column. The only per-dataset choice is the cross-dataset protocol: models trained on MVTec AD
+    are tested on every other set, models trained on VisA on MVTec AD (AdaptCLIP's two variants; MRAD's checkpoints
+    inside one variant);
+  - a method's re-run with maps is preferred to its recorded image-only scores; a cell filled from the recorded run
+    is marked † (same model and code; check_parity.py compares the two where both exist);
+  - a cell whose test images or labels differ from the canonical test set is marked ‡ and left out of group means;
+  - group rows: the mean over the group's datasets, given only when the method has a canonical value on every one
+    of them (else "– (n/N)"); for few-shot, the group mean is taken per seed, then mean +- SD over the seeds.
+All 14 metrics, every variant (also own draws and test-set references) and the test-set checks are in summary.csv
+and STATUS.csv; this file shows the main metrics of the comparable rows.
+Usage: PYTHONPATH=src python benchmark/make_results.py
+"""
+
+from __future__ import annotations
+
+import math
+import statistics
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "benchmark"))
+from build_table import load_rows  # noqa: E402
+
+from defectlens_bench.eval.metrics import EVALUATOR_VERSION  # noqa: E402
+from defectlens_bench.eval.protocol import DATASETS, FEW_SHOT_DATASETS  # noqa: E402
+
+SHOTS = (1, 2, 4)
+STANDARD_SEEDS = ("10", "20", "30")
+METRICS = ("I-AUROC", "I-AP", "P-AUROC", "P-AP", "AUPRO@30")
+INDUSTRIAL = tuple(d for d, s in DATASETS.items() if s.domain == "industrial")
+GROUPS = {"Industrial (8)": INDUSTRIAL, "Few-shot sets (7)": FEW_SHOT_DATASETS,
+          "Medical, image-level (4)": ("headct", "brainmri", "br35h", "liver_ct"),
+          "Medical, pixel-level (6)": ("isic", "cvc_clinicdb", "cvc_colondb", "kvasir", "endo", "tn3k")}
+
+
+def cross(target_mvtec: str, elsewhere: str):
+    """The cross-dataset protocol: one variant on MVTec AD (trained on VisA), the other on every other set."""
+    return lambda ds: target_mvtec if ds == "mvtec" else elsewhere
+
+
+def same(variant: str):
+    return lambda ds: variant
+
+
+# (column, source, [variant chooser, ...] in order of preference: re-run with maps first, recorded run second)
+ZERO_SHOT = [
+    ("AdaptCLIP", "adaptclip", [cross("retrain-b2-seed10-aux-visa", "retrain-b2-seed10-aux-mvtec")]),
+    ("AnomalyVFM (released)", "anomalyvfm", [same("released-radio")]),
+    ("AnomalyVFM (our retrain)", "anomalyvfm", [same("retrain-code-seed12")]),
+    *[(f"MRAD-{h.upper()}", "mrad", [same(f"stage1-models-{h}-rerun"), same(f"stage1-models-{h}")])
+      for h in ("tf", "ft", "clip")],
+    *[(f"MRAD-{h.upper()}+", "mrad", [same(f"stage3-{h}-plus-rerun"), same(f"stage3-{h}-plus")])
+      for h in ("ft", "clip")],
+    ("V1", "enhancements", [same("V1-k0")]),
+]
+FEW_SHOT = [
+    ("AdaptCLIP", "adaptclip", [cross("retrain-b2-seed10-aux-visa", "retrain-b2-seed10-aux-mvtec")]),
+    ("SubspaceAD", "subspacead", [same("R-standard-draws")]),
+    ("V1", "enhancements", [same("V1-standard-draws")]),
+    ("V1 + add-on", "enhancements", [same("V1+addon-standard-draws")]),
+]
+TRANSDUCTIVE = [
+    ("SubspaceAD (batch)", "subspacead", [same("T-batch-zero-shot-rerun"), same("T-batch-zero-shot")]),
+    ("V1 (8 test images)", "enhancements", [same("V1-transductive-k8")]),
+    ("V1 + add-on (8 test images)", "enhancements", [same("V1+addon-transductive-k8")]),
+]
+
+
+def num(x) -> float:
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return math.nan
+
+
+def seed_means(rows: list[dict]) -> dict[tuple, dict]:
+    """(source, variant, dataset, shots, seed) -> {metric: mean over classes (NaN classes left out), "_canonical":
+    every class on the canonical test set}. The first stage of score.aggregate."""
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for r in rows:
+        groups[(r["source"], r["variant"], r["dataset"], int(r["shots"]), str(r["seed"]))].append(r)
+    out = {}
+    for key, rs in groups.items():
+        means = {}
+        for m in METRICS:
+            vals = [num(r[m]) for r in rs if not math.isnan(num(r[m]))]
+            means[m] = sum(vals) / len(vals) if vals else math.nan
+        means["_canonical"] = all(r["testset"] == "canonical" for r in rs)
+        out[key] = means
+    return out
+
+
+def pick(sm: dict, source: str, choosers: list, ds: str, shots: int, seeds: tuple[str, ...] | None):
+    """The first variant (in order of preference) with results for (dataset, shots): (rank, {seed: means}) or None.
+    seeds: the seeds a few-shot cell needs (all of them; a partial set is not the standard draws)."""
+    for rank, choose in enumerate(choosers):
+        v = choose(ds)
+        got = {k[4]: m for k, m in sm.items() if k[:4] == (source, v, ds, shots)}
+        if seeds is not None:
+            got = {s: m for s, m in got.items() if s in seeds}
+            if set(got) != set(seeds):
+                continue
+        if got:
+            return rank, got
+    return None
+
+
+def fmt(vals: list[float], spread: bool) -> str:
+    if not vals or any(math.isnan(v) for v in vals):
+        return "–"
+    mean = sum(vals) / len(vals)
+    return f"{mean:.2f} ± {statistics.stdev(vals):.2f}" if spread and len(vals) > 1 else f"{mean:.2f}"
+
+
+def table(sm: dict, methods: list, metric: str, shots: int, seeds: tuple[str, ...] | None,
+          datasets: tuple[str, ...]) -> list[str]:
+    """One markdown table: dataset rows (+ group rows), one column per method."""
+    head = "| Dataset | " + " | ".join(c for c, _, _ in methods) + " |"
+    lines = [head, "|---|" + "---|" * len(methods)]
+    per_seed: dict[str, dict[str, dict[str, float]]] = {c: {} for c, _, _ in methods}  # canonical cells only
+    for ds in datasets:
+        cells = []
+        for col, source, choosers in methods:
+            hit = pick(sm, source, choosers, ds, shots, seeds)
+            if hit is None or all(math.isnan(m[metric]) for m in hit[1].values()):
+                cells.append("–")
+                continue
+            rank, by_seed = hit
+            canonical = all(m["_canonical"] for m in by_seed.values())
+            text = fmt([m[metric] for m in by_seed.values()], seeds is not None)
+            cells.append(text + ("†" if rank > 0 else "") + ("" if canonical else "‡"))
+            if canonical and text != "–":
+                per_seed[col][ds] = {s: m[metric] for s, m in by_seed.items()}
+        lines.append(f"| {DATASETS[ds].name} | " + " | ".join(cells) + " |")
+    for g, members in GROUPS.items():
+        if not set(members) <= set(datasets):  # a group is shown only in tables that hold all its datasets
+            continue
+        cells = []
+        for col, _, _ in methods:
+            have = [d for d in members if d in per_seed[col]]
+            if len(have) < len(members):
+                cells.append(f"– ({len(have)}/{len(members)})")
+                continue
+            seed_sets = [set(per_seed[col][d]) for d in members]
+            common = sorted(set.intersection(*seed_sets))
+            group = [sum(per_seed[col][d][s] for d in members) / len(members) for s in common]
+            cells.append(fmt(group, seeds is not None))
+        if any(not c.startswith("– (0/") for c in cells):
+            lines.append(f"| **{g}** | " + " | ".join(cells) + " |")
+    return lines
+
+
+def render(rows: list[dict]) -> str:
+    sm = seed_means(rows)
+    out = ["# Benchmark results (generated by benchmark/make_results.py; do not edit)", "",
+           f"Evaluator {EVALUATOR_VERSION} (rows may carry older versions where scoring is unchanged; see "
+           "summary.csv). Percent. Rules, regimes and markers: the docstring of make_results.py and "
+           "benchmark/README.md. † recorded run (no re-run with maps); ‡ test set differs from the canonical one "
+           "(not in group means); – no result or undefined; \"– (n/N)\" group incomplete.", ""]
+    all_ds = tuple(DATASETS)
+    for metric in METRICS:
+        out += [f"## {metric}", "", "### Zero-shot", ""]
+        out += table(sm, ZERO_SHOT, metric, 0, None, all_ds) + [""]
+        for k in SHOTS:
+            out += [f"### Few-shot, k = {k} (standard draws, mean ± SD over seeds {', '.join(STANDARD_SEEDS)})", ""]
+            out += table(sm, FEW_SHOT, metric, k, STANDARD_SEEDS, FEW_SHOT_DATASETS) + [""]
+        out += ["### Transductive (unlabelled test images used)", ""]
+        out += table(sm, TRANSDUCTIVE, metric, 0, None, all_ds) + [""]
+    return "\n".join(out)
+
+
+def main() -> None:
+    text = render(load_rows())
+    (ROOT / "benchmark/RESULTS.md").write_text(text)
+    print(f"benchmark/RESULTS.md: {len(text.splitlines())} lines")
+
+
+if __name__ == "__main__":
+    main()

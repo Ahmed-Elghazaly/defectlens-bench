@@ -1,0 +1,250 @@
+{
+ "ok": true,
+ "steps": [
+  {
+   "step": "1 bundle",
+   "minutes": 0.8,
+   "commit": "30857c1c649f63afac4f896c5abc23f2444fd3d7",
+   "files": 32
+  },
+  {
+   "step": "2 setup",
+   "minutes": 27.7,
+   "roots": [
+    "btad",
+    "dagm",
+    "dtd_synthetic",
+    "ksdd",
+    "ksdd2",
+    "mpdd",
+    "mvtec",
+    "visa"
+   ],
+   "tests": {
+    "mvtec_ad": 1725,
+    "visa": 2162,
+    "btad": 741,
+    "mpdd": 458,
+    "ksdd": 399,
+    "dtd": 1304,
+    "headct": 200,
+    "brainmri": 253,
+    "br35h": 3000,
+    "isic": 379,
+    "cvc_clinicdb": 612,
+    "cvc_colondb": 380,
+    "kvasir": 1000,
+    "endo": 200,
+    "thyro": 614,
+    "ksdd2": 1004,
+    "dagm": 8050
+   }
+  },
+  {
+   "step": "3 build_jobs",
+   "minutes": 28.1,
+   "datasets": {
+    "mvtec": {
+     "classes": 15,
+     "images": 1725,
+     "reference_lists": 135
+    },
+    "visa": {
+     "classes": 12,
+     "images": 2162,
+     "reference_lists": 108
+    },
+    "btad": {
+     "classes": 3,
+     "images": 741,
+     "reference_lists": 27
+    },
+    "mpdd": {
+     "classes": 6,
+     "images": 458,
+     "reference_lists": 54
+    },
+    "ksdd": {
+     "classes": 1,
+     "images": 399,
+     "reference_lists": 0
+    },
+    "dtd_synthetic": {
+     "classes": 12,
+     "images": 1304,
+     "reference_lists": 108
+    },
+    "headct": {
+     "classes": 1,
+     "images": 200,
+     "reference_lists": 0
+    },
+    "brainmri": {
+     "classes": 1,
+     "images": 253,
+     "reference_lists": 0
+    },
+    "br35h": {
+     "classes": 1,
+     "images": 3000,
+     "reference_lists": 0
+    },
+    "isic": {
+     "classes": 1,
+     "images": 379,
+     "reference_lists": 0
+    },
+    "cvc_clinicdb": {
+     "classes": 1,
+     "images": 612,
+     "reference_lists": 0
+    },
+    "cvc_colondb": {
+     "classes": 1,
+     "images": 380,
+     "reference_lists": 0
+    },
+    "kvasir": {
+     "classes": 1,
+     "images": 1000,
+     "reference_lists": 0
+    },
+    "endo": {
+     "classes": 1,
+     "images": 200,
+     "reference_lists": 0
+    },
+    "tn3k": {
+     "classes": 1,
+     "images": 614,
+     "reference_lists": 0
+    },
+    "ksdd2": {
+     "classes": 1,
+     "images": 1004,
+     "reference_lists": 9
+    },
+    "dagm": {
+     "classes": 10,
+     "images": 8050,
+     "reference_lists": 90
+    }
+   }
+  },
+  {
+   "step": "4 enhancement inputs",
+   "minutes": 28.9,
+   "few_shot_classes": 59,
+   "radio": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-weights/weights/torch_home/hub/checkpoints/radio-v2.5-l_half.pth.tar",
+   "v1_weights": "/kaggle/input/notebooks/nanonanite/defectlens-v1-goodphoto/v1/v1_trainable.pt"
+  },
+  {
+   "step": "5 enhancement worker",
+   "minutes": 97.1,
+   "job": "mvtec/toothbrush",
+   "photos": 16,
+   "rows": [
+    {
+     "variant": "V1-k0",
+     "shots": 0,
+     "seed": "0",
+     "mask_source": "canonical",
+     "I-AUROC": 95.3125,
+     "P-AUROC": 98.39019000950958
+    },
+    {
+     "variant": "V1-standard-draws",
+     "shots": 1,
+     "seed": "10",
+     "mask_source": "canonical",
+     "I-AUROC": 93.75,
+     "P-AUROC": 99.1103344835564
+    },
+    {
+     "variant": "V1+addon-standard-draws",
+     "shots": 1,
+     "seed": "10",
+     "mask_source": "canonical",
+     "I-AUROC": 95.3125,
+     "P-AUROC": 99.1103344835564
+    },
+    {
+     "variant": "V1-standard-draws",
+     "shots": 2,
+     "seed": "10",
+     "mask_source": "canonical",
+     "I-AUROC": 95.3125,
+     "P-AUROC": 99.1477170494527
+    },
+    {
+     "variant": "V1+addon-standard-draws",
+     "shots": 2,
+     "seed": "10",
+     "mask_source": "canonical",
+     "I-AUROC": 95.3125,
+     "P-AUROC": 99.1477170494527
+    },
+    {
+     "variant": "V1-standard-draws",
+     "shots": 4,
+     "seed": "10",
+     "mask_source": "canonical",
+     "I-AUROC": 96.875,
+     "P-AUROC": 99.26586519190995
+    },
+    {
+     "variant": "V1+addon-standard-draws",
+     "shots": 4,
+     "seed": "10",
+     "mask_source": "canonical",
+     "I-AUROC": 96.875,
+     "P-AUROC": 99.26586519190995
+    },
+    {
+     "variant": "V1-transductive-k8",
+     "shots": 0,
+     "seed": "0",
+     "mask_source": "canonical",
+     "I-AUROC": 98.4375,
+     "P-AUROC": 99.25901853774918
+    },
+    {
+     "variant": "V1+addon-transductive-k8",
+     "shots": 0,
+     "seed": "0",
+     "mask_source": "canonical",
+     "I-AUROC": 98.4375,
+     "P-AUROC": 99.25901853774918
+    }
+   ]
+  },
+  {
+   "step": "6 SubspaceAD worker",
+   "minutes": 128.9,
+   "rows": [
+    {
+     "variant": "R-standard-draws",
+     "shots": 1,
+     "seed": "10",
+     "mask_source": "canonical",
+     "I-AUROC": 100.0,
+     "P-AUROC": 99.78729405764606,
+     "pca_rank": 1011
+    },
+    {
+     "variant": "T-batch-zero-shot-rerun",
+     "shots": 0,
+     "seed": "0",
+     "mask_source": "canonical",
+     "I-AUROC": 100.0,
+     "P-AUROC": 98.38115554907947,
+     "pca_rank": 849
+    }
+   ]
+  },
+  {
+   "step": "done",
+   "minutes": 128.9
+  }
+ ]
+}

@@ -293,3 +293,18 @@ def test_superseded_rows_are_compared_with_the_rows_that_replaced_them(tmp_path)
     assert (rep["classes_compared"], rep["reference_only"], rep["same_test_images"]) == (1, 1, 1)
     assert rep["mean_diff_I-AUROC"] == pytest.approx(0.2) and "results/p7_maps" in rep["reference"]
     assert check_parity.superseded_parity(new, tmp_path / "none.csv") == []
+
+
+def test_recheck_uses_the_labels_the_row_was_scored_with(tmp_path):
+    """Evaluator >= 1.2.0 scores with the canonical labels; a file whose own label is wrong still checks out."""
+    run = tmp_path / "kaggle_v1"
+    rel = "maps/v/mvtec/0shot_seed0/bottle.npz"
+    compact.save(run / rel, IDS, [0.1, 0.2, 0.8, 0.9], [0, 0, 1, 0])  # the last defective image labelled normal
+    row = score_file(run / rel, source="m", variant="v", dataset="mvtec", cls="bottle", shots=0, seed="0",
+                     testsets=CANON)
+    assert row["label_source"].startswith("canonical (1 ")
+    row = {**{k: str(v) for k, v in row.items()}, "file": rel}
+    rep = import_run.recheck([row], run, CANON, None)
+    assert (rep["checked"], rep["sha_checked"], row["testset"]) == (1, 1, "canonical")
+    with pytest.raises(ValueError, match="ids / labels"):  # an older row (method's own labels) would not match
+        import_run.recheck([{**row, "label_source": ""}], run, CANON, None)

@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from defectlens_bench.eval.protocol import canonical  # noqa: E402
 from defectlens_bench.eval.score import (  # noqa: E402
     ROW_FIELDS,
+    canonical_labels,
     compare_testset,
     ids_digest,
     load_testsets,
@@ -47,7 +48,10 @@ def main() -> None:
         ids, labels = files[(r["source"], r["variant"], r["dataset"], r["class"], r["shots"], r["seed"])]
         if len(ids) != int(r["n_test"]):
             raise SystemExit(f"ids of {r['file']} do not match its row ({len(ids)} vs {r['n_test']})")
-        r["testset"] = compare_testset(ids, labels, testsets.get((r["dataset"], r["class"])), r["dataset"])
+        canon = testsets.get((r["dataset"], r["class"]))
+        if r.get("label_source", "").startswith("canonical"):  # the row was scored with the canonical labels
+            labels = [int(x) for x in canonical_labels(ids, labels, canon, r["dataset"])[0]]
+        r["testset"] = compare_testset(ids, labels, canon, r["dataset"])
         r["ids_sha256"] = ids_digest(ids, labels, r["dataset"])
     write_csv(ROOT / "benchmark/results/p7_maps/per_class.csv", rows, ROW_FIELDS)
     other = sorted({(r["source"], r["dataset"], r["testset"][:60]) for r in rows if r["testset"] != "canonical"})

@@ -55,6 +55,6 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   check_parity.py, upload new artifacts + verify_hf, commit.
 - Then: build_table, README results + STATUS, final checks (all suites, provenance, HF verify), push.
 ## Open / flagged for the owner
-- KSDD2 is evaluated twice for SubspaceAD on different data copies (raw release in industrial_6datasets; 512-px
-  processed copy with the official split in ksdd2_dagm): 4-shot I-AP 68.75 vs 74.31. Shared evaluator must pick one.
+- KSDD2 (SubspaceAD scored on two copies, 4-shot I-AP 68.75 vs 74.31): SETTLED 12-13 by the protocol (official
+  release, benchmark/README.md section 3); the 512 px copy stays as recorded, marked "512px-copy".
 - Colab notebooks: links only.

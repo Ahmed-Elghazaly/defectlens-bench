@@ -133,6 +133,35 @@ def test_testset_difference_is_reported(tmp_path):
     assert msg.startswith("different: 8 of 9")
 
 
+def test_canonical_labels_replace_a_methods_wrong_labels(tmp_path):
+    """A method that labelled one defective image normal (as AnomalyVFM's 96 px mask resize did on KSDD) is scored
+    with the canonical label; the row says how many of its labels differed and keeps the canonical test-set verdict."""
+    from sklearn.metrics import roc_auc_score
+
+    ids = [f"/x/test/{'bad' if k >= 3 else 'good'}/{k:03d}.png" for k in range(6)]
+    canon = {f"test/{'bad' if k >= 3 else 'good'}/{k:03d}.png": int(k >= 3) for k in range(6)}
+    scores, own = [0.1, 0.2, 0.3, 0.25, 0.8, 0.9], [0, 0, 0, 0, 1, 1]  # image 3 is defective but labelled normal
+    compact.save(tmp_path / "bottle.npz", ids, scores, own)
+    row = score.score_file(tmp_path / "bottle.npz", source="s", variant="v", dataset="mvtec", cls="bottle", shots=0,
+                           seed=0, testsets={("mvtec", "bottle"): canon})
+    truth = [int(k >= 3) for k in range(6)]
+    assert row["I-AUROC"] == pytest.approx(100 * roc_auc_score(truth, scores))
+    assert row["I-AUROC"] != pytest.approx(100 * roc_auc_score(own, scores))
+    assert row["label_source"] == "canonical (1 of the method's own labels differ)"
+    assert row["testset"] == "canonical" and row["ids_sha256"] == score.ids_digest(ids, truth, "mvtec")
+
+
+@pytest.mark.parametrize("canon, expected", [
+    (None, "method's own (no canonical list)"),
+    ({"test/good/000.png": 0}, "method's own (images not in the canonical set)"),  # an image outside the list
+    ({"test/good/000.png": 0, "test/bad/001.png": 1, "test/good/002.png": 0}, "canonical"),  # a superset is fine
+])
+def test_label_source_rules(canon, expected):
+    ids, own = ["/x/test/good/000.png", "/x/test/bad/001.png"], [0, 1]
+    labels, source = score.canonical_labels(ids, own, canon, "mvtec")
+    assert source == expected and labels.tolist() == [False, True]
+
+
 def test_image_only_dataset_gives_no_pixel_metrics(tmp_path):
     make_file(tmp_path / "h.npz")
     row = score.score_file(tmp_path / "h.npz", source="m", variant="v", dataset="headct", cls="head_ct", shots=0,

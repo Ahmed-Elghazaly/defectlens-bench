@@ -40,7 +40,14 @@ import numpy as np  # noqa: E402
 from defectlens_bench.eval import compact  # noqa: E402
 from defectlens_bench.eval.metrics import EVALUATOR_VERSION, image_metrics  # noqa: E402
 from defectlens_bench.eval.protocol import DATASETS, canonical  # noqa: E402
-from defectlens_bench.eval.score import ROW_FIELDS, compare_testset, ids_digest, load_testsets, write_csv  # noqa: E402
+from defectlens_bench.eval.score import (  # noqa: E402
+    ROW_FIELDS,
+    canonical_labels,
+    compare_testset,
+    ids_digest,
+    load_testsets,
+    write_csv,
+)
 
 STAGING = ROOT.parent / "defectlens-bench-artifacts"  # mirrors repo paths (tools/import_git.py)
 
@@ -79,13 +86,16 @@ def recheck(rows: list[dict], run_dir: Path, testsets: dict, staged: Path | None
             rep["file_missing"] += 1
             continue
         ids, labels, is_compact = ids_labels(path)
+        canon = testsets.get((r["dataset"], r["class"]))
+        if r.get("label_source", "").startswith("canonical"):  # scored with the canonical labels (evaluator >= 1.2.0)
+            labels = canonical_labels(ids, labels, canon, r["dataset"])[0].astype(np.uint8)
         if is_compact:
             if compact.sha256_of(path) != r["file_sha256"]:
                 raise ValueError(f"{path}: SHA-256 differs from its row's file_sha256")
             rep["sha_checked"] += 1
         if len(ids) != int(r["n_test"]) or ids_digest(ids, labels, r["dataset"]) != r["ids_sha256"]:
             raise ValueError(f"{path}: image ids / labels differ from its row ({r['variant']} {r['class']})")
-        verdict = compare_testset(ids, labels, testsets.get((r["dataset"], r["class"])), r["dataset"])
+        verdict = compare_testset(ids, labels, canon, r["dataset"])
         if verdict != r["testset"]:
             rep["testset_changed"].append((r["variant"], r["dataset"], r["class"], r["testset"][:60], verdict[:60]))
             r["testset"] = verdict

@@ -35,7 +35,9 @@ from scipy import ndimage
 
 # 1.1.0 (2026-12-14): compact.save keeps image scores at float64 (1.0.0 rounded them to float32). Scoring a given
 # file is unchanged, so 1.0.0 rows of files whose method produced float32 scores stay valid.
-EVALUATOR_VERSION = "1.1.0"
+# 1.2.0 (2026-12-14): labels come from the canonical test set whenever every image of a file is in it (rows say so
+# in label_source); a method's own labels are used only for images outside the canonical set.
+EVALUATOR_VERSION = "1.2.0"
 IMAGE_METRICS = ("I-AUROC", "I-AP", "I-AUPR", "I-F1max", "I-TPR@1%FPR", "I-TPR@5%FPR")
 PIXEL_METRICS = ("P-AUROC", "P-AP", "P-AUPR", "P-F1max", "P-PRarea-adeval", "AUPRO@30", "AUPRO@5", "PRO@30-MRADgrid")
 METRICS = IMAGE_METRICS + PIXEL_METRICS

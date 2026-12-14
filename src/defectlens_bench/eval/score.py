@@ -1,7 +1,10 @@
 """Score compact per-class files with the shared evaluator, check their test sets, and aggregate to dataset level.
 
 What:
-  score_file(path, ...)    one compact class file -> one row: run labels, counts, test-set check, the 14 metrics
+  score_file(path, ...)    one compact class file -> one row: run labels, counts, test-set check, the 14 metrics.
+                           Ground truth comes from the benchmark: canonical masks (MaskStore) and, when every image
+                           of the file is in the class's canonical test set, the canonical labels (a method's own
+                           labels can be wrong, e.g. a defect lost in a mask resize); label_source says which.
   testset_rows(path, ...)  the (class, normalized id, label) list of one file: how canonical test sets are written
   aggregate(rows)          per-class rows -> per-dataset rows: macro mean over classes (per seed), then mean and
                            sample standard deviation (ddof = 1) over seeds
@@ -30,7 +33,7 @@ from .metrics import EVALUATOR_VERSION, IMAGE_METRICS, METRICS, PIXEL_METRICS, e
 from .protocol import DATASETS, canonical, norm_id
 
 ROW_FIELDS = ["source", "variant", "dataset", "class", "shots", "seed", "n_test", "n_normal", "n_anomalous",
-              "testset", "mask_source", "ids_sha256", "file", "file_sha256", *METRICS, "reason", "note",
+              "testset", "label_source", "mask_source", "ids_sha256", "file", "file_sha256", *METRICS, "reason", "note",
               "evaluator_version"]
 SUMMARY_FIELDS = ["source", "variant", "dataset", "shots", "n_seeds", "n_seeds_image", "n_seeds_pixel", "seeds",
                   "n_classes", "testset",
@@ -100,15 +103,28 @@ class MaskStore:
         return np.stack([table[w] for w in wanted])
 
 
+def canonical_labels(ids, own, canon: dict[str, int] | None, dataset: str) -> tuple[np.ndarray, str]:
+    """The labels to score with, and where they come from: the canonical ones when every image is in the canonical
+    test set (how many of the method's own differ is said), else the method's own. own: (N,) bool or 0/1."""
+    own = np.asarray(own).astype(bool)
+    keys = [norm_id(i, dataset) for i in ids]
+    if not canon or any(k not in canon for k in keys):
+        return own, "method's own (" + ("no canonical list" if not canon else "images not in the canonical set") + ")"
+    lab = np.asarray([bool(canon[k]) for k in keys])
+    differ = int((lab != own).sum())
+    return lab, "canonical" + (f" ({differ} of the method's own labels differ)" if differ else "")
+
+
 def score_file(path: Path, *, source: str, variant: str, dataset: str, cls: str, shots: int, seed: int | str,
                note: str = "", testsets: dict | None = None, masks: MaskStore | None = None) -> dict:
     """One compact class file -> one result row (metrics in percent, NaN where undefined; see metrics.reason)."""
     d = compact.load(path)
     ds, c = canonical(dataset, cls)
     spec = DATASETS[ds]
-    ids, labels = d["ids"], d["labels"]
+    ids = d["ids"]
     if len({norm_id(i, ds) for i in ids}) != len(ids):
         raise ValueError(f"{path}: image ids are not unique after normalization")
+    labels, label_source = canonical_labels(ids, d["labels"], (testsets or {}).get((ds, c)), ds)
     gt = None
     mask_source = ""
     if spec.has_masks and "maps" in d:
@@ -128,7 +144,8 @@ def score_file(path: Path, *, source: str, variant: str, dataset: str, cls: str,
         why = (why + "; " if why else "") + "maps not saved (pixel metrics not computed)"
     return {"source": source, "variant": variant, "dataset": ds, "class": c, "shots": int(shots), "seed": seed,
             "n_test": len(labels), "n_normal": len(labels) - n_anom, "n_anomalous": n_anom,
-            "testset": compare_testset(ids, labels, (testsets or {}).get((ds, c)), ds), "mask_source": mask_source,
+            "testset": compare_testset(ids, labels, (testsets or {}).get((ds, c)), ds), "label_source": label_source,
+            "mask_source": mask_source,
             "ids_sha256": ids_digest(ids, labels, ds), "file": str(path), "file_sha256": compact.sha256_of(path),
             **res, "reason": why, "note": note, "evaluator_version": EVALUATOR_VERSION}
 

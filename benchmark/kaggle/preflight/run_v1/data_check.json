@@ -1,0 +1,378 @@
+{
+ "btad": {
+  "classes": {
+   "01": {
+    "loader_files": 70,
+    "on_disk": 70,
+    "normal": 21,
+    "anomalous": 49
+   },
+   "02": {
+    "loader_files": 230,
+    "on_disk": 230,
+    "normal": 30,
+    "anomalous": 200
+   },
+   "03": {
+    "loader_files": 441,
+    "on_disk": 441,
+    "normal": 400,
+    "anomalous": 41
+   }
+  },
+  "normal": 451,
+  "anomalous": 290,
+  "ok": true,
+  "problems": []
+ },
+ "mpdd": {
+  "classes": {
+   "bracket_black": {
+    "loader_files": 79,
+    "on_disk": 79,
+    "normal": 32,
+    "anomalous": 47
+   },
+   "bracket_brown": {
+    "loader_files": 77,
+    "on_disk": 77,
+    "normal": 26,
+    "anomalous": 51
+   },
+   "bracket_white": {
+    "loader_files": 60,
+    "on_disk": 60,
+    "normal": 30,
+    "anomalous": 30
+   },
+   "connector": {
+    "loader_files": 44,
+    "on_disk": 44,
+    "normal": 30,
+    "anomalous": 14
+   },
+   "metal_plate": {
+    "loader_files": 97,
+    "on_disk": 97,
+    "normal": 26,
+    "anomalous": 71
+   },
+   "tubes": {
+    "loader_files": 101,
+    "on_disk": 101,
+    "normal": 32,
+    "anomalous": 69
+   }
+  },
+  "normal": 176,
+  "anomalous": 282,
+  "ok": true,
+  "problems": []
+ },
+ "ksdd": {
+  "classes": {
+   "electrical commutators": {
+    "loader_files": 399,
+    "on_disk": 399,
+    "normal": 347,
+    "anomalous": 52,
+    "anomalous_at_96": 50,
+    "anomalous_at_192": 52
+   }
+  },
+  "normal": 347,
+  "anomalous": 52,
+  "ok": true,
+  "problems": []
+ },
+ "dtd": {
+  "classes": {
+   "Woven_001": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 30,
+    "anomalous": 70
+   },
+   "Woven_127": {
+    "loader_files": 160,
+    "on_disk": 160,
+    "normal": 80,
+    "anomalous": 80
+   },
+   "Woven_104": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Stratified_154": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Blotchy_099": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Woven_068": {
+    "loader_files": 130,
+    "on_disk": 130,
+    "normal": 51,
+    "anomalous": 79
+   },
+   "Woven_125": {
+    "loader_files": 99,
+    "on_disk": 99,
+    "normal": 20,
+    "anomalous": 79
+   },
+   "Marbled_078": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Perforated_037": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Mesh_114": {
+    "loader_files": 116,
+    "on_disk": 116,
+    "normal": 36,
+    "anomalous": 80
+   },
+   "Fibrous_183": {
+    "loader_files": 100,
+    "on_disk": 100,
+    "normal": 20,
+    "anomalous": 80
+   },
+   "Matted_069": {
+    "loader_files": 99,
+    "on_disk": 99,
+    "normal": 20,
+    "anomalous": 79
+   }
+  },
+  "normal": 357,
+  "anomalous": 947,
+  "ok": true,
+  "problems": []
+ },
+ "headct": {
+  "classes": {
+   "head_ct": {
+    "loader_files": 200,
+    "on_disk": 200,
+    "normal": 100,
+    "anomalous": 100
+   }
+  },
+  "normal": 100,
+  "anomalous": 100,
+  "ok": true,
+  "problems": []
+ },
+ "brainmri": {
+  "classes": {
+   "brain": {
+    "loader_files": 253,
+    "on_disk": 253,
+    "normal": 98,
+    "anomalous": 155
+   }
+  },
+  "normal": 98,
+  "anomalous": 155,
+  "ok": true,
+  "problems": []
+ },
+ "br35h": {
+  "classes": {
+   "brain": {
+    "loader_files": 3000,
+    "on_disk": 3000,
+    "normal": 1500,
+    "anomalous": 1500
+   }
+  },
+  "normal": 1500,
+  "anomalous": 1500,
+  "ok": true,
+  "problems": []
+ },
+ "isic": {
+  "classes": {
+   "skin": {
+    "loader_files": 379,
+    "on_disk": 379,
+    "normal": 190,
+    "anomalous": 189
+   }
+  },
+  "normal": 190,
+  "anomalous": 189,
+  "ok": true,
+  "problems": []
+ },
+ "cvc_clinicdb": {
+  "classes": {
+   "polyp": {
+    "loader_files": 612,
+    "on_disk": 612,
+    "normal": 306,
+    "anomalous": 306
+   }
+  },
+  "normal": 306,
+  "anomalous": 306,
+  "ok": true,
+  "problems": []
+ },
+ "cvc_colondb": {
+  "classes": {
+   "polyp": {
+    "loader_files": 380,
+    "on_disk": 380,
+    "normal": 190,
+    "anomalous": 190
+   }
+  },
+  "normal": 190,
+  "anomalous": 190,
+  "ok": true,
+  "problems": []
+ },
+ "kvasir": {
+  "classes": {
+   "polyp": {
+    "loader_files": 1000,
+    "on_disk": 1000,
+    "normal": 500,
+    "anomalous": 500
+   }
+  },
+  "normal": 500,
+  "anomalous": 500,
+  "ok": true,
+  "problems": []
+ },
+ "endo": {
+  "classes": {
+   "polyp": {
+    "loader_files": 200,
+    "on_disk": 200,
+    "normal": 100,
+    "anomalous": 100
+   }
+  },
+  "normal": 100,
+  "anomalous": 100,
+  "ok": true,
+  "problems": []
+ },
+ "thyro": {
+  "classes": {
+   "tn3k": {
+    "loader_files": 614,
+    "on_disk": 614,
+    "normal": 307,
+    "anomalous": 307
+   }
+  },
+  "normal": 307,
+  "anomalous": 307,
+  "ok": true,
+  "problems": []
+ },
+ "ksdd2": {
+  "classes": {
+   "metal_plates": {
+    "loader_files": 1004,
+    "on_disk": 1004,
+    "normal": 894,
+    "anomalous": 110,
+    "anomalous_at_96": 110,
+    "anomalous_at_192": 110
+   }
+  },
+  "normal": 894,
+  "anomalous": 110,
+  "ok": true,
+  "problems": []
+ },
+ "dagm": {
+  "classes": {
+   "Class1": {
+    "loader_files": 575,
+    "on_disk": 575,
+    "normal": 504,
+    "anomalous": 71
+   },
+   "Class2": {
+    "loader_files": 575,
+    "on_disk": 575,
+    "normal": 491,
+    "anomalous": 84
+   },
+   "Class3": {
+    "loader_files": 575,
+    "on_disk": 575,
+    "normal": 491,
+    "anomalous": 84
+   },
+   "Class4": {
+    "loader_files": 575,
+    "on_disk": 575,
+    "normal": 507,
+    "anomalous": 68
+   },
+   "Class5": {
+    "loader_files": 575,
+    "on_disk": 575,
+    "normal": 495,
+    "anomalous": 80
+   },
+   "Class6": {
+    "loader_files": 575,
+    "on_disk": 575,
+    "normal": 508,
+    "anomalous": 67
+   },
+   "Class7": {
+    "loader_files": 1150,
+    "on_disk": 1150,
+    "normal": 1000,
+    "anomalous": 150
+   },
+   "Class8": {
+    "loader_files": 1150,
+    "on_disk": 1150,
+    "normal": 1000,
+    "anomalous": 150
+   },
+   "Class9": {
+    "loader_files": 1150,
+    "on_disk": 1150,
+    "normal": 1000,
+    "anomalous": 150
+   },
+   "Class10": {
+    "loader_files": 1150,
+    "on_disk": 1150,
+    "normal": 1000,
+    "anomalous": 150
+   }
+  },
+  "normal": 6996,
+  "anomalous": 1054,
+  "ok": true,
+  "problems": []
+ }
+}

@@ -1,1 +1,1 @@
-source,variant,dataset,class,shots,seed,n_test,n_normal,n_anomalous,testset,mask_source,ids_sha256,file,file_sha256,I-AUROC,I-AP,I-AUPR,I-F1max,I-TPR@1%FPR,I-TPR@5%FPR,P-AUROC,P-AP,P-AUPR,P-F1max,P-PRarea-adeval,AUPRO@30,AUPRO@5,PRO@30-MRADgrid,reason,note,evaluator_version
+source,variant,dataset,class,shots,seed,n_test,n_normal,n_anomalous,testset,label_source,mask_source,ids_sha256,file,file_sha256,I-AUROC,I-AP,I-AUPR,I-F1max,I-TPR@1%FPR,I-TPR@5%FPR,P-AUROC,P-AP,P-AUPR,P-F1max,P-PRarea-adeval,AUPRO@30,AUPRO@5,PRO@30-MRADgrid,reason,note,evaluator_version
