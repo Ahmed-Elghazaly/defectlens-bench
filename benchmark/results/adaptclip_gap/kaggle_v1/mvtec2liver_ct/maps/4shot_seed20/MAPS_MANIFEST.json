@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "liver_ct": {
+   "bytes": 208204559,
+   "file": "liver_ct.npz",
+   "n": 1493,
+   "sha256": "54c71b84b34695f7bb9f16cd249cb76b2a4a16c67d67384ef61928e656743768"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "liver_ct",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 20,
+  "shots": 4
+ },
+ "map_size": 256
+}

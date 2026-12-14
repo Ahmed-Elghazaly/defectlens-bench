@@ -1,0 +1,9 @@
+{
+ "eval_code_commit": "87cf9d67c3dcaf78c2f96c6ef2bdf5aed75783ee",
+ "rows": 11,
+ "draws_checked": 9,
+ "non_canonical_rows": 0,
+ "mask_sources": [
+  "canonical"
+ ]
+}

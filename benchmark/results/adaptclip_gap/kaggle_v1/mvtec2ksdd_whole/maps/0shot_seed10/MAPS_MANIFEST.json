@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "ksdd": {
+   "bytes": 55628613,
+   "file": "ksdd.npz",
+   "n": 399,
+   "sha256": "1f4efdd69078427f9e5286ed0a942d0904bed52ec9df77a83d5f705c2ec84ab3"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "checkpoint": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-gpu3/B2/12_4_128_train_on_mvtec_3adapters_batch8/epoch_15.pth",
+  "dataset": "ksdd_whole",
+  "engine": "adaptclip_repro.multi_eval",
+  "fullmetrics_sha256": "218e6b7c34bbf88f750e36fb3bdbdb9573638dbb8146eba8e48bcd535ca54c80",
+  "native_map_size": 518,
+  "seed": 10,
+  "shots": 0
+ },
+ "map_size": 256
+}

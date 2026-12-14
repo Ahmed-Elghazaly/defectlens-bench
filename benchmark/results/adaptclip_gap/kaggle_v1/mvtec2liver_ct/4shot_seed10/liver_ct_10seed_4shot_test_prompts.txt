@@ -1,0 +1,4 @@
+train/good/img0032_117_segmentation_flip_DIY_hist.png
+train/good/img0005_73_segmentation_flip_DIY_hist.png
+train/good/img0036_137_segmentation_flip_DIY_hist.png
+train/good/img0022_70_segmentation_flip_DIY_hist.png
