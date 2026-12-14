@@ -136,3 +136,49 @@ def test_ksdd_meta_ignores_recorded_manifest_copies(tmp_path, monkeypatch):
     monkeypatch.setattr(acg, "INPUT", tmp_path / "input")
     monkeypatch.setattr(acg, "TMP", tmp_path / "tmp")
     assert acg.ksdd_meta(tmp_path / "root", data) == 1
+
+
+def _load(rel: str, name: str):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_gap_run_configure_sets_constants_and_refuses_unknown_names():
+    import types
+
+    gr = _load("benchmark/kaggle/gap/gap_run.py", "gap_run_t")
+    runner = types.SimpleNamespace(ONLY=None, BATCH=True)
+    gr.configure(runner, "x", {"btad"}, {"BATCH": False})
+    assert sorted(runner.ONLY) == ["btad"]
+    assert runner.BATCH is False
+    with pytest.raises(AttributeError, match="no constant BATCHH"):
+        gr.configure(runner, "x", {"btad"}, {"BATCHH": False})
+
+
+def test_subspacead_flags_reach_the_workers():
+    # the GPU workers are fresh processes: every constant a gap run may set must travel in SUBSPACEAD_FLAGS
+    ss = _load("benchmark/kaggle/subspacead/main.py", "ss_flags_t")
+    assert set(ss.flags()) == {"BATCH", "KEEP_ALL_SCORES", "KEEP_SEED"}
+    src = (ROOT / "benchmark/kaggle/subspacead/main.py").read_text()
+    entry = src[src.index('if __name__ == "__main__":'):]
+    assert "SUBSPACEAD_FLAGS=json.dumps(flags())" in src
+    for k in ss.flags():
+        assert f'given["{k}"]' in entry
+
+
+def test_subspacead_scores_job_covers_the_few_shot_sets_with_valid_settings():
+    import ast
+
+    from defectlens_bench.eval.protocol import FEW_SHOT_DATASETS
+
+    tree = ast.parse((ROOT / "benchmark/kaggle/gap/subspacead_scores/main.py").read_text())
+    consts = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+              if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") in ("SETS", "SETTINGS")}
+    assert consts["SETS"] == set(FEW_SHOT_DATASETS)
+    ss = _load("benchmark/kaggle/subspacead/main.py", "ss_scores_t")
+    assert set(consts["SETTINGS"]) <= set(ss.flags())
+    assert consts["SETTINGS"]["KEEP_SEED"] not in ("10", "20", "30")  # no maps kept: seed 10's are in v3

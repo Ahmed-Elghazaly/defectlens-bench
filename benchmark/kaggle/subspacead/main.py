@@ -194,6 +194,11 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
         print(f"[gpu{gpu}] {key}: {n_test} images, {len(settings)} settings, {time.time() - t0:.0f} s", flush=True)
 
 
+def flags() -> dict:
+    """The constants a gap run may change that the GPU workers (fresh processes) must see."""
+    return {"BATCH": BATCH, "KEEP_ALL_SCORES": KEEP_ALL_SCORES, "KEEP_SEED": KEEP_SEED}
+
+
 def write_index(rows: list[dict], path: Path, write_csv) -> int:
     """INDEX.csv of the scores kept by KEEP_ALL_SCORES, in the score extraction's format (source, input_path, sha256
     = the scored file's SHA-256 = the row's file_sha256, n, scores_file) plus the setting; read by
@@ -228,7 +233,7 @@ def main() -> None:
     if ONLY and "liver_ct" in ONLY:
         kaggle_common.add_liver(prep, data)
     jobs = kaggle_common.build_jobs(kaggle_common.only(prep, ONLY), data)
-    status.data["flags"] = {"BATCH": BATCH, "KEEP_ALL_SCORES": KEEP_ALL_SCORES}
+    status.data["flags"] = flags()
     status.record("jobs", {"classes": len(jobs), "images": sum(len(j["files"]) for j in jobs),
                            "few_shot_classes": sum(bool(j["refs"]) for j in jobs)})
     # two GPUs: largest classes first, each to the less loaded GPU (cost ~ test images x passes + references)
@@ -248,7 +253,7 @@ def main() -> None:
         jp = TMP / f"jobs_gpu{g}.json"
         jp.write_text(json.dumps(split[g]))
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTHONPATH=str(code),  # workers are fresh processes:
-                   SUBSPACEAD_FLAGS=json.dumps({"BATCH": BATCH, "KEEP_ALL_SCORES": KEEP_ALL_SCORES}))  # pass flags
+                   SUBSPACEAD_FLAGS=json.dumps(flags()))  # pass the flags
         log = open(LOGS / f"gpu{g}.log", "w")  # noqa: SIM115  (stays open while the worker runs; closed below)
         procs.append((subprocess.Popen([sys.executable, __file__, "--worker", str(g), str(jp), str(code), str(data),
                                         str(masks)], env=env, stdout=log, stderr=subprocess.STDOUT), log))
@@ -264,6 +269,13 @@ def main() -> None:
     missing = {j["ds"] for j in jobs} - {r["dataset"] for r in rows}
     if missing:
         raise RuntimeError(f"no result rows for {sorted(missing)}")
+    # the workers got the flags through SUBSPACEAD_FLAGS: their rows must show them (else the hand-off broke)
+    if KEEP_ALL_SCORES and any(not r["map_kept"] and not r.get("scores_file") for r in rows):
+        raise RuntimeError("KEEP_ALL_SCORES is set but a worker kept no scores")
+    if not BATCH and any(r["variant"].startswith("T-") for r in rows):
+        raise RuntimeError("BATCH is off but a worker scored batch zero-shot")
+    if any(r["map_kept"] != (r["variant"].startswith("T-") or str(r["seed"]) == KEEP_SEED) for r in rows):
+        raise RuntimeError(f"maps kept for other seeds than KEEP_SEED = {KEEP_SEED}")
     write_csv(OUT / "per_class.csv", rows, [*ROW_FIELDS, "pca_rank", "map_scale_log2", "map_kept", "scores_file"])
     write_index(rows, OUT / "INDEX.csv", write_csv)
     write_csv(OUT / "summary.csv", aggregate(rows), SUMMARY_FIELDS)
@@ -279,8 +291,9 @@ def main() -> None:
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--worker":
-        flags = json.loads(os.environ["SUBSPACEAD_FLAGS"])  # main's values (a gap run may have changed them)
-        BATCH, KEEP_ALL_SCORES = bool(flags["BATCH"]), bool(flags["KEEP_ALL_SCORES"])
+        given = json.loads(os.environ["SUBSPACEAD_FLAGS"])  # main's values (a gap run may have changed them)
+        BATCH, KEEP_ALL_SCORES = bool(given["BATCH"]), bool(given["KEEP_ALL_SCORES"])
+        KEEP_SEED = str(given["KEEP_SEED"])
         worker(int(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5]), Path(sys.argv[6]))
     else:
         sys.path.insert(0, str(bundle_dir(lambda p: "anomalyvfm-repro-code-bundle" in p.read_text()) / "repo" / "src"))

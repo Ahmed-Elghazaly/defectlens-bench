@@ -15,6 +15,16 @@ import traceback
 from pathlib import Path
 
 
+def configure(runner, name: str, only: set[str], settings: dict | None) -> None:
+    """Set the runner's ONLY and the other constants in settings; a name the runner lacks is an error (a typo would
+    otherwise be ignored silently)."""
+    runner.ONLY = set(only)
+    for key, value in (settings or {}).items():
+        if not hasattr(runner, key):
+            raise AttributeError(f"{name} runner has no constant {key}")
+        setattr(runner, key, value)
+
+
 def run(name: str, only: set[str], data: Path, settings: dict | None = None) -> None:
     """settings: other runner constants to change (each must exist in the runner, e.g. SubspaceAD's BATCH)."""
     path = data / "runners" / f"{name}_main.py"
@@ -30,11 +40,7 @@ def run(name: str, only: set[str], data: Path, settings: dict | None = None) -> 
     from anomalyvfm_repro import notebook as _nb
 
     runner.status = _nb.Status(runner.WORK)
-    runner.ONLY = set(only)
-    for key, value in (settings or {}).items():
-        if not hasattr(runner, key):
-            raise AttributeError(f"{name} runner has no constant {key}")
-        setattr(runner, key, value)
+    configure(runner, name, only, settings)
     runner.status.data["gap_run"] = {"runner": name, "only": sorted(only), "file": str(path),
                                      "settings": settings or {}}
     try:
