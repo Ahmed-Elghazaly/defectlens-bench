@@ -31,20 +31,20 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   p7 re-score on canonical masks (results/p7_maps from kaggle_v4) + image-only re-score (results/image_scores);
   compact.to_float16 (power-of-2 scaling, metric-neutral; 189 tests). MRAD correction (DECISIONS 2026-12-14): models
   are ALL public (VisA-trained for 17 sets, MVTec-trained only for VisA); nothing needed from Ahmed.
-- KAGGLE JOBS (pushed; each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json, maps/):
-  1 nanonanite/defectlens-bench-subspacead (benchmark/kaggle/subspacead; QUEUED since ~03:22): R-standard-draws
-    (7 sets, k 1/2/4, seeds 10/20/30) + T-batch-zero-shot-rerun (17 sets), scored vs canonical masks in-kernel.
-  2 nanonanite/defectlens-bench-mrad (benchmark/kaggle/mrad; push in background task, verify it exists): stage1
-    TF/FT/CLIP 17 sets from public kernels ahmed03aymann/mrad-baseline-gpu + mrad-reverse-visa-gpu (SHA-checked),
-    stage3 FT+/CLIP+ 8 sets from HF Ahmed03Ayman/mrad-clip-v2; rows variants *-rerun.
-  3 nanonanite/defectlens-bench-adaptclip-maps (benchmark/kaggle/adaptclip_maps; QUEUED): gpu9 copy, 7 few-shot sets,
-    maps seeds 20/30 -> output P7maps/*/maps/<k>shot_seed<s>/; then score with a rescore kernel (as rescore_p7, add the
-    output as kernel source) against canonical masks.
-  After each: download output, import with tools/import_git.import_dir into benchmark/results/<name>/ (maps to HF
-  staging), copy per_class.csv to benchmark/results/<name>/per_class.csv, run build_table.py, check parity vs recorded
-  (image metrics), upload new artifacts + verify_hf, commit.
-- NEXT enhancements: w1.py (TRAIN="calib") with DRAWS -> (10,20,30) and pick_references -> benchmark/draws.csv 4-shot
-  list (draws are nested prefixes: checked), then fuse as cal_analyse (promoted config) -> image scores -> score.
+- KAGGLE JOBS (each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json; Kaggle allows 2 GPU jobs at a
+  time: a local queue script pushes MRAD, then enhance, as slots free; re-push by hand if the Mac slept):
+  1 nanonanite/defectlens-bench-subspacead (benchmark/kaggle/subspacead; QUEUED): R-standard-draws (7 sets, k 1/2/4,
+    seeds 10/20/30) + T-batch-zero-shot-rerun (17 sets); maps/ kept for seed 10 and T.
+  2 nanonanite/defectlens-bench-adaptclip-maps (benchmark/kaggle/adaptclip_maps; QUEUED): gpu9 copy, maps seeds 20/30 ->
+    P7maps/*/maps/<k>shot_seed<s>/; then score with a rescore kernel (as rescore_p7) against canonical masks.
+  3 nanonanite/defectlens-bench-mrad (benchmark/kaggle/mrad; waits for a slot): stage1 TF/FT/CLIP 17 sets, stage3
+    FT+/CLIP+ 8 sets; every checkpoint SHA-checked; maps/ kept.
+  4 nanonanite/defectlens-bench-enhance (benchmark/kaggle/enhance; waits for a slot; ~3 GPU h): V1-k0,
+    V1-standard-draws, V1+addon-standard-draws (k=1 U lam 0.5; k>=2 C_loo lam 0.25; block12_top1), V1-transductive-k8,
+    V1+addon-transductive-k8 (lam 0.5 b12_top1) on the 7 few-shot sets; raw/ kept (96 px maps of k0, seed 10, zt).
+    Rehearsed on the Mac with the tiny V1: 24 checks pass (zt = pack's code exactly).
+  After each: download output, import into benchmark/results/<name>/ (big files to HF staging), run build_table.py,
+  check image parity vs recorded values, upload new artifacts + verify_hf, commit.
 - Then: build_table, README results + STATUS, final checks (all suites, provenance, HF verify), push.
 ## Next (in order)
 See "In progress" (NEXT 1, NEXT 2). Unification steps a-c are done (git history 2026-12-11).
