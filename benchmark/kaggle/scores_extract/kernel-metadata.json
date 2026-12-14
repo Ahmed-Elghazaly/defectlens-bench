@@ -1,0 +1,16 @@
+{
+ "id": "nanonanite/defectlens-bench-scores-extract",
+ "title": "defectlens-bench-scores-extract",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "false",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": ["nanonanite/anomalyvfm-repro-gpu8", "nanonanite/adaptclip-repro-gpu9",
+                    "nanonanite/defectlens-bench-adaptclip-maps", "nanonanite/defectlens-bench-mrad",
+                    "nanonanite/defectlens-bench-subspacead"],
+ "model_sources": []
+}
