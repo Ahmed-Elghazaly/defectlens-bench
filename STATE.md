@@ -34,10 +34,8 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   off; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
   image metrics within 1e-4 (70 classes). benchmark/import_run.py (copy + row re-checks; MRAD float64 image metrics
   from mrad_outputs scores json), check_parity.py (-> PARITY.csv), build_table refuses duplicate settings
-  (after p7_maps v5: re-run score_image_scores.py; it moves AdaptCLIP 20/30 to superseded.csv). tools/upload_artifacts.py: upload
-  + verify on HF by SHA-256 + mark ledger.
-- KAGGLE JOBS (each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json; Kaggle allows 2 GPU jobs at a
-  time):
+  (after p7_maps v5 re-run score_image_scores.py: AdaptCLIP 20/30 -> superseded.csv); tools/upload_artifacts.py.
+- KAGGLE JOBS (each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json; max 2 GPU jobs at a time):
   0 nanonanite/defectlens-bench-preflight: PASSED 07:20 (129 min; benchmark/kaggle/preflight/run_v1). Queue
     (background) pushes SubspaceAD v2 then enhance when a GPU slot frees.
   1 nanonanite/defectlens-bench-subspacead (benchmark/kaggle/subspacead; v1 FAILED 0.64 h: D1 MVTec .tar.xz read as
