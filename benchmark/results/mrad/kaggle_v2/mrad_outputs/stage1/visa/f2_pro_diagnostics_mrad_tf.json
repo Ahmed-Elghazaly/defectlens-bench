@@ -1,0 +1,18 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "candle": {},
+    "capsules": {},
+    "cashew": {},
+    "chewinggum": {},
+    "fryum": {},
+    "macaroni1": {},
+    "macaroni2": {},
+    "pcb1": {},
+    "pcb2": {},
+    "pcb3": {},
+    "pcb4": {},
+    "pipe_fryum": {}
+  }
+}

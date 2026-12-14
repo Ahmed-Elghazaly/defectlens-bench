@@ -107,3 +107,32 @@ def test_check_draws_accepts_adaptclips_picks_and_refuses_others(tmp_path):
     (run / "liver_ct_20seed_2shot_test_prompts.txt").write_text("train/good/0000.png\ntrain/good/0001.png\n")
     with pytest.raises(RuntimeError, match="2-shot seed 20"):
         acg.check_draws(tmp_path / "run", data)
+
+
+def test_ksdd_meta_ignores_recorded_manifest_copies(tmp_path, monkeypatch):
+    """Code bundles carry recorded copies of DATA2_MANIFEST.json (gap preflight v1 found two); only the one next to
+    the archive is the data2 output."""
+    import hashlib
+    import zipfile
+
+    from PIL import Image
+
+    data2, copy = tmp_path / "input" / "data2", tmp_path / "input" / "bundle" / "P4-data"
+    (data2 / "ksdd").mkdir(parents=True)
+    copy.mkdir(parents=True)
+    zp = data2 / "ksdd" / "KolektorSDD.zip"
+    img, lab = tmp_path / "p.jpg", tmp_path / "p.bmp"
+    Image.new("L", (8, 16)).save(img)
+    Image.new("L", (8, 16)).save(lab)
+    with zipfile.ZipFile(zp, "w") as z:
+        z.write(img, "KolektorSDD/kos01/Part0.jpg")
+        z.write(lab, "KolektorSDD/kos01/Part0_label.bmp")
+    entry = {"files": {"ksdd_download": {"sha256": hashlib.sha256(zp.read_bytes()).hexdigest()}}}
+    for d in (data2, copy):
+        (d / "DATA2_MANIFEST.json").write_text(json.dumps(entry))
+    data = tmp_path / "data"
+    (data / "testsets").mkdir(parents=True)
+    (data / "testsets" / "ksdd.csv").write_text("class,id,label\nksdd,kos01_Part0.jpg,0\n")
+    monkeypatch.setattr(acg, "INPUT", tmp_path / "input")
+    monkeypatch.setattr(acg, "TMP", tmp_path / "tmp")
+    assert acg.ksdd_meta(tmp_path / "root", data) == 1

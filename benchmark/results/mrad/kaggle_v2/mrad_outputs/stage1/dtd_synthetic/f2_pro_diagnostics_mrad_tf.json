@@ -1,0 +1,18 @@
+{
+  "classification": "DIAGNOSTIC ONLY",
+  "f2_guardrail": "DIAGNOSTIC ONLY: Never replace Class 1 PRO @30% (MRAD grid) with logit or continuous AUPRO in paper comparisons.",
+  "per_category_diagnostics": {
+    "Blotchy_099": {},
+    "Fibrous_183": {},
+    "Marbled_078": {},
+    "Matted_069": {},
+    "Mesh_114": {},
+    "Perforated_037": {},
+    "Stratified_154": {},
+    "Woven_001": {},
+    "Woven_068": {},
+    "Woven_104": {},
+    "Woven_125": {},
+    "Woven_127": {}
+  }
+}

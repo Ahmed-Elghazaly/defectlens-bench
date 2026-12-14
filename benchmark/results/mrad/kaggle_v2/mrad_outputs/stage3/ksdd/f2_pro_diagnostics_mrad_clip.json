@@ -1,0 +1,8 @@
+{
+  "dataset": "sdd",
+  "head": "mrad-clip",
+  "per_category": {
+    "electrical commutators": {}
+  },
+  "mean_200grid_fpr_coverage_pct": null
+}

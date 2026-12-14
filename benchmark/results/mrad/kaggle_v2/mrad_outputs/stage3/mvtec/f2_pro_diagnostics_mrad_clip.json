@@ -1,0 +1,22 @@
+{
+  "dataset": "mvtec",
+  "head": "mrad-clip",
+  "per_category": {
+    "bottle": {},
+    "cable": {},
+    "capsule": {},
+    "carpet": {},
+    "grid": {},
+    "hazelnut": {},
+    "leather": {},
+    "metal_nut": {},
+    "pill": {},
+    "screw": {},
+    "tile": {},
+    "toothbrush": {},
+    "transistor": {},
+    "wood": {},
+    "zipper": {}
+  },
+  "mean_200grid_fpr_coverage_pct": null
+}

@@ -79,7 +79,8 @@ def ksdd_meta(root: Path, data_dir: Path) -> int:
     from defectlens_bench.eval.protocol import norm_id
     from defectlens_bench.eval.score import load_testsets
 
-    man = [p for p in INPUT.rglob("DATA2_MANIFEST.json")]
+    # the data2 output itself (code bundles carry recorded copies of its manifest without the archives)
+    man = [p for p in INPUT.rglob("DATA2_MANIFEST.json") if (p.parent / "ksdd" / "KolektorSDD.zip").is_file()]
     if len(man) != 1:
         raise RuntimeError(f"expected one DATA2_MANIFEST.json, found {man}")
     entry = json.loads(man[0].read_text())["files"]["ksdd_download"]

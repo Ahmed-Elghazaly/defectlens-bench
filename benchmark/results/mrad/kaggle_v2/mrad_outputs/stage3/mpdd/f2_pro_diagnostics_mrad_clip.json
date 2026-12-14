@@ -1,0 +1,13 @@
+{
+  "dataset": "mpdd",
+  "head": "mrad-clip",
+  "per_category": {
+    "bracket_black": {},
+    "bracket_brown": {},
+    "bracket_white": {},
+    "connector": {},
+    "metal_plate": {},
+    "tubes": {}
+  },
+  "mean_200grid_fpr_coverage_pct": null
+}

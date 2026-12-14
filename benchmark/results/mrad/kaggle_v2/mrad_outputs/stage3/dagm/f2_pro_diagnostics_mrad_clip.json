@@ -1,0 +1,17 @@
+{
+  "dataset": "dagm",
+  "head": "mrad-clip",
+  "per_category": {
+    "Class1": {},
+    "Class10": {},
+    "Class2": {},
+    "Class3": {},
+    "Class4": {},
+    "Class5": {},
+    "Class6": {},
+    "Class7": {},
+    "Class8": {},
+    "Class9": {}
+  },
+  "mean_200grid_fpr_coverage_pct": null
+}

@@ -1,0 +1,10 @@
+{
+  "dataset": "btad",
+  "head": "mrad-clip",
+  "per_category": {
+    "01": {},
+    "02": {},
+    "03": {}
+  },
+  "mean_200grid_fpr_coverage_pct": null
+}

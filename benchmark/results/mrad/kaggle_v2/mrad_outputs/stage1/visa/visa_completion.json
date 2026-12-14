@@ -1,0 +1,25 @@
+{
+  "schema_version": "mrad_dataset_completion_v2",
+  "completed_at_utc": "2026-12-14T06:56:33+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "benchmark",
+  "dataset": "visa",
+  "dataset_manifest_hash": "0cc5afa27e33796a2272a8b06fe3f06024f62c2c6798f738330b119ac0eb6f64",
+  "split_comparison_status": "BENCHMARK_CANONICAL",
+  "paper_comparable": true,
+  "comparability_note": "benchmark canonical test set",
+  "k": 0.5,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02",
+  "checkpoint_shas": {
+    "mrad-tf": null,
+    "mrad-ft": "ab65cdcf776434d9ddf72a1ae12351c9552d4aa6cf7591072d64e7640707f47b",
+    "mrad-clip": "4556f014aba09324c377a94aae6203e88a7da8c96d77e22f810ba23e0f3c8b1f"
+  },
+  "head_metric_files": {
+    "mrad-tf": "/kaggle/working/mrad/mrad_outputs/stage1/visa/metrics_14_mrad_tf.json",
+    "mrad-ft": "/kaggle/working/mrad/mrad_outputs/stage1/visa/metrics_14_mrad_ft.json",
+    "mrad-clip": "/kaggle/working/mrad/mrad_outputs/stage1/visa/metrics_14_mrad_clip.json"
+  },
+  "shared_wall_time_s": 1705.93
+}

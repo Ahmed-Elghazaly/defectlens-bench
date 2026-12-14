@@ -1,0 +1,52 @@
+{
+ "eval_code_commit": "5b50634f6b767f834bff4e8698de1a919081a259",
+ "rows": 318,
+ "datasets": 14,
+ "non_canonical_rows": 0,
+ "mask_sources": [
+  "canonical"
+ ],
+ "artifacts": {
+  "stage1/visa": {
+   "ckpt": {
+    "mrad-ft": "d4ec5c080f0488e43c4359d9787ef55f1be00a38579e774d6cfd86d0cfd1cb18",
+    "mrad-clip": "b9f9487d3acb187a5d16c89a87c25535aab0b526e6040d1c17476fd9b71c17db"
+   },
+   "banks": {
+    "cache_model_visa.pt": "5f66f4c2924f63266dfa2b02f1c67b510445e482124ddc07016ee17150ef7dc0",
+    "cache_patch_model_visa.pt": "6b27c0f5d29a6c8d316c0e83c48503b4574b67be383304d7f21f429a70b4b85d"
+   }
+  },
+  "stage1/mvtec": {
+   "ckpt": {
+    "mrad-ft": "ab65cdcf776434d9ddf72a1ae12351c9552d4aa6cf7591072d64e7640707f47b",
+    "mrad-clip": "4556f014aba09324c377a94aae6203e88a7da8c96d77e22f810ba23e0f3c8b1f"
+   },
+   "banks": {
+    "cache_model_mvtec.pt": "35ae5802c653c649f734ef8fd5fcf76c35de2da04be29bdb4473db111b7483ee",
+    "cache_patch_model_mvtec.pt": "f93eada28ee7f02b217db3fc00d16662e117374544a47ec034efec368a1b0cef"
+   }
+  },
+  "stage3/visa": {
+   "ckpt": {
+    "mrad-ft": "f0cefd04c1e65112038027957a4896e94508109e5701ddf03fd02ae76a556f43",
+    "mrad-clip": "31802729f4fb7ad490c2e980fabdb20990ea3c8e098d10747d845d312a06fabd"
+   },
+   "banks": {
+    "cache_model_visa_full_official.pt": "455c0734d404102c3f78d2fe87a0071ccb2a82e74f2e947beec7cdebbe23fe1b",
+    "cache_patch_model_visa_full_official.pt": "6239e75db08fababc2ce0305cf23a1e0becb7727b6ca818c24349da64a674f86"
+   }
+  },
+  "stage3/mvtec": {
+   "ckpt": {
+    "mrad-ft": "67f9325ebc0950d47e25f0f6be1a467b6cd7652ccf0b7e731f63709a9311cf4c",
+    "mrad-clip": "67c48d1a8c5b8bda6f22133ff301d7d469d6591e19378554dac6d74d7f418710"
+   },
+   "banks": {
+    "cache_model_mvtec_full_official.pt": "d8868f67bd17b897b328f31e8b2622252eb03a8bb4f583bac8d282f2d0d2f23f",
+    "cache_patch_model_mvtec_full_official.pt": "eeada47a1d740062a13404745ed1e482075cc2aab5ab73ec4099fa5b24a42526"
+   }
+  }
+ },
+ "wall_min": 332.2
+}
