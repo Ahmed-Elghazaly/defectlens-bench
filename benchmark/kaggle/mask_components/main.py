@@ -82,7 +82,8 @@ def main() -> None:
                     OUT / "logs_components.log", prep["env"], cwd=kc.RUN)
     import csv
 
-    rows = list(csv.DictReader(open(OUT / "components.csv", newline="")))
+    with open(OUT / "components.csv", newline="") as fh:
+        rows = list(csv.DictReader(fh))
     summary = {}
     for name in SETS:
         rs = [r for r in rows if r["dataset"] == name]
@@ -91,7 +92,8 @@ def main() -> None:
         r256 = sum(int(r["regions_256"]) for r in rs)
         summary[name] = {"anomalous_images": n,
                          "mean_regions_native": round(nat / n, 3), "mean_regions_256": round(r256 / n, 3),
-                         "images_with_several_regions_native": round(sum(int(r["regions_native"]) > 1 for r in rs) / n, 4),
+                         "images_with_several_regions_native":
+                             round(sum(int(r["regions_native"]) > 1 for r in rs) / n, 4),
                          "images_with_several_regions_256": round(sum(int(r["regions_256"]) > 1 for r in rs) / n, 4),
                          "share_native_regions_tiny": round(sum(int(r["tiny_native"]) for r in rs) / max(nat, 1), 4)}
     (OUT / "summary.json").write_text(json.dumps({"summary": summary, "minutes": round((time.time() - T0) / 60, 1)},
