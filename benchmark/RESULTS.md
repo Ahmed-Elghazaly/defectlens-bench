@@ -42,8 +42,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 97.89 ± 0.06 | 99.56 ± 0.07 | 99.67 ± 0.02 | 99.71 ± 0.03 |
 | KolektorSDD2 | 98.01 ± 0.09 | 94.94 ± 1.40 | 97.37 ± 0.18 | 97.53 ± 0.20 |
 | DAGM 2007 | 99.28 ± 0.13 | 99.99 ± 0.01 | 100.00 ± 0.00 | 100.00 ± 0.00 |
-| Liver CT (BMAD) | 58.61 ± 0.40 | – | – | – |
-| **Few-shot sets (8)** | 89.63 ± 0.63 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 58.61 ± 0.40 | 64.13 ± 3.45 | – | – |
+| **Few-shot sets (8)** | 89.63 ± 0.63 | 89.57 ± 0.57 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -56,8 +56,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 98.16 ± 0.06 | 99.65 ± 0.05 | 99.75 ± 0.05 | 99.75 ± 0.00 |
 | KolektorSDD2 | 98.06 ± 0.06 | 94.93 ± 1.03 | 97.49 ± 0.24 | 97.68 ± 0.25 |
 | DAGM 2007 | 99.40 ± 0.05 | 99.99 ± 0.01 | 100.00 ± 0.00 | 100.00 ± 0.00 |
-| Liver CT (BMAD) | 59.98 ± 2.49 | – | – | – |
-| **Few-shot sets (8)** | 90.39 ± 0.69 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 59.98 ± 2.49 | 69.76 ± 5.19 | – | – |
+| **Few-shot sets (8)** | 90.39 ± 0.69 | 91.15 ± 0.19 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -70,8 +70,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 98.39 ± 0.10 | 99.68 ± 0.05 | 99.80 ± 0.02 | 99.79 ± 0.02 |
 | KolektorSDD2 | 98.02 ± 0.35 | 94.52 ± 0.86 | 97.60 ± 0.33 | 97.77 ± 0.32 |
 | DAGM 2007 | 99.44 ± 0.06 | 99.99 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 |
-| Liver CT (BMAD) | 63.38 ± 4.37 | – | – | – |
-| **Few-shot sets (8)** | 91.43 ± 0.77 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 63.38 ± 4.37 | 72.03 ± 5.10 | – | – |
+| **Few-shot sets (8)** | 91.43 ± 0.77 | 92.37 ± 0.91 | – (7/8) | – (7/8) |
 
 ### Transductive (unlabelled test images used)
 
@@ -94,10 +94,11 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | Kvasir | – | – | – |
 | Endo | – | – | – |
 | TN3K | – | – | – |
-| Liver CT (BMAD) | – | – | – |
+| Liver CT (BMAD) | 58.04 | – | – |
 | **Industrial (8)** | 89.95 | – (7/8) | – (7/8) |
-| **Few-shot sets (8)** | – (7/8) | – (7/8) | – (7/8) |
-| **Medical, image-level (4)** | – (3/4) | – (0/4) | – (0/4) |
+| **Few-shot sets (8)** | 87.33 | – (7/8) | – (7/8) |
+| **Medical, image-level (4)** | 68.84 | – (0/4) | – (0/4) |
+| **Medical, pixel-level (7)** | – (1/7) | – (0/7) | – (0/7) |
 
 ## I-AP
 
@@ -139,8 +140,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 99.17 ± 0.10 | 99.79 ± 0.04 | 99.85 ± 0.01 | 99.86 ± 0.01 |
 | KolektorSDD2 | 90.95 ± 0.46 | 71.62 ± 4.47 | 89.77 ± 0.40 | 90.21 ± 0.41 |
 | DAGM 2007 | 96.93 ± 0.47 | 99.82 ± 0.20 | 99.99 ± 0.00 | 100.00 ± 0.00 |
-| Liver CT (BMAD) | 52.96 ± 2.21 | – | – | – |
-| **Few-shot sets (8)** | 88.77 ± 0.83 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 52.96 ± 2.21 | 57.46 ± 10.05 | – | – |
+| **Few-shot sets (8)** | 88.77 ± 0.83 | 86.39 ± 0.71 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -153,8 +154,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 99.28 ± 0.00 | 99.82 ± 0.03 | 99.88 ± 0.02 | 99.88 ± 0.00 |
 | KolektorSDD2 | 90.96 ± 0.26 | 71.13 ± 3.61 | 90.08 ± 0.53 | 90.56 ± 0.59 |
 | DAGM 2007 | 97.27 ± 0.20 | 99.83 ± 0.18 | 100.00 ± 0.00 | 100.00 ± 0.00 |
-| Liver CT (BMAD) | 55.69 ± 3.94 | – | – | – |
-| **Few-shot sets (8)** | 89.62 ± 0.94 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 55.69 ± 3.94 | 61.60 ± 11.42 | – | – |
+| **Few-shot sets (8)** | 89.62 ± 0.94 | 87.53 ± 0.68 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -167,8 +168,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 99.37 ± 0.04 | 99.84 ± 0.02 | 99.90 ± 0.01 | 99.89 ± 0.01 |
 | KolektorSDD2 | 91.08 ± 0.54 | 69.11 ± 2.94 | 90.19 ± 0.96 | 90.65 ± 0.96 |
 | DAGM 2007 | 97.39 ± 0.18 | 99.94 ± 0.03 | 99.99 ± 0.00 | 100.00 ± 0.00 |
-| Liver CT (BMAD) | 59.17 ± 5.28 | – | – | – |
-| **Few-shot sets (8)** | 90.67 ± 1.03 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 59.17 ± 5.28 | 64.11 ± 10.87 | – | – |
+| **Few-shot sets (8)** | 90.67 ± 1.03 | 88.43 ± 1.42 | – (7/8) | – (7/8) |
 
 ### Transductive (unlabelled test images used)
 
@@ -191,10 +192,11 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | Kvasir | – | – | – |
 | Endo | – | – | – |
 | TN3K | – | – | – |
-| Liver CT (BMAD) | – | – | – |
+| Liver CT (BMAD) | 48.97 | – | – |
 | **Industrial (8)** | 81.91 | – (7/8) | – (7/8) |
-| **Few-shot sets (8)** | – (7/8) | – (7/8) | – (7/8) |
-| **Medical, image-level (4)** | – (3/4) | – (0/4) | – (0/4) |
+| **Few-shot sets (8)** | 84.45 | – (7/8) | – (7/8) |
+| **Medical, image-level (4)** | 64.05 | – (0/4) | – (0/4) |
+| **Medical, pixel-level (7)** | – (1/7) | – (0/7) | – (0/7) |
 
 ## P-AUROC
 
@@ -236,8 +238,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 97.60 ± 0.14 | 99.16 ± 0.06 | 99.54 ± 0.01 | 99.54 ± 0.01 |
 | KolektorSDD2 | 98.55 ± 0.04 | 99.39 ± 0.10 | 99.37 ± 0.01 | 99.37 ± 0.01 |
 | DAGM 2007 | 95.78 ± 0.12 | 97.67 ± 0.07 | 99.58 ± 0.00 | 99.58 ± 0.00 |
-| Liver CT (BMAD) | 97.07 ± 0.69 | – | – | – |
-| **Few-shot sets (8)** | 96.84 ± 0.12 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 97.07 ± 0.69 | 98.25 ± 0.84 | – | – |
+| **Few-shot sets (8)** | 96.84 ± 0.12 | 98.30 ± 0.11 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -250,8 +252,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 97.85 ± 0.11 | 99.19 ± 0.03 | 99.54 ± 0.01 | 99.54 ± 0.01 |
 | KolektorSDD2 | 98.71 ± 0.06 | 99.46 ± 0.08 | 99.39 ± 0.03 | 99.39 ± 0.03 |
 | DAGM 2007 | 96.04 ± 0.05 | 97.88 ± 0.04 | 99.60 ± 0.00 | 99.60 ± 0.00 |
-| Liver CT (BMAD) | 97.17 ± 0.29 | – | – | – |
-| **Few-shot sets (8)** | 97.04 ± 0.02 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 97.17 ± 0.29 | 98.29 ± 0.31 | – | – |
+| **Few-shot sets (8)** | 97.04 ± 0.02 | 98.44 ± 0.03 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -264,8 +266,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 98.03 ± 0.18 | 99.21 ± 0.01 | 99.54 ± 0.00 | 99.54 ± 0.00 |
 | KolektorSDD2 | 98.76 ± 0.03 | 99.47 ± 0.07 | 99.40 ± 0.04 | 99.40 ± 0.04 |
 | DAGM 2007 | 96.18 ± 0.05 | 98.08 ± 0.02 | 99.62 ± 0.00 | 99.62 ± 0.00 |
-| Liver CT (BMAD) | 97.29 ± 0.17 | – | – | – |
-| **Few-shot sets (8)** | 97.21 ± 0.03 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 97.29 ± 0.17 | 98.16 ± 0.14 | – | – |
+| **Few-shot sets (8)** | 97.21 ± 0.03 | 98.53 ± 0.03 | – (7/8) | – (7/8) |
 
 ### Transductive (unlabelled test images used)
 
@@ -288,10 +290,11 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | Kvasir | 74.15 | – | – |
 | Endo | 77.42 | – | – |
 | TN3K | 74.68 | – | – |
-| Liver CT (BMAD) | – | – | – |
+| Liver CT (BMAD) | 97.16 | – | – |
 | **Industrial (8)** | 98.16 | – (7/8) | – (7/8) |
-| **Few-shot sets (8)** | – (7/8) | – (7/8) | – (7/8) |
-| **Medical, pixel-level (7)** | – (6/7) | – (0/7) | – (0/7) |
+| **Few-shot sets (8)** | 97.94 | – (7/8) | – (7/8) |
+| **Medical, image-level (4)** | – (1/4) | – (0/4) | – (0/4) |
+| **Medical, pixel-level (7)** | 79.95 | – (0/7) | – (0/7) |
 
 ## P-AP
 
@@ -333,8 +336,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 76.19 ± 0.59 | 82.25 ± 0.61 | 79.70 ± 0.16 | 79.70 ± 0.16 |
 | KolektorSDD2 | 70.45 ± 0.52 | 54.18 ± 4.99 | 71.16 ± 0.31 | 71.16 ± 0.31 |
 | DAGM 2007 | 65.38 ± 0.13 | 73.91 ± 0.33 | 74.71 ± 0.21 | 74.71 ± 0.21 |
-| Liver CT (BMAD) | 7.57 ± 2.33 | – | – | – |
-| **Few-shot sets (8)** | 50.77 ± 0.65 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 7.57 ± 2.33 | 17.67 ± 6.41 | – | – |
+| **Few-shot sets (8)** | 50.77 ± 0.65 | 53.35 ± 0.50 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -347,8 +350,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 77.05 ± 0.36 | 82.19 ± 0.19 | 79.68 ± 0.18 | 79.68 ± 0.18 |
 | KolektorSDD2 | 70.62 ± 0.33 | 54.14 ± 3.50 | 71.44 ± 0.14 | 71.44 ± 0.14 |
 | DAGM 2007 | 66.50 ± 0.30 | 74.22 ± 0.50 | 75.49 ± 0.26 | 75.49 ± 0.26 |
-| Liver CT (BMAD) | 8.68 ± 2.90 | – | – | – |
-| **Few-shot sets (8)** | 51.81 ± 0.32 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 8.68 ± 2.90 | 19.02 ± 3.96 | – | – |
+| **Few-shot sets (8)** | 51.81 ± 0.32 | 54.60 ± 0.28 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -361,8 +364,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 77.98 ± 0.25 | 82.50 ± 0.08 | 79.61 ± 0.13 | 79.61 ± 0.13 |
 | KolektorSDD2 | 70.98 ± 0.20 | 52.91 ± 2.97 | 72.12 ± 0.79 | 72.12 ± 0.79 |
 | DAGM 2007 | 67.10 ± 0.14 | 74.42 ± 0.31 | 75.41 ± 0.63 | 75.41 ± 0.63 |
-| Liver CT (BMAD) | 9.92 ± 3.03 | – | – | – |
-| **Few-shot sets (8)** | 53.07 ± 0.29 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 9.92 ± 3.03 | 18.51 ± 1.11 | – | – |
+| **Few-shot sets (8)** | 53.07 ± 0.29 | 55.38 ± 0.80 | – (7/8) | – (7/8) |
 
 ### Transductive (unlabelled test images used)
 
@@ -385,10 +388,11 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | Kvasir | 26.46 | – | – |
 | Endo | 28.22 | – | – |
 | TN3K | 27.36 | – | – |
-| Liver CT (BMAD) | – | – | – |
+| Liver CT (BMAD) | 6.72 | – | – |
 | **Industrial (8)** | 48.21 | – (7/8) | – (7/8) |
-| **Few-shot sets (8)** | – (7/8) | – (7/8) | – (7/8) |
-| **Medical, pixel-level (7)** | – (6/7) | – (0/7) | – (0/7) |
+| **Few-shot sets (8)** | 48.41 | – (7/8) | – (7/8) |
+| **Medical, image-level (4)** | – (1/4) | – (0/4) | – (0/4) |
+| **Medical, pixel-level (7)** | 25.54 | – (0/7) | – (0/7) |
 
 ## AUPRO@30
 
@@ -430,8 +434,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 93.76 ± 0.18 | 97.86 ± 0.11 | 98.06 ± 0.01 | 98.06 ± 0.01 |
 | KolektorSDD2 | 96.03 ± 0.22 | 98.34 ± 0.34 | 96.89 ± 0.15 | 96.89 ± 0.15 |
 | DAGM 2007 | 91.56 ± 0.09 | 95.74 ± 0.12 | 99.20 ± 0.01 | 99.20 ± 0.01 |
-| Liver CT (BMAD) | 88.61 ± 2.21 | – | – | – |
-| **Few-shot sets (8)** | 89.92 ± 0.45 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 88.61 ± 2.21 | 96.54 ± 0.68 | – | – |
+| **Few-shot sets (8)** | 89.92 ± 0.45 | 95.25 ± 0.12 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -444,8 +448,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 94.12 ± 0.31 | 98.02 ± 0.10 | 98.07 ± 0.00 | 98.07 ± 0.00 |
 | KolektorSDD2 | 96.36 ± 0.12 | 98.38 ± 0.30 | 96.92 ± 0.25 | 96.92 ± 0.25 |
 | DAGM 2007 | 92.17 ± 0.08 | 96.02 ± 0.08 | 99.24 ± 0.01 | 99.24 ± 0.01 |
-| Liver CT (BMAD) | 91.56 ± 1.94 | – | – | – |
-| **Few-shot sets (8)** | 90.76 ± 0.25 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 91.56 ± 1.94 | 97.06 ± 0.35 | – | – |
+| **Few-shot sets (8)** | 90.76 ± 0.25 | 95.60 ± 0.11 | – (7/8) | – (7/8) |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -458,8 +462,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | DTD-Synthetic | 94.62 ± 0.18 | 98.12 ± 0.13 | 98.07 ± 0.00 | 98.07 ± 0.00 |
 | KolektorSDD2 | 96.49 ± 0.25 | 98.31 ± 0.32 | 97.05 ± 0.24 | 97.05 ± 0.24 |
 | DAGM 2007 | 92.50 ± 0.03 | 96.31 ± 0.05 | 99.26 ± 0.01 | 99.26 ± 0.01 |
-| Liver CT (BMAD) | 92.04 ± 1.27 | – | – | – |
-| **Few-shot sets (8)** | 91.26 ± 0.18 | – (7/8) | – (7/8) | – (7/8) |
+| Liver CT (BMAD) | 92.04 ± 1.27 | 97.06 ± 0.21 | – | – |
+| **Few-shot sets (8)** | 91.26 ± 0.18 | 95.78 ± 0.14 | – (7/8) | – (7/8) |
 
 ### Transductive (unlabelled test images used)
 
@@ -482,7 +486,8 @@ Evaluator 1.3.0 (rows may carry older versions where scoring is unchanged; see s
 | Kvasir | 36.35 | – | – |
 | Endo | 40.71 | – | – |
 | TN3K | 56.57 | – | – |
-| Liver CT (BMAD) | – | – | – |
+| Liver CT (BMAD) | 95.74 | – | – |
 | **Industrial (8)** | 95.09 | – (7/8) | – (7/8) |
-| **Few-shot sets (8)** | – (7/8) | – (7/8) | – (7/8) |
-| **Medical, pixel-level (7)** | – (6/7) | – (0/7) | – (0/7) |
+| **Few-shot sets (8)** | 95.32 | – (7/8) | – (7/8) |
+| **Medical, image-level (4)** | – (1/4) | – (0/4) | – (0/4) |
+| **Medical, pixel-level (7)** | 52.74 | – (0/7) | – (0/7) |

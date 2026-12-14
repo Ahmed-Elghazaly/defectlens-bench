@@ -73,6 +73,7 @@ subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded score
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",ksdd,0,0,1,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",ksdd2,1,1,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",kvasir,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",liver_ct,0,0,1,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",mpdd,6,6,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",mvtec,15,15,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",tn3k,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
