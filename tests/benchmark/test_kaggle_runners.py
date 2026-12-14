@@ -175,3 +175,20 @@ def test_runners_start_workers_only_for_gpus_with_jobs():
         assert "gpus = [g for g in (0, 1) if split[g]]" in text and "for g in (0, 1):\n        jp" not in text, name
         if "rows_gpu" in text:
             assert 'for g in gpus for x in (OUT / f"rows_gpu{g}.jsonl")' in text and "no result rows" in text, name
+
+
+def test_every_runner_that_finishes_sets_ok():
+    # anomalyvfm_repro.notebook.Status starts at ok = False; five runners once ended with "phase": "done" and ok false
+    # (AnomalyVFM Liver CT v1, 2026-12-14), which reads like a failure
+    import re
+
+    kaggle = Path(__file__).resolve().parents[2] / "benchmark" / "kaggle"
+    found = 0
+    for f in sorted(kaggle.rglob("main.py")):
+        lines = f.read_text().splitlines()
+        for i, line in enumerate(lines):
+            if re.match(r'\s*status\.phase\("done"\)', line):
+                found += 1
+                near = lines[i - 1:i + 2]  # just before "done", or just after it (then saved)
+                assert any('status.data["ok"] = True' in x for x in near), f"{f}: sets no ok next to done"
+    assert found >= 7

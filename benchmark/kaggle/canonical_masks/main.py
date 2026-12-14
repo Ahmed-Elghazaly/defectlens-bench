@@ -214,6 +214,7 @@ try:
     status.record("masks", {"classes": len(man), "images": sum(v["images"] for v in man.values()),
                             "vanished": sum(v["anomalous_with_no_defect_px_at_256"] for v in man.values())})
     status.data["wall_min"] = round((time.time() - T0) / 60, 1)
+    status.data["ok"] = True  # Status starts False; set only when every step finished
     status.phase("done")
     status.save()
 except Exception:

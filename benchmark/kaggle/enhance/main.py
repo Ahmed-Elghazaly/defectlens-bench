@@ -404,6 +404,7 @@ def main() -> None:
         "frozen": {"signal": SIGNAL, "lam_u": LAM_U, "lam_loo": LAM_LOO, "zt_signal": ZT_SIGNAL, "lam_zt": LAM_ZT,
                    "zt_k": ZT_K, "seeds": SEEDS, "k": KS},
         "wall_min": round((time.time() - T0) / 60, 1)}, indent=1))
+    status.data["ok"] = True  # Status starts False; set only when every step finished
     status.phase("done")
     status.save()
 

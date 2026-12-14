@@ -205,6 +205,7 @@ def main() -> None:
         "non_canonical_rows": sum(r["testset"] != "canonical" for r in rows),
         "mask_sources": sorted({r["mask_source"] for r in rows}), "artifacts": status.data["artifacts"],
         "wall_min": round((time.time() - T0) / 60, 1)}, indent=1))
+    status.data["ok"] = True  # Status starts False; set only when every step finished
     status.phase("done")
     status.save()
 
