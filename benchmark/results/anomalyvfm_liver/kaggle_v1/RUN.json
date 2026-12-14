@@ -1,0 +1,13 @@
+{
+ "eval_code_commit": "6d04a125347566ff9f1e73130b0c631949ad648a",
+ "rows": 2,
+ "non_canonical_rows": 0,
+ "mask_sources": [
+  "canonical"
+ ],
+ "models": {
+  "released": "/kaggle/input/anomalyvfm-repro-weights/weights/drive/anomalyvfm_radio.pkl",
+  "code": "/kaggle/input/anomalyvfm-repro-gpu2/B2/code/model.pkl"
+ },
+ "wall_min": 41.8
+}

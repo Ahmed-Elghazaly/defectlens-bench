@@ -1,0 +1,21 @@
+{
+ "classes": {
+  "liver_ct": {
+   "bytes": 208091091,
+   "file": "liver_ct.npz",
+   "n": 1493,
+   "sha256": "340854454aa184deaaef251052c24dafe7955b4d39c3fc0bbe479c04d0f99969"
+  }
+ },
+ "dtype": "float16",
+ "info": {
+  "dataset": "liver_ct",
+  "engine": "AnomalyVFM test.py + REPRO 0010",
+  "levels": {
+   "image": true,
+   "pixel": true
+  },
+  "native_map_size": 96
+ },
+ "map_size": 256
+}

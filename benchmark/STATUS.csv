@@ -67,6 +67,7 @@ anomalyvfm,released-radio,isic,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),au
 anomalyvfm,released-radio,ksdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
 anomalyvfm,released-radio,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
 anomalyvfm,released-radio,kvasir,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
+anomalyvfm,released-radio,liver_ct,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint; Liver CT loader added in the official style (benchmark/kaggle/gap/anomalyvfm_liver)
 anomalyvfm,released-radio,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
 anomalyvfm,released-radio,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
 anomalyvfm,released-radio,tn3k,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),authors' released RADIO checkpoint
@@ -84,6 +85,7 @@ anomalyvfm,retrain-code-seed12,isic,0,0,no,yes (1 seeds),canonical,n/a (zero-sho
 anomalyvfm,retrain-code-seed12,ksdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
 anomalyvfm,retrain-code-seed12,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
 anomalyvfm,retrain-code-seed12,kvasir,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+anomalyvfm,retrain-code-seed12,liver_ct,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12; Liver CT loader added in the official style (benchmark/kaggle/gap/anomalyvfm_liver)"
 anomalyvfm,retrain-code-seed12,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
 anomalyvfm,retrain-code-seed12,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
 anomalyvfm,retrain-code-seed12,tn3k,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"

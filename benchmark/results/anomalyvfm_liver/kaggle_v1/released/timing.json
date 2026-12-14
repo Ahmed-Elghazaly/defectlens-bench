@@ -1,0 +1,14 @@
+{
+ "device": "Tesla T4",
+ "torch": "2.10.0+cu128",
+ "total_seconds": 246.956720013,
+ "categories": [
+  {
+   "dataset": "liver_ct",
+   "category": "liver_ct",
+   "n_images": 1493,
+   "seconds": 246.956720013,
+   "peak_mem_bytes": 3950928896
+  }
+ ]
+}

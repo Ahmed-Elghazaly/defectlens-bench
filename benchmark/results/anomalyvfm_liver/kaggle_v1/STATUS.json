@@ -1,0 +1,58 @@
+{
+ "ok": false,
+ "phase": "done",
+ "steps": {
+  "environment": {
+   "start_s": 35
+  },
+  "inputs": {
+   "start_s": 172
+  },
+  "prepare": {
+   "start_s": 1047
+  },
+  "lists": {
+   "start_s": 1750
+  },
+  "models": {
+   "start_s": 2072
+  },
+  "loader": {
+   "start_s": 2139
+  },
+  "evaluate": {
+   "start_s": 2149
+  },
+  "score": {
+   "start_s": 2415
+  },
+  "done": {
+   "start_s": 2463
+  }
+ },
+ "notes": [],
+ "eval_code_commit": "6d04a125347566ff9f1e73130b0c631949ad648a",
+ "elapsed_s": 2463,
+ "repo_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "inputs": {
+  "evalsets": "/kaggle/input/anomalyvfm-repro-evalsets",
+  "data2": "/kaggle/input/adaptclip-repro-data2",
+  "medical": "/kaggle/input/anomalyvfm-repro-medical/medical",
+  "polyp": "/kaggle/input/anomalyvfm-repro-polyp/DataSet.zip.raw",
+  "data3": "/kaggle/input/adaptclip-repro-data3",
+  "dagm": "/kaggle/input/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload",
+  "d1": "/kaggle/input/adaptclip-repro-data",
+  "all_verified": true
+ },
+ "headct_layout": {
+  "good": 100,
+  "hemorrhage": 100
+ },
+ "models": {
+  "released": "/kaggle/input/anomalyvfm-repro-weights/weights/drive/anomalyvfm_radio.pkl",
+  "code": "/kaggle/input/anomalyvfm-repro-gpu2/B2/code/model.pkl"
+ },
+ "liver_loader": {
+  "images": 1493
+ }
+}
