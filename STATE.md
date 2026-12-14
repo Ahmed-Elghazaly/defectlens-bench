@@ -53,7 +53,8 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   check_parity.py, upload new artifacts + verify_hf, commit.
 - NEXT JOB (after the imports; free Kaggle): fill the gaps no run covers: AdaptCLIP 0-shot on canonical KSDD (399
   whole images; its runner reads meta.json, as MRAD's did) and Liver CT for AnomalyVFM, AdaptCLIP, SubspaceAD (T), V1
-  (k0, transductive). First: Liver CT licence (BMAD; data = Kaggle duongkaiba/bmad-aaclip Liver_AD, as MRAD used).
+  (k0, transductive). Licence OK (BMAD CC BY-NC-SA). FOUND 12-14: the Liver copy has masks for all 1,493 test images
+  + 1,542 train normals -> protocol change with the job: masks (canonical), pixel metrics, draws (ledgers/DATASETS.csv).
 - Then: build_table, make_results, README, final checks (all suites, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
