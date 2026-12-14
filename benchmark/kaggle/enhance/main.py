@@ -136,7 +136,7 @@ def v1_class(w1, v1, parts, paths: list, refs4: dict, spec: dict, device, seeds=
     if np.abs(lparts[:, :, 2]).max() != 0:
         raise RuntimeError("the head is not silent")
     names = w1.feature_names(FLAG)
-    self_max = max(abs(r[f]) for r in cal if r["kind"] == "self" for f in names)
+    self_max = max((abs(r[f]) for r in cal if r["kind"] == "self" for f in names), default=0.0)  # 0: no good photo
     if self_max > SELF_MAX:
         raise RuntimeError(f"a good photo against its own bank gives {self_max} (> {SELF_MAX})")
     mu = {}
@@ -221,7 +221,7 @@ def worker(gpu: int, jobs_path: Path, w1_path: Path, v1_path: Path, v1_weights: 
     for job in json.loads(jobs_path.read_text()):
         t0 = time.time()
         raw = v1_class(w1, v1, parts, job["files"], {int(s): p for s, p in job["refs4"].items()}, spec,
-                       torch.device(device_name), seeds=seeds)
+                       torch.device(device_name), seeds=seeds if job["refs4"] else ())  # no draws: k = 0 + transductive
         name = f"{job['ds']}__{job['c']}"
         tmp = out / f"{name}.tmp.npz"
         np.savez(tmp, **raw)
@@ -336,10 +336,8 @@ def main() -> None:
     status.data["v1_weights"] = {"path": str(v1w), "sha256": V1_WEIGHTS_SHA256}
     jobs = []
     for job in kaggle_common.build_jobs(prep, data):
-        if job["ds"] not in FEW_SHOT_DATASETS:
-            continue
-        refs4 = {}
-        for s in SEEDS:
+        refs4 = {}  # sets without a training pool: k = 0 and transductive only (no standard draws exist)
+        for s in SEEDS if job["ds"] in FEW_SHOT_DATASETS else ():
             r4 = job["refs"][f"{max(KS)}_{s}"]
             for k in KS:  # V1 reads k photos as the first k of one list: the standard draws must be nested
                 if job["refs"][f"{k}_{s}"] != r4[:k]:
