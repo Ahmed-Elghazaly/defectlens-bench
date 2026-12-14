@@ -47,6 +47,9 @@ def main(out: Path) -> None:
     for name in ("enhance", "subspacead", "mrad"):
         shutil.copy(ROOT / f"benchmark/kaggle/{name}/main.py", data / "runners" / f"{name}_main.py")
     shutil.copy(ROOT / "benchmark/kaggle/gap/gap_run.py", data / "gap_run.py")
+    (data / "gap").mkdir()  # the new gap runners' helpers, for the gap preflight (benchmark/kaggle/gap/preflight)
+    for name in ("anomalyvfm_liver", "adaptclip_gap"):
+        shutil.copy(ROOT / f"benchmark/kaggle/gap/{name}/main.py", data / "gap" / f"{name}_main.py")
     # Liver CT's copy, file by file (benchmark/kaggle/liver_prep v1), for kaggle_common.add_liver
     shutil.copy(ROOT / "benchmark/kaggle/liver_prep/run_v1/LIVER_MANIFEST.json", data / "liver_manifest.json")
     files = {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
