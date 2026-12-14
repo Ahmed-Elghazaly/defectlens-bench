@@ -34,6 +34,8 @@ def main(out: Path) -> None:
     shutil.copytree(ROOT / "benchmark" / "testsets", data / "testsets")
     shutil.copy(ROOT / "benchmark" / "draws.csv", data / "draws.csv")
     shutil.copy(ROOT / "methods/subspacead/notebooks/industrial_6datasets.stripped.ipynb", data / "subspacead.ipynb")
+    shutil.copy(ROOT / "methods/mrad/KAGGLE_READY_V2/mrad_v2_bundles.json", data / "mrad_v2_bundles.json")
+    shutil.copy(ROOT / "benchmark/kaggle/common.py", data / "kaggle_common.py")
     files = {p.relative_to(out).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
              for p in sorted([*dest.rglob("*.py"), *data.rglob("*") ]) if p.is_file()}
     commit = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,
