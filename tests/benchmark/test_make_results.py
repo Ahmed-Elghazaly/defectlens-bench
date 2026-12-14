@@ -1,0 +1,79 @@
+"""Tests of benchmark/make_results.py's significance mark (◆): read from BOOTSTRAP.csv, given to a row's best cell only
+when it is above every other filled column with an interval excluding 0 and the bootstrap's values are the cells'."""
+
+from __future__ import annotations
+
+import csv
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "benchmark")]
+import make_results as mr  # noqa: E402
+
+KEY = ("few-shot", 1, "mvtec")
+
+
+def sig(*pairs):
+    """{(regime, shots, ds, a, b): (a, b, diff, significant)} from (col_a, col_b, value_a, value_b, significant)."""
+    return {(*KEY, ca, cb): (va, vb, va - vb, s) for ca, cb, va, vb, s in pairs}
+
+
+def test_best_marked_when_above_every_other_column():
+    values = {"X": 95.0, "Y": 93.0, "Z": 90.0}
+    s = sig(("X", "Y", 95.0, 93.0, True), ("Z", "X", 90.0, 95.0, True))  # either order of a pair is read
+    assert mr.best_mark(values, s, *KEY) == "X"
+
+
+def test_no_mark_when_one_pair_is_not_significant():
+    values = {"X": 95.0, "Y": 94.9, "Z": 90.0}
+    s = sig(("X", "Y", 95.0, 94.9, False), ("X", "Z", 95.0, 90.0, True))
+    assert mr.best_mark(values, s, *KEY) is None
+
+
+def test_no_mark_when_a_pair_was_not_computed():
+    values = {"X": 95.0, "Y": 93.0, "Z": 90.0}
+    assert mr.best_mark(values, sig(("X", "Y", 95.0, 93.0, True)), *KEY) is None
+
+
+def test_no_mark_when_bootstrap_values_are_not_the_cells():
+    values = {"X": 95.0, "Y": 93.0}
+    assert mr.best_mark(values, sig(("X", "Y", 95.5, 93.0, True)), *KEY) is None  # e.g. another seed was paired
+    assert mr.best_mark(values, sig(("X", "Y", 95.0005, 93.0, True)), *KEY) == "X"  # CSV rounding
+
+
+def test_no_mark_for_a_single_column_or_the_wrong_direction():
+    assert mr.best_mark({"X": 95.0}, {}, *KEY) is None
+    values = {"X": 95.0, "Y": 93.0}
+    s = {(*KEY, "X", "Y"): (95.0, 93.0, -2.0, True)}  # inconsistent sign: refuse rather than mark
+    assert mr.best_mark(values, s, *KEY) is None
+
+
+def test_load_significance_keeps_computed_pairs_only(tmp_path):
+    f = tmp_path / "BOOTSTRAP.csv"
+    fields = ["regime", "shots", "dataset", "method_a", "method_b", "a", "b", "diff", "significant", "note"]
+    with open(f, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerow({"regime": "few-shot", "shots": "1", "dataset": "mvtec", "method_a": "X", "method_b": "Y",
+                    "a": "95.0", "b": "93.0", "diff": "2.0", "significant": "True", "note": ""})
+        w.writerow({"regime": "few-shot", "shots": "1", "dataset": "visa", "method_a": "X", "method_b": "Y",
+                    "note": "no per-image scores"})
+    got = mr.load_significance(f)
+    assert got == {("few-shot", 1, "mvtec", "X", "Y"): (95.0, 93.0, 2.0, True)}
+    assert mr.load_significance(tmp_path / "missing.csv") == {}
+
+
+def test_table_puts_the_mark_on_the_best_cell():
+    rows = []
+    for col, variant, val in (("V1", "V1-standard-draws", 95.0), ("V1 + add-on", "V1+addon-standard-draws", 96.0)):
+        for seed in mr.STANDARD_SEEDS:
+            rows.append({**{m: "" for m in mr.METRICS}, "source": "enhancements", "variant": variant,
+                         "dataset": "mvtec", "class": "bottle", "shots": "1", "seed": seed, "testset": "canonical",
+                         "I-AUROC": str(val)})
+    s = sig(("V1 + add-on", "V1", 96.0, 95.0, True))
+    methods = [m for m in mr.FEW_SHOT if m[0] in ("V1", "V1 + add-on")]
+    lines = mr.table(mr.seed_means(rows), methods, "I-AUROC", 1, mr.STANDARD_SEEDS, ("mvtec",), "few-shot", s)
+    assert lines[2].endswith("| 95.00 ± 0.00 | 96.00 ± 0.00 ◆ |")
+    plain = mr.table(mr.seed_means(rows), methods, "I-AUROC", 1, mr.STANDARD_SEEDS, ("mvtec",))
+    assert "◆" not in "\n".join(plain)
