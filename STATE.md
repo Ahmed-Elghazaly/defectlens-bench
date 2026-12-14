@@ -33,13 +33,13 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   (results/enhance: parity 0.0000); Liver CT prep (benchmark/kaggle/liver_prep/run_v1; masks in the store; draws);
   SubspaceAD on the shared setup; ONLY + gap_run for gap runs; AdaptCLIP KSDD strips = variant "-340strips".
 - KAGGLE 2026-12-14 ~11:55 UTC (watcher in background; hamadacghcvg read with KAGGLE_API_TOKEN=~/.kaggle-friend/access_token):
-  DONE + imported: enhance (hamadacghcvg), mrad v2 (results/mrad: 318 rows; maps ~11 GB stay on Kaggle; rows match
-    MRAD's own float64 score files), rescore-p7 v6. RUNNING: nanonanite subspacead v3, gap-preflight v2 (CPU; v1 steps
-    1-5 passed, ksdd_meta fixed), mrad-liver v1 (GPU), mask-components v1 (CPU). hamadacghcvg subspacead: QUEUED at
-    Kaggle since ~08:00 (repeat-run check of v3 if it ever runs).
-  NEXT pushes (nanonanite, after preflight v2 passes; one per free GPU slot): gap/subspacead_liver, gap/enhance_liver,
-    gap/anomalyvfm_liver, gap/adaptclip_gap. Import: kernels output --file-pattern small files; import_run.py; build_table;
-    check_parity; make_results; upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
+  DONE + imported: enhance (hamadacghcvg), mrad v2 (results/mrad: 318 rows; maps ~11 GB stay on Kaggle), rescore-p7 v6.
+    gap-preflight v2 PASSED (all 6 steps on the real inputs).
+  RUNNING: nanonanite subspacead v3, mrad-liver v1, mask-components v1 (CPU); hamadacghcvg adaptclip-gap v1.
+    hamadacghcvg subspacead stuck QUEUED since ~08:00 (counts as a session there: max 2).
+  QUEUED by scratchpad push_queue2.sh (nanonanite, as slots free): gap/anomalyvfm_liver, subspacead_liver, enhance_liver.
+  Import: kernels output --file-pattern small files; import_run.py; build_table; check_parity; make_results;
+    upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
   FINDING (unverified cause): AUPRO@30 at 256 px is ~17 points above native 518 px on Kvasir / TN3K (AdaptCLIP's own
     native 47.7 / 44.0 vs 64.8 / 61.6; MRAD's own recorded values differ alike; P-AUROC unchanged). Hypothesis: many
     tiny regions in native masks; mask-components job measures it. Decide how to report after its result.
