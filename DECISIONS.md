@@ -136,3 +136,21 @@ regions yet a small gap), so the mask hypothesis is refuted; MRAD's gap depends 
 on identical masks, pointing to the maps (downsampling smooths noisy 518 px maps). Not measured: AUPRO on native maps
 with canonical masks (native maps were not saved).
 Consequences: absolute AUPRO on Kvasir / TN3K is not comparable with papers that score at other resolutions.
+
+## 2026-12-14 Significance of differences: paired cluster bootstrap over the RESULTS.md columns
+Source: technical (owner: "verified to the max possible")   Supersedes: none
+Context: RESULTS.md shows means; a gap between two columns may be sampling noise of the test set.
+Options: per-class or per-seed SDs only (mix noise sources; not paired); DeLong tests (one class at a time, no
+dataset mean); a paired bootstrap over test images (chosen).
+Decision: benchmark/bootstrap_run.py writes BOOTSTRAP.csv: every pair of columns of each I-AUROC table, per dataset;
+B = 1000, the image is the cluster, normal and defective images resampled separately within each class (I-AUROC stays
+defined), the same draw for both methods; dataset value = mean over classes, as the evaluator. Few-shot cells pair
+the three standard seeds and share one image resample across them (the seeds score the same images; separate
+resamples would understate the noise); the interval holds image noise only, seed noise is the table's SD. Inputs
+are verified: each row's per-image scores must give back the row's I-AUROC (1e-5) with the labels the evaluator
+used; rows that do not are left out and counted. RESULTS.md marks a row's best I-AUROC cell ◆ only when it is above
+every other filled column with an interval excluding 0 and the bootstrap values equal the cells (0.001).
+Evidence: tests (one run = paired_diff exactly; two identical runs = one run; reordering invariance; refusals);
+local run 2026-12-14: 40 pairs, 0 rows failing the I-AUROC check, 80 cells equal to the table within 5e-5.
+Consequences: pixel metrics carry no intervals (maps of most runs stay on Kaggle); pairs without per-image scores on
+both sides are listed with the reason rather than guessed.
