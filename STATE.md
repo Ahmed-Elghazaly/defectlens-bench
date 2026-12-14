@@ -33,7 +33,7 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
   off; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
   image metrics within 1e-4 (70 classes). benchmark/import_run.py (copy + row re-checks; MRAD float64 image metrics
   from mrad_outputs scores json), check_parity.py (-> PARITY.csv), build_table refuses duplicate settings
-  (AdaptCLIP image_scores seeds 20/30 must be dropped from adapters/image_scores.py when p7_maps v5 lands). 241 tests.
+  (after p7_maps v5: re-run score_image_scores.py; it moves AdaptCLIP 20/30 to superseded.csv). 243 tests.
 - KAGGLE JOBS (each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json; Kaggle allows 2 GPU jobs at a
   time: scratchpad push_queue.sh now lists subspacead, enhance; run it only after the preflight passes):
   0 nanonanite/defectlens-bench-preflight (CPU, free; pushed 2026-12-14 ~05:20): setup + build_jobs on the real inputs,

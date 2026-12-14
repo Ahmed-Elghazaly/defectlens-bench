@@ -77,6 +77,8 @@ def find_jobs() -> list[dict]:
                 note += "; references from the test set (no train split)"
             if target == "ksdd":
                 note += "; KSDD as 340 strips (AdaCLIP's sdd-pre.py, its paper's protocol)"
+            if "/P7maps/" in p:  # not gpu9's recorded run: its code run again to save these seeds' maps
+                note += "; re-run of gpu9-v2's code to save maps (Kaggle defectlens-bench-adaptclip-maps)"
             base = {"source": "adaptclip", "variant": f"retrain-b2-seed10-aux-{aux}", "dataset": target,
                     "shots": int(shots), "seed": seed, "note": note}
         else:

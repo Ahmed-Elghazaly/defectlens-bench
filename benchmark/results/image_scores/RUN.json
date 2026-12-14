@@ -1,6 +1,7 @@
 {
- "code_commit": "7cdba36fd570ddb19772a4bc2da1bbe7e6a4ea04",
+ "code_commit": "e92741f5430b4e093505043f2fd527af24c0fabd",
  "class_files": 1722,
+ "superseded_by_maps": 0,
  "non_canonical_rows": 54,
- "wall_seconds": 5.3
+ "wall_seconds": 5.1
 }

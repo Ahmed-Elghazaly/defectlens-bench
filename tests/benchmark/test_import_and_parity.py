@@ -258,3 +258,38 @@ def test_a_missing_mrad_score_file_is_counted_not_guessed(tmp_path):
 ])
 def test_mrad_score_file_names(variant, expected):
     assert import_run.mrad_scores_file(variant, "ksdd") == expected
+
+
+# ---------------------------------------------------------------- superseded image-only rows
+def test_image_only_rows_scored_elsewhere_move_to_superseded(tmp_path):
+    import score_image_scores as sis
+
+    for run, seeds in (("image_scores", ("20",)), ("p7_maps", ("10", "20"))):
+        (tmp_path / run).mkdir()
+        with open(tmp_path / run / "per_class.csv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=sis.KEY)
+            w.writeheader()
+            for s in seeds:
+                w.writerow({"source": "adaptclip", "variant": "v", "dataset": "visa", "class": "candle", "shots": 1,
+                            "seed": s})
+    elsewhere = sis.scored_elsewhere(tmp_path, "image_scores")  # its own old file never counts
+    assert elsewhere == {("adaptclip", "v", "visa", "candle", "1", s) for s in ("10", "20")}
+    mine = [{"source": "adaptclip", "variant": "v", "dataset": "visa", "class": "candle", "shots": 1, "seed": s}
+            for s in ("20", "30")]
+    keep, gone = sis.split_superseded(mine, elsewhere)
+    assert [r["seed"] for r in keep] == ["30"] and [r["seed"] for r in gone] == ["20"]
+
+
+def test_superseded_rows_are_compared_with_the_rows_that_replaced_them(tmp_path):
+    old = [row("retrain", "candle", 90.0, source="adaptclip", dataset="visa", seed="20"),
+           row("retrain", "pcb1", 80.0, source="adaptclip", dataset="visa", seed="20")]
+    path = tmp_path / "superseded.csv"
+    with open(path, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(old[0]))
+        w.writeheader()
+        w.writerows(old)
+    new = [{**row("retrain", "candle", 90.2, source="adaptclip", dataset="visa", seed="20"), "_run": "p7_maps"}]
+    (rep,) = check_parity.superseded_parity(new, path)
+    assert (rep["classes_compared"], rep["reference_only"], rep["same_test_images"]) == (1, 1, 1)
+    assert rep["mean_diff_I-AUROC"] == pytest.approx(0.2) and "results/p7_maps" in rep["reference"]
+    assert check_parity.superseded_parity(new, tmp_path / "none.csv") == []

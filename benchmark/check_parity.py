@@ -6,6 +6,8 @@ What: writes benchmark/PARITY.csv, one row per (source, re-run variant, dataset)
     without "-rerun"): matched per class; the row gives the classes compared, how many have the same test images
     (ids_sha256), the mean and the largest |difference| of I-AUROC and the largest |difference| over every image
     metric (re-run minus recorded, in points);
+  - settings re-run with maps under the same variant name (AdaptCLIP's seeds 20 / 30 in results/p7_maps) against
+    the recorded image scores they superseded (results/image_scores/superseded.csv, same evaluator), per class;
   - MRAD's re-run rows (benchmark evaluator: 256 px maps, canonical masks) against the per-class values of MRAD's own
     evaluator in the recorded runs (metrics_14_<head>.json: 518 px maps, MRAD's own masks; same checkpoints, SHA-256
     pinned in kaggle/mrad/main.py): all 14 metrics. Image metrics should agree to GPU precision; pixel metrics
@@ -39,6 +41,7 @@ from defectlens_bench.eval.metrics import IMAGE_METRICS, PIXEL_METRICS, TEAM_NAM
 from defectlens_bench.eval.protocol import DATASET_ALIASES, canonical  # noqa: E402
 from defectlens_bench.eval.score import write_csv  # noqa: E402
 
+SUPERSEDED = ROOT / "benchmark/results/image_scores/superseded.csv"  # score_image_scores.py
 ENH = ROOT / "enhancements/outputs/enhance"
 V1D_IMAGE = ENH / "v1d/rawhead/v1d/metrics_image.csv"  # EXP-V1d (rawhead = the head the enhancement re-run uses)
 V1J = ENH / "v1j/decision.json"  # EXP-V1j (transductive V1 and add-on, per dataset and k)
@@ -107,6 +110,27 @@ def rerun_vs_recorded(rows: list[dict]) -> list[dict]:
     return out
 
 
+def superseded_parity(rows: list[dict], superseded: Path = SUPERSEDED) -> list[dict]:
+    """Rows that replaced recorded image-only rows of the same setting, against those recorded rows, per dataset."""
+    if not superseded.exists():
+        return []
+    with open(superseded, newline="") as fh:
+        old = list(csv.DictReader(fh))
+    key = lambda r: (r["source"], r["variant"], r["dataset"], r["class"], str(r["shots"]), str(r["seed"]))  # noqa: E731
+    index = {key(r): r for r in rows}
+    groups: dict[tuple, list[tuple[dict | None, dict]]] = defaultdict(list)
+    for r in old:
+        groups[(r["source"], r["variant"], r["dataset"])].append((index.get(key(r)), r))
+    out = []
+    for (src, var, ds), pairs in sorted(groups.items()):
+        matched = [(a, b) for a, b in pairs if a is not None]
+        runs = ", ".join(sorted({f"results/{a['_run']}" for a, _ in matched})) or "nothing (no row replaces them)"
+        out.append(compare(src, var, f"recorded image scores superseded by {runs} (same evaluator)", ds, matched,
+                           IMAGE_METRICS, 0, len(pairs) - len(matched),
+                           sum(a["ids_sha256"] == b["ids_sha256"] for a, b in matched)))
+    return out
+
+
 def mrad_own_parity(rows: list[dict], recorded: dict[str, Path] = MRAD_OWN) -> list[dict]:
     """MRAD's re-run rows against MRAD's own evaluator in the recorded runs, per class, all 14 metrics (module doc)."""
     ours = {(r["variant"], r["dataset"], r["class"]): r for r in rows if r["source"] == "mrad"}
@@ -166,7 +190,7 @@ def enhancement_parity(rows: list[dict], v1d_image: Path = V1D_IMAGE, v1j: Path 
 
 def main() -> None:
     rows = load_rows()
-    report = rerun_vs_recorded(rows) + mrad_own_parity(rows) + enhancement_parity(rows)
+    report = rerun_vs_recorded(rows) + superseded_parity(rows) + mrad_own_parity(rows) + enhancement_parity(rows)
     write_csv(ROOT / "benchmark/PARITY.csv", report, FIELDS)
     for r in report:
         print(f"{r['source']:12} {r['rerun_variant']:28} {r['dataset']:14} n={r['classes_compared']:>3} "
