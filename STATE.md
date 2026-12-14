@@ -32,24 +32,13 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   AdaptCLIP seeds 20/30 with maps reproduce recorded image metrics exactly); enhancement imported
   (results/enhance: parity 0.0000); Liver CT prep (benchmark/kaggle/liver_prep/run_v1; masks in the store; draws);
   SubspaceAD on the shared setup; ONLY + gap_run for gap runs; AdaptCLIP KSDD strips = variant "-340strips".
-- KAGGLE 2026-12-14 ~11:55 UTC (watcher in background; hamadacghcvg read with KAGGLE_API_TOKEN=~/.kaggle-friend/access_token):
-  DONE + imported: enhance (hamadacghcvg), mrad v2 (results/mrad: 318 rows; maps ~11 GB stay on Kaggle), rescore-p7 v6.
-    gap-preflight v2 PASSED (all 6 steps on the real inputs).
-  DONE + imported later: mrad-liver (recovered), subspacead v3 (results/subspacead, 600 rows).
-  DONE + imported: adaptclip_gap, subspacead_liver (HF upload of its maps running 17:45 UTC).
-  RUNNING (17:56 UTC, friend's account, started at once): hamadacghcvg enhance-liver v2, anomalyvfm-liver v1.
-    nanonanite anomalyvfm-liver v3 stuck QUEUED (3rd time for that notebook); if it starts it only repeats the run.
-  Import: kernels output --file-pattern small files; import_run.py; build_table; check_parity; make_results;
-    upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
-  FINDING (DECISIONS 12-14, README section 2): AUPRO@30 at 256 px is up to 17 points above native 518 px on Kvasir /
-    TN3K; masks refuted as the cause (mask_components run_v1); likely map smoothing; protocol kept, sensitivity reported.
-- NEXT (owner 12-14 "keep working on everything"): paired bootstrap CIs (AGENTS 5: cluster bootstrap over test images,
-  B = 1000, paired) for method differences, image metrics first. Plan: benchmark/bootstrap.py (numpy; resample images
-  per class with the same draw for both methods; dataset value = class mean; CI of the difference) + tests; inputs =
-  per-image scores: local (enhance raw, MRAD scores json, adaptclip_gap / mrad_liver / subspacead_liver class files in
-  staging) and Kaggle-only (P7 + P7maps compact files, MRAD v2 / SubspaceAD v3 kept maps) -> a CPU kernel for those.
-  SubspaceAD seeds 20/30 per-image scores were not kept (metrics only): few-shot uncertainty there = SD over seeds.
-  DONE 12-14: benchmark/bootstrap.py core (paired, stratified, I-AUROC; tests/benchmark/test_bootstrap.py, 11 tests).
+- KAGGLE (hamadacghcvg: KAGGLE_API_TOKEN=~/.kaggle-friend/access_token): imported = enhance, mrad v2, rescore-p7 v6,
+  mrad_liver (recovered), subspacead v3, adaptclip_gap, subspacead_liver (all parity-checked; big maps on HF or Kaggle).
+  RUNNING (friend, since 17:56 UTC): enhance-liver v2, anomalyvfm-liver v1. Stuck QUEUED: nanonanite anomalyvfm-liver v3.
+  Import recipe: kernels output --file-pattern; import_run.py; build_table; check_parity; make_results; upload_artifacts
+  (never append to ARTIFACTS.csv while an upload runs); commit. AUPRO resolution finding: DECISIONS 12-14, README 2.
+- BOOTSTRAP: benchmark/bootstrap.py (paired, stratified, I-AUROC; 11 tests) DONE. SubspaceAD seeds 20/30 have no
+  per-image scores (metrics only).
   RUNNING: nanonanite/defectlens-bench-scores-extract v1 (CPU, commit 1e99a72): ids/scores/labels of every
   Kaggle-only class file + INDEX.csv (sha256 of the original = rows' file_sha256). NEXT: download it (small), then a
   local driver benchmark/bootstrap_run.py: per (regime, dataset) pair of make_results columns, scores by row
