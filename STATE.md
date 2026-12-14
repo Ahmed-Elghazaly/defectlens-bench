@@ -26,31 +26,21 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private NanoPhotonic/defectlens-bench-artifacts: all 975
    ledger files verified by SHA-256 on the Hub 12-14 (tools/upload_artifacts.py --verify-all).
 
-## In progress (2026-12-14 ~07:35 local; owner: "continue everything", "do what u can while waiting")
-- DONE: evaluator, protocol, canonical test sets + masks, p7 re-score (results/p7_maps, kaggle_v4), image-only re-score
-  (results/image_scores), metric-neutral float16 maps. MRAD models are ALL public (DECISIONS 12-14): nothing from Ahmed.
-- DONE 12-14: evaluator 1.2.0 (bundle 5b50634) = canonical labels when images are canonical; RESULTS.md (make_results.py,
-  own rules; owner: "ignore team's layout"). 1.1.0 = float64 image scores (float32 made MRAD ties; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
-  image metrics within 1e-4 (70 classes). benchmark/import_run.py (copy + row re-checks; MRAD float64 image metrics
-  from mrad_outputs scores json), check_parity.py (-> PARITY.csv), build_table refuses duplicate settings
-  (after p7_maps v6 re-run score_image_scores.py: AdaptCLIP 20/30 -> superseded.csv); tools/upload_artifacts.py.
-- KAGGLE JOBS 2026-12-14 ~08:00 (2 accounts x 2 GPU slots; watcher in background; DECISIONS 12-14 for the fixes):
-  nanonanite/defectlens-bench-mrad v2 (v1 crashed: cross-disk os.replace): stage1 TF/FT/CLIP on the 14 mask sets,
-    stage3 FT+/CLIP+ 8 sets; MRAD's own evaluator image-only. Scored with bundle 5b50634 (evaluator 1.2.0: float64
-    scores), so import_run's float64 step has no 1.0.0 rows to fix.
-  nanonanite/defectlens-bench-subspacead v2: will fail like MRAD v1 (no CLI cancel). Fixed run = hamadacghcvg v1.
-  nanonanite/defectlens-bench-rescore-p7 v6 (CPU): P7 + P7maps (750 files) with canonical lists -> p7_maps/kaggle_v6,
-    then recheck_p7.py kaggle_v6, score_image_scores.py (AdaptCLIP 20/30 -> superseded.csv). v5 not imported.
-  hamadacghcvg/defectlens-bench-enhance v1 (~3 h) and hamadacghcvg/defectlens-bench-subspacead v1: inputs = shared
-    nanonanite outputs + private copies on his account (eval-code 5b50634, canonical masks). Download with
-    KAGGLE_API_TOKEN=~/.kaggle-friend/access_token.
-  After each: `kaggle kernels output nanonanite/<k> -p DIR --file-pattern ...` (small files first; maps only if the
-  total is < 5 GB, else ask the owner; Kaggle's listed sizes are wrong), import_run.py, build_table.py,
-  check_parity.py, upload new artifacts + verify_hf, commit.
-- NEXT JOB (after the imports; free Kaggle): fill the gaps no run covers: AdaptCLIP 0-shot on canonical KSDD (399
-  whole images; its runner reads meta.json, as MRAD's did) and Liver CT for AnomalyVFM, AdaptCLIP, SubspaceAD (T), V1
-  (k0, transductive). Licence OK (BMAD CC BY-NC-SA). FOUND 12-14: the Liver copy has masks for all 1,493 test images
-  + 1,542 train normals -> protocol change with the job: masks (canonical), pixel metrics, draws (ledgers/DATASETS.csv).
-- Then: build_table, make_results, README, final checks (all suites, provenance, upload_artifacts --verify-all), push.
+## In progress (2026-12-14 ~11:00 UTC; owner: "keep going without stopping", "use both Kaggle accounts", "make it perfect")
+- DONE today: evaluator 1.3.0 (float64 scores; canonical labels; Liver CT masks + training pool; truthful reasons);
+  RESULTS.md (make_results.py, own rules); import_run / check_parity / upload_artifacts tools; P7 re-scored (v6:
+  AdaptCLIP seeds 20/30 with maps reproduce recorded image metrics exactly); enhancement imported
+  (results/enhance: parity 0.0000); Liver CT prep (benchmark/kaggle/liver_prep/run_v1; masks in the store; draws);
+  SubspaceAD on the shared setup; ONLY + gap_run for gap runs; AdaptCLIP KSDD strips = variant "-340strips".
+- KAGGLE (watcher in background; download hamadacghcvg with KAGGLE_API_TOKEN=~/.kaggle-friend/access_token):
+  nanonanite: mrad v2 (14 mask sets + stage 3; MRAD's own eval image-only), subspacead v3 (fixed), gap-preflight v1
+    (CPU) RUNNING. hamadacghcvg: subspacead v1 (same code as v3; repeat-run determinism check) QUEUED (1 GPU job at a
+    time there).
+  READY, push after the gap preflight passes (nanonanite; bundle 756729a, masks = nanonanite/defectlens-bench-masks):
+    gap/mrad_liver, gap/subspacead_liver, gap/enhance_liver, gap/anomalyvfm_liver, gap/adaptclip_gap.
+  Import each finished run: kernels output -p DIR --file-pattern (maps stay on Kaggle if > 5 GB: ask owner),
+  import_run.py NAME DIR --kernel OWNER/SLUG --version N, build_table, check_parity, make_results,
+  upload_artifacts.py, commit. MRAD: per_class rows already 1.2.0 (no float64 step).
+- Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
