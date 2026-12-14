@@ -39,6 +39,14 @@ resize lost the defects). A method's own labels are used only for images outside
 - **Maps:** every method's anomaly maps are compared at 256 × 256 float16 (bilinear, antialiased when shrinking),
   masks resized nearest-neighbour (> 0.5): the compact format of `compact.py`, which AnomalyVFM-Repro and
   AdaptCLIP-Repro already wrote. **Image score:** each method's own.
+- **Resolution matters for AUPRO on some sets (measured, 2026-12-14).** Scoring at 256 px instead of a method's native
+  518 px changes AUPRO@30 by up to 17 points on Kvasir and TN3K (AdaptCLIP's own native values 47.7 / 44.0 vs 64.8 /
+  61.6 here; MRAD's recorded values move alike for its FT / CLIP heads, much less for TF), while P-AUROC stays within
+  0.1 and MVTec AD within 0.05. The masks are not the cause: the same masks give head-dependent gaps, and
+  `kaggle/mask_components` (run_v1) found the masks' regions unchanged by the resize on TN3K (1.13 regions per image at
+  both sizes) and VisA's many tiny regions (55 % of native regions) without a large AUPRO gap. The likely cause is the
+  maps themselves: shrinking a noisy 518 px map smooths it. Every method is scored at 256 px, so comparisons here are
+  fair; absolute AUPRO values on these sets are not comparable with papers that score at other resolutions.
 - **Pixel metrics** pool all pixels of all test images of a class. **Per dataset:** the mean over classes; for
   few-shot, that mean per seed, then the mean and sample standard deviation (ddof = 1) over seeds.
 - **Undefined metrics** are left empty with the reason: image metrics on sets without normal test images (ISIC,

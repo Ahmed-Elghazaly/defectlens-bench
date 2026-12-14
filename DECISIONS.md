@@ -123,3 +123,16 @@ defective image and none non-empty on a normal one; 10 defects vanish at 256 px)
 4); image-only rows re-scored: no value changed.
 Consequences: the few-shot group gains a set (group means stay incomplete until the Liver runs land); RESULTS.md
 groups follow the protocol's flags.
+
+## 2026-12-14 AUPRO depends on the scoring resolution on some sets (finding; protocol unchanged)
+Source: technical   Supersedes: none
+Context: MRAD's re-run at 256 px gave AUPRO@30 13-16 points above MRAD's own recorded 518 px values on Kvasir and
+TN3K; AdaptCLIP shows the same (native 47.7 / 44.0 vs 64.8 / 61.6) with masks from the same verified copies.
+Options: score at each method's native resolution (not comparable across methods: 96 to 518 px); score at 256 px
+(the benchmark's rule) and report the sensitivity; filter mask regions (would change ground truth).
+Decision: keep 256 px for every method and report the sensitivity with its evidence (benchmark/README.md section 2).
+Evidence: kaggle/mask_components run_v1 (regions per mask unchanged by the resize on TN3K; VisA has 55 % tiny native
+regions yet a small gap), so the mask hypothesis is refuted; MRAD's gap depends on the head (TF small, FT / CLIP large)
+on identical masks, pointing to the maps (downsampling smooths noisy 518 px maps). Not measured: AUPRO on native maps
+with canonical masks (native maps were not saved).
+Consequences: absolute AUPRO on Kvasir / TN3K is not comparable with papers that score at other resolutions.

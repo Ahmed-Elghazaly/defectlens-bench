@@ -40,9 +40,8 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   QUEUED by scratchpad push_queue2.sh (nanonanite, as slots free): gap/anomalyvfm_liver, subspacead_liver, enhance_liver.
   Import: kernels output --file-pattern small files; import_run.py; build_table; check_parity; make_results;
     upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
-  FINDING (unverified cause): AUPRO@30 at 256 px is ~17 points above native 518 px on Kvasir / TN3K (AdaptCLIP's own
-    native 47.7 / 44.0 vs 64.8 / 61.6; MRAD's own recorded values differ alike; P-AUROC unchanged). Hypothesis: many
-    tiny regions in native masks; mask-components job measures it. Decide how to report after its result.
+  FINDING (DECISIONS 12-14, README section 2): AUPRO@30 at 256 px is up to 17 points above native 518 px on Kvasir /
+    TN3K; masks refuted as the cause (mask_components run_v1); likely map smoothing; protocol kept, sensitivity reported.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)

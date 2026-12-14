@@ -1,0 +1,77 @@
+{
+ "summary": {
+  "kvasir": {
+   "anomalous_images": 500,
+   "mean_regions_native": 1.238,
+   "mean_regions_256": 1.082,
+   "images_with_several_regions_native": 0.198,
+   "images_with_several_regions_256": 0.06,
+   "share_native_regions_tiny": 0.126
+  },
+  "thyro": {
+   "anomalous_images": 307,
+   "mean_regions_native": 1.134,
+   "mean_regions_256": 1.134,
+   "images_with_several_regions_native": 0.1205,
+   "images_with_several_regions_256": 0.1205,
+   "share_native_regions_tiny": 0.0
+  },
+  "isic": {
+   "anomalous_images": 189,
+   "mean_regions_native": 1.016,
+   "mean_regions_256": 1.011,
+   "images_with_several_regions_native": 0.0159,
+   "images_with_several_regions_256": 0.0106,
+   "share_native_regions_tiny": 0.0104
+  },
+  "cvc_clinicdb": {
+   "anomalous_images": 306,
+   "mean_regions_native": 1.101,
+   "mean_regions_256": 1.072,
+   "images_with_several_regions_native": 0.0948,
+   "images_with_several_regions_256": 0.0654,
+   "share_native_regions_tiny": 0.0386
+  },
+  "cvc_colondb": {
+   "anomalous_images": 190,
+   "mean_regions_native": 1.011,
+   "mean_regions_256": 1.0,
+   "images_with_several_regions_native": 0.0053,
+   "images_with_several_regions_256": 0.0,
+   "share_native_regions_tiny": 0.0104
+  },
+  "endo": {
+   "anomalous_images": 100,
+   "mean_regions_native": 1.07,
+   "mean_regions_256": 1.04,
+   "images_with_several_regions_native": 0.07,
+   "images_with_several_regions_256": 0.04,
+   "share_native_regions_tiny": 0.028
+  },
+  "mvtec_ad": {
+   "anomalous_images": 1258,
+   "mean_regions_native": 1.501,
+   "mean_regions_256": 1.498,
+   "images_with_several_regions_native": 0.2424,
+   "images_with_several_regions_256": 0.2464,
+   "share_native_regions_tiny": 0.0095
+  },
+  "visa": {
+   "anomalous_images": 1200,
+   "mean_regions_native": 3.559,
+   "mean_regions_256": 2.253,
+   "images_with_several_regions_native": 0.49,
+   "images_with_several_regions_256": 0.4217,
+   "share_native_regions_tiny": 0.5491
+  },
+  "btad": {
+   "anomalous_images": 290,
+   "mean_regions_native": 2.648,
+   "mean_regions_256": 2.393,
+   "images_with_several_regions_native": 0.6345,
+   "images_with_several_regions_256": 0.569,
+   "share_native_regions_tiny": 0.1055
+  }
+ },
+ "minutes": 45.1
+}

@@ -1,0 +1,35 @@
+{
+ "ok": false,
+ "phase": "lists",
+ "steps": {
+  "environment": {
+   "start_s": 1
+  },
+  "inputs": {
+   "start_s": 158
+  },
+  "prepare": {
+   "start_s": 845
+  },
+  "lists": {
+   "start_s": 2001
+  }
+ },
+ "notes": [],
+ "elapsed_s": 2109,
+ "repo_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "inputs": {
+  "evalsets": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-evalsets",
+  "data2": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data2",
+  "medical": "/kaggle/input/notebooks/nanonanite/anomalyvfm-repro-medical/medical",
+  "polyp": "/kaggle/input/datasets/nanonanite/anomalyvfm-repro-polyp/DataSet.zip.raw",
+  "data3": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data3",
+  "dagm": "/kaggle/input/datasets/mhskjelvareid/dagm-2007-competition-dataset-optical-inspection/DAGM_KaggleUpload",
+  "d1": "/kaggle/input/notebooks/nanonanite/adaptclip-repro-data",
+  "all_verified": true
+ },
+ "headct_layout": {
+  "good": 100,
+  "hemorrhage": 100
+ }
+}
