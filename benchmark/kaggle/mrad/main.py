@@ -55,6 +55,7 @@ EXPECT = {  # checkpoint SHA-256 recorded by MRAD (stage 2 / stage 3 *_completio
 STAGE3_CONFIG = {"k": 0.5, "top_m": None, "use_hflip_tta": True, "top_percentiles": [0.01], "percentile_weights": [1.0]}
 STAGE3_SETS = ["mvtec", "visa", "mpdd", "btad", "dtd_synthetic", "ksdd", "ksdd2", "dagm"]
 MRAD_NAME = {"ksdd": "sdd"}  # canonical -> MRAD's dataset name (where they differ)
+ONLY: set[str] | None = None  # canonical datasets to run (None = all); the gap-filling runs set it
 DD = {"Prompt_length": 12, "learnabel_text_embedding_depth": 9, "learnabel_text_embedding_length": 4}
 
 
@@ -159,6 +160,9 @@ def main() -> None:
     masks = single([p.parent for p in Path("/kaggle/input").rglob("MASKS_MANIFEST.json")], "canonical-mask store")
     status.data["eval_code_commit"] = man["commit"]
     prep = kaggle_common.setup(status, extract_d1=False)
+    if ONLY and "liver_ct" in ONLY:
+        kaggle_common.add_liver(prep, data)
+    prep = kaggle_common.only(prep, ONLY)
     status.phase("mrad_code")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "thop", "ftfy", "regex", "prettytable"],
                    check=True)  # what MRAD's notebooks install first

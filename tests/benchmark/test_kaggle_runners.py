@@ -40,32 +40,27 @@ def _functions(path: Path) -> dict[str, str]:
 enh = _load(KAGGLE / "enhance" / "main.py", "bench_enhance_main")
 
 
-def test_common_equals_subspacead_inline_copy():
+def test_subspacead_uses_the_shared_setup():
+    """SubspaceAD runs v1-v3 carried an inline copy of common.setup (statements proven identical by the test this one
+    replaces, in git history); now it imports the shared module, and its two kept helpers equal common's."""
     common, sub = _functions(KAGGLE / "common.py"), _functions(KAGGLE / "subspacead" / "main.py")
-    for name in ("build_jobs", "check_reference", "same_manifest", "dagm_root", "link", "bundle_dir"):
+    for name in ("setup", "build_jobs", "check_reference", "same_manifest", "dagm_root", "link"):
+        assert name not in sub, name
+    for name in ("bundle_dir", "single"):
         assert common[name] == sub[name], name
+    text = (KAGGLE / "subspacead" / "main.py").read_text()
+    assert "kaggle_common.setup(" in text and "kaggle_common.build_jobs(" in text
 
-    def statements(src: str, shared: bool) -> list[str]:
-        """setup's statements without docstring and return; for the shared copy also without its three additions:
-        the extract_d1 switch (its body kept: default True), the CLIP check and the CLIP path."""
-        fn = ast.parse(src).body[0]
-        out = []
-        for st in fn.body[1:]:  # [0] is the docstring
-            if isinstance(st, ast.Return):
-                continue
-            if shared and isinstance(st, ast.If) and ast.unparse(st.test) == "extract_d1":
-                out += [ast.unparse(x) for x in st.body]
-                continue
-            text = ast.unparse(st)
-            if shared and (text.startswith("clip = ") or "sha256_file(clip)" in text):
-                continue
-            out.append(text)
-        return out
 
-    assert statements(common["setup"], True) == statements(sub["setup"], False)
-    ret = [s for s in ast.parse(common["setup"]).body[0].body if isinstance(s, ast.Return)]
-    assert {k.value for k in ret[0].value.keys} == {"roots", "tests", "clip", "py", "env", "tree", "bundle"}
-    assert "extract_d1: bool=True" in common["setup"].splitlines()[0]
+def test_only_keeps_the_requested_datasets_and_refuses_missing_ones():
+    common = _load(KAGGLE / "common.py", "bench_common")
+    prep = {"roots": {}, "tests": {"mvtec_ad": {"bottle": []}, "liver_ct": {"liver_ct": []}, "ksdd": {"x": []}}}
+    assert common.only(prep, None) is prep
+    assert set(common.only(prep, {"liver_ct", "mvtec"})["tests"]) == {"liver_ct", "mvtec_ad"}
+    import pytest
+
+    with pytest.raises(RuntimeError, match="requested"):
+        common.only(prep, {"liver_ct", "visa"})
 
 
 def test_frozen_add_on_settings_equal_the_decisions():

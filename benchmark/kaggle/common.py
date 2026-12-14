@@ -9,10 +9,11 @@ decoded). Returns {"roots": dataset roots, "tests": {loader name: {class: [[id, 
 patched official tree, "bundle": the materialized AnomalyVFM-Repro bundle}. build_jobs(prep, data) turns the lists into
 one job per class with the canonical labels and, for the few-shot sets, the checked reference images of every standard
 draw (benchmark/draws.csv).
-Why: every benchmark run reads the same verified copies in the same order (benchmark/README.md). The SubspaceAD
-run (benchmark/kaggle/subspacead/main.py) carries an inline copy of this code, as pushed: build_jobs, check_reference
-and the helpers are identical; setup here adds only the extract_d1 switch (default True = that run's behaviour), the
-check of AdaptCLIP's CLIP weights and the extra return values (tests/benchmark/test_kaggle_runners.py).
+add_liver(prep, data) adds Liver CT (BMAD copy, every file checked against benchmark_data/liver_manifest.json);
+only(prep, keep) limits the test lists to some datasets (the gap-filling runs).
+Why: every benchmark run reads the same verified copies in the same order (benchmark/README.md). Every runner imports
+this module from the bundle; SubspaceAD runs v1-v3 carried an inline copy (identical statements, checked by a test
+that git history keeps).
 """
 
 import csv
@@ -169,6 +170,40 @@ def setup(status, extract_d1: bool = True) -> dict:
         raise RuntimeError("CLIP weights differ from AdaptCLIP's DATA_MANIFEST.json")
     return {"roots": {k: str(v) for k, v in roots.items()}, "tests": json.loads((TMP / "tests.json").read_text()),
             "clip": str(clip), "py": str(py), "env": dict(env), "tree": str(tree), "bundle": str(B)}
+
+
+def add_liver(prep: dict, data: Path) -> None:
+    """Add Liver CT (BMAD; Kaggle duongkaiba/bmad-aaclip, Liver_AD/hist_DIY) to prep in place: roots["liver_ct"] and
+    tests["liver_ct"] = {"liver_ct": [[path below hist_DIY, absolute file], ...]} (test/good/img then
+    test/ungood/img, each sorted by name). Every file of the copy must match the manifest that
+    benchmark/kaggle/liver_prep recorded (benchmark_data/liver_manifest.json in the code bundle)."""
+    import hashlib
+
+    want = json.loads((data / "liver_manifest.json").read_text())["files"]
+    root = single([p for p in Path("/kaggle/input").rglob("hist_DIY") if p.parent.name == "Liver_AD" and p.is_dir()],
+                  "Liver_AD/hist_DIY")
+    found = {p.relative_to(root).as_posix(): p for p in root.rglob("*") if p.is_file()}
+    if set(found) != set(want):
+        raise RuntimeError(f"Liver CT copy: {len(set(found) ^ set(want))} files differ from liver_manifest.json")
+    for rel, p in found.items():
+        if p.stat().st_size != want[rel]["bytes"] or hashlib.sha256(p.read_bytes()).hexdigest() != want[rel]["sha256"]:
+            raise RuntimeError(f"Liver CT copy: {rel} differs from liver_manifest.json")
+    items = [[f"test/{folder}/img/{p.name}", str(p.resolve())] for folder in ("good", "ungood")
+             for p in sorted((root / "test" / folder / "img").iterdir()) if p.is_file()]
+    prep["roots"]["liver_ct"] = str(root)
+    prep["tests"]["liver_ct"] = {"liver_ct": items}
+
+
+def only(prep: dict, keep: set[str] | None) -> dict:
+    """prep with its test lists limited to the canonical datasets in keep (None: all), for the gap-filling runs."""
+    if keep is None:
+        return prep
+    from defectlens_bench.eval.protocol import canonical
+
+    tests = {n: c for n, c in prep["tests"].items() if canonical(n, next(iter(c)))[0] in keep}
+    if {canonical(n, next(iter(c)))[0] for n, c in tests.items()} != keep:
+        raise RuntimeError(f"datasets {keep} requested, prepared: {sorted(tests)}")
+    return {**prep, "tests": tests}
 
 
 def same_manifest(found: Path, committed: Path) -> None:

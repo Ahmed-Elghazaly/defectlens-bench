@@ -48,6 +48,7 @@ ZT_SIGNAL, LAM_ZT = "b12_top1", 0.5  # v1j decision.json: primary, signals.b12_t
 MU_MIN = 1e-6  # = cal_analyse.MU_MIN: a mean at or below this cannot divide
 SELF_MAX = 1e-2  # reading check: a good photo against its own bank (recorded run: 0.0003)
 SOURCE = "enhancements"
+ONLY: set[str] | None = None  # canonical datasets to run (None = all); the gap-filling runs set it
 VARIANTS = {"k0": "V1-k0", "v1": "V1-standard-draws", "addon": "V1+addon-standard-draws",
             "zt": "V1-transductive-k8", "zt_addon": "V1+addon-transductive-k8"}
 
@@ -318,7 +319,10 @@ def main() -> None:
 
     masks = single([p.parent for p in Path("/kaggle/input").rglob("MASKS_MANIFEST.json")], "canonical-mask store")
     status.data["eval_code_commit"] = man["commit"]
-    prep = kaggle_common.setup(status, extract_d1=True)
+    prep = kaggle_common.setup(status, extract_d1=ONLY is None or bool(ONLY & {"mvtec", "visa"}))
+    if ONLY and "liver_ct" in ONLY:
+        kaggle_common.add_liver(prep, data)
+    prep = kaggle_common.only(prep, ONLY)
     status.phase("v1_inputs")
     nb, assets = kaggle_common.notebook, kaggle_common.assets
     vfm_code = kaggle_common.bundle_dir(lambda p: "anomalyvfm-repro-code-bundle" in p.read_text())
