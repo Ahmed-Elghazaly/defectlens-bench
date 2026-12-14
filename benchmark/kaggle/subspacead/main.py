@@ -218,7 +218,8 @@ def main() -> None:
     status.data["backbone_path"] = snapshot_download("facebook/dinov2-with-registers-giant")
     status.save()
     procs = []
-    for g in (0, 1):
+    gpus = [g for g in (0, 1) if split[g]]  # one job (the gap runs) needs one GPU; no idle worker
+    for g in gpus:
         jp = TMP / f"jobs_gpu{g}.json"
         jp.write_text(json.dumps(split[g]))
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTHONPATH=str(code))
@@ -233,7 +234,10 @@ def main() -> None:
     status.phase("summary")
     from defectlens_bench.eval.score import ROW_FIELDS, SUMMARY_FIELDS, aggregate, write_csv
 
-    rows = [json.loads(x) for g in (0, 1) for x in (OUT / f"rows_gpu{g}.jsonl").read_text().splitlines()]
+    rows = [json.loads(x) for g in gpus for x in (OUT / f"rows_gpu{g}.jsonl").read_text().splitlines()]
+    missing = {j["ds"] for j in jobs} - {r["dataset"] for r in rows}
+    if missing:
+        raise RuntimeError(f"no result rows for {sorted(missing)}")
     write_csv(OUT / "per_class.csv", rows, [*ROW_FIELDS, "pca_rank", "map_scale_log2", "map_kept"])
     write_csv(OUT / "summary.csv", aggregate(rows), SUMMARY_FIELDS)
     (OUT / "RUN.json").write_text(json.dumps({

@@ -174,6 +174,7 @@ mrad,stage1-models-clip-rerun,isic,0,0,no,yes (1 seeds),canonical,n/a (zero-shot
 mrad,stage1-models-clip-rerun,ksdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-clip-rerun,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-clip-rerun,kvasir,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
+mrad,stage1-models-clip-rerun,liver_ct,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-clip-rerun,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-clip-rerun,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-clip-rerun,tn3k,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
@@ -206,6 +207,7 @@ mrad,stage1-models-ft-rerun,isic,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),
 mrad,stage1-models-ft-rerun,ksdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-ft-rerun,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-ft-rerun,kvasir,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
+mrad,stage1-models-ft-rerun,liver_ct,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-ft-rerun,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-ft-rerun,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-ft-rerun,tn3k,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
@@ -238,6 +240,7 @@ mrad,stage1-models-tf-rerun,isic,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),
 mrad,stage1-models-tf-rerun,ksdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-tf-rerun,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-tf-rerun,kvasir,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
+mrad,stage1-models-tf-rerun,liver_ct,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-tf-rerun,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-tf-rerun,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px
 mrad,stage1-models-tf-rerun,tn3k,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage1); trained on visa; 518 px maps resized to 256 px

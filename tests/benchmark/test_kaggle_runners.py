@@ -165,3 +165,13 @@ def test_scoring_runners_take_the_canonical_test_sets_from_the_bundle():
         text = f.read_text()
         if "score_file(" in text:
             assert "load_testsets(" in text and "testset_rows(" not in text, f.relative_to(ROOT)
+
+
+def test_runners_start_workers_only_for_gpus_with_jobs():
+    """mrad-liver v1: a single job went to GPU 0, GPU 1's idle worker wrote no rows file and the summary failed after
+    the GPU work was done. Workers start only for non-empty splits, and the summary reads only theirs."""
+    for name in ("mrad", "subspacead", "enhance"):
+        text = (KAGGLE / name / "main.py").read_text()
+        assert "gpus = [g for g in (0, 1) if split[g]]" in text and "for g in (0, 1):\n        jp" not in text, name
+        if "rows_gpu" in text:
+            assert 'for g in gpus for x in (OUT / f"rows_gpu{g}.jsonl")' in text and "no result rows" in text, name

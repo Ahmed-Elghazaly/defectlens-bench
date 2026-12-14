@@ -9,6 +9,7 @@ mrad,stage1-models-clip-rerun,"mrad stage1-models-clip (recorded scores, same ev
 mrad,stage1-models-clip-rerun,"mrad stage1-models-clip (recorded scores, same evaluator)",ksdd,1,1,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-clip-rerun,"mrad stage1-models-clip (recorded scores, same evaluator)",ksdd2,1,1,0,0,-0.008135,0.008135,0.008135,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-clip-rerun,"mrad stage1-models-clip (recorded scores, same evaluator)",kvasir,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+mrad,stage1-models-clip-rerun,"mrad stage1-models-clip (recorded scores, same evaluator)",liver_ct,1,1,0,0,0.012914,0.012914,0.023174,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-clip-rerun,"mrad stage1-models-clip (recorded scores, same evaluator)",mpdd,6,6,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-clip-rerun,"mrad stage1-models-clip (recorded scores, same evaluator)",mvtec,15,15,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-clip-rerun,"mrad stage1-models-clip (recorded scores, same evaluator)",tn3k,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
@@ -23,6 +24,7 @@ mrad,stage1-models-ft-rerun,"mrad stage1-models-ft (recorded scores, same evalua
 mrad,stage1-models-ft-rerun,"mrad stage1-models-ft (recorded scores, same evaluator)",ksdd,1,1,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-ft-rerun,"mrad stage1-models-ft (recorded scores, same evaluator)",ksdd2,1,1,0,0,-0.002034,0.002034,0.002365,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-ft-rerun,"mrad stage1-models-ft (recorded scores, same evaluator)",kvasir,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+mrad,stage1-models-ft-rerun,"mrad stage1-models-ft (recorded scores, same evaluator)",liver_ct,1,1,0,0,-0.002365,0.002365,0.002365,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-ft-rerun,"mrad stage1-models-ft (recorded scores, same evaluator)",mpdd,6,6,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-ft-rerun,"mrad stage1-models-ft (recorded scores, same evaluator)",mvtec,15,15,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-ft-rerun,"mrad stage1-models-ft (recorded scores, same evaluator)",tn3k,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
@@ -37,6 +39,7 @@ mrad,stage1-models-tf-rerun,"mrad stage1-models-tf (recorded scores, same evalua
 mrad,stage1-models-tf-rerun,"mrad stage1-models-tf (recorded scores, same evaluator)",ksdd,1,1,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-tf-rerun,"mrad stage1-models-tf (recorded scores, same evaluator)",ksdd2,1,1,0,0,0.005084,0.005084,0.909091,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-tf-rerun,"mrad stage1-models-tf (recorded scores, same evaluator)",kvasir,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+mrad,stage1-models-tf-rerun,"mrad stage1-models-tf (recorded scores, same evaluator)",liver_ct,1,1,0,0,-0.002546,0.002546,0.007860,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-tf-rerun,"mrad stage1-models-tf (recorded scores, same evaluator)",mpdd,6,6,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-tf-rerun,"mrad stage1-models-tf (recorded scores, same evaluator)",mvtec,15,15,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage1-models-tf-rerun,"mrad stage1-models-tf (recorded scores, same evaluator)",tn3k,1,1,0,0,,,,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
@@ -91,6 +94,9 @@ mrad,stage1-models-tf-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's 
 mrad,stage1-models-clip-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",kvasir,1,not recorded,0,0,,,,-0.096549,13.505996,16.411498,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid
 mrad,stage1-models-ft-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",kvasir,1,not recorded,0,0,,,,-0.085178,16.118764,18.442776,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid
 mrad,stage1-models-tf-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",kvasir,1,not recorded,0,0,,,,-0.262478,0.324766,4.670937,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid
+mrad,stage1-models-clip-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",liver_ct,1,not recorded,0,0,0.012914,0.012914,0.023174,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid
+mrad,stage1-models-ft-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",liver_ct,1,not recorded,0,0,-0.002365,0.002365,0.002365,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid
+mrad,stage1-models-tf-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",liver_ct,1,not recorded,0,0,-0.002546,0.002546,0.007860,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid
 mrad,stage1-models-clip-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",mpdd,6,not recorded,0,0,-0.000000,0.000000,0.000000,0.011540,-0.041257,3.120448,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid
 mrad,stage1-models-ft-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",mpdd,6,not recorded,0,0,-0.000000,0.000000,0.000000,0.009714,-0.010080,11.382435,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid
 mrad,stage1-models-tf-rerun,"MRAD's own evaluator, recorded run (518 px, MRAD's masks)",mpdd,6,not recorded,0,0,0.000000,0.000000,0.000000,0.008304,-0.229646,2.966697,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR P-AUROC P-AP P-AUPR P-F1max P-PRarea-adeval AUPRO@30 AUPRO@5 PRO@30-MRADgrid

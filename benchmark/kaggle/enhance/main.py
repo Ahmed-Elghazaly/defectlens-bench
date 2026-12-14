@@ -358,7 +358,8 @@ def main() -> None:
                TORCH_HOME=str(W / "torch_home"), PYTHONPATH=os.pathsep.join([prep["tree"],
                                                                             prep["env"].get("PYTHONPATH", "")]))
     procs = []
-    for g in (0, 1):
+    gpus = [g for g in (0, 1) if split[g]]  # one job (the gap runs) needs one GPU; no idle worker
+    for g in gpus:
         jp = TMP / f"jobs_gpu{g}.json"
         jp.write_text(json.dumps(split[g]))
         log = open(LOGS / f"gpu{g}.log", "w")  # noqa: SIM115  (closed after the worker ends)

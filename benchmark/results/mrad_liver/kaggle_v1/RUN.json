@@ -1,0 +1,10 @@
+{
+ "eval_code_commit": "87cf9d67c3dcaf78c2f96c6ef2bdf5aed75783ee",
+ "rows": 3,
+ "datasets": 1,
+ "non_canonical_rows": 0,
+ "mask_sources": [
+  "canonical"
+ ],
+ "salvaged": "the run scored every row on GPU 0, then its summary step failed reading the rows file of GPU 1, whose worker had no job; per_class.csv / summary.csv / RUN.json were written on the Mac from rows_gpu0.jsonl with the runner's own summary statements (benchmark/kaggle/mrad/main.py; fixed in later runs)"
+}
