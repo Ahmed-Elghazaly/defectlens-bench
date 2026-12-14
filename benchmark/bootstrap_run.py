@@ -104,8 +104,11 @@ class Scores:
         return ids, scores, labels
 
     def _scores(self, r: dict):
-        f = None
-        for run in sorted(RESULTS.glob(f"{r['_run']}/kaggle_v*")):
+        runs = sorted(RESULTS.glob(f"{r['_run']}/kaggle_v*"))
+        if r["source"] == "enhancements" and r["file"].startswith("raw/"):  # a raw file, never the scored class file
+            raw = next((f for f in (locate(run, r["file"], staged_dir(run)) for run in runs) if f is not None), None)
+            return self._enhancement(r, raw) if raw is not None else None
+        for run in runs:
             f = locate(run, r["file"], staged_dir(run)) if r["file"] else None
             if f is not None and f.suffix == ".npz" and compact.sha256_of(f) == r["file_sha256"]:
                 return read(f)
@@ -116,8 +119,6 @@ class Scores:
             f = locate(hit[0], hit[1], staged_dir(hit[0]))
             if f is not None:
                 return read(f)
-        if r["source"] == "enhancements" and r["file"].startswith("raw/") and f is not None:
-            return self._enhancement(r, f)
         return None
 
     def _enhancement(self, r: dict, raw: Path):
