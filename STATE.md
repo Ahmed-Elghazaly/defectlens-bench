@@ -26,13 +26,16 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
 7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private NanoPhotonic/defectlens-bench-artifacts: 1,351
    files verified 12-11 (path+size, 5 SHA-256 downloads); after consolidation the mirror = 907 files.
 
-## In progress (2026-12-14 ~03:55 local; owner: "continue everything")
-- DONE: evaluator + protocol + canonical test sets + canonical masks (benchmark/canonical_masks) + AnomalyVFM/AdaptCLIP
-  p7 re-score on canonical masks (results/p7_maps from kaggle_v4) + image-only re-score (results/image_scores);
-  compact.to_float16 (power-of-2 scaling, metric-neutral; 189 tests). MRAD correction (DECISIONS 2026-12-14): models
-  are ALL public (VisA-trained for 17 sets, MVTec-trained only for VisA); nothing needed from Ahmed.
+## In progress (2026-12-14 ~07:15 local; owner: "continue everything", "do what u can while waiting")
+- DONE: evaluator, protocol, canonical test sets + masks, p7 re-score (results/p7_maps, kaggle_v4), image-only re-score
+  (results/image_scores), metric-neutral float16 maps. MRAD models are ALL public (DECISIONS 12-14): nothing from Ahmed.
+- DONE 12-14 (e39e39c, bundle uploaded): evaluator 1.1.0 = float64 image scores (float32 made MRAD ties, I-AP <= 0.021
+  off; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
+  image metrics within 1e-4 (70 classes). benchmark/import_run.py (copy + row re-checks; MRAD float64 image metrics
+  from mrad_outputs scores json), check_parity.py (-> PARITY.csv), build_table refuses duplicate settings
+  (AdaptCLIP image_scores seeds 20/30 must be dropped from adapters/image_scores.py when p7_maps v5 lands). 241 tests.
 - KAGGLE JOBS (each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json; Kaggle allows 2 GPU jobs at a
-  time: a local queue script pushes MRAD, then enhance, as slots free; re-push by hand if the Mac slept):
+  time: scratchpad push_queue.sh now lists subspacead, enhance; run it only after the preflight passes):
   0 nanonanite/defectlens-bench-preflight (CPU, free; pushed 2026-12-14 ~05:20): setup + build_jobs on the real inputs,
     enhancement + SubspaceAD workers on a few real photos. Push SubspaceAD v2 + enhance only after it passes.
   1 nanonanite/defectlens-bench-subspacead (benchmark/kaggle/subspacead; v1 FAILED 0.64 h: D1 MVTec .tar.xz read as
@@ -46,14 +49,11 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
     V1-standard-draws, V1+addon-standard-draws (k=1 U lam 0.5; k>=2 C_loo lam 0.25; block12_top1), V1-transductive-k8,
     V1+addon-transductive-k8 (lam 0.5 b12_top1) on the 7 few-shot sets; raw/ kept (96 px maps of k0, seed 10, zt).
     Rehearsed on the Mac with the tiny V1: 24 checks pass (zt = pack's code exactly).
-  After each: download output, import into benchmark/results/<name>/ (big files to HF staging), run build_table.py,
-  check image parity vs recorded values, upload new artifacts + verify_hf, commit.
+  After each: `kaggle kernels output nanonanite/<k> -p DIR --file-pattern ...` (small files first; maps only if the
+  total is < 5 GB, else ask the owner; Kaggle's listed sizes are wrong), import_run.py, build_table.py,
+  check_parity.py, upload new artifacts + verify_hf, commit.
 - Then: build_table, README results + STATUS, final checks (all suites, provenance, HF verify), push.
-## Next (in order)
-See "In progress" (NEXT 1, NEXT 2). Unification steps a-c are done (git history 2026-12-11).
-
 ## Open / flagged for the owner
 - KSDD2 is evaluated twice for SubspaceAD on different data copies (raw release in industrial_6datasets; 512-px
   processed copy with the official split in ksdd2_dagm): 4-shot I-AP 68.75 vs 74.31. Shared evaluator must pick one.
-- Colab notebooks: links only. Later (owner): shared evaluator (fullmetrics.py 10 metrics + MRAD unified_metrics.py
-  14), then re-score every method, keeping recorded numbers.
+- Colab notebooks: links only.
