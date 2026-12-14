@@ -32,15 +32,17 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   AdaptCLIP seeds 20/30 with maps reproduce recorded image metrics exactly); enhancement imported
   (results/enhance: parity 0.0000); Liver CT prep (benchmark/kaggle/liver_prep/run_v1; masks in the store; draws);
   SubspaceAD on the shared setup; ONLY + gap_run for gap runs; AdaptCLIP KSDD strips = variant "-340strips".
-- KAGGLE (watcher in background; download hamadacghcvg with KAGGLE_API_TOKEN=~/.kaggle-friend/access_token):
-  nanonanite: mrad v2 (14 mask sets + stage 3; MRAD's own eval image-only), subspacead v3 (fixed), gap-preflight v1
-    (CPU) RUNNING. hamadacghcvg: subspacead v1 (same code as v3; repeat-run determinism check) QUEUED (1 GPU job at a
-    time there).
-  READY, push after the gap preflight passes (nanonanite; bundle 756729a, masks = nanonanite/defectlens-bench-masks):
-    gap/mrad_liver, gap/subspacead_liver, gap/enhance_liver, gap/anomalyvfm_liver, gap/adaptclip_gap.
-  Import each finished run: kernels output -p DIR --file-pattern (maps stay on Kaggle if > 5 GB: ask owner),
-  import_run.py NAME DIR --kernel OWNER/SLUG --version N, build_table, check_parity, make_results,
-  upload_artifacts.py, commit. MRAD: per_class rows already 1.2.0 (no float64 step).
+- KAGGLE 2026-12-14 ~11:55 UTC (watcher in background; hamadacghcvg read with KAGGLE_API_TOKEN=~/.kaggle-friend/access_token):
+  DONE + imported: enhance (hamadacghcvg), mrad v2 (results/mrad: 318 rows; maps ~11 GB stay on Kaggle; rows match
+    MRAD's own float64 score files), rescore-p7 v6. RUNNING: nanonanite subspacead v3, gap-preflight v2 (CPU; v1 steps
+    1-5 passed, ksdd_meta fixed), mrad-liver v1 (GPU), mask-components v1 (CPU). hamadacghcvg subspacead: QUEUED at
+    Kaggle since ~08:00 (repeat-run check of v3 if it ever runs).
+  NEXT pushes (nanonanite, after preflight v2 passes; one per free GPU slot): gap/subspacead_liver, gap/enhance_liver,
+    gap/anomalyvfm_liver, gap/adaptclip_gap. Import: kernels output --file-pattern small files; import_run.py; build_table;
+    check_parity; make_results; upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
+  FINDING (unverified cause): AUPRO@30 at 256 px is ~17 points above native 518 px on Kvasir / TN3K (AdaptCLIP's own
+    native 47.7 / 44.0 vs 64.8 / 61.6; MRAD's own recorded values differ alike; P-AUROC unchanged). Hypothesis: many
+    tiny regions in native masks; mask-components job measures it. Decide how to report after its result.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
