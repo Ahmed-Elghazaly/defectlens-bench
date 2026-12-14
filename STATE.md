@@ -41,15 +41,18 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   RESULTS.md ◆ = best cell above every other column (make_results.best_mark); DECISIONS 12-14; AGENTS rule 2.6.
   Full run 1 (interim): 412 pairs, 270 significant, 0 I-AUROC mismatches; fixed since: rows naming files with the
   output folder in front (AdaptCLIP gap); SubspaceAD seeds 20/30 lost -> RUNNING hamadacghcvg/defectlens-bench-
-  subspacead-scores v1 (BATCH off, KEEP_ALL_SCORES, KEEP_SEED none; rehearsed 11/11). Then import (not as rows:
-  check rows = v3's, seed 10 SHA = v3's) as results/subspacead_scores/kaggle_v1, re-run bootstrap, commit CSV.
+  subspacead-scores v1 (BATCH off, KEEP_ALL_SCORES, KEEP_SEED none; rehearsed 11/11); QUEUED since 19:54 UTC, the
+  same job also pushed on nanonanite 20:36 (QUEUED): first to start runs, owner cancels the other. Then import with
+  tools/import_git.import_dir as results/subspacead_scores/kaggle_v1 (not as rows), check_parity (scores_rerun_parity:
+  rows = v3's, file SHA), re-run bootstrap, make_results, commit BOOTSTRAP.csv (interim copy: scratchpad).
   Kaggle CLI 2.2.5 re-fetches every output file per call: use scratchpad/tools/kaggle_out.py (paged, resumes).
 - OWNER 12-14 "keep working while notebooks run". (a) DONE f797fce: RESULTS.md core/extended split (§ marks).
   (b) SIZED, owner decides: V1 run v3 = 11,248 s (~2.5 h training, 200 steps x ~45 s, SEED = 12 in train_eval/main.py)
   + full benchmark eval 4.7 h -> ~7 GPU h per extra training seed, ~14 h for 2; free ~11.7 h (nanonanite) + ~24 h
   (hamadacghcvg) until 12-19. (c) RUNNING since 18:15 UTC: nanonanite/defectlens-bench-enhance-zeroshot
   v1 (V1 k0 + transductive on the 10 sets without a training pool; rehearsed 27/27). Import as results/enhance_zs.
-  (d) see BOOTSTRAP above; (e) enhance-liver v2 COMPLETE: downloading, import as results/enhance_liver.
+  (d) see BOOTSTRAP above; (e) enhance-liver v2 + enhance-zeroshot v1 COMPLETE: downloading slowly (owner's internet), scratchpad
+  enh_liver_v2 / enh_zs_v1 (tools/kaggle_out.py resumes); import as results/enhance_liver, results/enhance_zeroshot.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
