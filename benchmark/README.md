@@ -4,7 +4,8 @@ Every method in this repository is scored here by the same code on the same test
 numbers stay untouched in their folders; this folder adds the comparable ones.
 
 ## 1. The evaluator
-`src/defectlens_bench/eval/` (version `1.0.0`; every result row carries it). 14 metrics, the columns of the team's
+`src/defectlens_bench/eval/` (version `1.1.0`; every result row carries its version, and summary rows list the
+versions they average). 14 metrics, the columns of the team's
 comparison table. Exact definitions are in the docstring of `metrics.py`; each is tested against its reference
 (`tests/eval/`: scikit-learn 1.10, the adeval package 1.1.0, MRAD's `unified_metrics.py`, AnomalyVFM/AdaptCLIP's
 `fullmetrics.py`, SubspaceAD's notebook functions, a brute-force AUPRO and MRAD's closed-form 10 × 10 case).
@@ -23,6 +24,11 @@ Where the teams' earlier code differed, the evaluator follows one reference and 
 - **AUPRO@30 / @5** = MVTec AD's official definition, computed on every distinct value (no threshold sampling).
   SubspaceAD's recorded values used its official code's 300 quantile thresholds; fullmetrics sampled 4,000 per band.
 - **PRO@30-MRADgrid** = MRAD's 200-step grid, kept for comparison with MRAD's paper; it is not AUPRO@30.
+
+Version 1.1.0 (2026-12-14): class files keep image scores at float64. 1.0.0 rounded them to float32, which turns
+near-equal scores into ties: of the 10,188 defined image values of `results/image_scores` (1,722 rows), 28 changed,
+all MRAD, by at most 0.021 points (DAGM Class3 I-AP 71.106 -> 71.126, = MRAD's own value). AdaptCLIP, AnomalyVFM and
+SubspaceAD produce float32 scores, so their values are identical under both versions.
 
 ## 2. What is scored
 - **Maps:** every method's anomaly maps are compared at 256 × 256 float16 (bilinear, antialiased when shrinking),
@@ -48,6 +54,9 @@ Where the teams' earlier code differed, the evaluator follows one reference and 
   DTD-Synthetic, KSDD2, DAGM. The standard references are `draws.csv` (k = 1, 2, 4; seeds 10, 20, 30), taken from
   AdaptCLIP's recorded lists (`make_draws.py`). HeadCT, BrainMRI and Br35H have no train split: few-shot rows there
   drew references from the test set and are marked.
+- **Transductive** rows see the class's unlabelled test images (SubspaceAD's batch zero-shot fits its PCA on them; the
+  enhancement's transductive rows use the most normal-looking ones as references); `STATUS.csv` names them so,
+  although their shot count is 0.
 
 ## 4. Results
 | Run folder | What was scored | Class files |
@@ -63,9 +72,21 @@ AnomalyVFM, MRAD, SubspaceAD spot-checked); pixel metrics from the 256 px maps e
 (96 / 518 px). Rows marked not canonical: AdaptCLIP KSDD (340 strips), AnomalyVFM KSDD (2 small defects labelled
 normal by its 96 px mask resize), SubspaceAD HeadCT / BrainMRI / Br35H (10 normal images held out as references).
 
-Still missing (next runs): pixel metrics of MRAD (no maps saved), SubspaceAD few-shot and part of batch zero-shot
-(maps not cached), AdaptCLIP few-shot seeds 20 / 30; few-shot runs with the standard draws for SubspaceAD and the
-enhancements; MRAD and SubspaceAD on KSDD, AnomalyVFM / AdaptCLIP on Liver CT.
+Still missing (Kaggle runs in progress, 2026-12-14): pixel metrics of MRAD (`kaggle/mrad`: stage-1 and stage-3
+models re-run with maps on 17 sets), SubspaceAD with the standard draws and with maps (`kaggle/subspacead`),
+AdaptCLIP's few-shot maps of seeds 20 / 30 (`kaggle/adaptclip_maps`, then `kaggle/rescore_p7`), the enhancements
+under the protocol (`kaggle/enhance`); AnomalyVFM / AdaptCLIP on Liver CT. `kaggle/preflight` (CPU) runs every
+GPU runner's setup and a few real images before a GPU job is pushed.
+
+**Importing a finished run:** `import_run.py NAME DOWNLOADED_DIR --kernel OWNER/SLUG --version N` copies the output
+into `results/NAME/kaggle_vN/` with provenance, re-checks every row against its class file (SHA-256, image ids,
+labels, test-set verdict) and writes `results/NAME/per_class.csv`; for the MRAD re-run (scored with 1.0.0) it
+recomputes the image metrics from MRAD's own float64 score files. `build_table.py` refuses a setting scored in two
+rows. **Parity:** `check_parity.py` writes `PARITY.csv`: every `...-rerun` variant against the recorded scores of
+the same method (same evaluator, per class), MRAD against its own evaluator's recorded per-class values (14
+metrics), the enhancements against their registered experiments (EXP-V1d k = 0 per class, EXP-V1j per dataset).
+Check already done on recorded files: the benchmark evaluator on MRAD's recorded float64 scores equals MRAD's own
+recorded image metrics within 0.0001 points (70 classes × 6 metrics, stage 1 and stage 3).
 
 ## 5. Run it
 ```bash

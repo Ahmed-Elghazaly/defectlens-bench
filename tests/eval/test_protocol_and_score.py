@@ -86,6 +86,30 @@ def test_compact_round_trip(tmp_path):
     assert d["labels"].sum() == 4
 
 
+def test_compact_keeps_image_scores_at_full_precision(tmp_path):
+    """Scores 1e-12 apart stay distinct (float32 would make them a tie) and round-trip bit-exactly."""
+    scores = np.array([0.5, 0.5 + 1e-12, 0.25, 0.75], np.float64)
+    compact.save(tmp_path / "s.npz", ["a", "b", "c", "d"], scores, [1, 0, 0, 1])
+    d = compact.load(tmp_path / "s.npz")
+    assert d["scores"].dtype == np.float64 and np.array_equal(d["scores"], scores)
+    assert len(set(np.float32(scores).tolist())) == 3  # the tie float32 storage (evaluator 1.0.0) created
+
+
+def test_float32_rounding_would_change_image_metrics_and_float64_does_not(tmp_path):
+    """A normal and an anomalous image 1e-9 apart: exact order -> I-AUROC 100; a float32 tie -> 94.4 (AUC counts a tie
+    as half). The benchmark row must equal scikit-learn on the method's own float64 scores."""
+    from sklearn.metrics import roc_auc_score
+
+    scores = np.array([0.1, 0.2, 0.3, 0.3 + 1e-9, 0.9, 0.95], np.float64)
+    labels = np.array([0, 0, 0, 1, 1, 1])
+    assert roc_auc_score(labels, np.float32(scores)) == pytest.approx(17 / 18)  # 1.0.0 storage
+    ids = [f"/x/test/{'bad' if lab else 'good'}/{k}.png" for k, lab in enumerate(labels)]
+    compact.save(tmp_path / "bottle.npz", ids, scores, labels)
+    row = score.score_file(tmp_path / "bottle.npz", source="s", variant="v", dataset="mvtec", cls="bottle",
+                           shots=0, seed=0)
+    assert row["I-AUROC"] == pytest.approx(100 * roc_auc_score(labels, scores)) == pytest.approx(100.0)
+
+
 def test_compact_rejects_wrong_map_format(tmp_path):
     with pytest.raises(ValueError, match="float16"):
         compact.save(tmp_path / "x.npz", ["a"], [0.1], [0], maps=np.zeros((1, 256, 256), np.float32))
@@ -154,6 +178,15 @@ def test_aggregate_counts_seeds_with_pixel_metrics_separately():
     out = score.aggregate(rows)[0]
     assert out["n_seeds_image"] == 2 and out["n_seeds_pixel"] == 1
     assert out["P-AUROC"] == pytest.approx(90.0) and math.isnan(out["P-AUROC_sd"])
+
+
+def test_aggregate_reports_the_versions_of_the_rows_it_averaged():
+    base = {"source": "s", "variant": "v", "dataset": "btad", "shots": 1, "class": "01", "testset": "canonical",
+            **dict.fromkeys(METRICS, 90.0)}
+    out = score.aggregate([{**base, "seed": "10", "evaluator_version": "1.0.0"},
+                           {**base, "seed": "20", "evaluator_version": "1.1.0"}])[0]
+    assert out["evaluator_version"] == "1.0.0 1.1.0"
+    assert score.aggregate([{**base, "seed": "10"}])[0]["evaluator_version"] == M.EVALUATOR_VERSION  # in-memory rows
 
 
 def test_cli_round_trip(tmp_path):

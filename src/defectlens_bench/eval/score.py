@@ -167,6 +167,7 @@ def aggregate(rows: list[dict]) -> list[dict]:
         means["_testset"] = "canonical" if all(r["testset"] == "canonical" for r in rs) else \
             "; ".join(sorted({r["testset"] for r in rs if r["testset"] != "canonical"}))[:300]
         means["_note"] = "; ".join(sorted({r.get("note", "") for r in rs if r.get("note")}))
+        means["_versions"] = {r.get("evaluator_version") or EVALUATOR_VERSION for r in rs}
         by_run[(src, var, ds, shots)].append((seed, means))
     out = []
     for (src, var, ds, shots), seeds in sorted(by_run.items()):
@@ -174,7 +175,7 @@ def aggregate(rows: list[dict]) -> list[dict]:
                "seeds": " ".join(sorted(s for s, _ in seeds)), "n_classes": seeds[0][1]["_n_classes"],
                "testset": "; ".join(sorted({m["_testset"] for _, m in seeds})),
                "note": "; ".join(sorted({m["_note"] for _, m in seeds if m["_note"]})),
-               "evaluator_version": EVALUATOR_VERSION}
+               "evaluator_version": " ".join(sorted(set().union(*(m["_versions"] for _, m in seeds))))}
         for m in METRICS:
             vals = [s[m] for _, s in seeds if not math.isnan(s[m])]
             row[m] = float(np.mean(vals)) if vals else math.nan

@@ -2,7 +2,10 @@
 
 What: one `<class>.npz` per class with
   ids    (N,) str      image id (relative path within the dataset)
-  scores (N,) float32  the method's own image anomaly score (higher = more anomalous)
+  scores (N,) float64  the method's own image anomaly score (higher = more anomalous), at full precision: rounding
+                       to float32 turns near-equal scores into ties and changes the image metrics (MRAD's recorded
+                       DAGM Class3 scores: I-AP 71.126 -> 71.106). Files written before evaluator 1.1.0, and by
+                       AdaptCLIP-Repro / AnomalyVFM-Repro, hold float32 (those methods' own score precision).
   labels (N,) uint8    1 = anomalous image
   maps   (N, 256, 256) float16  anomaly map, bilinear-resized (antialiased when shrinking), optional
   masks  (N, 256, 32)  uint8    np.packbits of the (N, 256, 256) bool ground-truth masks along the last axis
@@ -43,7 +46,7 @@ def load(path: Path) -> dict[str, np.ndarray]:
 
 def save(path: Path, ids, scores, labels, maps=None, masks=None) -> dict:
     """Write one class file from arrays already at 256 x 256 (maps float16, masks bool). Returns its manifest entry."""
-    arrays = {"ids": np.asarray(ids, dtype=str), "scores": np.asarray(scores, dtype=np.float32).ravel(),
+    arrays = {"ids": np.asarray(ids, dtype=str), "scores": np.asarray(scores, dtype=np.float64).ravel(),
               "labels": np.asarray(labels, dtype=np.uint8).ravel()}
     if maps is not None:
         maps = np.asarray(maps)

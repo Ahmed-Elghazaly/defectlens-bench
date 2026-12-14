@@ -31,15 +31,37 @@ def load_rows() -> list[dict]:
     for f in sorted((ROOT / "benchmark/results").glob("*/per_class.csv")):
         with open(f, newline="") as fh:
             rows += [{**r, "_run": f.parent.name} for r in csv.DictReader(fh)]
+    check_unique(rows)
     return rows
 
 
+def check_unique(rows: list[dict]) -> None:
+    """One row per (source, variant, dataset, class, shots, seed) across all runs. A setting scored twice (e.g.
+    image-only from saved scores and again with its maps) would otherwise be averaged as two classes; the run that
+    is superseded must drop it (e.g. benchmark/adapters/image_scores.py once maps of those seeds are scored)."""
+    seen: dict[tuple, str] = {}
+    dups = []
+    for r in rows:
+        key = (r["source"], r["variant"], r["dataset"], r["class"], str(r["shots"]), str(r["seed"]))
+        if key in seen:
+            dups.append((*key, seen[key], r.get("_run", "")))
+        seen.setdefault(key, r.get("_run", ""))
+    if dups:
+        raise SystemExit(f"{len(dups)} settings are scored in more than one row, e.g. {dups[:3]}")
+
+
 def draws_status(r: dict) -> str:
+    """Which reference images a summary row used. Transductive rows (SubspaceAD's batch zero-shot fits its PCA on the
+    class's test images; the enhancement's transductive rows take its most normal-looking test images) are named
+    first: shots = 0 there does not mean no test image was seen. Standard draws = benchmark/draws.csv: AdaptCLIP's
+    recorded lists (where draws.csv comes from) and the re-runs named '...standard-draws' that read draws.csv."""
+    if r["variant"].startswith("T-batch") or "transductive" in r["variant"]:
+        return "transductive (the class's own test images, no labels)"
     if int(r["shots"]) == 0:
         return "n/a (zero-shot)"
     if r["dataset"] not in FEW_SHOT_DATASETS:
         return "not canonical (no train split)"
-    if set(r["seeds"].split()) == STANDARD_SEEDS and r["source"] == "adaptclip":
+    if set(r["seeds"].split()) == STANDARD_SEEDS and (r["source"] == "adaptclip" or "standard-draws" in r["variant"]):
         return "standard (benchmark/draws.csv)"
     return "own draws"
 

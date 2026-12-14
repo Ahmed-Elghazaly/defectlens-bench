@@ -65,3 +65,23 @@ Hugging Face ezzkeleg/mrad-visa-to-mvtec and in the public output of Kaggle ahme
 trained only for VisA (public output of ahmed03aymann/mrad-reverse-visa-gpu).
 Decision: re-run MRAD from those public outputs (checkpoint SHA-256 checked against stage 2's records); nothing is
 needed from Ahmed Ayman. methods/mrad/README.md and the image-score adapter's note corrected.
+
+## 2026-12-14 Evaluator 1.1.0: image scores kept at float64; re-run imports and parity checks
+Source: technical   Supersedes: the "float32 scores" line of compact.py (v1.0.0)
+Context: checking the benchmark evaluator against MRAD's own recorded per-class metrics showed I-AP differences up to
+0.021 points (DAGM Class3). Cause: compact.save rounded image scores to float32, which turned near-equal MRAD scores
+into ties (574 -> 572 distinct scores); MRAD's float64 scores give exactly MRAD's own value (71.1264 vs 71.1059).
+Options: keep float32 and document the drift; store float64 (8 bytes per image).
+Decision: compact files keep float64 scores; EVALUATOR_VERSION 1.1.0; rows carry their version and summary rows list
+the versions they average. results/image_scores re-scored (28 MRAD values changed, all others identical); the MRAD
+Kaggle re-run (started under 1.0.0) gets its image metrics from MRAD's own float64 score files at import, after
+checking they cover the row's images and labels and round to the class file's scores (benchmark/import_run.py).
+P7 rows (AdaptCLIP / AnomalyVFM float32 scores) are unchanged under 1.1.0 and keep their 1.0.0 label until re-scored.
+Evidence: tests/eval (float64 round trip; a float32 tie changes I-AUROC); after the fix the benchmark evaluator equals
+MRAD's own recorded image metrics within 0.0001 points (70 classes x 6 metrics, stages 1 and 3); the recorded
+checkpoint SHA-256 of every MRAD metric file equals the re-run's pins.
+Consequences: the eval-code bundle is rebuilt before SubspaceAD v2 and the enhancement job are pushed. MRAD's own
+metric files written inside the re-run use empty masks (the runner gives MRAD's loader no mask paths; the benchmark
+scores pixels on the canonical masks), so only the recorded ones serve as MRAD's own reference
+(benchmark/check_parity.py). Also recorded: the D1 archive fix (MVTec AD is .tar.xz; SubspaceAD v1 failed after 39
+GPU minutes) and the CPU preflight that now runs every GPU runner on the real inputs before a GPU push.
