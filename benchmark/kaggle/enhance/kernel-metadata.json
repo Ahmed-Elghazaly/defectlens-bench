@@ -1,0 +1,29 @@
+{
+  "id": "nanonanite/defectlens-bench-enhance",
+  "title": "defectlens-bench-enhance",
+  "code_file": "main.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "nanonanite/anomalyvfm-repro-code",
+    "nanonanite/anomalyvfm-repro-polyp",
+    "mhskjelvareid/dagm-2007-competition-dataset-optical-inspection",
+    "nanonanite/defectlens-bench-eval-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "nanonanite/anomalyvfm-repro-evalsets",
+    "nanonanite/adaptclip-repro-data",
+    "nanonanite/adaptclip-repro-data2",
+    "nanonanite/anomalyvfm-repro-medical",
+    "nanonanite/adaptclip-repro-data3",
+    "nanonanite/defectlens-bench-canonical-masks",
+    "nanonanite/anomalyvfm-repro-weights",
+    "nanonanite/defectlens-v1-goodphoto"
+  ],
+  "model_sources": []
+}

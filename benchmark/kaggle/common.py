@@ -5,11 +5,17 @@ locked venv, patched official tree; every input checked against the manifests re
 extracted and linked where the official loaders look; its data check), optionally extracts AdaptCLIP's D1 archives
 (MVTec AD and VisA training images), and lists every class's test images with the official loaders (no image is
 decoded). Returns {"roots": dataset roots, "tests": {loader name: {class: [[id, absolute file], ...]}},
-"clip": AdaptCLIP's verified ViT-L-14-336px.pt}.
+"clip": AdaptCLIP's verified ViT-L-14-336px.pt, "py" / "env": the locked venv's python and environment, "tree": the
+patched official tree, "bundle": the materialized AnomalyVFM-Repro bundle}. build_jobs(prep, data) turns the lists into
+one job per class with the canonical labels and, for the few-shot sets, the checked reference images of every standard
+draw (benchmark/draws.csv).
 Why: every benchmark run reads the same verified copies in the same order (benchmark/README.md). The SubspaceAD
-run (benchmark/kaggle/subspacead/main.py) carries an identical inline copy of this code.
+run (benchmark/kaggle/subspacead/main.py) carries an inline copy of this code, as pushed: build_jobs, check_reference
+and the helpers are identical; setup here adds only the extract_d1 switch (default True = that run's behaviour), the
+check of AdaptCLIP's CLIP weights and the extra return values (tests/benchmark/test_kaggle_runners.py).
 """
 
+import csv
 import json
 import sys
 from pathlib import Path
@@ -160,7 +166,7 @@ def setup(status, extract_d1: bool = True) -> dict:
     if assets.sha256_file(clip) != d1["clip"]["sha256"]:
         raise RuntimeError("CLIP weights differ from AdaptCLIP's DATA_MANIFEST.json")
     return {"roots": {k: str(v) for k, v in roots.items()}, "tests": json.loads((TMP / "tests.json").read_text()),
-            "clip": str(clip)}
+            "clip": str(clip), "py": str(py), "env": dict(env), "tree": str(tree), "bundle": str(B)}
 
 
 def same_manifest(found: Path, committed: Path) -> None:
@@ -195,3 +201,53 @@ def single(hits: list, what: str):
     return hits[0]
 
 
+def build_jobs(prep: dict, data: Path) -> list[dict]:
+    """One job per class: test images (canonical order of the loader, labels from benchmark/testsets) and, for the 7
+    few-shot sets, the reference images of every (k, seed) from benchmark/draws.csv, all checked."""
+    from defectlens_bench.eval.protocol import FEW_SHOT_DATASETS, canonical, norm_id
+    from defectlens_bench.eval.score import load_testsets
+
+    testsets = load_testsets(data / "testsets")
+    draws: dict = {}
+    with open(data / "draws.csv", newline="") as fh:
+        for r in csv.DictReader(fh):
+            draws.setdefault((r["dataset"], r["class"]), {}).setdefault((int(r["shots"]), r["seed"]), []).append(
+                (int(r["rank"]), r["path"]))
+    jobs = []
+    for name, classes in prep["tests"].items():
+        for cls, items in classes.items():
+            ds, c = canonical(name, cls)
+            canon = testsets[(ds, c)]
+            ids = [norm_id(i, ds) for i, _ in items]
+            if sorted(ids) != sorted(canon) or len(set(ids)) != len(ids):
+                raise RuntimeError(f"{ds}/{c}: the loader's images are not the canonical test set")
+            job = {"loader": name, "cls": cls, "ds": ds, "c": c, "ids": [i for i, _ in items],
+                   "files": [f for _, f in items], "labels": [canon[i] for i in ids], "refs": {}}
+            if ds in FEW_SHOT_DATASETS:
+                root = Path(prep["roots"][ds])
+                test_files = {str(Path(f).resolve()) for f in job["files"]}
+                for (k, seed), ranked in sorted(draws[(ds, c)].items()):
+                    paths = [str((root / p).resolve()) for _, p in sorted(ranked)]
+                    for p in paths:
+                        check_reference(ds, Path(p), test_files)
+                    job["refs"][f"{k}_{seed}"] = paths
+            jobs.append(job)
+    return jobs
+
+
+def check_reference(ds: str, p: Path, test_files: set) -> None:
+    if not p.is_file():
+        raise RuntimeError(f"reference {p} missing")
+    if str(p) in test_files:
+        raise RuntimeError(f"reference {p} is a test image")
+    if ds == "ksdd2":
+        import numpy as np
+        from PIL import Image
+
+        gt = p.with_name(p.stem + "_GT.png")
+        if gt.exists() and np.asarray(Image.open(gt)).any():
+            raise RuntimeError(f"KSDD2 reference {p} is defective")
+    if ds == "dagm" and (p.parent / "Label" / f"{p.stem}_label.PNG").exists():
+        raise RuntimeError(f"DAGM reference {p} has a defect label")
+    if "/train/" not in str(p).lower() and "/data/images/normal/" not in str(p).lower():
+        raise RuntimeError(f"reference {p} is not a training / normal image")
