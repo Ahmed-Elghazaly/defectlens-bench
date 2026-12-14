@@ -1,0 +1,8 @@
+source,rerun_variant,reference,dataset,classes_compared,same_test_images,rerun_only,reference_only,mean_diff_I-AUROC,max_abs_diff_I-AUROC,max_abs_diff_image,mean_diff_P-AUROC,mean_diff_AUPRO@30,max_abs_diff_pixel,metrics_compared
+adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),btad,18,18,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),dagm,60,60,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),dtd_synthetic,72,72,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),ksdd2,6,6,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),mpdd,36,36,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+adaptclip,retrain-b2-seed10-aux-mvtec,recorded image scores superseded by results/p7_maps (same evaluator),visa,72,72,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+adaptclip,retrain-b2-seed10-aux-visa,recorded image scores superseded by results/p7_maps (same evaluator),mvtec,90,90,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR

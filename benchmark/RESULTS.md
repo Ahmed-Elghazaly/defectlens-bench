@@ -13,7 +13,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | MPDD | 76.31 | 85.73 | 85.79 | 67.88† | 80.43† | 79.89† | 80.65† | 80.95† | – |
 | BTAD | 92.25 | 93.62 | 93.61 | 86.30† | 92.66† | 92.22† | 93.49† | 93.56† | – |
 | DTD-Synthetic | 95.45 | 99.59 | 99.59 | 79.11† | 94.53† | 95.80† | 94.90† | 96.43† | – |
-| KolektorSDD | 98.21‡ | 96.54‡ | 96.55‡ | 92.58† | 95.72† | 92.06† | 96.28† | 92.35† | – |
+| KolektorSDD | 98.21‡ | 96.95 | 96.97 | 92.58† | 95.72† | 92.06† | 96.28† | 92.35† | – |
 | KolektorSDD2 | 96.65 | 97.26 | 97.24 | 90.32† | 92.99† | 92.24† | 92.27† | 92.54† | – |
 | DAGM 2007 | 97.64 | 99.90 | 99.90 | 78.38† | 98.09† | 98.47† | 98.48† | 98.82† | – |
 | HeadCT | 95.12 | 94.03 | 94.05 | 69.20† | 96.99† | 96.65† | – | – | – |
@@ -26,7 +26,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | Endo | – | – | – | – | – | – | – | – | – |
 | TN3K | – | – | – | – | – | – | – | – | – |
 | Liver CT (BMAD) | – | – | – | 60.01† | 64.83† | 64.80† | – | – | – |
-| **Industrial (8)** | – (7/8) | – (7/8) | – (7/8) | 80.84 | 91.13 | 90.98 | 91.42 | 91.65 | – (0/8) |
+| **Industrial (8)** | – (7/8) | 95.30 | 95.30 | 80.84 | 91.13 | 90.98 | 91.42 | 91.65 | – (0/8) |
 | **Few-shot sets (7)** | 90.85 | 95.06 | 95.06 | 79.16 | 90.47 | 90.83 | 90.73 | 91.55 | – (0/7) |
 | **Medical, image-level (4)** | – (3/4) | – (3/4) | – (3/4) | 78.58 | 89.20 | 89.20 | – (0/4) | – (0/4) | – (0/4) |
 
@@ -105,7 +105,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | MPDD | 75.63 | 90.26 | 90.30 | 73.78† | 82.93† | 81.41† | 82.68† | 82.65† | – |
 | BTAD | 93.56 | 96.06 | 95.97 | 90.34† | 96.17† | 94.65† | 96.54† | 95.71† | – |
 | DTD-Synthetic | 98.26 | 99.82 | 99.82 | 89.59† | 97.67† | 98.26† | 97.92† | 98.54† | – |
-| KolektorSDD | 95.60‡ | 83.74‡ | 83.78‡ | 72.58† | 76.53† | 67.47† | 76.86† | 61.98† | – |
+| KolektorSDD | 95.60‡ | 86.87 | 86.91 | 72.58† | 76.53† | 67.47† | 76.86† | 61.98† | – |
 | KolektorSDD2 | 91.03 | 89.02 | 88.91 | 82.70† | 86.22† | 85.54† | 85.76† | 86.24† | – |
 | DAGM 2007 | 91.40 | 99.80 | 99.80 | 57.82† | 94.11† | 94.69† | 95.23† | 95.79† | – |
 | HeadCT | 93.97 | 93.07 | 93.11 | 73.57† | 97.18† | 96.99† | – | – | – |
@@ -118,7 +118,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | Endo | – | – | – | – | – | – | – | – | – |
 | TN3K | – | – | – | – | – | – | – | – | – |
 | Liver CT (BMAD) | – | – | – | 51.89† | 57.49† | 57.01† | – | – | – |
-| **Industrial (8)** | – (7/8) | – (7/8) | – (7/8) | 79.34 | 89.44 | 88.19 | 89.70 | 88.18 | – (0/8) |
+| **Industrial (8)** | – (7/8) | 94.34 | 94.32 | 79.34 | 89.44 | 88.19 | 89.70 | 88.18 | – (0/8) |
 | **Few-shot sets (7)** | 90.61 | 95.40 | 95.38 | 80.31 | 91.28 | 91.15 | 91.53 | 91.93 | – (0/7) |
 | **Medical, image-level (4)** | – (3/4) | – (3/4) | – (3/4) | 78.61 | 87.60 | 87.32 | – (0/4) | – (0/4) | – (0/4) |
 
@@ -197,7 +197,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | MPDD | 95.94 | 96.86 | 96.84 | – | – | – | – | – | – |
 | BTAD | 94.41 | 89.36 | 89.27 | – | – | – | – | – | – |
 | DTD-Synthetic | 97.67 | 99.49 | 99.48 | – | – | – | – | – | – |
-| KolektorSDD | 98.26‡ | 98.21‡ | 98.19‡ | – | – | – | – | – | – |
+| KolektorSDD | 98.26‡ | 98.21 | 98.19 | – | – | – | – | – | – |
 | KolektorSDD2 | 98.59 | 99.14 | 99.12 | – | – | – | – | – | – |
 | DAGM 2007 | 95.32 | 99.36 | 99.36 | – | – | – | – | – | – |
 | HeadCT | – | – | – | – | – | – | – | – | – |
@@ -210,7 +210,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | Endo | 86.67 | 90.59 | 90.58 | – | – | – | – | – | – |
 | TN3K | 79.40 | 88.20 | 88.17 | – | – | – | – | – | – |
 | Liver CT (BMAD) | – | – | – | – | – | – | – | – | – |
-| **Industrial (8)** | – (7/8) | – (7/8) | – (7/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) |
+| **Industrial (8)** | – (7/8) | 96.27 | 96.24 | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) |
 | **Few-shot sets (7)** | 95.49 | 95.99 | 95.96 | – (0/7) | – (0/7) | – (0/7) | – (0/7) | – (0/7) | – (0/7) |
 | **Medical, pixel-level (6)** | 85.03 | 88.87 | 88.87 | – (0/6) | – (0/6) | – (0/6) | – (0/6) | – (0/6) | – (0/6) |
 
@@ -218,37 +218,40 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 94.38 ± 0.15 | – | – | – |
+| VisA | 97.12 ± 0.05 | – | – | – |
+| MPDD | 97.36 ± 0.26 | – | – | – |
+| BTAD | 96.88 ± 0.15 | – | – | – |
+| DTD-Synthetic | 97.60 ± 0.14 | – | – | – |
+| KolektorSDD2 | 98.55 ± 0.04 | – | – | – |
+| DAGM 2007 | 95.78 ± 0.12 | – | – | – |
+| **Few-shot sets (7)** | 96.81 ± 0.08 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 94.63 ± 0.06 | – | – | – |
+| VisA | 97.38 ± 0.02 | – | – | – |
+| MPDD | 97.56 ± 0.05 | – | – | – |
+| BTAD | 97.00 ± 0.06 | – | – | – |
+| DTD-Synthetic | 97.85 ± 0.11 | – | – | – |
+| KolektorSDD2 | 98.71 ± 0.06 | – | – | – |
+| DAGM 2007 | 96.04 ± 0.05 | – | – | – |
+| **Few-shot sets (7)** | 97.02 ± 0.02 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 94.93 ± 0.16 | – | – | – |
+| VisA | 97.52 ± 0.03 | – | – | – |
+| MPDD | 97.86 ± 0.12 | – | – | – |
+| BTAD | 97.10 ± 0.02 | – | – | – |
+| DTD-Synthetic | 98.03 ± 0.18 | – | – | – |
+| KolektorSDD2 | 98.76 ± 0.03 | – | – | – |
+| DAGM 2007 | 96.18 ± 0.05 | – | – | – |
+| **Few-shot sets (7)** | 97.20 ± 0.05 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Transductive (unlabelled test images used)
 
@@ -284,7 +287,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | MPDD | 25.56 | 35.87 | 35.75 | – | – | – | – | – | – |
 | BTAD | 44.25 | 33.98 | 33.82 | – | – | – | – | – | – |
 | DTD-Synthetic | 67.38 | 77.69 | 77.70 | – | – | – | – | – | – |
-| KolektorSDD | 58.15‡ | 2.05‡ | 2.02‡ | – | – | – | – | – | – |
+| KolektorSDD | 58.15‡ | 2.05 | 2.02 | – | – | – | – | – | – |
 | KolektorSDD2 | 68.48 | 67.65 | 67.45 | – | – | – | – | – | – |
 | DAGM 2007 | 52.23 | 66.51 | 66.53 | – | – | – | – | – | – |
 | HeadCT | – | – | – | – | – | – | – | – | – |
@@ -297,7 +300,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | Endo | 51.84 | 60.14 | 60.17 | – | – | – | – | – | – |
 | TN3K | 38.83 | 53.89 | 53.84 | – | – | – | – | – | – |
 | Liver CT (BMAD) | – | – | – | – | – | – | – | – | – |
-| **Industrial (8)** | – (7/8) | – (7/8) | – (7/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) |
+| **Industrial (8)** | – (7/8) | 45.00 | 44.92 | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) |
 | **Few-shot sets (7)** | 45.99 | 51.14 | 51.05 | – (0/7) | – (0/7) | – (0/7) | – (0/7) | – (0/7) | – (0/7) |
 | **Medical, pixel-level (6)** | 49.40 | 59.15 | 59.22 | – (0/6) | – (0/6) | – (0/6) | – (0/6) | – (0/6) | – (0/6) |
 
@@ -305,37 +308,40 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 54.45 ± 1.17 | – | – | – |
+| VisA | 37.47 ± 0.17 | – | – | – |
+| MPDD | 33.36 ± 3.37 | – | – | – |
+| BTAD | 61.30 ± 0.94 | – | – | – |
+| DTD-Synthetic | 76.19 ± 0.59 | – | – | – |
+| KolektorSDD2 | 70.45 ± 0.52 | – | – | – |
+| DAGM 2007 | 65.38 ± 0.13 | – | – | – |
+| **Few-shot sets (7)** | 56.94 ± 0.56 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 55.63 ± 0.74 | – | – | – |
+| VisA | 39.53 ± 0.92 | – | – | – |
+| MPDD | 34.83 ± 0.88 | – | – | – |
+| BTAD | 61.68 ± 0.70 | – | – | – |
+| DTD-Synthetic | 77.05 ± 0.36 | – | – | – |
+| KolektorSDD2 | 70.62 ± 0.33 | – | – | – |
+| DAGM 2007 | 66.50 ± 0.30 | – | – | – |
+| **Few-shot sets (7)** | 57.98 ± 0.24 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 57.64 ± 1.06 | – | – | – |
+| VisA | 40.72 ± 0.80 | – | – | – |
+| MPDD | 37.20 ± 1.38 | – | – | – |
+| BTAD | 63.03 ± 0.35 | – | – | – |
+| DTD-Synthetic | 77.98 ± 0.25 | – | – | – |
+| KolektorSDD2 | 70.98 ± 0.20 | – | – | – |
+| DAGM 2007 | 67.10 ± 0.14 | – | – | – |
+| **Few-shot sets (7)** | 59.24 ± 0.35 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Transductive (unlabelled test images used)
 
@@ -371,7 +377,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | MPDD | 88.98 | 90.41 | 90.33 | – | – | – | – | – | – |
 | BTAD | 72.41 | 60.40 | 60.20 | – | – | – | – | – | – |
 | DTD-Synthetic | 93.45 | 97.72 | 97.72 | – | – | – | – | – | – |
-| KolektorSDD | 89.00‡ | 88.31‡ | 88.17‡ | – | – | – | – | – | – |
+| KolektorSDD | 89.00‡ | 88.31 | 88.17 | – | – | – | – | – | – |
 | KolektorSDD2 | 96.96 | 95.85 | 95.77 | – | – | – | – | – | – |
 | DAGM 2007 | 90.19 | 98.53 | 98.52 | – | – | – | – | – | – |
 | HeadCT | – | – | – | – | – | – | – | – | – |
@@ -384,7 +390,7 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 | Endo | 69.62 | 80.72 | 80.73 | – | – | – | – | – | – |
 | TN3K | 61.64 | 80.07 | 80.02 | – | – | – | – | – | – |
 | Liver CT (BMAD) | – | – | – | – | – | – | – | – | – |
-| **Industrial (8)** | – (7/8) | – (7/8) | – (7/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) |
+| **Industrial (8)** | – (7/8) | 88.72 | 88.64 | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) | – (0/8) |
 | **Few-shot sets (7)** | 88.13 | 88.77 | 88.70 | – (0/7) | – (0/7) | – (0/7) | – (0/7) | – (0/7) | – (0/7) |
 | **Medical, pixel-level (6)** | 70.94 | 82.16 | 82.18 | – (0/6) | – (0/6) | – (0/6) | – (0/6) | – (0/6) | – (0/6) |
 
@@ -392,37 +398,40 @@ Evaluator 1.2.0 (rows may carry older versions where scoring is unchanged; see s
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 89.54 ± 0.24 | – | – | – |
+| VisA | 91.76 ± 0.47 | – | – | – |
+| MPDD | 92.96 ± 0.51 | – | – | – |
+| BTAD | 75.17 ± 0.58 | – | – | – |
+| DTD-Synthetic | 93.76 ± 0.18 | – | – | – |
+| KolektorSDD2 | 96.03 ± 0.22 | – | – | – |
+| DAGM 2007 | 91.56 ± 0.09 | – | – | – |
+| **Few-shot sets (7)** | 90.11 ± 0.20 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 90.09 ± 0.09 | – | – | – |
+| VisA | 92.47 ± 0.21 | – | – | – |
+| MPDD | 93.56 ± 0.18 | – | – | – |
+| BTAD | 75.76 ± 0.39 | – | – | – |
+| DTD-Synthetic | 94.12 ± 0.31 | – | – | – |
+| KolektorSDD2 | 96.36 ± 0.12 | – | – | – |
+| DAGM 2007 | 92.17 ± 0.08 | – | – | – |
+| **Few-shot sets (7)** | 90.65 ± 0.10 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
 
 | Dataset | AdaptCLIP | SubspaceAD | V1 | V1 + add-on |
 |---|---|---|---|---|
-| MVTec AD | – | – | – | – |
-| VisA | – | – | – | – |
-| MPDD | – | – | – | – |
-| BTAD | – | – | – | – |
-| DTD-Synthetic | – | – | – | – |
-| KolektorSDD2 | – | – | – | – |
-| DAGM 2007 | – | – | – | – |
+| MVTec AD | 90.88 ± 0.36 | – | – | – |
+| VisA | 92.92 ± 0.14 | – | – | – |
+| MPDD | 94.31 ± 0.31 | – | – | – |
+| BTAD | 76.32 ± 0.20 | – | – | – |
+| DTD-Synthetic | 94.62 ± 0.18 | – | – | – |
+| KolektorSDD2 | 96.49 ± 0.25 | – | – | – |
+| DAGM 2007 | 92.50 ± 0.03 | – | – | – |
+| **Few-shot sets (7)** | 91.15 ± 0.07 | – (0/7) | – (0/7) | – (0/7) |
 
 ### Transductive (unlabelled test images used)
 

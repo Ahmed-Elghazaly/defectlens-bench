@@ -1,0 +1,513 @@
+{
+ "code_commit": "5b50634f6b767f834bff4e8698de1a919081a259",
+ "class_files": 750,
+ "rows": 750,
+ "non_canonical_rows": 4,
+ "manifests": [
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2btad/maps/1shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "565892e243a07e51ba564b98b74b58262365f8c3ae1a00bf090e7efbcbab5974"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2btad/maps/1shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "37f45d823172b287c49b5507ecb5f996f02f3fa28f7f125e9589bf82691c1f23"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2btad/maps/2shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "8e9b915b786716e53fab160044068f707c3ad5251577543e6e7bfd7eb590a3f1"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2btad/maps/2shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "43b4671bef9401d3e758f6205ed067d249752b536aaf122aa96a1b02ef218797"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2btad/maps/4shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "3fca5145f04f227b03a0840bec857456f21d9fb1163021298bf41a087bb674a9"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2btad/maps/4shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "e16845edbfc3b5607d196802968dc5c873b9968bf0df5bba375aa9f8961b2dd1"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dagm/maps/1shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "67a8a31c7d4671f8ba6a23687cb11a2759d78f8adef0614c4b92e11cb70b444f"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dagm/maps/1shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "e00cc28f3213d7ec23eeb78f2588d5516879341a9418016a1445e15cb45f4914"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dagm/maps/2shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "2d7ff97a6a725273c4f01eeaa3c5e16b93a0025db6e9b461e4542381592849d2"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dagm/maps/2shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "60d3ddb2dcad170cff7dfb6c6f4b5305606534e4bbfb6fa305f86a14176698b8"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dagm/maps/4shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "ed21c0b9e2cfc8dc23f2b18d77a1f5c0a0c4a3f267e979df7d2cdcecb388b575"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dagm/maps/4shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "93c5173bc5a899b0ecebbe0cdbcd17c978ce0265cec3e423861c6416420c85bb"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dtd/maps/1shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "4d7e11bb3c8b10915dbfe86a9eedbb96cd4166a770201060f840f6c216a5e4ab"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dtd/maps/1shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "d7daca86e83c644c9b2673ff5ad8db8aaad51fe099be8bc14cc26e6a162b00f5"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dtd/maps/2shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "a2f8bd94358b95ffb0a072bd2f249db35e7b5c096a6e47ae53ad2246937400d3"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dtd/maps/2shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "4b032746803dcca3250702bc62102465ecea163dc5f1eb0529037d12133dcc8c"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dtd/maps/4shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "ecb7ddad6e410a27da0941d9baca0452dd65757aa12768fd7fe980b55020fc57"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2dtd/maps/4shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "5b3072008ec388717f840e611e20289955dff660ce887ff975b72d050c71eb6f"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2ksdd2/maps/1shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "fd511cc5bbe9573ea4469a75a6d53f861729546cd0d9f0d90c8b515029e1fd71"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2ksdd2/maps/1shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "566773e553776e974a3f702c2d1bc651bbc48f3812c13bba253f00be0eba298e"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2ksdd2/maps/2shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "e351894e9b7036f9b1e4495eaa057609b9b83e4ef6b57b9e12f796b8bb884d5a"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2ksdd2/maps/2shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "8915aaa937b237ddc85b0e4902181a5e4ac45da7766b5370bb5b1bf6bb56479b"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2ksdd2/maps/4shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "08d301e5974c6362c2a7f550e714f73a84ae1e03f02d6157e9a4496346b9cc8a"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2ksdd2/maps/4shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "15c102e32cde3bcf11ca7bc392d6f35087fa45e74ecbe231ac2c1e50613e5801"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2mpdd/maps/1shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "1d4ae97b88d16865aaf5d42441ba85b56376cf9e58fe294c09dab6dba04ce91d"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2mpdd/maps/1shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "02003d609816016af68239c96be1168092a9d975c3c7db3978453c23c9809fa5"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2mpdd/maps/2shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "92c366d8dc217d31d3b34b189cc07cc62fc70d411b5c768852c2b811a14e5b97"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2mpdd/maps/2shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "9fa51bc00751239dbabdaacd9aae9c44fcd1cce4cd348a83faa6927b562410db"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2mpdd/maps/4shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "9e82281946ef24126c3356b4f0f8ffe1ddc5d1f63ae125021b29dc051c426da4"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2mpdd/maps/4shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "dbf9f1b2a6c2e7f3e0a1425b3b3328317782e8c4de9e9960e7fa7bd31c918343"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2visa/maps/1shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "f611f1cffa15dc16e9f9329c95670ebb26fd488d94d313cbd89ec82156fe094c"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2visa/maps/1shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "4222eb941c66513f36474c3d5448917bf6977e417526d2e1da4976d57de52cbd"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2visa/maps/2shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "878ba5d404c493ec93334ee66f1c99b8dfcfdf18326e468328574b627ed81554"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2visa/maps/2shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "867f271e727eefa797569b671ec023937473b1782d8ca742c533296d7e9bfb22"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2visa/maps/4shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "dc09279f21bb3efe0c03df8a5638aef98bc22d3f284324636d8daa878e3fca7d"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/mvtec2visa/maps/4shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "8a3e918c6d06bb7d35dda2c4f632a7cae3c7bad184032fbb30f36881944f0fbe"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/visa2mvtec/maps/1shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "5da12ecde4db0b14f202cd9be1eb1670d60c039030921d06d629fdd4948bb3af"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/visa2mvtec/maps/1shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "46ceb5884ded8f10486640d71bf98a940bdabe39e35fc76cd8666dd008b9f515"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/visa2mvtec/maps/2shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "03622c50bf71ba084bda2d451b3715097888b21ebfc0a5d10d5d35f95fb6383c"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/visa2mvtec/maps/2shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "4190c753c9b260ed59587dbce07b057b23c65aa8eec43dc09eda7b9d0d06ec9c"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/visa2mvtec/maps/4shot_seed20/MAPS_MANIFEST.json",
+   "sha256": "51039ae9128ffe4d24f3a29bb30adcbc009d198a051fb55d9db54b56defe8a5e"
+  },
+  {
+   "path": "defectlens-bench-adaptclip-maps/P7maps/visa2mvtec/maps/4shot_seed30/MAPS_MANIFEST.json",
+   "sha256": "5f42e5c0e37d88612afba9ab53cb4ca9395612bdc865096c5b131bbdda95d6c1"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2br35h/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "5dda9c7a96c31e49b179156f2233b752ca26070069b3452997768495c097da7d"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2br35h/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "786f093b43822af0bbb78cd24b491f2d1fad97e6f6275b20ff278ed6d3390446"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2br35h/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "d696824c94ff2fea23422a93e805c87decadba307665ba3f648b453ed219362a"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2br35h/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "d77467a212fcc60e58bf3aff64ed1226b7598a12874a5cac1775aa37018d400a"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2brainmri/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "72e8450a6f5feddfbd89ddfa7aa3714ac7becbdc858d403e0e9005db575eb394"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2brainmri/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "c7ea823ad6ab399fd5efe4cdb6eebec8c736289688350107242aa7dceb70f54d"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2brainmri/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "f7162fc5ae0f07ad846459d198d34d6e25e350923ac03a11cefe4c2267fcc868"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2brainmri/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "f5bf5c3930399c300d62a864a00bb7497e345ee3cf90eea1c0d7dfac5eefd111"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2btad/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "292f4dca8a493f17e58bafb9d3e92889784e29993bc9e7f772542344388d012d"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2btad/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "f79c74b31bb12b32c0e58df629d81577302094a5b5399d724099cf7740a07ed8"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2btad/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "623b5fb9f0acaebeb50cbbbb83988a5f229f999470db95d809d1d1774b4bef24"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2btad/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "7a619f31a5e8bc3e58bf7640d5d4f8825df755bc6a0275d78c7545548d881d0f"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2clinicdb/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "0c0076e2eacc123e73e18ada33612a7703e7026fcc44b3d8c345cd9fb6a22922"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2colondb/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "c56aed1e8dab7aa021a7290d79fe719d3a5e89223159deea1d28fa8aa20b81a9"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2dagm/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "0e6aa216701f48d06543055086a79e07f4b1de26bd3910109c5e4286ca3f854b"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2dagm/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "98d9ac4251fee3947a1c9b585aebd6f7e767a5402af464e2d3bad1863d5b60f8"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2dagm/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "d24ff0d0a11ff2d7f90b5160390ee38968354714d9d920aac0282657cb2a1caf"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2dagm/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "8176af465e24f86b97976c7e273051cc411e7085c535e8584bb228a7d6edddba"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2dtd/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "84d02801476fc9b88dd95e610e3adc63cb9d22b3d9878a919eceddf7c7a7202d"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2dtd/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "b904af29c0316f9948f29da9206ada5ee3978fe96ca47ee728e0dc427d732945"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2dtd/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "6aebddaa29ae9fe7f82b41748e6985721b52584518fbdcb2859bd2510efa8f5b"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2dtd/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "df8a5eef6627dd488127a51a82a96f69c05857ab46f5049ed6c2a51d4dbff043"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2endo/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "5c65aa74272ef931bc2e2187d267296e196c5041dfeb1f8d92cbca0e40f0a6e0"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2headct/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "d927b91209d45e3fae17a901ac25f1904873f5770293632d0eb7c68112508599"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2headct/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "468589965f875789792a93f1cfa396d21a0cfc96b54fe2987d5fbe9fecbdc43d"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2headct/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "cfe92901cf0b3f3c75b14bc9c685db84b2935d4d5677cd5cdbde2ea1b6069a2a"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2headct/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "c305fbf5dfe1c1ad4921c6b558da35d78e234312245c96771c62d906c7a596d6"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2isic/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "c3335b5d8a2c1ceb2d0fbc22a6b1ce61fad8cb9dc6b969478e1c64fa617b8f0c"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2ksdd/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "753d313d002a72ed1712610547ad02ce6e52e1dd50139ca7f5681a970821c277"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2ksdd/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "0fa2a51fec57eee30000d61ea902a058d11327eacc90a4f8080978eba26215a1"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2ksdd/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "a8b2b61ef16ad3acd19dd9f0f4c47bce8fd35365855d0b4ee6e7c28522ff8631"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2ksdd/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "7557f2c712b69d41c157085bc5a7ac39d18cd6c0ba2e74f04e023d034888d8c6"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2ksdd2/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "12ca48f25b69d2d688f38dd483233933ffdaec2e3c48dfacb11877749f6e538e"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2ksdd2/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "8f37f874b4b92eb5deae08c7d948af31b4a1ef58235ca0ca69fa4cfd80f6722c"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2ksdd2/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "d286e5c71058b1e28c0a309b3ff1cb1e3c2fed328a43786679b17a001dcd11e2"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2ksdd2/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "4ea4f2b30b20d31d68f893f026fd823b8a2ef2da2e3bbe0513cf0af67c1c9828"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2kvasir/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "0683f21dc4fecf353c7bebe57f2c5defe0cd1c3665622a4c91a90596b6fb34c1"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2mpdd/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "21f24a0155db7f764a6e3aeb05fd4b66f5bb9e11d4b0d199186152f4424a9b1d"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2mpdd/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "71f12521a01bdfc0780744b43062c401ff32c3efe554d5453397fd769cd16916"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2mpdd/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "bcfed6a3346e316f1c672f2b3d21ecd1e7acdc58fc708be5482f0e5fb268c02e"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2mpdd/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "ca17353423ed3fa5f3900f16e42bb47e206b0ae1c1a2b39164d0977e7304d378"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2tn3k/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "9bbb6319e3fd0f3e1b6188ede44ea8edcdccf558e590ef88331e9eb27a743aad"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2visa/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "b02015b159980d4191a83981fb8208cb239ee51de63290ab414285769ebdbb1a"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2visa/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "9cb2d9c6da5a74759a71a8d071919c0c475d8b4c45578859b28e12a9ae83cc21"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2visa/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "cad2ae884a030ce00d29dd9f07edf81e626dd1c1d4b40a1ecbeba1dc1295d332"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/mvtec2visa/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "0631cd5a7daebbd374126386e0505040cf83bb157dc5a0c86921608a31aef7d9"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/visa2mvtec/maps/0shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "3f40337c224d8b02b3f76fa8ef9009a1143029666dee4a76fb59b20a968845b1"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/visa2mvtec/maps/1shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "11a8379b758a4f036f4118c7c4f58d51ed938a73db507a1d75160bcb8ddeaa92"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/visa2mvtec/maps/2shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "73b30ef6400097cddb539aedfb2f12d3b65fa8f1aad6a55e7bbe83bc89edc231"
+  },
+  {
+   "path": "notebooks/nanonanite/adaptclip-repro-gpu9/P7/visa2mvtec/maps/4shot_seed10/MAPS_MANIFEST.json",
+   "sha256": "c4a9a5113ed8734f2f0c885f0e9af2339c93cf11cf90c38e340b02feff536891"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/br35h/MAPS_MANIFEST.json",
+   "sha256": "e888c41af0e0c241f71f750263be08e932d4298bd7550b609f3a1986746be84f"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/brainmri/MAPS_MANIFEST.json",
+   "sha256": "d1e4a00d5d2a04daa3ab1f97d4b5d624ea80a31e48872bc59e368558c45cfc0e"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/btad/MAPS_MANIFEST.json",
+   "sha256": "d7c4489e963a91af75495a850445a257f9c4faf0fb90617096692cdae57685f3"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/cvc_clinicdb/MAPS_MANIFEST.json",
+   "sha256": "d2a4477973a5912d957ef168628186edf802b1a2903dfe0c0cf516c8cda94dc8"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/cvc_colondb/MAPS_MANIFEST.json",
+   "sha256": "568be927873025aeab8e2f5e67375d01890273ec8b4a5d305d7c15786e3400b9"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/dagm/MAPS_MANIFEST.json",
+   "sha256": "958a3fab9efd75da0bf09ab0669384e6c19461ea20007c4eed1bb5604879a7f1"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/dtd/MAPS_MANIFEST.json",
+   "sha256": "5845cba678fcd569c43eba4257a1643ddb59dd99be6add09961e7a3e08b682f3"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/endo/MAPS_MANIFEST.json",
+   "sha256": "5f142592c8aa8f1355665bbcc90f56db6cdb883fe88f9843f4a1d717c57c7b98"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/headct/MAPS_MANIFEST.json",
+   "sha256": "5492b9d671f59ca6afd4b1c87ad7b0a68ebabfaec72913b64c2659c5300f691b"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/isic/MAPS_MANIFEST.json",
+   "sha256": "e12b2900c53d103d0a53ae6252e94911262af3344f05fe17713d3012d4b70fb7"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/ksdd/MAPS_MANIFEST.json",
+   "sha256": "eaa6d46fdb14bc6f3da88b571229c98c015f3cab547e3ee62ecc792a48d474d4"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/ksdd2/MAPS_MANIFEST.json",
+   "sha256": "ca542307c828940e7d8e9a721b9b4ca85de789b5985c659216493b923bf4aecb"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/kvasir/MAPS_MANIFEST.json",
+   "sha256": "3d72a3c239c7a880989f9a7f07fd001524d288c5cd3a292303802d9182fa48d8"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/mpdd/MAPS_MANIFEST.json",
+   "sha256": "6c1770ad2de968861b88402aad9104e35720c15a600bfd58c6c61631aadea731"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/mvtec_ad/MAPS_MANIFEST.json",
+   "sha256": "e86070e0032c694b80aae63512c195443be3c9b5005f6cf2fbf5685594baab91"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/thyro/MAPS_MANIFEST.json",
+   "sha256": "068c33f5088078ad859d0a80bad32d1e178f0178f0411bf22be322468228dc05"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/code/visa/MAPS_MANIFEST.json",
+   "sha256": "dd3aaa7f1d6bf7c2109bcf5f8ca817bbf278bac10660c3a27cb035666d277c34"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/br35h/MAPS_MANIFEST.json",
+   "sha256": "d0a8905c998355dd7fbd27448d9b8c73de4e1054a74ffcbcdba4b32a65367bc6"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/brainmri/MAPS_MANIFEST.json",
+   "sha256": "9c9e7251383bab169f2284a7d8a30c5f43950227c12203f129872b9af2d15f26"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/btad/MAPS_MANIFEST.json",
+   "sha256": "c9c6e9164e3c48041c7099e02d4f9168ddb46af3eb6a5aae10209638caeb5340"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/cvc_clinicdb/MAPS_MANIFEST.json",
+   "sha256": "933575c95ecae5fa4da965d901ee40d02ecfdee1943d94fb5133fd761c4ee349"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/cvc_colondb/MAPS_MANIFEST.json",
+   "sha256": "5f8b87a0a8769cca139c7db5246bf1211c75e391a9fa9e94683764202519b028"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/dagm/MAPS_MANIFEST.json",
+   "sha256": "2f237cee0853433679f335292be8368c7404df54c2d356b23880dcdee30690ba"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/dtd/MAPS_MANIFEST.json",
+   "sha256": "0af697a71331447310c030ba91b1b3ecfa7369dff9c6403de37c2b30fa133f7e"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/endo/MAPS_MANIFEST.json",
+   "sha256": "83ddf5b4451f8a7ef7eabc185d1e79ad8907f15f28b8268a4772f5ad5ed6573e"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/headct/MAPS_MANIFEST.json",
+   "sha256": "927acecebc58d82bfc8761304411b4e7be1f31b67833a401fe568ece7d8f3783"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/isic/MAPS_MANIFEST.json",
+   "sha256": "f8eddf22306f300d552f993087e7d81df3521d7e3fd2a9007735fdfc693a566c"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/ksdd/MAPS_MANIFEST.json",
+   "sha256": "1e183e243a7fdf475bfe9277afb060563d18dc40c85e6d9cb7ed8235ef05b202"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/ksdd2/MAPS_MANIFEST.json",
+   "sha256": "a3252e8b77e7d69195667a22a8fc71ea836557f57be639c8eb2d87a3141618e1"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/kvasir/MAPS_MANIFEST.json",
+   "sha256": "d0ba3127f451fb560fdda9f742fa4efaf50cf51147fc2468e0de9d69f77f9870"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/mpdd/MAPS_MANIFEST.json",
+   "sha256": "d59f8329275e5f12cd6b24b0a5e8256303f89afefdfda48987d5fad6390fc938"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/mvtec_ad/MAPS_MANIFEST.json",
+   "sha256": "66f362294474b5b9743d2b7deac4fd8aeda4c4673e38c19c4ef8f27b39cffa1e"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/thyro/MAPS_MANIFEST.json",
+   "sha256": "efa99b1854b485bab22f34b4aecaa5c578b0d4159e0109ad4ab9f799146a3525"
+  },
+  {
+   "path": "notebooks/nanonanite/anomalyvfm-repro-gpu8/maps/released/visa/MAPS_MANIFEST.json",
+   "sha256": "e3440eaf851f1bb7ec36a60b1edfb5236d471c6b40341b1062b6f21e167af85c"
+  }
+ ],
+ "wall_seconds": 634.0
+}
