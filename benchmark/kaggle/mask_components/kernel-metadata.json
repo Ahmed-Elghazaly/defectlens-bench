@@ -1,0 +1,18 @@
+{
+ "id": "nanonanite/defectlens-bench-mask-components",
+ "title": "defectlens-bench-mask-components",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "true",
+ "dataset_sources": ["nanonanite/anomalyvfm-repro-code", "nanonanite/anomalyvfm-repro-polyp",
+                     "mhskjelvareid/dagm-2007-competition-dataset-optical-inspection",
+                     "nanonanite/defectlens-bench-eval-code"],
+ "competition_sources": [],
+ "kernel_sources": ["nanonanite/anomalyvfm-repro-evalsets", "nanonanite/adaptclip-repro-data",
+                    "nanonanite/adaptclip-repro-data2", "nanonanite/anomalyvfm-repro-medical",
+                    "nanonanite/adaptclip-repro-data3"],
+ "model_sources": []
+}
