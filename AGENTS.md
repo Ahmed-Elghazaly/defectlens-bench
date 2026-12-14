@@ -18,6 +18,8 @@ dataset description and (next) one shared evaluator. Owner: Ahmed Tamer. Contrib
    check), unverified.
 4. **Say what was not done.** Skipped steps, untested code and unverified claims are written down (STATE.md, README).
 5. **No test-set tuning presented as a fair result.** Anything chosen after seeing test numbers is labelled exploratory.
+6. **A difference is real only beyond its noise.** Two methods differ on a dataset only when the paired bootstrap
+   interval of the difference excludes 0 (`benchmark/BOOTSTRAP.csv`, B = 1000, images as clusters; DECISIONS 2026-12-14).
 
 ## 3. Layout rules
 - `methods/<name>/` has the same sub-folders for every method: `src/`, `tests/`, `notebooks/`, `results/`, `docs/`,

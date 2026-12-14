@@ -1,4 +1,4 @@
-"""Paired cluster-bootstrap confidence intervals for the difference between two methods (AGENTS.md section 5).
+"""Paired cluster-bootstrap confidence intervals for the difference between two methods (AGENTS.md section 2, rule 6).
 
 What: paired_diff(a, b) for one dataset. a, b: {class: (ids, scores, labels)} of two methods on the same test images
 (matched by normalized id; labels must agree). Each of B draws resamples every class's test images with replacement,

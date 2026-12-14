@@ -15,7 +15,7 @@ Per-image scores of a row come from (first that exists):
 Every row's scores, with the labels the evaluator used (canonical when the row says so), must give back the row's
 I-AUROC to 1e-5, or the row is left out and counted (proof each score file is the one that was scored).
 A pair is skipped (and listed with the reason) when either side lacks per-image scores or a canonical test set.
-Why: a difference in RESULTS.md is reported as real only if its interval excludes 0 (AGENTS.md section 5).
+Why: a difference in RESULTS.md is reported as real only if its interval excludes 0 (AGENTS.md section 2, rule 6).
 Usage: PYTHONPATH=src python benchmark/bootstrap_run.py
 """
 
