@@ -3,7 +3,8 @@
 What: reads benchmark/results/p7_maps/kaggle_vN/ (the Kaggle run's per_class.csv and ids.csv, imported unchanged) and
 writes benchmark/results/p7_maps/per_class.csv: the Kaggle rows with `testset` and `ids_sha256` recomputed with the
 current id rule (protocol.norm_id) against benchmark/testsets (benchmark/make_testsets.py).
-The metrics are not touched (they do not depend on how ids are matched).
+The metrics are not touched (they do not depend on how ids are matched). AdaptCLIP's KSDD rows (its paper's 340
+strips) are renamed to the variant "...-340strips", so they never share a setting with the canonical whole-image run.
 Why: the id rule was refined after the run (VisA's two folder layouts); redoing only the id checks needs no new run.
 Usage: PYTHONPATH=src python benchmark/recheck_p7.py [kaggle_vN]   (the imported run folder; default kaggle_v4)
 """
@@ -53,6 +54,8 @@ def main() -> None:
             labels = [int(x) for x in canonical_labels(ids, labels, canon, r["dataset"])[0]]
         r["testset"] = compare_testset(ids, labels, canon, r["dataset"])
         r["ids_sha256"] = ids_digest(ids, labels, r["dataset"])
+        if r["source"] == "adaptclip" and r["dataset"] == "ksdd":  # its paper's 340 strips, not the canonical 399
+            r["variant"] += "-340strips"  # images: a variant of its own (the canonical run is benchmark/kaggle/gap)
     write_csv(ROOT / "benchmark/results/p7_maps/per_class.csv", rows, ROW_FIELDS)
     other = sorted({(r["source"], r["dataset"], r["testset"][:60]) for r in rows if r["testset"] != "canonical"})
     print(f"{len(rows)} rows; not canonical:", other)

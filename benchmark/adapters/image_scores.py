@@ -53,7 +53,8 @@ def adaptclip() -> list[dict]:
         with open(f, newline="") as fh:
             rows = list(csv.DictReader(fh))
         for cls, rs in _by(rows, "cls_name").items():
-            out.append({"source": "adaptclip", "variant": f"retrain-b2-seed10-aux-{aux}", "dataset": target,
+            strips = "-340strips" if target == "ksdd" else ""  # not the canonical 399 images: its own variant
+            out.append({"source": "adaptclip", "variant": f"retrain-b2-seed10-aux-{aux}{strips}", "dataset": target,
                         "class": cls, "shots": shots, "seed": str(seed), "note": note,
                         "ids": [r["img_path"] for r in rs], "scores": [float(r["score"]) for r in rs],
                         "labels": [int(r["label"]) for r in rs]})
