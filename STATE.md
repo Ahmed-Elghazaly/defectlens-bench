@@ -50,8 +50,11 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   staging) and Kaggle-only (P7 + P7maps compact files, MRAD v2 / SubspaceAD v3 kept maps) -> a CPU kernel for those.
   SubspaceAD seeds 20/30 per-image scores were not kept (metrics only): few-shot uncertainty there = SD over seeds.
   DONE 12-14: benchmark/bootstrap.py core (paired, stratified, I-AUROC; tests/benchmark/test_bootstrap.py, 11 tests).
-  NEXT: a driver that loads two methods' per-image scores per dataset (compact files / MRAD json / enhance raw) and
-  writes benchmark/BOOTSTRAP.csv; run it on a Kaggle CPU kernel next to the Kaggle-only class files.
+  RUNNING: nanonanite/defectlens-bench-scores-extract v1 (CPU, commit 1e99a72): ids/scores/labels of every
+  Kaggle-only class file + INDEX.csv (sha256 of the original = rows' file_sha256). NEXT: download it (small), then a
+  local driver benchmark/bootstrap_run.py: per (regime, dataset) pair of make_results columns, scores by row
+  file_sha256 (extract / staging class files / MRAD json / enhance raw via enhance.class_rows with masks=None)
+  -> benchmark/BOOTSTRAP.csv (+ RESULTS.md marks for significant differences).
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
