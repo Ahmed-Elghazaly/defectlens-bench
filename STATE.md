@@ -37,8 +37,8 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
     gap-preflight v2 PASSED (all 6 steps on the real inputs).
   DONE + imported later: mrad-liver (recovered), subspacead v3 (results/subspacead, 600 rows).
   DONE + imported: adaptclip_gap, subspacead_liver (HF upload of its maps running 17:45 UTC).
-  STUCK QUEUED since 13:10 UTC with both accounts idle: nanonanite anomalyvfm-liver v2, hamadacghcvg enhance-liver v1.
-    NEEDS OWNER: cancel both; then re-push one at a time and check each reaches RUNNING within ~10 min.
+  RUNNING (17:56 UTC, friend's account, started at once): hamadacghcvg enhance-liver v2, anomalyvfm-liver v1.
+    nanonanite anomalyvfm-liver v3 stuck QUEUED (3rd time for that notebook); if it starts it only repeats the run.
   Import: kernels output --file-pattern small files; import_run.py; build_table; check_parity; make_results;
     upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
   FINDING (DECISIONS 12-14, README section 2): AUPRO@30 at 256 px is up to 17 points above native 518 px on Kvasir /
