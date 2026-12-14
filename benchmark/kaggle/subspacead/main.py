@@ -20,6 +20,7 @@ import ast
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -381,7 +382,7 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
             if row["map_kept"]:
                 dest = OUT / "maps" / path.relative_to(COMPACT)
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                os.replace(path, dest)
+                shutil.move(path, dest)  # /tmp and /kaggle/working are different disks (os.replace fails)
                 row["file"] = str(dest.relative_to(OUT))
                 row["file_sha256"] = entry["sha256"]
             else:

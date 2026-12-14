@@ -3,25 +3,31 @@
 What it runs, with MRAD's own code (methods/mrad/KAGGLE_READY_V2/mrad_v2_bundles.json: src_v2 + the pinned upstream
 MRAD tree, unpacked and patched exactly as its notebooks do) and its own evaluators:
   - stage 1 (paper-exact models, seed 111): heads TF / FT / CLIP via src_v2.eval_all_heads.evaluate_dataset_shared_heads
-    on 17 sets (Liver CT is not among our copies); models trained on VisA for every set except VisA (trained on MVTec
-    AD), as MRAD's adapters say. Checkpoints and memory banks: the public outputs of Kaggle
-    ahmed03aymann/mrad-baseline-gpu (VisA) and ahmed03aymann/mrad-reverse-visa-gpu (MVTec AD).
+    on the 14 of our 17 sets that have masks (HeadCT, BrainMRI, Br35H are image-only: a re-run there would only repeat
+    the recorded image scores of the same checkpoints, so they are not re-run; Liver CT is not among our copies);
+    models trained on VisA for every set except VisA (trained on MVTec AD), as MRAD's adapters say. Checkpoints and
+    memory banks: the public outputs of Kaggle ahmed03aymann/mrad-baseline-gpu (VisA) and
+    ahmed03aymann/mrad-reverse-visa-gpu (MVTec AD).
   - stage 3 (improved FT+ / CLIP+, inference as recorded: k 0.5, horizontal-flip TTA, top 1 %) via
     src_v2.phase2_eval_and_heatmaps.evaluate_dataset_phase2 on the 8 industrial sets; weights and official memory
     banks from Hugging Face Ahmed03Ayman/mrad-clip-v2.
 Every checkpoint's SHA-256 must equal the one MRAD's stage-2 / stage-3 records name; CLIP is AdaptCLIP's verified copy
 with MRAD's expected SHA-256. Test images: the canonical test sets (benchmark/kaggle/common.py), fed to MRAD's dataset
 class as its meta.json. A wrapper around MRAD's category hand-off (BoundedAsyncCategoryEvaluator.submit_category)
-saves each category's scores and maps (518 px -> 256 px, metric-neutral float16) before MRAD's own metrics run; the
-saved files are scored by the shared evaluator against the canonical masks.
-Outputs (/kaggle/working/mrad/): per_class.csv, summary.csv, RUN.json, maps/, mrad_outputs/ (MRAD's own metric files:
-their image metrics are a parity check against the recorded stage-2 / stage-3 numbers).
+saves each category's scores and maps (518 px -> 256 px, metric-neutral float16), then hands MRAD's own evaluator the
+scores only: its pixel metrics would use the empty masks of our meta.json (the benchmark scores pixels on the
+canonical masks), and they run on the CPU behind a bounded queue that holds the GPU loop: MRAD's recorded runs took
+2.5-4 s per image on mask datasets against about 0.7 s on image-only ones. The saved files are scored by the shared
+evaluator.
+Outputs (/kaggle/working/mrad/): per_class.csv, summary.csv, RUN.json, maps/, mrad_outputs/ (MRAD's own metric files,
+image metrics only: a parity check against the recorded stage-2 / stage-3 numbers).
 """
 
 import base64
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -159,7 +165,7 @@ def main() -> None:
     unpack_mrad(data / "mrad_v2_bundles.json", Path(prep["clip"]))
     status.phase("artifacts")
     arts = find_artifacts()
-    jobs = write_metas(prep, data)
+    jobs = [j for j in write_metas(prep, data) if j["has_masks"] or j["stage3"]]  # image-only sets: not re-run
     load, split = [0.0, 0.0], [[], []]
     for j in sorted(jobs, key=lambda j: -j["n"]):
         g = load.index(min(load))
@@ -229,7 +235,8 @@ def single(hits: list, what: str):
 def make_submit(capture: dict, orig):
     """MRAD's category hand-off, wrapped: save the category's scores and maps in the compact format (518 px -> 256 px,
     antialiased bilinear, metric-neutral float16) to COMPACT/<variant>/<dataset>/0shot_seed0/<class>.npz, record the
-    file in capture["files"], then call MRAD's own submit_category unchanged (its metrics run as before).
+    file in capture["files"], then call MRAD's own submit_category with the scores only (image metrics; see the module
+    docstring for why its pixel metrics are skipped).
     capture: {"ids": {category: [image ids in MRAD's order]}, "ds": canonical dataset, "variant": name with {head},
     "files": list}, set by the caller before each evaluation."""
     import numpy as np
@@ -253,8 +260,7 @@ def make_submit(capture: dict, orig):
         compact.save(path, ids, np.asarray(pred_scores, dtype=np.float64), np.asarray(gt_labels), maps16)
         capture["files"].append((path, variant, category, scale))
         return orig(self, head=head, category=category, gt_labels=gt_labels, pred_scores=pred_scores,
-                    gt_masks=gt_masks, anomaly_maps=anomaly_maps, has_pixel_masks=has_pixel_masks,
-                    amaps_f64=amaps_f64, **kw)
+                    gt_masks=None, anomaly_maps=None, has_pixel_masks=False, amaps_f64=None, **kw)
 
     return submit
 
@@ -373,7 +379,7 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
                 row["map_scale_log2"] = scale
                 dest = OUT / "maps" / path.relative_to(COMPACT)
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                os.replace(path, dest)
+                shutil.move(path, dest)  # /tmp and /kaggle/working are different disks (os.replace fails: v1)
                 row["file"] = str(dest.relative_to(OUT))
                 rows.append(row)
             with open(out_rows, "a") as fh:

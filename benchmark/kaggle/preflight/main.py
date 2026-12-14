@@ -155,7 +155,8 @@ def main() -> None:
         return ns
 
     sub.load_subspacead = cpu_subspacead
-    sub.OUT, sub.COMPACT = TMP / "subspacead", TMP / "subspacead_compact"
+    # output on /kaggle/working, class files on /tmp: the real run's two disks, so moves between them are exercised
+    sub.OUT, sub.COMPACT = OUT / "subspacead", TMP / "subspacead_compact"
     sub.OUT.mkdir(parents=True, exist_ok=True)
     sjob = subset(smallest, 2)
     sjob["refs"] = {"1_10": smallest["refs"]["1_10"]}

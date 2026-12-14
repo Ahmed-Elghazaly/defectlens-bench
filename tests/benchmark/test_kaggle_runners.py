@@ -120,3 +120,42 @@ def test_bundle_copies_v1_files(tmp_path):
 def test_variant_names_are_distinct_and_complete():
     assert set(enh.VARIANTS) == {"k0", "v1", "addon", "zt", "zt_addon"}
     assert len(set(enh.VARIANTS.values())) == 5 and all(v.startswith("V1") for v in enh.VARIANTS.values())
+
+
+def test_runners_never_rename_across_disks():
+    """os.replace fails between /tmp and /kaggle/working (different disks on Kaggle: MRAD v1 lost 2.5 GPU h to it).
+    Every os.replace in a runner must be a same-folder rename and say so; moves between folders use shutil.move."""
+    for f in sorted(KAGGLE.glob("*/main.py")) + [KAGGLE / "common.py"]:
+        for n, line in enumerate(f.read_text().splitlines(), 1):
+            if "os.replace(" in line:
+                assert "same folder" in line, f"{f.relative_to(ROOT)}:{n} renames with os.replace across folders"
+
+
+def test_mrad_wrapper_saves_maps_and_gives_mrad_the_scores_only(tmp_path):
+    """The MRAD category hand-off: the class file gets the scores, labels and 256 px maps; MRAD's own evaluator gets
+    image inputs only (its masks would be empty here, and its pixel metrics stalled the GPU loop in v1)."""
+    import numpy as np
+
+    mrad = _load(KAGGLE / "mrad" / "main.py", "bench_mrad_main")
+    mrad.COMPACT = tmp_path / "compact"
+    capture = {"ids": {"01": ["/01/test/ok/0000.bmp", "/01/test/ko/0001.bmp"]}, "ds": "btad",
+               "variant": "stage1-models-{head}-rerun", "files": []}
+    got = {}
+
+    def orig(self, **kw):
+        got.update(kw)
+        return "ok"
+
+    submit = mrad.make_submit(capture, orig)
+    masks = np.zeros((2, 518, 518), np.uint8)
+    masks[1, 100:200, 100:200] = 1
+    maps = (np.random.default_rng(0).random((2, 518, 518)) * 1e-3 + masks * 5e-3).astype(np.float32)
+    assert submit(None, head="mrad-ft", category="01", gt_labels=[0, 1], pred_scores=[0.2, 0.7], gt_masks=masks,
+                  anomaly_maps=maps, has_pixel_masks=True, amaps_f64=None) == "ok"
+    assert got["has_pixel_masks"] is False and got["gt_masks"] is None and got["anomaly_maps"] is None
+    assert got["pred_scores"] == [0.2, 0.7] and got["gt_labels"] == [0, 1] and got["head"] == "mrad-ft"
+    path, variant, category, _ = capture["files"][0]
+    z = np.load(path)
+    assert variant == "stage1-models-ft-rerun" and category == "01" and z["maps"].shape == (2, 256, 256)
+    assert z["maps"].dtype == np.float16 and z["scores"].tolist() == [0.2, 0.7]
+    assert float(z["maps"][1].max()) > float(z["maps"][0].max())  # the defect stays where it was

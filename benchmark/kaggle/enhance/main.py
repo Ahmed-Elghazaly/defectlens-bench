@@ -224,7 +224,7 @@ def worker(gpu: int, jobs_path: Path, w1_path: Path, v1_path: Path, v1_weights: 
         name = f"{job['ds']}__{job['c']}"
         tmp = out / f"{name}.tmp.npz"
         np.savez(tmp, **raw)
-        os.replace(tmp, out / f"{name}.npz")  # the scorer only sees complete files
+        os.replace(tmp, out / f"{name}.npz")  # same folder: atomic; the scorer only sees complete files
         if device_name.startswith("cuda"):
             torch.cuda.empty_cache()
         print(json.dumps({"gpu": gpu, "done": name, "n": len(job["files"]), "seconds": round(time.time() - t0)}),
