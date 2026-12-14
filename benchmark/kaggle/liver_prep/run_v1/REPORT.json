@@ -1,0 +1,76 @@
+{
+ "ok": true,
+ "steps": [
+  {
+   "step": "1 bundle",
+   "minutes": 0.3,
+   "commit": "5b50634f6b767f834bff4e8698de1a919081a259"
+  },
+  {
+   "step": "2 listing",
+   "minutes": 6.4,
+   "root": "/kaggle/input/datasets/duongkaiba/bmad-aaclip/Liver_AD/hist_DIY",
+   "files": 4860,
+   "folders": {
+    "test/good/img": 833,
+    "test/good/label": 833,
+    "test/ungood/img": 660,
+    "test/ungood/label": 660,
+    "train/good": 1542,
+    "valid/good/img": 93,
+    "valid/good/label": 93,
+    "valid/ungood/img": 73,
+    "valid/ungood/label": 73
+   }
+  },
+  {
+   "step": "3 test set",
+   "minutes": 6.5,
+   "images": 1493,
+   "normal": 833,
+   "anomalous": 660
+  },
+  {
+   "step": "4 masks",
+   "minutes": 6.8,
+   "modes": {
+    "L": 1493
+   },
+   "values": [
+    0,
+    255
+   ],
+   "n_values": 2,
+   "native_sizes": {
+    "512x512": 1493
+   },
+   "normal_with_mask_pixels": 0,
+   "anomalous_without_mask_pixels": 0
+  },
+  {
+   "step": "5 canonical masks",
+   "minutes": 6.8,
+   "file": "liver_ct/liver_ct.npz",
+   "sha256": "d93b01ea09ce562b4e990c5b26bc5287053a2236fae4381633e22b56fbf72a8e",
+   "images": 1493,
+   "anomalous": 660,
+   "defect_px_native": 1518120,
+   "defect_px_256": 374155,
+   "anomalous_with_no_defect_px_at_256": 10
+  },
+  {
+   "step": "6 training list",
+   "minutes": 6.8,
+   "images": 1542,
+   "first": [
+    "img0001_100_segmentation_flip_DIY_hist.png",
+    "img0001_101_segmentation_flip_DIY_hist.png",
+    "img0001_102_segmentation_flip_DIY_hist.png"
+   ]
+  },
+  {
+   "step": "done",
+   "minutes": 6.8
+  }
+ ]
+}

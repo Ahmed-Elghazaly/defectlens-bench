@@ -293,8 +293,10 @@ def test_evaluate_class_returns_all_14_in_order():
 
 def test_reason_wording():
     assert "no normal" in M.reason({}, True, 0, 5)
-    assert "no pixel masks" in M.reason({}, False, 5, 5)
+    assert "no pixel masks" in M.reason({}, False, 5, 5, has_masks=False)
+    assert M.reason({}, False, 5, 5) == ""  # a mask dataset without maps: not mask-less (score_file says why)
     assert M.reason(dict.fromkeys(M.PIXEL_METRICS, 1.0), True, 5, 5) == ""
+    assert M.reason({}, True, 0, 5).count("n/a: ") == 1 and "P-AUROC" in M.reason({}, True, 0, 5)
 
 
 # ---------------------------------------------------------------- parity with fullmetrics (AnomalyVFM / AdaptCLIP)

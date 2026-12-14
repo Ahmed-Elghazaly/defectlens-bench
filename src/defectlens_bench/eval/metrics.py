@@ -37,7 +37,9 @@ from scipy import ndimage
 # file is unchanged, so 1.0.0 rows of files whose method produced float32 scores stay valid.
 # 1.2.0 (2026-12-14): labels come from the canonical test set whenever every image of a file is in it (rows say so
 # in label_source); a method's own labels are used only for images outside the canonical set.
-EVALUATOR_VERSION = "1.2.0"
+# 1.3.0 (2026-12-14): Liver CT is scored with its masks and has a training pool (standard few-shot draws); a mask
+# dataset scored without maps is no longer called mask-less in the reason column (wording only, no value changes).
+EVALUATOR_VERSION = "1.3.0"
 IMAGE_METRICS = ("I-AUROC", "I-AP", "I-AUPR", "I-F1max", "I-TPR@1%FPR", "I-TPR@5%FPR")
 PIXEL_METRICS = ("P-AUROC", "P-AP", "P-AUPR", "P-F1max", "P-PRarea-adeval", "AUPRO@30", "AUPRO@5", "PRO@30-MRADgrid")
 METRICS = IMAGE_METRICS + PIXEL_METRICS
@@ -222,16 +224,23 @@ def _mrad_grid_pro(distinct: np.ndarray, neg: np.ndarray, reg: np.ndarray, n_reg
     return float(-np.trapezoid(p, f))  # f falls as the threshold rises (sklearn's auc takes the same orientation)
 
 
-def reason(metrics: dict[str, float], has_masks: bool, n_normal: int, n_anomalous: int) -> str:
-    """Why metrics are missing ('' if none is): the n/a rules of MRAD's METRICS.md, worded once."""
+def reason(metrics: dict[str, float], pixel_scored: bool, n_normal: int, n_anomalous: int,
+           has_masks: bool = True) -> str:
+    """Why metrics are missing ('' if none is): the n/a rules of MRAD's METRICS.md, worded once.
+    pixel_scored: maps and ground-truth masks were both given; has_masks: the dataset has pixel ground truth at all
+    (a dataset with masks scored without maps is not called mask-less: score.score_file adds "maps not saved")."""
+    parts = []
     if n_normal == 0:
-        return "n/a: no normal test image (image metrics undefined)"
-    if n_anomalous == 0:
-        return "n/a: no anomalous test image (image metrics undefined)"
+        parts.append("no normal test image (image metrics undefined)")
+    elif n_anomalous == 0:
+        parts.append("no anomalous test image (image metrics undefined)")
     if not has_masks:
-        return "n/a: dataset has no pixel masks (pixel metrics undefined)"
-    missing = [k for k in PIXEL_METRICS if np.isnan(metrics.get(k, NAN))]
-    return f"n/a: {', '.join(missing)} undefined (degenerate masks or constant map)" if missing else ""
+        parts.append("dataset has no pixel masks (pixel metrics undefined)")
+    elif pixel_scored:
+        missing = [k for k in PIXEL_METRICS if np.isnan(metrics.get(k, NAN))]
+        if missing:
+            parts.append(f"{', '.join(missing)} undefined (degenerate masks or constant map)")
+    return "n/a: " + "; ".join(parts) if parts else ""
 
 
 def evaluate_class(scores=None, labels=None, maps=None, masks=None) -> dict[str, float]:

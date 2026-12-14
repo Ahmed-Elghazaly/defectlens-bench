@@ -1156,6 +1156,18 @@
   },
   "sha256": "4c0aac863be5f3306cfd8c72265834f551e58fc16ed382a42fd7715c37ca017c"
  },
+ "liver_ct/liver_ct": {
+  "anomalous": 660,
+  "anomalous_with_no_defect_px_at_256": 10,
+  "defect_px_256": 374155,
+  "defect_px_native": 1518120,
+  "file": "liver_ct/liver_ct.npz",
+  "images": 1493,
+  "native_sizes": {
+   "512x512": 1493
+  },
+  "sha256": "d93b01ea09ce562b4e990c5b26bc5287053a2236fae4381633e22b56fbf72a8e"
+ },
  "mpdd/bracket_black": {
   "anomalous": 47,
   "anomalous_with_no_defect_px_at_256": 0,

@@ -105,3 +105,21 @@ imported (v6 re-scores with the canonical lists).
 Evidence: MRAD v1 logs (OSError 18, invalid cross-device link); v5 testsets/ksdd.csv vs benchmark/testsets/ksdd.csv
 (kos01_Part5, kos09_Part6); pulled kernel sources equal the committed files (SHA-256).
 Consequences: about 3.1 GPU h lost (MRAD v1 2.5 h, SubspaceAD v2 ~0.6 h); quota left 24 h (nanonanite) + 30 h.
+
+## 2026-12-14 Liver CT scored with its masks and a training pool (evaluator 1.3.0)
+Source: technical (owner: "make everything perfect and 100% correct")   Supersedes: the image-only treatment of Liver CT
+Context: Liver CT was in the benchmark as image-only and zero-shot, scored by MRAD alone (its paper evaluates it at
+image level). The copy MRAD used (Kaggle duongkaiba/bmad-aaclip, Liver_AD/hist_DIY; BMAD, CC BY-NC-SA, BTCV + LiTS)
+has a label mask for every test image, 1,542 normal training images and a validation split.
+Decision: Liver CT has masks and a training pool in the protocol (FEW_SHOT_DATASETS: 8 sets). benchmark/kaggle/
+liver_prep (CPU) recorded the copy (4,860 files, SHA-256), checked the test set against the canonical list, checked
+the masks and made canonical 256 px masks with the store's rule (added to the mask store; ADAPTATIONS.csv). Standard
+draws: AdaptCLIP's own sampler (torch.manual_seed(seed), torch.randint) on the sorted training list, seeds 10/20/30,
+so an AdaptCLIP run given that list picks the same images. Every method is run on it (gap-filling runs; MRAD's
+recorded image-level rows stay, marked as recorded). Also in 1.3.0: the reason column no longer calls a mask dataset
+scored without maps mask-less ("maps not saved").
+Evidence: liver_prep v1 REPORT.json (833 + 660 test images = canonical; masks binary 0/255, 512 px, none empty on a
+defective image and none non-empty on a normal one; 10 defects vanish at 256 px); draws nested (1 and 2 = prefixes of
+4); image-only rows re-scored: no value changed.
+Consequences: the few-shot group gains a set (group means stay incomplete until the Liver runs land); RESULTS.md
+groups follow the protocol's flags.

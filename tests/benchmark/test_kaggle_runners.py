@@ -86,7 +86,9 @@ def test_standard_draws_are_nested_for_every_class_and_seed():
         for r in csv.DictReader(fh):
             lists[(r["dataset"], r["class"], r["seed"])].setdefault(int(r["shots"]), []).append((int(r["rank"]),
                                                                                                   r["path"]))
-    assert len(lists) == 177
+    from defectlens_bench.eval.protocol import DATASETS, FEW_SHOT_DATASETS
+
+    assert len(lists) == 3 * sum(len(DATASETS[d].classes) for d in FEW_SHOT_DATASETS)  # every class, 3 seeds
     for key, by_k in lists.items():
         ordered = {k: [p for _, p in sorted(v)] for k, v in by_k.items()}
         assert sorted(ordered) == list(enh.KS), key

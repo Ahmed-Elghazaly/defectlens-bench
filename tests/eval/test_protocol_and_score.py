@@ -43,7 +43,8 @@ def test_registry_matches_the_dataset_ledger():
         assert d.has_masks == r["pixel_masks"].startswith("True"), r["dataset"]
         if r["test_normal"].isdigit():
             assert d.has_normal_test == (int(r["test_normal"]) > 0), r["dataset"]
-    assert set(protocol.FEW_SHOT_DATASETS) == {"mvtec", "visa", "mpdd", "btad", "dtd_synthetic", "ksdd2", "dagm"}
+    assert set(protocol.FEW_SHOT_DATASETS) == {"mvtec", "visa", "mpdd", "btad", "dtd_synthetic", "ksdd2", "dagm",
+                                               "liver_ct"}  # Liver CT: BMAD training pool (2026-12-14)
 
 
 @pytest.mark.parametrize("raw, dataset, expected", [

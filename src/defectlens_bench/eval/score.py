@@ -139,9 +139,9 @@ def score_file(path: Path, *, source: str, variant: str, dataset: str, cls: str,
     res = evaluate_class(d["scores"] if image_ok else None, labels if image_ok else None,
                          d["maps"] if has_maps else None, gt)
     n_anom = int(labels.sum())
-    why = reason(res, has_maps, len(labels) - n_anom, n_anom)
+    why = reason(res, has_maps, len(labels) - n_anom, n_anom, spec.has_masks)
     if spec.has_masks and "maps" not in d:
-        why = (why + "; " if why else "") + "maps not saved (pixel metrics not computed)"
+        why = (why + "; " if why else "n/a: ") + "maps not saved (pixel metrics not computed)"
     return {"source": source, "variant": variant, "dataset": ds, "class": c, "shots": int(shots), "seed": seed,
             "n_test": len(labels), "n_normal": len(labels) - n_anom, "n_anomalous": n_anom,
             "testset": compare_testset(ids, labels, (testsets or {}).get((ds, c)), ds), "label_source": label_source,

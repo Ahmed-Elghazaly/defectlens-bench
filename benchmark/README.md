@@ -4,7 +4,7 @@ Every method in this repository is scored here by the same code on the same test
 numbers stay untouched in their folders; this folder adds the comparable ones.
 
 ## 1. The evaluator
-`src/defectlens_bench/eval/` (version `1.2.0`; every result row carries its version, and summary rows list the
+`src/defectlens_bench/eval/` (version `1.3.0`; every result row carries its version, and summary rows list the
 versions they average). 14 metrics, the columns of the team's
 comparison table. Exact definitions are in the docstring of `metrics.py`; each is tested against its reference
 (`tests/eval/`: scikit-learn 1.10, the adeval package 1.1.0, MRAD's `unified_metrics.py`, AnomalyVFM/AdaptCLIP's
@@ -42,23 +42,32 @@ resize lost the defects). A method's own labels are used only for images outside
 - **Pixel metrics** pool all pixels of all test images of a class. **Per dataset:** the mean over classes; for
   few-shot, that mean per seed, then the mean and sample standard deviation (ddof = 1) over seeds.
 - **Undefined metrics** are left empty with the reason: image metrics on sets without normal test images (ISIC,
-  CVC-ClinicDB, CVC-ColonDB, Kvasir, Endo, TN3K), pixel metrics on sets without masks (HeadCT, BrainMRI, Br35H,
-  Liver CT), and degenerate classes.
+  CVC-ClinicDB, CVC-ColonDB, Kvasir, Endo, TN3K), pixel metrics on sets without masks (HeadCT, BrainMRI, Br35H),
+  pixel metrics of files without saved maps ("maps not saved"), and degenerate classes.
 
 ## 3. Datasets, test sets and few-shot references
 - **18 test datasets** (`ledgers/DATASETS.csv`; canonical names in `protocol.py`).
 - **Canonical test sets** (`testsets/<dataset>.csv`: class, normalized id, label; `make_testsets.py`) come from
   AnomalyVFM's released-checkpoint run (its loaders read the authors' data copies with the expected counts), except
-  the KSDD labels (the dataset's own 52 defective images) and Liver CT (MRAD only); every list matches the counts of
+  the KSDD labels (the dataset's own 52 defective images) and Liver CT (MRAD's files; checked against the BMAD copy by
+  `kaggle/liver_prep`); every list matches the counts of
   `ledgers/DATASETS.csv`. Image ids are matched across methods by `protocol.norm_id` (per-dataset rule). Every
   result row says whether its images and labels equal the canonical list (`testset` column).
 - **KSDD:** the 399 whole images. AdaptCLIP's KSDD rows use its paper's 340 strips and are marked as another test set.
 - **KSDD2:** the official release (1,004 test images). SubspaceAD's second KSDD2 run used a 512-px resized copy of the
   same images; it is kept as recorded and marked.
+- **Liver CT (BMAD)** (evaluator 1.3.0): the copy MRAD used (Kaggle `duongkaiba/bmad-aaclip`, `Liver_AD/hist_DIY`;
+  CC BY-NC-SA) has a mask for every test image and 1,542 normal training images, so it is scored like the other
+  pixel-level sets. `kaggle/liver_prep` recorded every file's SHA-256, checked the test set against the canonical list,
+  checked the masks (binary, empty on all 833 normal images, non-empty on all 660 defective ones) and made the
+  canonical 256 px masks with the store's rule (10 tumours vanish at 256 px). Before this, only MRAD had scored it, at
+  image level, as its paper does.
 - **Few-shot** is canonical only where a training pool of normal images exists: MVTec AD, VisA, MPDD, BTAD,
-  DTD-Synthetic, KSDD2, DAGM. The standard references are `draws.csv` (k = 1, 2, 4; seeds 10, 20, 30), taken from
-  AdaptCLIP's recorded lists (`make_draws.py`). HeadCT, BrainMRI and Br35H have no train split: few-shot rows there
-  drew references from the test set and are marked.
+  DTD-Synthetic, KSDD2, DAGM, Liver CT. The standard references are `draws.csv` (k = 1, 2, 4; seeds 10, 20, 30), taken
+  from AdaptCLIP's recorded lists (`make_draws.py`); Liver CT's with AdaptCLIP's own sampler on its sorted training
+  list. AdaptCLIP's sampler draws with replacement: 16 of the 531 recorded lists repeat an image (every method sees the
+  same lists). HeadCT, BrainMRI and Br35H have no train split: few-shot rows there drew references from the test set
+  and are marked.
 - **Transductive** rows see the class's unlabelled test images (SubspaceAD's batch zero-shot fits its PCA on them; the
   enhancement's transductive rows use the most normal-looking ones as references); `STATUS.csv` names them so,
   although their shot count is 0.

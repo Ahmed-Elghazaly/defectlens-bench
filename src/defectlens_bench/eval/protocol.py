@@ -53,7 +53,8 @@ DATASETS: dict[str, Dataset] = {
     "kvasir": Dataset("Kvasir", "medical", ("kvasir",), True, False, False),
     "endo": Dataset("Endo", "medical", ("endo",), True, False, False),
     "tn3k": Dataset("TN3K", "medical", ("tn3k",), True, False, False),
-    "liver_ct": Dataset("Liver CT (BMAD)", "medical", ("liver_ct",), False, True, False),
+    # masks and 1,542 normal training images in the BMAD copy (benchmark/kaggle/liver_prep; DECISIONS 2026-12-14)
+    "liver_ct": Dataset("Liver CT (BMAD)", "medical", ("liver_ct",), True, True, True),
 }
 FEW_SHOT_DATASETS = tuple(k for k, d in DATASETS.items() if d.has_train_normals)
 DATASET_ALIASES = {"mvtec_ad": "mvtec", "mvtec-ad": "mvtec", "dtd": "dtd_synthetic", "clinicdb": "cvc_clinicdb",

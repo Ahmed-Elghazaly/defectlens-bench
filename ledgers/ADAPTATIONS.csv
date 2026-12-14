@@ -25,3 +25,4 @@ methods/anomalyvfm/reference/anomalyvfm-2026_note.md,2026-12-11,"sections 10-12 
 methods/adaptclip/reference/README.md,2026-12-11,"source column no longer points at the separate research project (owner); content unchanged"
 methods/anomalyvfm/reference/README.md,2026-12-11,"source column no longer points at the separate research project (owner); content unchanged"
 enhancements/experiments/enhance/t0_fusion/main.py,2026-12-11,"first docstring line no longer points at the separate research project (owner); code unchanged"
+benchmark/canonical_masks/canonical_masks/MASKS_MANIFEST.json,2026-12-14,"liver_ct/liver_ct entry added from benchmark/kaggle/liver_prep/run_v1 (same resize rule; Liver CT scored with masks from evaluator 1.3.0, DECISIONS 2026-12-14)"

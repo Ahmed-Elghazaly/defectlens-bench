@@ -43,9 +43,11 @@ SHOTS = (1, 2, 4)
 STANDARD_SEEDS = ("10", "20", "30")
 METRICS = ("I-AUROC", "I-AP", "P-AUROC", "P-AP", "AUPRO@30")
 INDUSTRIAL = tuple(d for d, s in DATASETS.items() if s.domain == "industrial")
-GROUPS = {"Industrial (8)": INDUSTRIAL, "Few-shot sets (7)": FEW_SHOT_DATASETS,
-          "Medical, image-level (4)": ("headct", "brainmri", "br35h", "liver_ct"),
-          "Medical, pixel-level (6)": ("isic", "cvc_clinicdb", "cvc_colondb", "kvasir", "endo", "tn3k")}
+MED_IMAGE = tuple(d for d, s in DATASETS.items() if s.domain == "medical" and s.has_normal_test)
+MED_PIXEL = tuple(d for d, s in DATASETS.items() if s.domain == "medical" and s.has_masks)
+# groups follow the protocol's flags: a medical set counts where its metric is defined (image labels / masks)
+GROUPS = {f"Industrial ({len(INDUSTRIAL)})": INDUSTRIAL, f"Few-shot sets ({len(FEW_SHOT_DATASETS)})": FEW_SHOT_DATASETS,
+          f"Medical, image-level ({len(MED_IMAGE)})": MED_IMAGE, f"Medical, pixel-level ({len(MED_PIXEL)})": MED_PIXEL}
 
 
 def cross(target_mvtec: str, elsewhere: str):
