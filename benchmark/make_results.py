@@ -18,9 +18,10 @@ Rules:
   - a cell whose test images or labels differ from the canonical test set is marked ‡ and left out of group means;
   - group rows: the mean over the group's datasets, given only when the method has a canonical value on every one
     of them (else "– (n/N)"); for few-shot, the group mean is taken per seed, then mean +- SD over the seeds;
-  - I-AUROC tables: a row's best cell is marked ◆ when benchmark/BOOTSTRAP.csv (bootstrap_run.py) shows it above
-    every other filled column of the row with a paired 95 % interval excluding 0, and the bootstrap's own values
-    are the cells' values (within 0.001). No mark: not shown to differ, or a pair not computed.
+  - I-AUROC tables: a row's best canonical cell is marked ◆ when benchmark/BOOTSTRAP.csv (bootstrap_run.py) shows
+    it above every other canonical cell of the row with a paired 95 % interval excluding 0, and the bootstrap's own
+    values are the cells' values (within 0.001). ‡ cells (another test set) are not compared. No mark: not shown to
+    differ, or a pair not computed.
 All 14 metrics, every variant (also own draws and test-set references) and the test-set checks are in summary.csv
 and STATUS.csv; this file shows the main metrics of the comparable rows.
 Usage: PYTHONPATH=src python benchmark/make_results.py
@@ -227,8 +228,8 @@ def render(rows: list[dict], significance: dict | None = None) -> str:
            "summary.csv). Percent. Rules, regimes and markers: the docstring of make_results.py and "
            "benchmark/README.md. † recorded run (no re-run with maps); ‡ test set differs from the canonical one "
            "(not in group means); – no result or undefined; \"– (n/N)\" group incomplete. ◆ (I-AUROC tables) best "
-           "in its row and above every other filled column of the row, paired bootstrap 95 % interval excluding 0 "
-           "(BOOTSTRAP.csv; image sampling noise only). § extended set: scored "
+           "canonical cell of its row and above every other canonical cell there, paired bootstrap 95 % interval "
+           "excluding 0 (BOOTSTRAP.csv; image sampling noise only; ‡ cells are not compared). § extended set: scored "
            "like every other set here, but not the way papers score it; the core groups leave these out:", "",
            *[f"- {DATASETS[d].name}: {why}" for d, why in EXTENDED.items()], ""]
     all_ds = tuple(DATASETS)

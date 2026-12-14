@@ -65,7 +65,7 @@ GPU work runs on Kaggle and Colab; each method's README links its notebooks.
 ## Results
 The comparison lives in generated files only (numbers are never copied here, so they cannot go stale):
 [`benchmark/RESULTS.md`](benchmark/RESULTS.md) (zero-shot, few-shot and transductive tables per metric; ◆ marks a
-row's best I-AUROC when it beats every other column beyond sampling noise), `benchmark/BOOTSTRAP.csv` (the paired
+row's best I-AUROC when it beats every other column on the same test set beyond sampling noise), `benchmark/BOOTSTRAP.csv` (the paired
 intervals behind ◆), `benchmark/PARITY.csv` (re-runs against each method's recorded numbers) and
 `benchmark/summary.csv` (every variant and all 14 metrics). How they are made: [`benchmark/README.md`](benchmark/README.md).
 
