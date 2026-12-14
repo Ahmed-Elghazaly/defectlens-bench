@@ -35,10 +35,12 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 - KAGGLE 2026-12-14 ~11:55 UTC (watcher in background; hamadacghcvg read with KAGGLE_API_TOKEN=~/.kaggle-friend/access_token):
   DONE + imported: enhance (hamadacghcvg), mrad v2 (results/mrad: 318 rows; maps ~11 GB stay on Kaggle), rescore-p7 v6.
     gap-preflight v2 PASSED (all 6 steps on the real inputs).
-  mrad-liver v1: GPU work done, summary failed (idle GPU 1); rows + maps recovered -> results/mrad_liver (fixed 6d04a12).
-  RUNNING: nanonanite subspacead v3, anomalyvfm-liver v1 (queued at Kaggle); hamadacghcvg adaptclip-gap v1.
-    hamadacghcvg subspacead stuck QUEUED since ~08:00 (counts as a session there: max 2).
-  QUEUED by scratchpad push_queue2.sh (nanonanite, as slots free; bundle 6d04a12): gap/subspacead_liver, enhance_liver.
+  DONE + imported later: mrad-liver (recovered), subspacead v3 (results/subspacead, 600 rows).
+  RUNNING: nanonanite subspacead-liver v1; hamadacghcvg adaptclip-gap v1.
+  STUCK QUEUED (Kaggle never starts them; each holds one of the account's 2 GPU sessions): nanonanite/
+    defectlens-bench-anomalyvfm-liver (since 12:45 UTC), hamadacghcvg/defectlens-bench-subspacead (since ~08:00).
+    NEEDS OWNER: cancel both in the Kaggle web page; then re-push anomalyvfm_liver (nanonanite) and let
+    push_queue2.sh push enhance_liver.
   Import: kernels output --file-pattern small files; import_run.py; build_table; check_parity; make_results;
     upload_artifacts (never append to ARTIFACTS.csv while an upload runs); commit.
   FINDING (DECISIONS 12-14, README section 2): AUPRO@30 at 256 px is up to 17 points above native 518 px on Kvasir /
