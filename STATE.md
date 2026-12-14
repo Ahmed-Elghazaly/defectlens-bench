@@ -34,25 +34,19 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   SubspaceAD on the shared setup; ONLY + gap_run for gap runs; AdaptCLIP KSDD strips = variant "-340strips".
 - KAGGLE (hamadacghcvg: KAGGLE_API_TOKEN=~/.kaggle-friend/access_token): imported = enhance, mrad v2, rescore-p7 v6,
   mrad_liver (recovered), subspacead v3, adaptclip_gap, subspacead_liver (all parity-checked; big maps on HF or Kaggle).
-  RUNNING (friend, since 17:56 UTC): enhance-liver v2, anomalyvfm-liver v1. nanonanite anomalyvfm-liver v3 cancelled.
+  + anomalyvfm_liver v1, scores_extract v1 (20bac60). RUNNING: enhance-liver v2 (friend), enhance-zeroshot v1.
   Import recipe: kernels output --file-pattern; import_run.py; build_table; check_parity; make_results; upload_artifacts
   (never append to ARTIFACTS.csv while an upload runs); commit. AUPRO resolution finding: DECISIONS 12-14, README 2.
-- BOOTSTRAP: benchmark/bootstrap.py (paired, stratified, I-AUROC; 11 tests) DONE. SubspaceAD seeds 20/30 have no
-  per-image scores (metrics only).
-  RUNNING: nanonanite/defectlens-bench-scores-extract v1 (CPU, commit 1e99a72): ids/scores/labels of every
-  Kaggle-only class file + INDEX.csv (sha256 of the original = rows' file_sha256). NEXT: download it (small), then a
-  local driver benchmark/bootstrap_run.py: per (regime, dataset) pair of make_results columns, scores by row
-  file_sha256 (extract / staging class files / MRAD json / enhance raw via enhance.class_rows with masks=None)
-  -> benchmark/BOOTSTRAP.csv (+ RESULTS.md marks for significant differences).
+- BOOTSTRAP: bootstrap.py (paired_diff_runs: 3 seeds, one shared resample) + bootstrap_run.py -> BOOTSTRAP.csv;
+  RESULTS.md ◆ = best cell above every other column (make_results.best_mark); DECISIONS 12-14; AGENTS rule 2.6.
+  Full run in progress (log scratchpad/bootstrap_full.log). SubspaceAD seeds 20/30: no per-image scores (check).
+  Kaggle CLI 2.2.5 re-fetches every output file per call: use scratchpad/tools/kaggle_out.py (paged, resumes).
 - OWNER 12-14 "keep working while notebooks run". (a) DONE f797fce: RESULTS.md core/extended split (§ marks).
   (b) SIZED, owner decides: V1 run v3 = 11,248 s (~2.5 h training, 200 steps x ~45 s, SEED = 12 in train_eval/main.py)
   + full benchmark eval 4.7 h -> ~7 GPU h per extra training seed, ~14 h for 2; free ~11.7 h (nanonanite) + ~24 h
   (hamadacghcvg) until 12-19. (c) RUNNING since 18:15 UTC: nanonanite/defectlens-bench-enhance-zeroshot
   v1 (V1 k0 + transductive on the 10 sets without a training pool; rehearsed 27/27). Import as results/enhance_zs.
-  (d) bootstrap_run.py + paired_diff_runs (3 seeds, one shared resample) COMMITTED; local run OK (40 pairs, 0 I-AUROC
-  mismatches). scores-extract COMPLETE: downloading 1,407 files (Kaggle CLI re-fetches every file: own paged
-  downloader scratchpad/tools/kaggle_out.py); then import as results/scores_extract/kaggle_v1, full run, commit CSV;
-  (e) anomalyvfm-liver COMPLETE (downloading); enhance-liver running.
+  (d) see BOOTSTRAP above; (e) enhance-liver running, then import as results/enhance_liver.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
