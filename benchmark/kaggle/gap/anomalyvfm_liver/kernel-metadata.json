@@ -1,0 +1,21 @@
+{
+ "id": "nanonanite/defectlens-bench-anomalyvfm-liver",
+ "title": "defectlens-bench-anomalyvfm-liver",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "true",
+ "enable_internet": "true",
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": ["nanonanite/anomalyvfm-repro-code", "nanonanite/anomalyvfm-repro-polyp",
+                     "mhskjelvareid/dagm-2007-competition-dataset-optical-inspection",
+                     "nanonanite/defectlens-bench-eval-code", "duongkaiba/bmad-aaclip",
+                     "nanonanite/defectlens-bench-masks"],
+ "competition_sources": [],
+ "kernel_sources": ["nanonanite/anomalyvfm-repro-weights", "nanonanite/anomalyvfm-repro-gpu2",
+                    "nanonanite/anomalyvfm-repro-evalsets", "nanonanite/adaptclip-repro-data",
+                    "nanonanite/adaptclip-repro-data2", "nanonanite/anomalyvfm-repro-medical",
+                    "nanonanite/adaptclip-repro-data3"],
+ "model_sources": []
+}
