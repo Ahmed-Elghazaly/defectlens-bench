@@ -15,9 +15,10 @@ What: writes benchmark/PARITY.csv, one row per (source, re-run variant, dataset)
     as a collapse, not a small shift). MRAD's own metric files written inside the re-run are not used: the runner
     gives MRAD's loader no mask paths (the benchmark scores pixels on the canonical masks), so its own pixel values
     there are computed on empty masks;
-  - the enhancement re-run against its registered experiments: V1 at k = 0 per class against EXP-V1d's recorded
-    metrics_image.csv (variant rawhead; I-AUROC, I-AP, I-F1max), and the transductive rows (k = 8) per dataset
-    against EXP-V1j's decision.json (V1 alone: v1_zt; with the add-on: the primary signal at its frozen weight).
+  - the enhancement re-run against its recorded runs: V1 at k = 0 per class against V1 run v3's own
+    metrics_image.csv (k = 0; VisA and MPDD; I-AUROC, I-AP, I-F1max; EXP-V1d's "rawhead" rows are a W1 variant, not
+    this model), and the transductive rows (k = 8) per dataset against EXP-V1j's decision.json (V1 alone: v1_zt;
+    with the add-on: the primary signal at its frozen weight).
 Why: a re-run replaces a recorded number only if it reproduces it. GPU kernels are not bit-exact, so small
 differences are expected; they are reported, never hidden. Different test images (ids differ) explain larger ones.
 Usage: PYTHONPATH=src python benchmark/check_parity.py
@@ -43,9 +44,9 @@ from defectlens_bench.eval.score import write_csv  # noqa: E402
 
 SUPERSEDED = ROOT / "benchmark/results/image_scores/superseded.csv"  # score_image_scores.py
 ENH = ROOT / "enhancements/outputs/enhance"
-V1D_IMAGE = ENH / "v1d/rawhead/v1d/metrics_image.csv"  # EXP-V1d (rawhead = the head the enhancement re-run uses)
+V1_IMAGE = ENH / "v1/full-v3/v1/metrics_image.csv"  # V1 run v3 itself (k = 0 measured on VisA and MPDD)
 V1J = ENH / "v1j/decision.json"  # EXP-V1j (transductive V1 and add-on, per dataset and k)
-V1D_METRICS = ("I-AUROC", "I-AP", "I-F1max")
+V1_METRICS = ("I-AUROC", "I-AP", "I-F1max")
 MRAD_RESULTS = ROOT / "methods/mrad/results"
 MRAD_OWN = {  # MRAD's own evaluator, recorded runs (per class, 14 metrics)
     "stage1-models-{h}-rerun": MRAD_RESULTS / "2_benchmark_18datasets/eval_all_heads_consolidated/datasets",
@@ -151,13 +152,13 @@ def mrad_own_parity(rows: list[dict], recorded: dict[str, Path] = MRAD_OWN) -> l
     return out
 
 
-def enhancement_parity(rows: list[dict], v1d_image: Path = V1D_IMAGE, v1j: Path = V1J) -> list[dict]:
-    """V1-k0 per class against EXP-V1d's k = 0 rows; transductive k = 8 per dataset against EXP-V1j's decision."""
+def enhancement_parity(rows: list[dict], v1_image: Path = V1_IMAGE, v1j: Path = V1J) -> list[dict]:
+    """V1-k0 per class against V1 run v3's k = 0 rows; transductive k = 8 per dataset against EXP-V1j's decision."""
     out = []
     k0 = {(r["dataset"], r["class"]): r for r in rows if (r["source"], r["variant"]) == ("enhancements", "V1-k0")}
-    if k0 and v1d_image.exists():
+    if k0 and v1_image.exists():
         ref: dict[str, dict] = defaultdict(dict)
-        with open(v1d_image, newline="") as fh:
+        with open(v1_image, newline="") as fh:
             for r in csv.DictReader(fh):
                 if r["k"] == "0":
                     ds, c = canonical(r["dataset"], r["class"])
@@ -165,9 +166,9 @@ def enhancement_parity(rows: list[dict], v1d_image: Path = V1D_IMAGE, v1j: Path 
         for ds in sorted({d for d, _ in k0} | set(ref)):
             mine = {c: r for (d, c), r in k0.items() if d == ds}
             pairs = [(mine[c], ref[ds][c]) for c in sorted(mine) if c in ref[ds]]
-            if pairs:  # datasets EXP-V1d did not run (DTD, KSDD2, DAGM) have no reference
-                out.append(compare("enhancements", "V1-k0", "EXP-V1d metrics_image.csv (rawhead, k = 0)", ds, pairs,
-                                   V1D_METRICS, len(mine) - len(pairs), len(ref[ds]) - len(pairs), "not recorded"))
+            if pairs:  # datasets V1 run v3 did not measure have no reference
+                out.append(compare("enhancements", "V1-k0", "V1 run v3 metrics_image.csv (k = 0)", ds, pairs,
+                                   V1_METRICS, len(mine) - len(pairs), len(ref[ds]) - len(pairs), "not recorded"))
     if v1j.exists():
         dec = json.loads(v1j.read_text())
         refs = {"V1-transductive-k8": ("EXP-V1j decision.json v1_zt (k = 8)", dec["v1_zt"]["datasets"]),

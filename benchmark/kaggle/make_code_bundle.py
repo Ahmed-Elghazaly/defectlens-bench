@@ -41,7 +41,8 @@ def main(out: Path) -> None:
     v1 = ROOT / "enhancements/experiments/enhance/v1_goodphoto"  # V1's module (SHA-256 pinned by w1) and W1's code
     shutil.copy(v1 / "train_eval/main.py", data / "v1" / "v1_main.py")
     shutil.copy(v1 / "w1/w1.py", data / "v1" / "w1.py")
-    # the GPU runners' own code: for the CPU preflight (benchmark/kaggle/preflight) and the gap-filling runs (gap_run.py)
+    # the GPU runners' own code: for the CPU preflight (benchmark/kaggle/preflight) and the gap-filling runs
+    # (gap_run.py)
     (data / "runners").mkdir()
     for name in ("enhance", "subspacead", "mrad"):
         shutil.copy(ROOT / f"benchmark/kaggle/{name}/main.py", data / "runners" / f"{name}_main.py")

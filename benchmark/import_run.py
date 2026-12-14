@@ -174,7 +174,7 @@ def main(argv: list[str]) -> None:
 
     url = (f"https://www.kaggle.com/code/{a.kernel} (version {a.version}, eval code "
            f"{run.get('eval_code_commit', '?')[:7]})")
-    files = import_dir(src, run_dir, "kaggle_nanonanite", url)
+    files = import_dir(src, run_dir, f"kaggle_{a.kernel.split('/')[0]}", url)  # SOURCES.csv ids: kaggle_<account>
     staged = staged_dir(run_dir)
     per_class = locate(run_dir, "per_class.csv", staged)  # over 5 MB it is staged like any big file
     if per_class is None:

@@ -153,10 +153,10 @@ def test_enhancement_parity_against_the_registered_experiments(tmp_path):
     v1d = tmp_path / "metrics_image.csv"
     with open(v1d, "w", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["dataset", "class", "variant", "k", "seed", "I-AUROC", "I-AP", "I-F1max"])
-        w.writerow(["mvtec_ad", "bottle", "rawhead", "0", "", "99.0", "98.0", "97.0"])
-        w.writerow(["mvtec_ad", "bottle", "rawhead", "1", "42", "50.0", "50.0", "50.0"])  # k = 1: not a reference
-        w.writerow(["mvtec_ad", "metal nut", "rawhead", "0", "", "90.0", "90.0", "90.0"])
+        w.writerow(["dataset", "class", "k", "seed", "I-AUROC", "I-AP", "I-F1max"])
+        w.writerow(["mvtec_ad", "bottle", "0", "", "99.0", "98.0", "97.0"])
+        w.writerow(["mvtec_ad", "bottle", "1", "42", "50.0", "50.0", "50.0"])  # k = 1: not a reference
+        w.writerow(["mvtec_ad", "metal nut", "0", "", "90.0", "90.0", "90.0"])
     v1j = tmp_path / "decision.json"
     v1j.write_text(json.dumps({"primary": "b12_top1", "v1_zt": {"datasets": {"mvtec_ad": {"8": 95.0}}},
                                "signals": {"b12_top1": {"datasets": {"mvtec_ad": {"8": 96.0}}}}}))
@@ -179,10 +179,9 @@ def test_recorded_enhancement_references_exist_and_hold_the_promoted_numbers():
     dec = json.loads(check_parity.V1J.read_text())
     assert dec["primary"] == "b12_top1" and dec["promoted"] is True
     assert dec["k8_vs_reported_best"]["mvtec_ad"]["ours"] == dec["signals"]["b12_top1"]["datasets"]["mvtec_ad"]["8"]
-    with open(check_parity.V1D_IMAGE, newline="") as fh:
+    with open(check_parity.V1_IMAGE, newline="") as fh:
         k0 = [r for r in csv.DictReader(fh) if r["k"] == "0"]
-    assert {r["variant"] for r in k0} == {"rawhead"}
-    assert {r["dataset"] for r in k0} == {"mvtec_ad", "visa", "mpdd", "btad"}
+    assert {r["dataset"] for r in k0} == {"visa", "mpdd"} and len(k0) == 18  # V1 run v3 measured these at k = 0
 
 
 @pytest.mark.parametrize("diffs, expected", [([0.1, -0.3], 0.3), ([math.nan, 0.1], math.nan),
