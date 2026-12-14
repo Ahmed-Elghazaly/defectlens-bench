@@ -49,6 +49,9 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   per-image scores: local (enhance raw, MRAD scores json, adaptclip_gap / mrad_liver / subspacead_liver class files in
   staging) and Kaggle-only (P7 + P7maps compact files, MRAD v2 / SubspaceAD v3 kept maps) -> a CPU kernel for those.
   SubspaceAD seeds 20/30 per-image scores were not kept (metrics only): few-shot uncertainty there = SD over seeds.
+  DONE 12-14: benchmark/bootstrap.py core (paired, stratified, I-AUROC; tests/benchmark/test_bootstrap.py, 11 tests).
+  NEXT: a driver that loads two methods' per-image scores per dataset (compact files / MRAD json / enhance raw) and
+  writes benchmark/BOOTSTRAP.csv; run it on a Kaggle CPU kernel next to the Kaggle-only class files.
 - Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
