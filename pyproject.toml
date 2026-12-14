@@ -12,7 +12,7 @@ dev = ["pytest>=8", "ruff>=0.6", "scikit-learn>=1.6", "ADEval==1.1.0"]
 
 [tool.ruff]
 line-length = 120
-extend-exclude = ["methods", "enhancements"]
+extend-exclude = ["methods", "enhancements", "benchmark/kaggle/adaptclip_maps"]  # a copy of AdaptCLIP-Repro code keeps its own style
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "SIM", "UP"]
