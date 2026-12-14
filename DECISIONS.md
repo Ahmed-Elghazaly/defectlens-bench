@@ -55,3 +55,13 @@ Evidence: masks job inputs all verified against the recorded manifests; ids and 
 sets; with canonical masks AdaptCLIP's 256 px numbers come within 0.05 of its native-resolution ones on MVTec AD.
 Consequences: 23 anomalous images (tiny defects in VisA macaroni1/2, chewinggum, MPDD bracket_white) have no defect
 pixel at 256 px; pixel metrics there count them as normal pixels only (image metrics unaffected).
+
+## 2026-12-14 Correction: which MRAD models are missing (none)
+Source: technical   Supersedes: the MRAD part of "2026-12-13 Canonical masks; MRAD's missing stage-1 models"
+Context: the earlier entry said MRAD's MVTec-trained stage-1 models were used on 17 datasets and were not public, and
+the owner was asked to request them from Ahmed Ayman. MRAD's own adapters (src_v2/datasets/adapters.py aux_dataset)
+and its recorded checkpoint hashes show the opposite: VisA-trained models for MVTec AD and 16 more sets (public on
+Hugging Face ezzkeleg/mrad-visa-to-mvtec and in the public output of Kaggle ahmed03aymann/mrad-baseline-gpu), MVTec-
+trained only for VisA (public output of ahmed03aymann/mrad-reverse-visa-gpu).
+Decision: re-run MRAD from those public outputs (checkpoint SHA-256 checked against stage 2's records); nothing is
+needed from Ahmed Ayman. methods/mrad/README.md and the image-score adapter's note corrected.

@@ -64,7 +64,7 @@ def mrad() -> list[dict]:
     out = []
     base = ROOT / "methods/mrad/results"
     stages = [("2_benchmark_18datasets/eval_all_heads_consolidated/datasets", "stage1-models-{head}",
-               "stage-1 models (seed 111) re-scored in stage 2; trained on VisA for MVTec AD, on MVTec AD otherwise"),
+               "stage-1 models (seed 111) re-scored in stage 2; trained on MVTec AD for VisA, on VisA otherwise"),
               ("3_improvements/final_eval/datasets", "stage3-{head}-plus",
                "stage-3 improved model (paper protocol + horizontal-flip test-time augmentation)")]
     for folder, variant, note in stages:

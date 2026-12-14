@@ -11,8 +11,8 @@ Input: one photo of a product. Output: an anomaly score and an anomaly map. MRAD
 auxiliary dataset (image-level and patch-level CLIP features of normal and defective photos) and scores a new photo
 by retrieving the closest memories. Three heads: **MRAD-TF** uses the memories as they are (training-free);
 **MRAD-FT** also trains two small projection layers; **MRAD-CLIP** also learns text prompts. Zero-shot: the memories
-and training come from one dataset (VisA when testing MVTec AD, MVTec AD when testing the others) and the tested
-products are never seen.
+and training come from one dataset (MVTec AD when testing VisA, VisA when testing every other set, as in
+AnomalyCLIP's protocol) and the tested products are never seen.
 
 ## 2. What we ran (one pipeline in four stages; `notebooks/<stage>` produces `results/<stage>`)
 | Stage | What | Datasets | Run record |
