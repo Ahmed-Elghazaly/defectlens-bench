@@ -83,6 +83,69 @@ anomalyvfm,retrain-code-seed12,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/
 anomalyvfm,retrain-code-seed12,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
 anomalyvfm,retrain-code-seed12,tn3k,0,0,no,yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
 anomalyvfm,retrain-code-seed12,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"our RADIO retrain with the released code's defaults, seed 12"
+enhancements,V1+addon-standard-draws,btad,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.5 x block12_top1 (plain); pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,btad,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,btad,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,dagm,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.5 x block12_top1 (plain); pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,dagm,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,dagm,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,dtd_synthetic,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.5 x block12_top1 (plain); pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,dtd_synthetic,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,dtd_synthetic,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,ksdd2,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.5 x block12_top1 (plain); pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,ksdd2,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,ksdd2,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,mpdd,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.5 x block12_top1 (plain); pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,mpdd,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,mpdd,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,mvtec,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.5 x block12_top1 (plain); pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,mvtec,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,mvtec,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,visa,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.5 x block12_top1 (plain); pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,visa,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-standard-draws,visa,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),V1's logit + 0.25 x block12_top1 / its leave-one-out mean; pixel metrics = V1's (same maps)
+enhancements,V1+addon-transductive-k8,btad,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)",V1 transductive logit + 0.5 x b12_top1; pixel metrics = V1's (same maps)
+enhancements,V1+addon-transductive-k8,dagm,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)",V1 transductive logit + 0.5 x b12_top1; pixel metrics = V1's (same maps)
+enhancements,V1+addon-transductive-k8,dtd_synthetic,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)",V1 transductive logit + 0.5 x b12_top1; pixel metrics = V1's (same maps)
+enhancements,V1+addon-transductive-k8,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)",V1 transductive logit + 0.5 x b12_top1; pixel metrics = V1's (same maps)
+enhancements,V1+addon-transductive-k8,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)",V1 transductive logit + 0.5 x b12_top1; pixel metrics = V1's (same maps)
+enhancements,V1+addon-transductive-k8,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)",V1 transductive logit + 0.5 x b12_top1; pixel metrics = V1's (same maps)
+enhancements,V1+addon-transductive-k8,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)",V1 transductive logit + 0.5 x b12_top1; pixel metrics = V1's (same maps)
+enhancements,V1-k0,btad,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"V1 run v3, no good photo (its zero-shot path)"
+enhancements,V1-k0,dagm,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"V1 run v3, no good photo (its zero-shot path)"
+enhancements,V1-k0,dtd_synthetic,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"V1 run v3, no good photo (its zero-shot path)"
+enhancements,V1-k0,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"V1 run v3, no good photo (its zero-shot path)"
+enhancements,V1-k0,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"V1 run v3, no good photo (its zero-shot path)"
+enhancements,V1-k0,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"V1 run v3, no good photo (its zero-shot path)"
+enhancements,V1-k0,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),"V1 run v3, no good photo (its zero-shot path)"
+enhancements,V1-standard-draws,btad,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,btad,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,btad,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,dagm,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,dagm,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,dagm,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,dtd_synthetic,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,dtd_synthetic,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,dtd_synthetic,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,ksdd2,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,ksdd2,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,ksdd2,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,mpdd,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,mpdd,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,mpdd,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,mvtec,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,mvtec,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,mvtec,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,visa,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,visa,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-standard-draws,visa,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),"V1 run v3, the standard draw's good photos"
+enhancements,V1-transductive-k8,btad,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)","V1 run v3, the class's 8 most normal-looking test photos at k = 0 as good photos (photo excluded)"
+enhancements,V1-transductive-k8,dagm,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)","V1 run v3, the class's 8 most normal-looking test photos at k = 0 as good photos (photo excluded)"
+enhancements,V1-transductive-k8,dtd_synthetic,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)","V1 run v3, the class's 8 most normal-looking test photos at k = 0 as good photos (photo excluded)"
+enhancements,V1-transductive-k8,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)","V1 run v3, the class's 8 most normal-looking test photos at k = 0 as good photos (photo excluded)"
+enhancements,V1-transductive-k8,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)","V1 run v3, the class's 8 most normal-looking test photos at k = 0 as good photos (photo excluded)"
+enhancements,V1-transductive-k8,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)","V1 run v3, the class's 8 most normal-looking test photos at k = 0 as good photos (photo excluded)"
+enhancements,V1-transductive-k8,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,"transductive (the class's own test images, no labels)","V1 run v3, the class's 8 most normal-looking test photos at k = 0 as good photos (photo excluded)"
 mrad,stage1-models-clip,br35h,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on MVTec AD for VisA, on VisA otherwise"
 mrad,stage1-models-clip,brainmri,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on MVTec AD for VisA, on VisA otherwise"
 mrad,stage1-models-clip,btad,0,0,yes (1 seeds),no,canonical,n/a (zero-shot),"stage-1 models (seed 111) re-scored in stage 2; trained on MVTec AD for VisA, on VisA otherwise"

@@ -166,7 +166,9 @@ def test_enhancement_parity_against_the_registered_experiments(tmp_path):
             row("V1-transductive-k8", "bottle", 94.0, source="enhancements"),
             row("V1-transductive-k8", "cable", 97.0, source="enhancements"),
             row("V1+addon-transductive-k8", "bottle", 96.5, source="enhancements")]
-    rep = {(r["rerun_variant"], r["dataset"]): r for r in check_parity.enhancement_parity(rows, v1d, v1j)}
+    out = check_parity.enhancement_parity(rows, v1d, v1j)
+    assert all(set(r) == set(check_parity.FIELDS) for r in out)  # every row has every column of PARITY.csv
+    rep = {(r["rerun_variant"], r["dataset"]): r for r in out}
     assert set(rep) == {("V1-k0", "mvtec"), ("V1-transductive-k8", "mvtec"), ("V1+addon-transductive-k8", "mvtec")}
     k0 = rep[("V1-k0", "mvtec")]
     assert (k0["classes_compared"], k0["max_abs_diff_I-AUROC"], k0["max_abs_diff_image"]) == (2, 0.0, 0.5)

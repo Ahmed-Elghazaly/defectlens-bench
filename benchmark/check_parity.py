@@ -185,7 +185,9 @@ def enhancement_parity(rows: list[dict], v1_image: Path = V1_IMAGE, v1j: Path = 
                 out.append({"source": "enhancements", "rerun_variant": var, "reference": name, "dataset": ds,
                             "classes_compared": len(mine), "same_test_images": "not recorded", "rerun_only": 0,
                             "reference_only": 0, "mean_diff_I-AUROC": diff, "max_abs_diff_I-AUROC": abs(diff),
-                            "max_abs_diff_image": abs(diff), "metrics_compared": "I-AUROC (dataset mean)"})
+                            "max_abs_diff_image": abs(diff), "mean_diff_P-AUROC": math.nan,
+                            "mean_diff_AUPRO@30": math.nan, "max_abs_diff_pixel": math.nan,
+                            "metrics_compared": "I-AUROC (dataset mean)"})
     return out
 
 
