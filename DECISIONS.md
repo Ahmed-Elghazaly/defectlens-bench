@@ -85,3 +85,23 @@ metric files written inside the re-run use empty masks (the runner gives MRAD's 
 scores pixels on the canonical masks), so only the recorded ones serve as MRAD's own reference
 (benchmark/check_parity.py). Also recorded: the D1 archive fix (MVTec AD is .tar.xz; SubspaceAD v1 failed after 39
 GPU minutes) and the CPU preflight that now runs every GPU runner on the real inputs before a GPU push.
+
+## 2026-12-14 Kaggle runner fixes after the MRAD v1 failure; the friend's account; ground truth from the bundle only
+Source: technical + owner ("u have 2 kaggle accounts that u can use"; "u can always change anything and fix any
+mistakes")   Supersedes: none
+Context: MRAD v1 crashed after 2.5 GPU h at its first saved map: os.replace from /tmp to /kaggle/working fails (two
+disks on Kaggle); SubspaceAD v2 has the same line. MRAD's own evaluator also computed pixel metrics on the empty masks
+of our meta.json, which on mask datasets takes most of the run (its recorded runs: 2.5-4 s per image vs 0.7 s on
+image-only sets) and holds the GPU loop through a bounded queue. rescore-p7 v5 scored with test lists it built from
+AnomalyVFM's files, whose KSDD labels miss 2 defects.
+Decision: shutil.move between folders (a test forbids cross-folder os.replace); MRAD's evaluator gets the scores only;
+MRAD's image-only sets (HeadCT, BrainMRI, Br35H) are not re-run (same checkpoints: their recorded image scores stand,
+marked as recorded); the CPU preflight writes to /kaggle/working so moves between the disks are exercised; every
+scoring runner reads benchmark/testsets from the bundle (tested). Runs: MRAD v2 on nanonanite; the enhancement job and
+SubspaceAD on hamadacghcvg (owner 12-09 and 12-14) with private copies there of the eval-code bundle 5b50634 and the
+canonical masks (every file checked against its manifest; nanonanite's other inputs were already shared with it).
+SubspaceAD v2 on nanonanite will fail the same way and cannot be cancelled from the CLI; v5 of rescore-p7 is not
+imported (v6 re-scores with the canonical lists).
+Evidence: MRAD v1 logs (OSError 18, invalid cross-device link); v5 testsets/ksdd.csv vs benchmark/testsets/ksdd.csv
+(kos01_Part5, kos09_Part6); pulled kernel sources equal the committed files (SHA-256).
+Consequences: about 3.1 GPU h lost (MRAD v1 2.5 h, SubspaceAD v2 ~0.6 h); quota left 24 h (nanonanite) + 30 h.

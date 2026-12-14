@@ -33,21 +33,17 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   own rules; owner: "ignore team's layout"). 1.1.0 = float64 image scores (float32 made MRAD ties; DECISIONS 12-14); results/image_scores re-scored (28 MRAD values changed); our evaluator = MRAD's own recorded
   image metrics within 1e-4 (70 classes). benchmark/import_run.py (copy + row re-checks; MRAD float64 image metrics
   from mrad_outputs scores json), check_parity.py (-> PARITY.csv), build_table refuses duplicate settings
-  (after p7_maps v5 re-run score_image_scores.py: AdaptCLIP 20/30 -> superseded.csv); tools/upload_artifacts.py.
-- KAGGLE JOBS (each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json; max 2 GPU jobs at a time):
-  0 nanonanite/defectlens-bench-preflight: PASSED 07:20 (129 min; benchmark/kaggle/preflight/run_v1). Queue
-    (background) pushes SubspaceAD v2 then enhance when a GPU slot frees.
-  1 nanonanite/defectlens-bench-subspacead (benchmark/kaggle/subspacead; v1 FAILED 0.64 h: D1 MVTec .tar.xz read as
-    zip; fixed with tarfile, commit 30857c1): R-standard-draws (7 sets, k 1/2/4,
-    seeds 10/20/30) + T-batch-zero-shot-rerun (17 sets); maps/ kept for seed 10 and T.
-  2 nanonanite/defectlens-bench-adaptclip-maps (benchmark/kaggle/adaptclip_maps; QUEUED): gpu9 copy, maps seeds 20/30 ->
-    P7maps/*/maps/<k>shot_seed<s>/; then push rescore_p7 v5 (reads P7 + P7maps; ready) -> results/p7_maps/kaggle_v5.
-  3 nanonanite/defectlens-bench-mrad (benchmark/kaggle/mrad; RUNNING since 05:03): stage1 TF/FT/CLIP 17 sets, stage3
-    FT+/CLIP+ 8 sets; every checkpoint SHA-checked; maps/ kept.
-  4 nanonanite/defectlens-bench-enhance (benchmark/kaggle/enhance; after the preflight; ~3 GPU h): V1-k0,
-    V1-standard-draws, V1+addon-standard-draws (k=1 U lam 0.5; k>=2 C_loo lam 0.25; block12_top1), V1-transductive-k8,
-    V1+addon-transductive-k8 (lam 0.5 b12_top1) on the 7 few-shot sets; raw/ kept (96 px maps of k0, seed 10, zt).
-    Rehearsed on the Mac with the tiny V1: 24 checks pass (zt = pack's code exactly).
+  (after p7_maps v6 re-run score_image_scores.py: AdaptCLIP 20/30 -> superseded.csv); tools/upload_artifacts.py.
+- KAGGLE JOBS 2026-12-14 ~08:00 (2 accounts x 2 GPU slots; watcher in background; DECISIONS 12-14 for the fixes):
+  nanonanite/defectlens-bench-mrad v2 (v1 crashed: cross-disk os.replace): stage1 TF/FT/CLIP on the 14 mask sets,
+    stage3 FT+/CLIP+ 8 sets; MRAD's own evaluator image-only. Scored with bundle 5b50634 (evaluator 1.2.0: float64
+    scores), so import_run's float64 step has no 1.0.0 rows to fix.
+  nanonanite/defectlens-bench-subspacead v2: will fail like MRAD v1 (no CLI cancel). Fixed run = hamadacghcvg v1.
+  nanonanite/defectlens-bench-rescore-p7 v6 (CPU): P7 + P7maps (750 files) with canonical lists -> p7_maps/kaggle_v6,
+    then recheck_p7.py kaggle_v6, score_image_scores.py (AdaptCLIP 20/30 -> superseded.csv). v5 not imported.
+  hamadacghcvg/defectlens-bench-enhance v1 (~3 h) and hamadacghcvg/defectlens-bench-subspacead v1: inputs = shared
+    nanonanite outputs + private copies on his account (eval-code 5b50634, canonical masks). Download with
+    KAGGLE_API_TOKEN=~/.kaggle-friend/access_token.
   After each: `kaggle kernels output nanonanite/<k> -p DIR --file-pattern ...` (small files first; maps only if the
   total is < 5 GB, else ask the owner; Kaggle's listed sizes are wrong), import_run.py, build_table.py,
   check_parity.py, upload new artifacts + verify_hf, commit.
