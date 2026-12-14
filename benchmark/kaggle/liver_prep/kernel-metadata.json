@@ -1,0 +1,14 @@
+{
+ "id": "nanonanite/defectlens-bench-liver-prep",
+ "title": "defectlens-bench-liver-prep",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "false",
+ "dataset_sources": ["duongkaiba/bmad-aaclip", "nanonanite/defectlens-bench-eval-code"],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}
