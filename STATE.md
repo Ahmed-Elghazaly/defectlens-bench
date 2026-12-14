@@ -26,25 +26,26 @@ work into this one private repo, standardized and checked. Decisions: DECISIONS.
 7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private NanoPhotonic/defectlens-bench-artifacts: 1,351
    files verified 12-11 (path+size, 5 SHA-256 downloads); after consolidation the mirror = 907 files.
 
-## In progress (2026-12-13, owner: "do the shared evaluator and everything next till perfect completion")
-- DONE: evaluator src/defectlens_bench/eval (14 metrics, compact format, protocol + id rules, score/aggregate; 179
-  root tests: parity with sklearn, adeval 1.1.0, MRAD, fullmetrics, SubspaceAD). benchmark/: README (protocol +
-  results), draws.csv (standard few-shot refs), testsets/ (18 sets, counts = DATASETS.csv; make_testsets.py),
-  results/p7_maps (Kaggle defectlens-bench-rescore-p7 v3 + recheck_p7.py), results/image_scores
-  (score_image_scores.py), summary.csv (204 rows), STATUS.csv (build_table.py). Image metrics = recorded values.
-- DONE canonical masks (benchmark/canonical_masks: 66 classes, 19,028 images; ids+labels = testsets except the
-  6 pixel-only sets' placeholder loader labels (masks all have defect px); 23 tiny defects lost at 256 px: VisA
-  macaroni1 11, macaroni2 9, chewinggum 2, MPDD bracket_white 1). Rescore v4 (kaggle_v4) uses them: AdaptCLIP MVTec
-  P-AP 38.37 (recorded native 38.4), AUPRO@30 86.12 (86.07). summary.csv rebuilt (204 rows).
-- MRAD (owner 2026-12-13: "Ask Ahmed Ayman"): owner asks him for the MVTec-trained stage-1 mrad_ft/mrad_clip
-  checkpoints (team Kaggle dataset). Meanwhile run with public weights: HF Ahmed03Ayman/mrad-clip-v2 (FT+/CLIP+,
-  official + aux banks) for the 8 industrial sets, HF ezzkeleg/mrad-visa-to-mvtec (VisA-trained stage 1 + VisA
-  banks; mrad_export.zip = the v0 run only) for MVTec AD, TF everywhere with MVTec banks (check image parity).
-  Code = repo src/src_v2/ref_repo + KAGGLE_READY_V2/mrad_v2_bundles.json; data = our verified copies; export hook =
-  wrap BoundedAsyncCategoryEvaluator.submit_category (518 px maps -> compact.resize_maps; ids from scores order).
-- NEXT SubspaceAD (GPU): run its notebook code with CFG SEEDS [10,20,30], sampler perms -> benchmark/draws.csv,
-  compact maps from postprocess; AdaptCLIP gpu9 MAP_RUNS seeds 20/30; enhancements V1 + add-on with draws.
-
+## In progress (2026-12-14 ~03:55 local; owner: "continue everything")
+- DONE: evaluator + protocol + canonical test sets + canonical masks (benchmark/canonical_masks) + AnomalyVFM/AdaptCLIP
+  p7 re-score on canonical masks (results/p7_maps from kaggle_v4) + image-only re-score (results/image_scores);
+  compact.to_float16 (power-of-2 scaling, metric-neutral; 189 tests). MRAD correction (DECISIONS 2026-12-14): models
+  are ALL public (VisA-trained for 17 sets, MVTec-trained only for VisA); nothing needed from Ahmed.
+- KAGGLE JOBS (pushed; each writes /kaggle/working/<name>/per_class.csv, summary.csv, RUN.json, maps/):
+  1 nanonanite/defectlens-bench-subspacead (benchmark/kaggle/subspacead; QUEUED since ~03:22): R-standard-draws
+    (7 sets, k 1/2/4, seeds 10/20/30) + T-batch-zero-shot-rerun (17 sets), scored vs canonical masks in-kernel.
+  2 nanonanite/defectlens-bench-mrad (benchmark/kaggle/mrad; push in background task, verify it exists): stage1
+    TF/FT/CLIP 17 sets from public kernels ahmed03aymann/mrad-baseline-gpu + mrad-reverse-visa-gpu (SHA-checked),
+    stage3 FT+/CLIP+ 8 sets from HF Ahmed03Ayman/mrad-clip-v2; rows variants *-rerun.
+  3 nanonanite/defectlens-bench-adaptclip-maps (benchmark/kaggle/adaptclip_maps; QUEUED): gpu9 copy, 7 few-shot sets,
+    maps seeds 20/30 -> output P7maps/*/maps/<k>shot_seed<s>/; then score with a rescore kernel (as rescore_p7, add the
+    output as kernel source) against canonical masks.
+  After each: download output, import with tools/import_git.import_dir into benchmark/results/<name>/ (maps to HF
+  staging), copy per_class.csv to benchmark/results/<name>/per_class.csv, run build_table.py, check parity vs recorded
+  (image metrics), upload new artifacts + verify_hf, commit.
+- NEXT enhancements: w1.py (TRAIN="calib") with DRAWS -> (10,20,30) and pick_references -> benchmark/draws.csv 4-shot
+  list (draws are nested prefixes: checked), then fuse as cal_analyse (promoted config) -> image scores -> score.
+- Then: build_table, README results + STATUS, final checks (all suites, provenance, HF verify), push.
 ## Next (in order)
 See "In progress" (NEXT 1, NEXT 2). Unification steps a-c are done (git history 2026-12-11).
 
