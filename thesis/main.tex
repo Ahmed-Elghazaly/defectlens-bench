@@ -1,0 +1,103 @@
+% ============================================================================================================
+% main.tex: the first-term graduation-project thesis. Build: latexmk -pdf main.tex
+% Structure follows the reference thesis supplied by our supervisor (five chapters, each opening with an
+% introduction and closing with a conclusion), adapted to our work. See README.md for every content decision.
+% ============================================================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------- page, fonts, spacing ----------
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final]{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% ---------- maths, tables, figures ----------
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{float}
+\usepackage[table]{xcolor}
+\usepackage{caption,subcaption}
+\captionsetup{font=small,labelfont=bf,skip=6pt}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,shapes.misc,decorations.pathreplacing}
+\usepackage{rotating}
+
+% ---------- headings and headers ----------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering}{\Large\chaptertitlename\ \thechapter}{8pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- references and links ----------
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+% ---------- our colours and small helpers ----------
+\definecolor{dlblue}{HTML}{1F4E79}
+\definecolor{dlorange}{HTML}{C55A11}
+\definecolor{dlgreen}{HTML}{38761D}
+\definecolor{dlgray}{HTML}{595959}
+\definecolor{dllight}{HTML}{DEEAF6}
+\newcommand{\figref}[1]{Figure~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\chapref}[1]{Chapter~\ref{#1}}
+\newcommand{\eqnref}[1]{Equation~\eqref{#1}}
+\newcommand{\best}{$\blacklozenge$}  % significance mark, as in benchmark/RESULTS.md
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+
+\input{config}
+
+\begin{document}
+
+% ---------- front matter ----------
+\pagenumbering{roman}
+\input{frontmatter/title}
+\input{frontmatter/acknowledgment}
+\input{frontmatter/abstract}
+{\singlespacing
+\tableofcontents
+\listoffigures
+\listoftables
+}
+\input{frontmatter/acronyms}
+
+% ---------- chapters ----------
+\cleardoublepage
+\pagenumbering{arabic}
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_background}
+\input{chapters/ch3_methods}
+\input{chapters/ch4_benchmark}
+\input{chapters/ch5_conclusions}
+
+% ---------- references and appendix ----------
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+{\singlespacing
+\bibliographystyle{ieeetr}
+\bibliography{references}
+}
+
+\appendix
+\input{chapters/appA_tables}
+
+\end{document}
