@@ -1,0 +1,12 @@
+# LaTeX build files (latexmk); the PDF is ignored repo-wide
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.toc
+*.synctex.gz
