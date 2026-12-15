@@ -142,6 +142,8 @@ def score_file(path: Path, *, source: str, variant: str, dataset: str, cls: str,
     why = reason(res, has_maps, len(labels) - n_anom, n_anom, spec.has_masks)
     if spec.has_masks and "maps" not in d:
         why = (why + "; " if why else "n/a: ") + "maps not saved (pixel metrics not computed)"
+    elif spec.has_masks and gt is None:  # maps, but neither the mask store nor the file has this class's masks
+        why = (why + "; " if why else "n/a: ") + "masks not given (pixel metrics not computed)"
     return {"source": source, "variant": variant, "dataset": ds, "class": c, "shots": int(shots), "seed": seed,
             "n_test": len(labels), "n_normal": len(labels) - n_anom, "n_anomalous": n_anom,
             "testset": compare_testset(ids, labels, (testsets or {}).get((ds, c)), ds), "label_source": label_source,

@@ -39,7 +39,9 @@ from scipy import ndimage
 # in label_source); a method's own labels are used only for images outside the canonical set.
 # 1.3.0 (2026-12-14): Liver CT is scored with its masks and has a training pool (standard few-shot draws); a mask
 # dataset scored without maps is no longer called mask-less in the reason column (wording only, no value changes).
-EVALUATOR_VERSION = "1.3.0"
+# 1.3.1 (2026-12-15): a mask dataset's maps scored without masks (none given, none in the file) say so in the reason
+# column instead of leaving it empty (wording only; no recorded row is affected: checked over every results file).
+EVALUATOR_VERSION = "1.3.1"
 IMAGE_METRICS = ("I-AUROC", "I-AP", "I-AUPR", "I-F1max", "I-TPR@1%FPR", "I-TPR@5%FPR")
 PIXEL_METRICS = ("P-AUROC", "P-AP", "P-AUPR", "P-F1max", "P-PRarea-adeval", "AUPRO@30", "AUPRO@5", "PRO@30-MRADgrid")
 METRICS = IMAGE_METRICS + PIXEL_METRICS

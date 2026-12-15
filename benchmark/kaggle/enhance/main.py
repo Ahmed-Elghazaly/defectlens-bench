@@ -266,6 +266,8 @@ def class_rows(raw, job: dict, store, testsets, compact_root: Path, keep_seed=KE
             for m in PIXEL_METRICS:
                 row[m] = pixel_from[m]
             row["mask_source"] = pixel_from["mask_source"]
+            row["reason"] = pixel_from["reason"]  # same images, labels and masks: same metrics defined (the add-on's
+            # own map-less file would say "maps not saved" next to V1's pixel values; runs before 2026-12-15 do)
         row["map_scale_log2"] = e
         row["file"] = f"raw/{job['ds']}__{job['c']}.npz"  # file_sha256: the compact file class_rows writes from it
         rows.append(row)

@@ -18,6 +18,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[2]
 KAGGLE = ROOT / "benchmark" / "kaggle"
 V1 = ROOT / "enhancements" / "experiments" / "enhance" / "v1_goodphoto"
@@ -192,3 +194,56 @@ def test_every_runner_that_finishes_sets_ok():
                 near = lines[i - 1:i + 2]  # just before "done", or just after it (then saved)
                 assert any('status.data["ok"] = True' in x for x in near), f"{f}: sets no ok next to done"
     assert found >= 7
+
+
+def _raw_class(rng, n=12, with_draws=True):
+    """A small raw file as v1_class writes it: k = 0 (+ k = 1, 2 at seed 10), transductive, 8 px maps."""
+    import numpy as np
+
+    keys = ["0|", "1|10", "2|10"] if with_draws else ["0|"]
+    labels = np.r_[np.zeros(n // 2, np.uint8), np.ones(n // 2, np.uint8)]
+    names = ["block12_top1", "x"]
+    return {
+        "keys": np.array(keys), "prob": rng.random((n, len(keys))),
+        "parts": rng.normal(size=(n, len(keys), 3)).astype(np.float32) + labels[:, None, None],
+        "feats": rng.normal(size=(n, len(keys), len(names))).astype(np.float32),
+        "mu_keys": np.array(["10|2"] if with_draws else [], dtype=str),
+        "mu": np.array([1.5] if with_draws else [], dtype=np.float64), "self_max": np.array(0.0),
+        "order": np.arange(n), "zt_parts": rng.normal(size=(n, 2)).astype(np.float32) + labels[:, None],
+        "zt_feats": rng.normal(size=(n, 3)).astype(np.float32), "feat_names": np.array(names),
+        "zt_names": np.array(["b12_top1", "y", "z"]), "zt_k": np.array(8),
+        "zt_maps": rng.random((n, 8, 8)).astype(np.float32),
+        "maps": rng.random((len(keys), n, 8, 8)).astype(np.float32),
+        "ids": np.array([f"test/{'ko' if y else 'ok'}/{i:04d}.png" for i, y in enumerate(labels)]), "labels": labels,
+    }
+
+
+@pytest.mark.parametrize("with_draws", [True, False])
+def test_enhance_class_rows_addon_rows_take_v1s_pixel_values_and_reason(tmp_path, with_draws):
+    import numpy as np
+    from sklearn.metrics import roc_auc_score
+
+    em = enh
+    raw = _raw_class(np.random.default_rng(0), with_draws=with_draws)
+    job = {"loader": "btad", "cls": "01", "ds": "btad", "c": "01", "ids": [str(i) for i in raw["ids"]],
+           "labels": [int(x) for x in raw["labels"]]}
+    rows, slim = em.class_rows(raw, job, None, None, tmp_path, keep_seed=10)
+    by = {(r["variant"], int(r["shots"])): r for r in rows}
+    assert len(rows) == (1 + 2 * 2 + 2 if with_draws else 1 + 2)
+    pairs = [("V1-transductive-k8", "V1+addon-transductive-k8", 0)]
+    if with_draws:
+        pairs += [("V1-standard-draws", "V1+addon-standard-draws", k) for k in (1, 2)]
+    for v1, addon, k in pairs:
+        a, b = by[(v1, k)], by[(addon, k)]
+        assert b["reason"] == a["reason"]
+        assert all(b[m] == a[m] or (b[m] != b[m] and a[m] != a[m]) for m in em_pixel_metrics())
+    zl = raw["zt_parts"].sum(1).astype(np.float64)
+    fused = zl + em.LAM_ZT * raw["zt_feats"][:, 0].astype(np.float64)
+    assert abs(by[("V1+addon-transductive-k8", 0)]["I-AUROC"] - 100 * roc_auc_score(raw["labels"], fused)) < 1e-9
+    assert list(slim["maps_keys"]) == (["0|", "1|10", "2|10"] if with_draws else ["0|"])
+
+
+def em_pixel_metrics():
+    from defectlens_bench.eval.metrics import PIXEL_METRICS
+
+    return PIXEL_METRICS

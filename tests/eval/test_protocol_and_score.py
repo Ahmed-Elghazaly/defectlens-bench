@@ -183,6 +183,23 @@ def test_missing_maps_are_said(tmp_path):
     assert math.isnan(row["P-AUROC"]) and "maps not saved" in row["reason"]
 
 
+def test_maps_without_any_masks_are_said(tmp_path):
+    # maps saved, but no mask store and no masks in the file: pixel metrics cannot be computed, and the row says why
+    rng = np.random.default_rng(1)
+    labels = np.array([0, 0, 1, 1])
+    maps = rng.random((4, 256, 256)).astype(np.float16)
+    compact.save(tmp_path / "m.npz", [f"/x/test/{k:03d}.png" for k in range(4)], rng.random(4), labels, maps)
+    row = score.score_file(tmp_path / "m.npz", source="m", variant="v", dataset="btad", cls="01", shots=0, seed=0)
+    assert math.isnan(row["P-AUROC"]) and not math.isnan(row["I-AUROC"])
+    assert row["reason"] == "n/a: masks not given (pixel metrics not computed)"
+
+
+def test_maps_with_own_masks_need_no_reason(tmp_path):
+    make_file(tmp_path / "o.npz")
+    row = score.score_file(tmp_path / "o.npz", source="m", variant="v", dataset="btad", cls="01", shots=0, seed=0)
+    assert not math.isnan(row["P-AUROC"]) and row["reason"] == ""
+
+
 def test_aggregate_means_over_classes_then_seeds():
     base = {"source": "s", "variant": "v", "dataset": "btad", "shots": 1, "testset": "canonical", "note": ""}
     rows = []
