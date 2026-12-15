@@ -1,0 +1,31 @@
+% Abstract: key numbers come from tables/values.tex (generated from the benchmark files).
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Automatic visual inspection must find rare and varied defects, often for products with no defective examples to train
+on. Recent anomaly detectors built on vision foundation models promise to do this with no normal photo of the product
+(zero-shot) or with a handful of them (few-shot), but their published results come from different evaluation code,
+test lists and metric definitions, so they cannot be compared directly.
+
+In this first-term project we reproduced four recent methods from their official code: AdaptCLIP, AnomalyVFM, MRAD
+and SubspaceAD. We then scored all of them with one shared evaluator (14 metrics, each tested against a reference
+implementation) on 18 industrial and medical datasets, with fixed test lists, the same few-shot reference photos and
+paired bootstrap confidence intervals. In the zero-shot setting AnomalyVFM leads at image level (mean image AUROC
+\val{I-AUROC|zs|AnomalyVFM (released)|Industrial, core (6)}\,\% on six core industrial datasets), while MRAD's fine-tuned
+head localises defects best by pixel AUROC (\val{P-AUROC|zs|MRAD-FT|Industrial, core (6)}\,\%) and AUPRO
+(\val{AUPRO@30|zs|MRAD-FT|Industrial, core (6)}\,\%).
+
+We then extended AnomalyVFM into \OurModel{}, one model that also reads good photos of the product through a trained
+compare block, plus a training-free residual add-on that lets the image score use that comparison. With a single good
+photo it reaches a mean image AUROC of \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% on the six core industrial
+datasets (AdaptCLIP \val{I-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\%, SubspaceAD
+\val{I-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\%) and
+\val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% with four, while SubspaceAD keeps the best maps. When no good photo
+exists, using the test set's most normal-looking photos as references raises image AUROC on most industrial datasets
+but lowers it on three brain-imaging datasets. We also report every enhancement that failed, and plan the second term:
+explanations in words, new test sets, a demonstration application, calibrated pass/fail thresholds, structural
+defects and robustness to poor reference photos.
+
+\vspace{1em}
+\noindent\textbf{Keywords:} anomaly detection, visual inspection, zero-shot, few-shot, vision foundation models,
+benchmark.

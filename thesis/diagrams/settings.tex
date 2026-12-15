@@ -1,0 +1,15 @@
+% The three settings compared in this report (Chapter 1).
+\begin{tikzpicture}
+  \foreach \y/\name/\extra/\note in {0/Zero-shot/{nothing else}/{model trained only on other data},
+                                    -1.75/Few-shot/{$k$ good photos (1, 2 or 4)\\of the same product}/{labelled normal},
+                                    -3.5/Transductive/{all unlabelled test photos\\of the same product}/{normal and defective mixed}} {
+    \node[font=\small\bfseries, anchor=east] at (1.5,\y) {\name};
+    \node[data, minimum width=1.9cm] (t) at (2.7,\y) {test photo};
+    \node at (3.9,\y) {+};
+    \node[data, minimum width=4.0cm, minimum height=10mm] (e) at (6.2,\y) {\extra};
+    \node[free, minimum width=1.5cm] (m) at (9.4,\y) {model};
+    \node[outp, minimum width=2.6cm] (o) at (12.1,\y) {anomaly score\\+ anomaly map};
+    \draw[arr] (e) -- (m); \draw[arr] (m) -- (o);
+    \node[lbl, below=0.3mm of e] {\note};
+  }
+\end{tikzpicture}

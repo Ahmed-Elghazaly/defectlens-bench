@@ -11,7 +11,7 @@ V1c-pack & Test-time pack (12 views, two sizes); test photos as good photos & Fa
 V1p-probe & Measure which unused evidence sees the defects the model misses & Measured & measured (training-free); led to the add-on \\
 V1d-rawhead, V1e-w1b & Learn an image head on the raw residuals & Fail & failed / not promoted (causes measured) \\
 W0-flownomaly & Re-run Flownomaly under our protocol as a referee & Not finished & smoke test passed; full run not done \\
-V1f-cal & Residual add-on with leave-one-out calibration & Pass (small) & promoted, small: leave-one-out calibration +0.13 over the plain add-on at k ≥ 2 (the add-on itself lifts AnomalyVFM-Ref from 93.74 to 94.46) \\
+V1f-cal & Residual add-on with leave-one-out calibration & Pass (small) & promoted, small: leave-one-out calibration +0.13 over the plain add-on at k $\geq$ 2 (the add-on itself lifts AnomalyVFM-Ref from 93.74 to 94.46) \\
 V1g-scorers & Other training-free scorers instead of nearest match & Fail & none beats nearest match after fusion \\
 V1h-extra-scores & Two more scores on top (LocalSubspaceAD, PCA residual) & Pass (tiny) & promoted by the rule, small (+0.15 / +0.04) \\
 V1j-zt-addon & Residual add-on in the transductive setting & Pass & \textbf{promoted}: +0.46 (95 \% CI +0.07 to +0.77), held-out pair +0.67 \\

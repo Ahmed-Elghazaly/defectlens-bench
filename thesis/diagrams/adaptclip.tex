@@ -1,0 +1,20 @@
+% AdaptCLIP (Gao et al.): three small adapters around a frozen CLIP.
+\begin{tikzpicture}
+  \node[data] (q) at (0,0) {query photo};
+  \node[frozen] (enc) at (2.6,0) {CLIP image\\encoder};
+  \node[frozen] (txt) at (6.6,2.4) {fixed prompts $\rightarrow$\\CLIP text encoder};
+  \node[trained] (va) at (6.6,0.95) {visual adapter\\(residual MLP)};
+  \node[trained] (ta) at (6.6,-0.55) {textual adapter: learned\\prompts $\rightarrow$ text encoder};
+  \node[data] (p) at (0,-2.5) {$k$ good photos};
+  \node[frozen] (enc2) at (2.6,-2.5) {CLIP image\\encoder};
+  \node[free] (al) at (6.6,-2.5) {nearest-token alignment,\\$\bar F = F^q + |F^q - F^{p\prime}|$};
+  \node[trained] (pqa) at (10.6,-2.5) {prompt-query adapter\\(seg.\ head + MLP)};
+  \node[outp] (avg) at (12.4,0.2) {average of\\the predictions};
+  \draw[arr] (q) -- (enc); \draw[arr] (p) -- (enc2);
+  \draw[arr] (enc.east) -- (va.west); \draw[arr] (enc.east) -- (ta.west); \draw[arr] (txt) -- (va);
+  \draw[arr] (enc.south east) -- node[lbl, left, pos=0.55]{$F^q$} (al.north west);
+  \draw[arr] (enc2) -- node[lbl, above]{$F^p$} (al); \draw[arr] (al) -- (pqa);
+  \draw[arr] (va.east) -- node[lbl, above, sloped]{$\hat Y_v, \hat y_v$} (avg.west);
+  \draw[arr] (ta.east) -- node[lbl, below, sloped]{$\hat Y_t, \hat y_t$} (avg.west);
+  \draw[arr] (pqa.east) -| node[lbl, right, pos=0.7]{$\hat Y_p, \hat y_p$\\(few-shot)} (avg.south);
+\end{tikzpicture}

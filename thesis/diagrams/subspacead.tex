@@ -1,0 +1,12 @@
+% SubspaceAD (Lendering et al.): PCA of normal patch features, no training.
+\begin{tikzpicture}[node distance=4mm and 6mm]
+  \node[data] (g) {$k$ good photos\\+ 30 rotations each};
+  \node[frozen, right=of g] (e1) {DINOv2-G\\(layers 22--28 averaged)};
+  \node[free, right=of e1] (pca) {PCA of all normal\\patch features: $\mu$, $C$\\(99\,\% of the variance)};
+  \node[data, below=10mm of g] (t) {test photo};
+  \node[frozen, right=of t] (e2) {DINOv2-G\\(same layers)};
+  \node[free, right=of e2] (res) {residual per patch\\$\lVert x - \mu - CC^\top(x-\mu)\rVert^2$};
+  \node[outp, right=of res] (o) {map $M$;\\score = mean of\\top 1\,\% of $M$};
+  \draw[arr] (g) -- (e1); \draw[arr] (e1) -- (pca); \draw[arr] (t) -- (e2); \draw[arr] (e2) -- (res);
+  \draw[arr] (pca) -- (res); \draw[arr] (res) -- (o);
+\end{tikzpicture}

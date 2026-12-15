@@ -8,13 +8,17 @@
 % ---------- page, fonts, spacing ----------
 \usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,amssymb}
+\usepackage{mathptmx}  % Times text and maths (installed with BasicTeX; newtx needs the tex-gyre fonts)
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}  % Computer Modern calligraphic and symbols:
+\DeclareSymbolFont{symbols}{OMS}{cmsy}{m}{n}      % mathptmx's own need the rsfs font, which BasicTeX lacks
+\DeclareSymbolFont{largesymbols}{OMX}{cmex}{m}{n}
 \usepackage[final]{microtype}
 \usepackage{setspace}
 \onehalfspacing
 
 % ---------- maths, tables, figures ----------
-\usepackage{amsmath,amssymb,bm}
+\usepackage{bm}
 \usepackage{graphicx}
 \usepackage{booktabs,tabularx,array,longtable}
 \usepackage{float}
@@ -26,6 +30,9 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,shapes.misc,decorations.pathreplacing}
 \usepackage{rotating}
+\usepackage{makecell,multirow,placeins}
+\renewcommand{\cellalign}{cc}
+\renewcommand{\theadalign}{cc}
 
 % ---------- headings and headers ----------
 \usepackage{titlesec}
@@ -58,18 +65,49 @@
 \newcommand{\chapref}[1]{Chapter~\ref{#1}}
 \newcommand{\eqnref}[1]{Equation~\eqref{#1}}
 \newcommand{\best}{$\blacklozenge$}  % significance mark, as in benchmark/RESULTS.md
+\newcommand{\OurModel}{AnomalyVFM-Ref}   % our model (the repository's V1)
+% diagram styles: frozen (blue), trained (orange), training-free computation (grey), data (white)
+\definecolor{frozenfill}{HTML}{DEEAF6}
+\definecolor{trainfill}{HTML}{FBE5D6}
+\definecolor{freefill}{HTML}{EDEDED}
+\tikzset{
+  every node/.style={font=\small},
+  blk/.style={draw=dlgray, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+  frozen/.style={blk, fill=frozenfill},
+  trained/.style={blk, fill=trainfill},
+  free/.style={blk, fill=freefill},
+  data/.style={blk, fill=white},
+  outp/.style={blk, fill=white, draw=dlblue, thick},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=dlgray},
+  lbl/.style={font=\footnotesize\itshape, text=dlgray, align=center},
+}
+\DeclareRobustCommand{\diagramlegend}{%
+  \tikz[baseline=-0.6ex]\node[frozen,minimum height=3mm,minimum width=5mm]{};~frozen\quad
+  \tikz[baseline=-0.6ex]\node[trained,minimum height=3mm,minimum width=5mm]{};~trained\quad
+  \tikz[baseline=-0.6ex]\node[free,minimum height=3mm,minimum width=5mm]{};~computed, no training}
 \newcolumntype{Y}{>{\centering\arraybackslash}X}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 \setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{2em}  % fewer overfull lines with long method names
 \renewcommand{\arraystretch}{1.15}
 
 \input{config}
+
+% numbers quoted in the prose come from tables/values.tex (generated with the tables): a missing key stops the build
+\makeatletter
+\newcommand{\val}[1]{\ifcsname dlv@#1\endcsname\csname dlv@#1\endcsname\else
+  \PackageError{thesis}{No value for '#1' in tables/values.tex}{Regenerate the tables or fix the key.}\fi}
+\makeatother
+\newcommand{\valsd}[1]{\val{#1}{\,\scriptsize$\pm$\,\val{#1|sd}}}
+\newcommand{\boot}[1]{\val{I-AUROC|boot|#1}}
+\newcommand{\ci}[1]{\val{I-AUROC|ci|#1}}
+\input{tables/values}
 
 \begin{document}
 
 % ---------- front matter ----------
 \pagenumbering{roman}
-\input{frontmatter/title}
+{\hypersetup{pageanchor=false}\input{frontmatter/title}}
 \input{frontmatter/acknowledgment}
 \input{frontmatter/abstract}
 {\singlespacing
@@ -93,7 +131,7 @@
 \phantomsection
 \addcontentsline{toc}{chapter}{References}
 {\singlespacing
-\bibliographystyle{ieeetr}
+\bibliographystyle{IEEEtran}
 \bibliography{references}
 }
 

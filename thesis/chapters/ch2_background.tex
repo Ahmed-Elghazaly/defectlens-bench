@@ -1,0 +1,215 @@
+% Chapter 2: Background and Related Work
+\chapter{Background and Related Work}
+\label{ch:background}
+
+\section{Introduction}
+
+In \chapref{ch:intro} we introduced visual anomaly detection and the three settings we study. In this chapter we
+explain how anomaly detectors are measured (\secref{sec:metrics}), review the main families of methods
+(\secref{sec:families}) and the foundation models they build on (\secref{sec:vfm}), describe the 18 datasets of our
+benchmark (\secref{sec:datasets}), and show why the numbers published by different papers cannot simply be compared
+(\secref{sec:notcomparable}). The chapter ends with a summary of the four methods we reproduce and with the need for
+this work.
+
+\section{How Anomaly Detection is Measured}
+\label{sec:metrics}
+
+A detector gives each test photo a score $s$ and each pixel a value of the anomaly map. All metrics below are
+\emph{threshold-free}: they look at how well the scores rank defective above normal, so no pass/fail threshold has to
+be chosen. Choosing that threshold is a separate problem, which we plan for the second term (\secref{sec:plan}).
+Every metric is computed per product class and then averaged over the classes of a dataset (the \emph{class mean}),
+as is standard in this field.
+
+\paragraph{Image level (``is the photo defective?'').} Let $\mathcal{N}$ be the normal and $\mathcal{A}$ the
+defective test photos of a class.
+\begin{itemize}
+  \item \textbf{I-AUROC}, the area under the ROC curve, equals the probability that a random defective photo scores
+        higher than a random normal one (ties count one half):
+        \begin{equation}
+          \mathrm{AUROC} = \frac{1}{|\mathcal{A}|\,|\mathcal{N}|}\sum_{a\in\mathcal{A}}\sum_{n\in\mathcal{N}}
+          \Big(\mathbb{1}[s_a > s_n] + \tfrac12\,\mathbb{1}[s_a = s_n]\Big).
+          \label{eq:auroc}
+        \end{equation}
+        100\,\% is a perfect ranking and 50\,\% is a coin flip. It is the main metric of this report.
+  \item \textbf{I-AP}, average precision, summarises the precision--recall curve as
+        $\sum_n (R_n - R_{n-1})\,P_n$ over the thresholds $n$, where $P_n$ and $R_n$ are precision and recall.
+        \textbf{I-AUPR} is the trapezoidal area under the same curve; the two are close but not equal.
+  \item \textbf{I-F1-max} is the best F1 score $2PR/(P+R)$ over all thresholds, and \textbf{I-TPR@1\,\%FPR} /
+        \textbf{@5\,\%FPR} is the share of defective photos caught when only 1\,\% / 5\,\% of the normal photos are
+        wrongly rejected.
+\end{itemize}
+Image metrics need both normal and defective test photos, so they are undefined on datasets that contain only
+defective images (six of our medical sets).
+
+\paragraph{Pixel level (``where is the defect?'').} Pixel metrics compare the anomaly map with the ground-truth mask
+of each test photo. \textbf{P-AUROC}, \textbf{P-AP}, \textbf{P-AUPR} and \textbf{P-F1-max} are the metrics above,
+computed over all pixels of all test photos of a class pooled together. Because defects are small, P-AUROC is
+dominated by the many normal pixels and is usually high; P-AP is much stricter. \textbf{AUPRO} (area under the
+per-region-overlap curve~\cite{bergmann2020uninformed}) gives every defect region the same weight, however small it
+is. For a threshold $t$, let $\mathcal{C}$ be the set of connected defect regions in the masks and $P_t$ the pixels
+predicted defective; then
+\begin{equation}
+  \mathrm{PRO}(t) = \frac{1}{|\mathcal{C}|}\sum_{C\in\mathcal{C}} \frac{|P_t \cap C|}{|C|},
+  \qquad
+  \mathrm{AUPRO@30} = \frac{1}{0.3}\int_{0}^{0.3} \mathrm{PRO}\;\mathrm{d}\,\mathrm{FPR},
+  \label{eq:pro}
+\end{equation}
+where the integral follows PRO as the pixel false-positive rate (FPR) grows from 0 to 30\,\%. AUPRO@5 uses 5\,\%
+instead. Pixel metrics need masks, so they are undefined on the three medical sets that only have image labels.
+
+\section{Families of Methods}
+\label{sec:families}
+
+\paragraph{Methods trained on the product (full-shot).} PaDiM~\cite{defard2020padim} fits a Gaussian distribution to
+the features of each image position over many normal photos and scores a test patch by its Mahalanobis distance.
+PatchCore~\cite{roth2022patchcore} stores the patch features of all normal training photos in a memory bank, reduces
+it to a representative subset, and scores a test patch by the distance to its nearest neighbour in the bank.
+DRAEM~\cite{zavrtanik2021draem} instead trains a network on normal photos with \emph{simulated} defects pasted in.
+These methods are accurate when hundreds of normal photos of the product exist, which is exactly what our settings
+do not assume. The idea of creating artificial defects for training returns in AnomalyVFM, and the nearest-neighbour
+memory returns in AdaptCLIP, MRAD and our own model.
+
+\paragraph{Methods built on CLIP.} CLIP~\cite{radford2021clip} embeds images and sentences in one space, so a photo
+patch can be compared with sentences such as ``a photo of a damaged object''. WinCLIP~\cite{jeong2023winclip} used
+this for zero-shot detection with hand-written prompts and for few-shot detection with good photos.
+APRIL-GAN~\cite{chen2023aprilgan} trained small linear layers on an auxiliary dataset to map CLIP's patch features
+into the text space. AnomalyCLIP~\cite{zhou2024anomalyclip} learned object-agnostic text prompts on one auxiliary
+dataset and tested on the others, popularising the \emph{cross-dataset protocol} (train on MVTec AD to test on VisA,
+and train on VisA to test on MVTec AD) that AdaptCLIP and MRAD also follow. AdaCLIP~\cite{cao2024adaclip} added learnable
+prompts inside CLIP's layers. AdaptCLIP~\cite{gao2026adaptclip}, the first method we reproduce, adds three small
+adapters, one of which compares the test photo with good photos (\secref{sec:adaptclip}).
+
+\paragraph{Methods built on vision-only foundation models.} Without text, features from self-supervised models such as
+DINOv2~\cite{oquab2023dinov2} are often better at fine visual detail. AnomalyDINO~\cite{damm2025anomalydino} showed
+that a nearest-neighbour search over DINOv2 patch features of a few good photos is a strong few-shot detector.
+SubspaceAD~\cite{lendering2026subspacead} replaces the search with a PCA model of the good photos' features
+(\secref{sec:subspacead}). MuSc~\cite{li2024musc} works in the transductive setting: it scores each test photo against
+the other unlabelled test photos of the same product. AnomalyVFM~\cite{fucka2026anomalyvfm} fine-tunes a foundation
+model on synthetic defect photos only, so it needs no real photo at all (\secref{sec:anomalyvfm}).
+MRAD~\cite{xu2026mrad} keeps CLIP's image encoder but replaces learned classifiers with retrieval from a labelled
+feature memory (\secref{sec:mrad}).
+
+\section{Vision Foundation Models}
+\label{sec:vfm}
+
+All four methods use a Vision Transformer (ViT)~\cite{dosovitskiy2021vit}. A ViT cuts the image into square patches
+(14 or 16 pixels wide), turns each patch into a vector called a \emph{token}, and lets the tokens exchange information
+through a stack of transformer blocks. The output has one token per patch, which describes that patch in the context
+of the whole image, plus one or a few \emph{summary} (class) tokens for the whole image. Anomaly maps are built from
+the patch tokens, image scores often from the summary tokens.
+
+\begin{itemize}
+  \item \textbf{CLIP}~\cite{radford2021clip} is trained to match images with their captions, so its features carry
+        meaning that can be compared with text. AdaptCLIP and MRAD use CLIP ViT-L/14 at 336 pixels.
+  \item \textbf{DINOv2}~\cite{oquab2023dinov2} is trained without any labels or text, by making different views of
+        the same image agree. Its patch features are known for fine spatial detail. SubspaceAD uses its largest version
+        (DINOv2-G).
+  \item \textbf{RADIO}~\cite{ranzinger2024amradio,heinrich2024radiov25} is \emph{distilled} from several teachers
+        (among them CLIP and DINOv2), so one network carries the strengths of each. AnomalyVFM, and therefore our
+        model, use RADIOv2.5 ViT-L/16.
+\end{itemize}
+
+Adapting such a model fully would need far more data and memory than we have. \textbf{LoRA}~\cite{hu2021lora} instead
+freezes each weight matrix $W$ and learns a small low-rank correction, $W + BA$ with $B\in\mathbb{R}^{d\times r}$,
+$A\in\mathbb{R}^{r\times d}$ and rank $r \ll d$. \textbf{DoRA}~\cite{liu2024dora} splits each weight into a magnitude and a direction,
+learns the magnitude directly and applies the low-rank correction to the direction. AnomalyVFM uses this kind of adapter.
+
+\section{Datasets}
+\label{sec:datasets}
+
+Our benchmark uses the 18 test datasets on which the four reproduced methods were evaluated (\tabref{tab:datasets}).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{The 18 test datasets of the benchmark: classes, test photos (normal / defective), whether pixel masks
+           exist, and whether normal training photos exist from which few-shot good photos can be drawn. Counts are
+           those of the benchmark's fixed test lists.}
+  \label{tab:datasets}
+  {\setlength{\tabcolsep}{3pt}\input{tables/datasets}}
+\end{table}
+
+\paragraph{Industrial (8).} MVTec AD~\cite{bergmann2019mvtec} (10 objects and 5 textures) and VisA~\cite{zou2022spot}
+(12 objects, several of them with many small parts, such as printed circuit boards) are the two standard benchmarks.
+MPDD~\cite{jezek2021mpdd} shows metal parts in varied positions and lighting, BTAD~\cite{mishra2021btad} three
+industrial products, and DTD-Synthetic~\cite{aota2023dtd} textures with synthetic defects.
+KolektorSDD~\cite{tabernik2020ksdd} and KolektorSDD2~\cite{bozic2021ksdd2} show surfaces of electrical commutators,
+and DAGM~2007~\cite{wieler2007dagm} ten synthetic grey-scale textures.
+
+\paragraph{Medical (10).} Zero-shot methods are also tested on medical images, where training data of the target is
+just as hard to get. HeadCT~\cite{kaggle2018headct}, BrainMRI~\cite{kaggle2019brainmri} and
+Br35H~\cite{hamada2020br35h} have only image labels (tumour or not). ISIC~\cite{codella2019isic} (skin lesions),
+CVC-ClinicDB~\cite{bernal2015clinicdb}, CVC-ColonDB~\cite{tajbakhsh2016colondb}, Kvasir~\cite{jha2020kvasirseg} and
+Endo~\cite{hicks2021endotect} (colon polyps) and TN3K~\cite{gong2021tn3k} (thyroid ultrasound) have masks but no
+normal test photo, so only pixel metrics are defined. Liver CT comes from the BMAD benchmark~\cite{bao2023bmad}, whose
+copy has masks for every test image and normal training images.
+
+Few-shot good photos must come from normal \emph{training} photos, never from the test set. Eight datasets have such
+photos (last column of \tabref{tab:datasets}); the few-shot comparisons use these.
+
+\section{Why Published Numbers are not Comparable}
+\label{sec:notcomparable}
+
+When we put the four papers' tables side by side, we found several differences that change the numbers without
+changing the method:
+\begin{enumerate}
+  \item \textbf{Different evaluation code.} Each paper ships its own metric code. Some definitions differ: AdaptCLIP's
+        evaluator reports as ``AP'' a trapezoidal area under the precision--recall curve, which on the same scores
+        can be several points below average precision (\secref{sec:findings}); MRAD's ``PRO'' samples 200 thresholds
+        instead of computing AUPRO exactly.
+  \item \textbf{Different image and map sizes.} Methods score their maps at 96, 256, 518 or 672 pixels. Most pixel
+        metrics barely change, but AUPRO can change a lot (\secref{sec:findings}).
+  \item \textbf{Different copies of the test data.} KolektorSDD is evaluated on whole images by some methods and on
+        cut strips by others; KolektorSDD2 exists as the original release and as resized copies; and on HeadCT,
+        BrainMRI and Br35H, which have no training split, few-shot good photos have to be taken from the test set.
+  \item \textbf{Different few-shot draws and seeds.} Which good photos are drawn changes few-shot results by up to
+        several points (the standard deviations in \chapref{ch:bench}), and papers use different draws and numbers of
+        seeds.
+  \item \textbf{No uncertainty.} Papers report single numbers. Whether a difference of half a point is real or
+        sampling noise is not stated.
+\end{enumerate}
+
+\section{The Four Methods of this Report}
+
+\tabref{tab:fourmethods} summarises the four methods we reproduce. They were chosen because each is a recent,
+peer-reviewed method with released code, and together they cover the main approaches: CLIP with adapters
+(AdaptCLIP), a foundation model tuned on synthetic data (AnomalyVFM), retrieval from a memory (MRAD) and a
+training-free statistical model (SubspaceAD).
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption{The four reproduced methods (facts from each paper and its released code).}
+  \label{tab:fourmethods}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}YY>{\raggedright\arraybackslash}p{1.7cm}@{}}
+    \toprule
+    Method & Backbone (frozen) & What is trained & Training data & Uses at test time & Settings \\
+    \midrule
+    AdaptCLIP~\cite{gao2026adaptclip} & CLIP ViT-L/14, 518\,px & visual, textual and prompt-query adapters &
+      one auxiliary dataset with masks (MVTec AD or VisA) & test photo; good photos if given & zero-, few-shot \\
+    AnomalyVFM~\cite{fucka2026anomalyvfm} & RADIOv2.5 ViT-L/16, 768\,px & low-rank adapters, decoder, image head &
+      synthetic defect photos only & test photo & zero-shot \\
+    MRAD~\cite{xu2026mrad} & CLIP ViT-L/14, 518\,px & nothing (TF); two projections (FT); prompts (CLIP) &
+      one auxiliary dataset with masks (memory and training) & test photo and the memory & zero-shot \\
+    SubspaceAD~\cite{lendering2026subspacead} & DINOv2-G, 672\,px & nothing & none &
+      test photo; good photos, or the whole test batch & few-shot, transductive \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{The Need for this Work}
+
+The review leaves three gaps that this term's work addresses. First, the methods cannot be ranked from their papers,
+so we need one benchmark with one evaluator, fixed test lists and fixed good photos, and with confidence intervals
+that say which differences are real. Second, the strongest zero-shot model in our benchmark, AnomalyVFM, cannot use
+good photos at all, while the few-shot methods cannot work without them; a single model for $k = 0, 1, 2, \dots$ is
+missing. Third, the transductive setting is used by some papers but is rarely compared with the few-shot setting
+under the same conditions.
+
+\section{Conclusion}
+
+Anomaly detection is measured by threshold-free ranking metrics at image level (I-AUROC first) and pixel level
+(P-AUROC, P-AP and AUPRO). Methods built on foundation models now detect defects without training on the product,
+using text prompts, synthetic defects, retrieval or good photos. Their published numbers, however, come from
+different code, data copies, image sizes and draws. The next chapter explains the four methods in detail, together
+with the model we built on top of AnomalyVFM.

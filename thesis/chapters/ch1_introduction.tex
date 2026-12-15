@@ -1,0 +1,116 @@
+% Chapter 1: Introduction
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{General}
+\label{sec:general}
+
+Visual inspection decides whether a manufactured part may be shipped. A scratch on a bottle neck, a bent pin on a
+transistor or a missing screw must be found before the part reaches a customer. Human inspectors are slow, get tired
+and do not always agree with each other, so factories increasingly use cameras and software for this task.
+
+The software problem is harder than it looks, because defects are \emph{rare} and \emph{varied}. A production line
+may make thousands of good parts for every defective one, and the next defect may look like nothing seen before.
+Collecting and labelling enough defective photos to train an ordinary classifier is therefore expensive, and often
+impossible for a new product. For this reason most work in the field treats inspection as \textbf{anomaly
+detection}: the system learns what \emph{normal} looks like and flags whatever deviates from it. For every test photo
+an anomaly detector gives two outputs:
+\begin{itemize}
+  \item an \textbf{anomaly score}, one number that says how likely the whole photo is to show a defect (used to accept
+        or reject the part); and
+  \item an \textbf{anomaly map}, one value per pixel that says \emph{where} the defect is (used to explain the decision
+        and to measure localisation).
+\end{itemize}
+
+Classical methods such as PatchCore~\cite{roth2022patchcore} and PaDiM~\cite{defard2020padim} need a few hundred
+normal photos of each product. Since 2023 a new family of methods has appeared that builds on \textbf{vision
+foundation models}: very large networks such as CLIP~\cite{radford2021clip}, DINOv2~\cite{oquab2023dinov2} and
+RADIO~\cite{ranzinger2024amradio,heinrich2024radiov25}, pre-trained on hundreds of millions of images. Their features
+are general enough that a detector can work on a product it has never been trained on, given no normal photo or only
+a handful of them. This report is about these methods.
+
+\section{Three Settings}
+\label{sec:settings}
+
+Throughout this report we compare methods in three settings, shown in \figref{fig:settings}. They differ only in what
+the method may see of the product under test.
+
+\begin{figure}[t]
+  \centering
+  \input{diagrams/settings}
+  \caption{The three settings of this report. In every setting the method returns an anomaly score and an anomaly
+           map for each test photo; the settings differ only in what else it may see of the tested product.}
+  \label{fig:settings}
+\end{figure}
+
+\begin{description}[style=nextline]
+  \item[Zero-shot] The method sees only the test photo. It may have been trained, but only on \emph{other} data:
+        another dataset (AdaptCLIP and MRAD train on MVTec AD to test on VisA and the other way round) or synthetic
+        pictures (AnomalyVFM). Nothing of the tested product is used.
+  \item[Few-shot] The method also receives $k$ normal photos of the same product, which we call \emph{good photos}
+        (or reference images). We use $k = 1, 2, 4$, as most papers do. Which good photos are given matters, so every
+        few-shot result is the mean over three fixed random draws.
+  \item[Transductive] No good photo is given, but the method may look at all the \emph{unlabelled} test photos of
+        the product at once. Most of them are normal, so they can stand in for good photos, but some are defective
+        and nobody says which.
+\end{description}
+
+\section{Motivation and Scope}
+\label{sec:motivation}
+
+At the start of this project we wanted to know which recent method is best in each setting. The published tables do
+not answer this question. Each paper uses its own evaluation code, its own copy of the test images, its own image
+size and sometimes its own definition of a metric. We found concrete cases in our own runs (\chapref{ch:bench}):
+the metric that one paper calls ``AP'' is computed differently from the ``AP'' of another; the region-based metric
+AUPRO moves by about 17 points on two medical datasets when the anomaly maps are scored at a different resolution;
+and one dataset (KolektorSDD) is tested on whole images by some methods and on cut strips by others. Numbers from
+different papers can therefore differ for reasons that have nothing to do with the methods themselves.
+
+The scope of this first term is:
+\begin{enumerate}
+  \item to \textbf{reproduce} four recent methods: AdaptCLIP~\cite{gao2026adaptclip} (AAAI~2026),
+        AnomalyVFM~\cite{fucka2026anomalyvfm} (CVPR~2026), MRAD~\cite{xu2026mrad} (ICLR~2026) and
+        SubspaceAD~\cite{lendering2026subspacead} (CVPR~2026);
+  \item to build \textbf{one benchmark} in which all of them are scored by the same code on the same 18 test datasets
+        (8 industrial, 10 medical), with the same few-shot good photos, and to test which differences are larger than
+        chance; and
+  \item to \textbf{improve} the strongest zero-shot model so that it can also use good photos, and to measure the
+        improvement inside the same benchmark.
+\end{enumerate}
+Training on the tested product itself (``full-shot'' methods), explaining defects in words and deploying a working
+system are outside this term's scope; \chapref{ch:conclusions} plans them for the second term.
+
+\section{Contributions}
+\label{sec:contributions}
+
+\begin{enumerate}
+  \item \textbf{Reproductions.} We ran AdaptCLIP, AnomalyVFM and MRAD from their official code, and SubspaceAD as
+        our own notebook implementation of the same mathematics, on free cloud GPUs, and compared the results with
+        the papers. Each comparison is recorded with its run and is summarised in
+        \secref{sec:repro}.
+  \item \textbf{A unified benchmark.} One evaluator computes 14 metrics, each tested against a reference
+        implementation. All methods are scored on fixed lists of test images and masks, with the same few-shot good
+        photos, and each comparison carries a paired bootstrap confidence interval.
+  \item \textbf{\OurModel{}, our enhanced model.} We added a small \emph{compare block} to AnomalyVFM so that one model
+        handles $k = 0$ to many good photos, and a training-free \emph{residual add-on} that makes the image score
+        use the comparison. With one good photo, \OurModel{} with the add-on reaches a mean image AUROC of
+        \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% on the six core industrial datasets, against
+        \val{I-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\% for AdaptCLIP and
+        \val{I-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\% for SubspaceAD. Its maps, however, stay behind
+        SubspaceAD's.
+  \item \textbf{Findings that matter for any comparison:} why some recorded metrics cannot be compared across
+        papers, how the scoring resolution changes AUPRO, and where using test photos as references helps and where
+        it hurts.
+  \item \textbf{An honest record of what failed.} Every enhancement experiment had a rule written before it ran.
+        All of them, failures included, are listed with their outcome in \secref{sec:experiments}.
+\end{enumerate}
+
+\section{Organisation of the Report}
+\label{sec:organisation}
+
+\chapref{ch:background} explains how anomaly detection is measured, reviews the main families of methods and the
+datasets, and shows why published numbers cannot simply be put side by side. \chapref{ch:methods} explains the four
+reproduced methods and our enhanced model: the idea, the key equations, and which parts are trained or frozen.
+\chapref{ch:bench} describes the reproductions, the benchmark and its statistics, the results in the three settings,
+our enhancement experiments, further findings and the tools we used. \chapref{ch:conclusions} concludes and sets out
+the plan for the second term. Appendix~\ref{app:tables} gives the full result tables.

@@ -1,0 +1,281 @@
+% Chapter 3: The four methods and our enhanced model
+\chapter{The Four Methods and Our Enhanced Model}
+\label{ch:methods}
+
+\section{Introduction}
+
+In \chapref{ch:background} we reviewed the families of anomaly detectors and placed the four reproduced methods among
+them. In this chapter we explain each method in enough detail to understand its results: the idea, the key equations
+(in the papers' notation where possible), and which parts are trained and which are frozen. All diagrams use the same
+colours: \diagramlegend. We then present \OurModel{}, the model we built on top of AnomalyVFM. In the repository and
+in the run records it is called ``V1''.
+
+\section{AdaptCLIP}
+\label{sec:adaptclip}
+
+\paragraph{Idea.} CLIP already knows what ``damaged'' looks like in general, but its features were never made for
+finding small defects. AdaptCLIP~\cite{gao2026adaptclip} keeps CLIP frozen and learns three small adapters on one
+auxiliary dataset with masks: two that align CLIP's image and text features for anomaly detection, and one that learns
+to \emph{compare} a test photo with a good photo (\figref{fig:adaptclip}).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{diagrams/adaptclip}}
+  \caption[AdaptCLIP]{AdaptCLIP. CLIP's image and text encoders stay frozen; three adapters are trained on an auxiliary dataset.
+           Zero-shot predictions average the visual and textual adapters; few-shot predictions also average in the
+           prompt-query adapter. \diagramlegend.}
+  \label{fig:adaptclip}
+\end{figure}
+
+\paragraph{How it works.} The frozen CLIP image encoder turns the query photo into patch tokens $F^q_i$ and an image
+token $f^q$; the frozen text encoder turns two sentences (normal / damaged) into embeddings $w_n$ and $w_a$. The map
+value of patch $i$ is the softmax over the two cosine similarities $\langle\cdot,\cdot\rangle$:
+\begin{equation}
+  \hat Y_i = \frac{\exp\langle w_a, F^q_i\rangle}{\exp\langle w_a, F^q_i\rangle + \exp\langle w_n, F^q_i\rangle},
+  \label{eq:clipmap}
+\end{equation}
+and the image score $\hat y$ is the same expression with $f^q$ in place of $F^q_i$. AdaptCLIP learns this in two
+alternating ways. The \textbf{visual adapter} changes the image features and keeps the sentences fixed,
+$F^{q\prime}_i = F^q_i + \mathrm{MLP}(F^q_i)$ (likewise for $f^q$). The \textbf{textual adapter} keeps the image features
+fixed and replaces the sentences with learned prompt vectors $\theta_a, \theta_n$ that pass through the frozen text
+encoder. Learning both at once overfitted in the authors' experiments, hence the alternation.
+
+With good photos, the \textbf{prompt-query adapter} compares. For every query token it finds the closest token among
+the good photos' tokens $F^p_j$ (this handles rotation and shift), and joins the difference to the query token itself:
+\begin{equation}
+  F^{p\prime}_i = F^p_{j^*},\quad j^* = \arg\min_j \lVert F^q_i - F^p_j\rVert_2, \qquad
+  \bar F_i = F^q_i + \lvert F^q_i - F^{p\prime}_i\rvert .
+  \label{eq:pqa}
+\end{equation}
+A small segmentation head turns $\bar F$ into a map $\hat Y_p$, and an MLP on its average- and max-pooled version
+gives an image score $\hat y_p$. The final zero-shot prediction is the mean of the visual and textual adapters'
+predictions; the few-shot prediction is the mean of all three.
+
+\paragraph{Trained and frozen.} Frozen: CLIP ViT-L/14 (patch tokens from layers 6, 12, 18 and 24, at 518 pixels).
+Trained: the three adapters, for 15 epochs on MVTec AD (to test every other dataset) or on VisA (to test MVTec AD),
+with focal and Dice losses for the maps and cross-entropy for the image score. Our benchmark uses our own retraining
+with the official recipe (\secref{sec:repro}).
+
+\section{AnomalyVFM}
+\label{sec:anomalyvfm}
+
+\paragraph{Idea.} Real defect photos are scarce, but an image generator can paint plausible defects. AnomalyVFM
+\cite{fucka2026anomalyvfm} generates a large synthetic training set of normal photos with painted-in defects and
+masks, and uses it to adapt a frozen foundation model (RADIO) with small adapters (\figref{fig:anomalyvfm}). No photo
+of any test product is used, so it is truly zero-shot.
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{diagrams/anomalyvfm}}
+  \caption[AnomalyVFM: synthetic training data and the detector]{AnomalyVFM. (a) The synthetic training data: a generated normal photo, the same photo with an inpainted
+           defect, and a mask from their feature difference. (b) The detector: frozen RADIO with trained low-rank
+           adapters, a convolutional decoder for the map and a linear head for the image score. \diagramlegend.}
+  \label{fig:anomalyvfm}
+\end{figure}
+
+\paragraph{Training data.} An image generator (FLUX) draws a normal photo $I$ of one of 100 objects on one of 50
+backgrounds. A random box $R$ is placed on the object, and the generator repaints only that box with a prompt
+describing a defect (``cracked'', ``smudged'', \dots), which gives $I_a$. Features of $I$ and $I_a$ are compared; the
+thresholded difference becomes the mask $M$, and pairs whose largest difference is too small (the generator ignored
+the defect prompt) are thrown away.
+
+\paragraph{Model and loss.} The photo is resized to $768\times768$ and encoded by RADIO, whose attention layers carry
+trainable low-rank adapters. A small convolutional decoder turns the patch tokens into an anomaly map $M_o$ and a
+confidence map $c$; a linear layer on the summary tokens gives the image score $A_o$. Because the synthetic masks are
+sometimes inaccurate, the map loss is weighted by the predicted confidence:
+\begin{equation}
+  \mathcal{L}_{\mathrm{seg}} = \big(\mathcal{L}_1(M_o, M) + \beta\,\mathcal{L}_{\mathrm{focal}}(M_o, M)\big)\, C
+                               - \alpha \log C, \qquad C = 1 + e^{c},
+  \label{eq:avfmloss}
+\end{equation}
+with $\beta = 5$ and $\alpha = 0.1$, and a focal loss~\cite{lin2017focal} on the image score is added. Where the mask is
+unreliable the model can lower $C$ and pay the small $-\alpha\log C$ price instead.
+
+\paragraph{Trained and frozen; paper and code.} Frozen: RADIO's original weights. Trained: the adapters, the decoder
+and the linear head. The paper describes LoRA adapters of rank 64, two upsampling blocks and 500 training steps on
+10{,}000 generated images. The released code and checkpoint, which we use, differ: DoRA adapters of rank 64, one
+upsampling block, 200 steps of 32 images, and a released synthetic set of 28{,}203 pairs generated with a newer
+pipeline. We measure both versions in \secref{sec:repro}.
+
+\section{MRAD}
+\label{sec:mrad}
+
+\paragraph{Idea.} Instead of training a classifier that must generalise to new products, MRAD~\cite{xu2026mrad}
+\emph{remembers} labelled examples of normal and defective features from an auxiliary dataset and classifies a new
+photo by retrieval: a feature that resembles remembered defects is probably a defect (\figref{fig:mrad}).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{diagrams/mrad}}
+  \caption[MRAD]{MRAD. A labelled feature memory is built once from an auxiliary dataset with a frozen CLIP encoder; a test
+           photo is scored by soft retrieval from it. MRAD-TF retrieves directly; MRAD-FT learns two projections;
+           MRAD-CLIP additionally learns text prompts. \diagramlegend.}
+  \label{fig:mrad}
+\end{figure}
+
+\paragraph{Memory.} For every auxiliary photo, the frozen CLIP encoder gives an image-level feature (stored with the
+photo's label) and patch features. For a defective photo, the patch features inside the mask are averaged into an
+anomalous prototype and those outside into a normal one; a normal photo gives one normal prototype. Stacking them
+gives keys $K_{\mathrm{cls}}, K_{\mathrm{pat}}$ and one-hot labels $V_{\mathrm{cls}}, V_{\mathrm{pat}}$ (normal,
+anomalous).
+
+\paragraph{Retrieval.} The test photo's image feature $Q_{\mathrm{cls}}$ and patch features $Q_{\mathrm{pat}}$ attend
+to the memory like a single attention layer whose values are labels:
+\begin{equation}
+  Y = \mathrm{softmax}\!\left(QK^\top/\tau\right) V,
+  \qquad
+  S(I) = Y^a_{\mathrm{cls}} + \mathrm{TopKMean}(\hat M),
+  \label{eq:mrad}
+\end{equation}
+where the anomalous column $Y^a_{\mathrm{seg}}$ of the patch-level result, upsampled, is the map $\hat M$, and
+$\mathrm{TopKMean}$ averages its highest 1\,\% of values. The three heads differ in what is learned:
+\begin{itemize}
+  \item \textbf{MRAD-TF} (training-free) uses \eqnref{eq:mrad} as it is.
+  \item \textbf{MRAD-FT} replaces $QK^\top$ by $(QW_q)(KW_k)^\top$ with two learned $d\times d$ matrices, trained for
+        one epoch with cross-entropy, Dice and focal losses. During training the most similar memory entries are
+        hidden, so that the model cannot simply find the photo itself.
+  \item \textbf{MRAD-CLIP} adds learned text prompts (``good object'' / ``damaged object'' with learned context
+        tokens), shifted by a bias computed from MRAD-FT's map, and classifies patches by their similarity to the two
+        prompt embeddings; it is trained for five more epochs.
+\end{itemize}
+
+\paragraph{Trained and frozen.} Frozen: CLIP ViT-L/14 at 518 pixels and the memory. Trained: nothing (TF), $W_q, W_k$
+(FT), the prompts and bias layers (CLIP). The memory and training come from VisA when MVTec AD is tested and from
+MVTec AD when VisA is tested; our team's runs used the VisA-built model for all other datasets.
+
+\section{SubspaceAD}
+\label{sec:subspacead}
+
+\paragraph{Idea.} Normal patches of one product are similar to each other, so their features lie close to a
+low-dimensional linear subspace; a defect falls outside it. SubspaceAD~\cite{lendering2026subspacead} fits that
+subspace with PCA on the good photos and scores each test patch by how badly the subspace can rebuild it. Nothing is
+trained (\figref{fig:subspacead}).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{diagrams/subspacead}}
+  \caption[SubspaceAD]{SubspaceAD. A PCA model of the good photos' patch features describes ``normal''; a test patch's score is its
+           reconstruction error. In the transductive (batch) setting the PCA is fitted on the unlabelled test photos
+           instead. \diagramlegend.}
+  \label{fig:subspacead}
+\end{figure}
+
+\paragraph{How it works.} A frozen DINOv2-G encodes each photo at 672 pixels; the patch feature $x_p$ is the mean of
+the tokens of layers 22 to 28. To see enough variation from $k$ good photos, each is also rotated 30 times at random.
+PCA on all these normal patch features gives a mean $\mu$ and the top $r$ eigenvectors $C$, with $r$ the smallest
+number that keeps 99\,\% of the variance. A test patch is projected onto the subspace and scored by the squared
+residual; the image score is the mean of the highest 1\,\% of patch scores (a tail average):
+\begin{equation}
+  S(x_p) = \big\lVert x_p - \mu - CC^\top (x_p - \mu) \big\rVert_2^2 ,
+  \qquad
+  s_{\mathrm{img}} = \mathrm{mean}\big(\text{top 1\,\% of } S\big).
+  \label{eq:subspace}
+\end{equation}
+The map is the upsampled score grid, smoothed with a Gaussian filter.
+
+\paragraph{Transductive (batch) setting.} SubspaceAD can also fit the PCA on all unlabelled test photos of a class,
+with no good photo. Defects are rare and varied, so they hardly shape the subspace and still stand out.
+
+\paragraph{Trained and frozen.} Nothing is trained; DINOv2-G is frozen. The only fitted quantities are $\mu$ and $C$,
+computed in closed form per class.
+
+\section{Our Enhanced Model: \OurModel{}}
+\label{sec:ourmodel}
+
+\subsection{Motivation}
+
+In our zero-shot benchmark AnomalyVFM is the strongest method at image level, but it cannot use good photos, while
+the few-shot methods need good photos and have weaker zero-shot strength. A human inspector who has a good part at
+hand compares the two. We therefore gave AnomalyVFM a way to compare, inside the model, so that one model works with
+$k = 0$ good photos (as AnomalyVFM) and with any $k \ge 1$ (\figref{fig:ourmodel}).
+
+\begin{figure}[t]
+  \centering
+  \resizebox{\textwidth}{!}{\input{diagrams/ref}}
+  \caption[\OurModel{} with the residual add-on]{\OurModel{}. Good photos (each in four right-angle rotations) and the test photo pass through AnomalyVFM's
+           encoder (frozen RADIO whose adapters are trained, as in AnomalyVFM). A trained compare block corrects the test tokens before AnomalyVFM's decoder, and adds two
+           residual statistics to the image logit. The training-free add-on (bottom) adds a middle-layer
+           nearest-match residual to the final score. With $k = 0$ the compare block is skipped and the model works
+           like AnomalyVFM. \diagramlegend.}
+  \label{fig:ourmodel}
+\end{figure}
+
+\subsection{The compare block}
+
+The $k$ good photos are each encoded in four rotations (0\textdegree, 90\textdegree, 180\textdegree, 270\textdegree),
+so that a rotated part can still be matched; their $48\times48 = 2{,}304$ patch tokens per view form the bank
+$\mathcal{B}$. For each token $q_i$ of the test photo the block finds its nearest bank token and the residual:
+\begin{equation}
+  r^*_i = \arg\max_{r\in\mathcal{B}} \cos(q_i, r), \qquad s_i = 1 - \cos(q_i, r^*_i).
+  \label{eq:nn}
+\end{equation}
+The residual is then expressed relative to the rest of the same photo, with the median and the median absolute
+deviation (MAD), which are not disturbed by a few defective patches:
+\begin{equation}
+  z_i = \frac{s_i - \mathrm{median}(s)}{1.4826\cdot\mathrm{MAD}(s)}.
+  \label{eq:z}
+\end{equation}
+A two-layer network turns the difference and $z_i$ into a correction for the decoder, and two learned weights add
+residual statistics to AnomalyVFM's image logit $h$:
+\begin{align}
+  c_i &= W_2\,\mathrm{GELU}\big(W_1\,[\,q_i - r^*_i\,;\,z_i\,]\big) \quad\text{(the decoder reads } q_i + c_i\text{)},
+  \label{eq:compare}\\
+  \ell &= h + w_1\,\mathrm{mean}_{\text{top 1\,\%}}(z) + w_2 \max_i z_i ,
+  \label{eq:logit}
+\end{align}
+with $W_1$ of size $1025\to256$ and $W_2$ of size $256\to1024$. $W_2$, $w_1$ and $w_2$ start at exactly zero, so at the
+start of training the block changes nothing and the model is AnomalyVFM's architecture; it uses the comparison only
+as far as training finds it useful. With $k = 0$ the block is skipped.
+
+\paragraph{Training.} We retrained AnomalyVFM's released recipe from the start (new adapters, decoder and image head on
+the frozen RADIO), with the compare block added, on the same 6{,}400 synthetic samples, in the same order, with the
+same loss and seed. The same recipe without the block (our AnomalyVFM retrain, \secref{sec:repro}) reproduces the
+released model, so differences come from the block and the good photos. The good photo of a defective training image is its clean twin (the same
+generated picture before the defect was painted); the good photo of a normal image is the image itself. In both cases
+it is randomly rotated, cropped (70--100\,\% of the area), recoloured and blurred, so it never matches pixel for
+pixel, like a real, different good photo. In 30\,\% of the samples no good photo is given, so that $k = 0$ keeps
+working. Trained: the compare block, the DoRA adapters, the decoder and the image head. Frozen: RADIO's original
+weights. Training took 200 steps of 32 samples (153 minutes on two T4 GPUs).
+
+\subsection{The residual add-on}
+\label{sec:addon}
+
+On the development datasets (MPDD and VisA) the compare block helped, but on the held-out datasets (MVTec AD and BTAD)
+it fell short of its pre-written bar (\secref{sec:experiments}). The cause was measured in the trained weights: $w_1$
+and $w_2$ ended training at 0.0093 and 0.0076, so the photo comparison moved the image score by only a small fraction
+of a logit. The block had mostly sharpened the maps, which the image score never reads.
+
+The \textbf{residual add-on} fixes this without training. While the encoder runs, it also records the tokens of a
+middle layer (block 12 of 24), which keeps more local detail than the last layer. For each test patch it computes the
+residual $\rho_i = 1 - \max_{u}\cos(u_i, u)$ against all good-photo views, and summarises the photo by the mean of its
+worst 1\,\% of patches (23 of 2{,}304):
+\begin{equation}
+  r = \mathrm{mean}_{\text{top 1\,\%}}(\rho), \qquad
+  \text{score} =
+  \begin{cases}
+    \ell + 0.5\, r & k = 1,\\[2pt]
+    \ell + 0.25\, r / \mu_{\mathrm{loo}} & k \ge 2,
+  \end{cases}
+  \label{eq:addon}
+\end{equation}
+where $\mu_{\mathrm{loo}}$ is the mean of the same statistic computed for each good photo against the other $k-1$
+(``leave one out''): it measures how much normal parts of this product differ from each other, so a product with much
+natural variation does not look defective. The add-on changes only the image score; the maps are those of \OurModel{}.
+The weights 0.5 and 0.25 were chosen on MPDD and VisA and frozen before the benchmark runs.
+
+\subsection{Transductive references}
+\label{sec:transref}
+
+When no good photo exists but the unlabelled test photos of a product are available, \OurModel{} can pick its own
+references: it scores every test photo with $k = 0$, and for test photo $i$ uses the 8 photos it found most normal
+(never photo $i$ itself) as good photos, each in four rotations, then applies the add-on with weight 0.5. Nothing is
+trained. A defective photo among the 8 can only hide a defect that appears in the same form elsewhere.
+
+\section{Conclusion}
+
+The four methods reach zero- and few-shot detection in four different ways: adapting CLIP and comparing with good
+photos (AdaptCLIP), tuning a foundation model on synthetic defects (AnomalyVFM), retrieving from a labelled memory
+(MRAD), and fitting a PCA model of normal features (SubspaceAD). \OurModel{} combines the second and the last ideas: it
+keeps AnomalyVFM's synthetic-data training and adds a trained comparison with good photos, plus a training-free
+residual add-on that lets the image score use the comparison. The next chapter measures all of them in one
+benchmark.

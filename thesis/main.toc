@@ -1,0 +1,68 @@
+\contentsline {chapter}{Acknowledgment}{i}{chapter*.1}%
+\contentsline {chapter}{Abstract}{ii}{chapter*.2}%
+\contentsline {chapter}{List of Acronyms}{viii}{chapter*.6}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}General}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Three Settings}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Motivation and Scope}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Contributions}{3}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Organisation of the Report}{3}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Background and Related Work}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Introduction}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}How Anomaly Detection is Measured}{5}{section.2.2}%
+\contentsline {paragraph}{Image level (``is the photo defective?'').}{5}{paragraph*.8}%
+\contentsline {paragraph}{Pixel level (``where is the defect?'').}{6}{paragraph*.9}%
+\contentsline {section}{\numberline {2.3}Families of Methods}{6}{section.2.3}%
+\contentsline {paragraph}{Methods trained on the product (full-shot).}{6}{paragraph*.10}%
+\contentsline {paragraph}{Methods built on CLIP.}{6}{paragraph*.11}%
+\contentsline {paragraph}{Methods built on vision-only foundation models.}{7}{paragraph*.12}%
+\contentsline {section}{\numberline {2.4}Vision Foundation Models}{7}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Datasets}{7}{section.2.5}%
+\contentsline {paragraph}{Industrial (8).}{8}{paragraph*.14}%
+\contentsline {paragraph}{Medical (10).}{8}{paragraph*.15}%
+\contentsline {section}{\numberline {2.6}Why Published Numbers are not Comparable}{9}{section.2.6}%
+\contentsline {section}{\numberline {2.7}The Four Methods of this Report}{9}{section.2.7}%
+\contentsline {section}{\numberline {2.8}The Need for this Work}{9}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Conclusion}{10}{section.2.9}%
+\contentsline {chapter}{\numberline {3}The Four Methods and Our Enhanced Model}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Introduction}{11}{section.3.1}%
+\contentsline {section}{\numberline {3.2}AdaptCLIP}{11}{section.3.2}%
+\contentsline {paragraph}{Idea.}{11}{paragraph*.17}%
+\contentsline {paragraph}{How it works.}{11}{paragraph*.19}%
+\contentsline {paragraph}{Trained and frozen.}{12}{paragraph*.20}%
+\contentsline {section}{\numberline {3.3}AnomalyVFM}{12}{section.3.3}%
+\contentsline {paragraph}{Idea.}{12}{paragraph*.21}%
+\contentsline {paragraph}{Training data.}{12}{paragraph*.23}%
+\contentsline {paragraph}{Model and loss.}{12}{paragraph*.24}%
+\contentsline {paragraph}{Trained and frozen; paper and code.}{13}{paragraph*.25}%
+\contentsline {section}{\numberline {3.4}MRAD}{13}{section.3.4}%
+\contentsline {paragraph}{Idea.}{13}{paragraph*.26}%
+\contentsline {paragraph}{Memory.}{13}{paragraph*.28}%
+\contentsline {paragraph}{Retrieval.}{14}{paragraph*.29}%
+\contentsline {paragraph}{Trained and frozen.}{14}{paragraph*.30}%
+\contentsline {section}{\numberline {3.5}SubspaceAD}{14}{section.3.5}%
+\contentsline {paragraph}{Idea.}{14}{paragraph*.31}%
+\contentsline {paragraph}{How it works.}{15}{paragraph*.33}%
+\contentsline {paragraph}{Transductive (batch) setting.}{15}{paragraph*.34}%
+\contentsline {paragraph}{Trained and frozen.}{15}{paragraph*.35}%
+\contentsline {section}{\numberline {3.6}Our Enhanced Model: AnomalyVFM-Ref{}}{15}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Motivation}{15}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}The compare block}{16}{subsection.3.6.2}%
+\contentsline {paragraph}{Training.}{16}{paragraph*.37}%
+\contentsline {subsection}{\numberline {3.6.3}The residual add-on}{17}{subsection.3.6.3}%
+\contentsline {subsection}{\numberline {3.6.4}Transductive references}{17}{subsection.3.6.4}%
+\contentsline {section}{\numberline {3.7}Conclusion}{18}{section.3.7}%
+\contentsline {chapter}{\numberline {4}ch4 benchmark}{19}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Conclusions and Second-Term Plan}{20}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Introduction}{20}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Conclusions}{20}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Limitations}{21}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Second-Term Plan}{21}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Conclusion}{22}{section.5.5}%
+\contentsline {chapter}{References}{23}{section*.38}%
+\contentsline {chapter}{\numberline {A}Full Result Tables}{27}{appendix.A}%
+\contentsline {section}{\numberline {A.1}I-AUROC}{28}{section.A.1}%
+\contentsline {section}{\numberline {A.2}I-AP}{31}{section.A.2}%
+\contentsline {section}{\numberline {A.3}P-AUROC}{34}{section.A.3}%
+\contentsline {section}{\numberline {A.4}P-AP}{37}{section.A.4}%
+\contentsline {section}{\numberline {A.5}AUPRO@30}{40}{section.A.5}%

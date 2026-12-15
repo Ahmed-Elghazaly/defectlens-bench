@@ -1,0 +1,16 @@
+% AnomalyVFM-Ref (ours): AnomalyVFM that also reads good photos, plus the training-free residual add-on.
+\begin{tikzpicture}
+  \node[data] (g) at (0,1.7) {$k$ good photos\\$\times$ 4 rotations};
+  \node[frozen] (e1) at (3.2,1.7) {RADIO ViT-L/16\\+ adapters};
+  \node[free] (bank) at (8.0,1.7) {bank $\mathcal{B}$ of\\reference tokens};
+  \node[data] (t) at (0,0) {test photo};
+  \node[frozen] (e2) at (3.2,0) {RADIO ViT-L/16\\+ adapters};
+  \node[trained] (cmp) at (8.0,0) {\textbf{compare block}: nearest $r^*$, $s$, $z$;\\correction $c = \mathrm{MLP}([q-r^*; z])$};
+  \node[trained] (dec) at (13.3,0) {decoder reads $q + c$;\\image head adds $w\cdot z$};
+  \node[outp] (v1) at (16.6,0) {map +\\logit $\ell$};
+  \node[free] (add) at (8.0,-1.8) {\textbf{add-on}: block-12 residual against the good\\photos, mean of the worst 1\,\% of patches $\rightarrow r$};
+  \node[outp] (fin) at (16.6,-1.8) {score $= \ell + \lambda r$};
+  \draw[arr] (g) -- (e1); \draw[arr] (e1) -- (bank); \draw[arr] (bank) -- (cmp);
+  \draw[arr] (t) -- (e2); \draw[arr] (e2) -- node[lbl, above]{$q$} (cmp); \draw[arr] (cmp) -- (dec); \draw[arr] (dec) -- (v1);
+  \draw[arr] (e2.south) |- (add.west); \draw[arr] (add) -- (fin); \draw[arr] (v1) -- (fin);
+\end{tikzpicture}

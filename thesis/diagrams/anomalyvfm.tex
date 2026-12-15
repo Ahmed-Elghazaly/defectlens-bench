@@ -1,0 +1,20 @@
+% AnomalyVFM (Fucka et al.): synthetic training data, then a tuned foundation model.
+\begin{tikzpicture}[node distance=4mm and 5mm]
+  \node[lbl, font=\footnotesize\bfseries, text=black] (h1) {(a) training data (made once)};
+  \node[free, below=2mm of h1, xshift=-3.2cm] (g) {FLUX: photo of\\a normal object $I$};
+  \node[free, right=of g] (ip) {inpaint a defect in\\a random box $\rightarrow I_a$};
+  \node[free, right=of ip] (m) {feature difference\\$\rightarrow$ mask $M$, filter};
+  \draw[arr] (g) -- (ip); \draw[arr] (ip) -- (m);
+  \node[lbl, font=\footnotesize\bfseries, text=black, below=13mm of h1] (h2) {(b) the detector};
+  \node[data, below=2mm of h2, xshift=-5.1cm] (x) {photo\\$768\times768$};
+  \node[frozen, right=of x, minimum width=3.4cm] (b) {RADIO ViT-L/16\\(original weights frozen)};
+  \node[trained, above=1mm of b, minimum height=5mm, font=\footnotesize] {low-rank adapters (DoRA, rank 64)};
+  \node[trained, right=7mm of b, yshift=6mm] (dec) {conv decoder};
+  \node[trained, right=7mm of b, yshift=-6mm] (lin) {linear head};
+  \node[outp, right=of dec] (mo) {anomaly map $M_o$\\+ confidence $c$};
+  \node[outp, right=of lin] (ao) {image score $A_o$};
+  \draw[arr] (x) -- (b);
+  \draw[arr] (b.east) ++(0,0.25) -- node[lbl, above]{patches} (dec.west);
+  \draw[arr] (b.east) ++(0,-0.25) -- node[lbl, below]{summary} (lin.west);
+  \draw[arr] (dec) -- (mo); \draw[arr] (lin) -- (ao);
+\end{tikzpicture}

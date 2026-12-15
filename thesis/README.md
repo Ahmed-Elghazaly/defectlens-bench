@@ -47,9 +47,11 @@ Implementation and Results · 5 Conclusions and Second-Term Plan · References (
 | Tables | DONE: data/make_tables.py (reuses benchmark/make_results.py: same cells and ◆ rule) -> tables/ (35 files: bench_* per metric and regime, appendix_tables.tex, datasets, repro_*, experiments, bootstrap_counts) |
 | Charts | DONE: data/make_figures.py -> figures/ (fewshot_curve, zeroshot_groups, bootstrap_forest, transductive; palette validated with the dataviz validator) |
 | Bibliography additions | DONE: LoRA, DoRA (ICML 2024 per arXiv comment), focal loss (Crossref), Flownomaly (arXiv; "accepted to WACV 2027" per its comment): 48 entries |
-| Front matter (acknowledgment, abstract, acronyms) | TODO |
-| Chapters 1-5, Appendix A | TODO |
-| Figures (TikZ diagrams; charts as vector PDF from data/make_figures.py; our own heatmaps from MRAD / SubspaceAD runs in the staging mirror, never the papers' figures) | TODO |
+| Front matter (acknowledgment, abstract, acronyms) | DONE (abstract numbers via \\val) |
+| Ch1 Introduction, Ch2 Background, Ch3 Methods + AnomalyVFM-Ref, Ch5 Conclusions + plan, Appendix A | DRAFTED and fact-checked against the papers' LaTeX and repo files (2026-12-15). Corrections made while checking: SubspaceAD = our notebook re-implementation (not official code); MRAD uses its VisA-trained model for the other sets; AnomalyVFM-Ref retrained AnomalyVFM's recipe from the start (not from the released weights); zero-shot map leader = MRAD-FT by P-AUROC and AUPRO but AnomalyVFM by P-AP |
+| Ch4 Benchmark, Implementation and Results | TODO next: sections sec:repro, sec:results, sec:experiments (tab:experiments), sec:findings, tools; labels already cited by other chapters: ch:bench, sec:repro, sec:results, sec:experiments, sec:findings, tab:experiments |
+| Diagrams | DONE: diagrams/{settings, adaptclip, anomalyvfm, mrad, subspacead, ref, pipeline}.tex (pipeline not yet placed: Ch4) |
+| Qualitative figure | TODO in Ch4: MRAD-CLIP reproduction overviews (methods/mrad/results/1_reproduction/heatmaps/group_b/{btad,ksdd2}/overview_MRAD-CLIP.png, local); the stage-4 grids show FT+ / CLIP+ (left out) |
 | Compile + number check | TODO |
 
 ## Facts and where they come from (use these, nothing from memory)
@@ -68,6 +70,10 @@ Implementation and Results · 5 Conclusions and Second-Term Plan · References (
 - Packages: the owner installed (2026-12-15, tlmgr pointed at the frozen TL2025 archive
   https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final) pgfplots, multirow, acronym, bigfoot,
   xstring, cleveref, tocloft, threeparttable, makecell, placeins, ieeetran, tikz-cd (all found by kpsewhich).
+- Numbers in prose: `\val{metric|regime|column|row}` (regime zs, fs1, fs2, fs4, td; benchmark column names such as
+  "V1 + add-on"; row = dataset or group name), `\valsd{...}`, `\ci{fs1|a|b|dataset-id}`; tables/values.tex is
+  generated with the tables, and a missing key stops the build. Fonts: mathptmx with Computer Modern symbol fonts
+  (BasicTeX lacks tex-gyre and rsfs).
 - Regenerate after any benchmark change: `PYTHONPATH=src uv run --no-project --python 3.12 --with numpy --with scipy
   --with scikit-learn [--with matplotlib] python thesis/data/make_tables.py` (and make_figures.py), from the repo root.
 - Until the SubspaceAD own-key run is imported, SubspaceAD's few-shot cells carry † (make_results prefers the own-key

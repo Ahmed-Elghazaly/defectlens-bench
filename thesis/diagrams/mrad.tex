@@ -1,0 +1,12 @@
+% MRAD (Xu et al.): retrieval from a labelled feature memory built on an auxiliary dataset.
+\begin{tikzpicture}[node distance=4mm and 6mm]
+  \node[data] (aux) {auxiliary dataset\\(e.g.\ VisA) + masks};
+  \node[frozen, right=of aux] (e1) {CLIP image\\encoder};
+  \node[free, right=of e1, text width=4.3cm] (mem) {memory: image-level keys $K_{\mathrm{cls}}$ and patch-level region prototypes $K_{\mathrm{pat}}$, each with a normal/anomalous label $V$};
+  \node[data, below=12mm of aux] (q) {test photo};
+  \node[frozen, right=of q] (e2) {CLIP image\\encoder};
+  \node[free, right=of e2, text width=4.3cm] (ret) {retrieval $\mathrm{softmax}(QK^\top/\tau)\,V$\\ \footnotesize MRAD-FT: learned $W_q, W_k$};
+  \node[outp, right=of ret] (o) {score $Y^a_{\mathrm{cls}}$ + top-$k$ mean of map;\\ map $Y^a_{\mathrm{seg}}$};
+  \draw[arr] (aux) -- (e1); \draw[arr] (e1) -- (mem); \draw[arr] (q) -- (e2); \draw[arr] (e2) -- node[lbl,above]{$Q$} (ret);
+  \draw[arr] (mem) -- node[lbl,right]{$K, V$} (ret); \draw[arr] (ret) -- (o);
+\end{tikzpicture}

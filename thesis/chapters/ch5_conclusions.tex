@@ -1,0 +1,86 @@
+% Chapter 5: Conclusions and second-term plan
+\chapter{Conclusions and Second-Term Plan}
+\label{ch:conclusions}
+
+\section{Introduction}
+
+In \chapref{ch:bench} we measured the four reproduced methods and \OurModel{} in one benchmark. In this chapter we
+draw the conclusions of the first term (\secref{sec:concl}), state the limitations of our work
+(\secref{sec:limits}), and set out the plan for the second term (\secref{sec:plan}).
+
+\section{Conclusions}
+\label{sec:concl}
+
+\begin{enumerate}
+  \item \textbf{Published numbers need a common evaluator.} Re-scoring all methods with one evaluator, one set of test
+        lists and the same good photos changed what can be compared: metrics with the same name were computed
+        differently, AUPRO depended on the scoring resolution, and some datasets had been tested on different copies.
+  \item \textbf{No method wins everywhere.} In the zero-shot setting AnomalyVFM leads at image level on the core
+        industrial datasets (\val{I-AUROC|zs|AnomalyVFM (released)|Industrial, core (6)}\,\%), MRAD-FT localises best
+        by pixel AUROC and AUPRO there, and MRAD's heads lead on the medical image-level sets. In the few-shot setting
+        SubspaceAD gives the best maps but is weak at image level on MPDD, whose metal parts appear in varied
+        positions.
+  \item \textbf{One model can serve $k = 0$ and $k \ge 1$.} \OurModel{} with the residual add-on keeps AnomalyVFM's
+        zero-shot strength and improves with every good photo: the mean image AUROC on the six core industrial sets
+        is \val{I-AUROC|zs|V1|Industrial, core (6)}, \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)},
+        \val{I-AUROC|fs2|V1 + add-on|Industrial, core (6)} and \val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\%
+        for $k = 0, 1, 2, 4$: the highest group mean of the compared methods at every $k$ (not every
+        per-dataset difference is significant, \secref{sec:results}).
+  \item \textbf{A good photo only helps if the score reads the comparison.} The trained compare block mostly sharpened
+        the maps; the image score improved only once the training-free add-on gave the comparison a real weight.
+  \item \textbf{Test photos as references help industrial sets and can hurt medical ones.} Using the test set's most
+        normal-looking photos raised image AUROC on most industrial sets but lowered it on HeadCT, BrainMRI and Br35H.
+  \item \textbf{Most ideas failed, and recording them was worth it.} More than half of the enhancement experiments
+        (\tabref{tab:experiments}) failed their pre-written rules; their measured causes led directly to the ideas that worked.
+\end{enumerate}
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+  \item \textbf{One training run of our model.} \OurModel{} was trained once (one seed). Its few-shot results are
+        averaged over three draws of good photos, but the spread between training runs is not measured; for a variant
+        of MRAD's fine-tuned head that our team trained with three seeds, image AUROC differed by several points
+        between seeds on some datasets.
+  \item \textbf{Development on test data.} Our enhancement experiments chose their settings on MPDD and VisA test
+        sets, and several decisions were made after seeing results on all four industrial sets. The benchmark numbers
+        use settings frozen before the benchmark runs, but they are not clean held-out estimates. Results on datasets
+        never used during development (DTD-Synthetic, KolektorSDD2, DAGM and the medical sets) are the cleanest
+        evidence.
+  \item \textbf{Maps.} \OurModel{}'s anomaly maps remain behind SubspaceAD's in the few-shot setting.
+  \item \textbf{Scope of the reproductions.} SubspaceAD was re-implemented by our team; AnomalyVFM's paper
+        configuration could not be reproduced exactly, because the paper's synthetic images are not among the
+        released files.
+  \item \textbf{Compute.} All work ran on free cloud GPUs, which limited the number of training runs and seeds.
+\end{itemize}
+
+\section{Second-Term Plan}
+\label{sec:plan}
+
+The second term turns the detector into a usable inspection tool and tests it more widely.
+\begin{enumerate}
+  \item \textbf{Explanations in words.} Multimodal large language models can describe a defect in text, as in
+        AnomalyGPT~\cite{gu2024anomalygpt}, and MMAD~\cite{jiang2025mmad} provides a benchmark for them in industrial
+        inspection. We will feed our anomaly map and score to such a model and check whether its explanation follows
+        the evidence.
+  \item \textbf{New test sets.} We will add Real-IAD~\cite{wang2024realiad} (large and multi-view), MVTec AD~2
+        \cite{heckler2026mvtecad2} (harder, more realistic scenes) and MVTec LOCO~\cite{bergmann2022loco} (logical
+        defects such as missing or misplaced parts) to the benchmark.
+  \item \textbf{Calibrated pass/fail decisions.} A factory needs a threshold, not a ranking. We will choose thresholds
+        with a statistical guarantee on the false-rejection rate, using conformal
+        prediction~\cite{angelopoulos2021conformal} on a few normal photos.
+  \item \textbf{Structural defects.} Nearest-patch comparison cannot see a part that is missing or moved, because every
+        remaining patch still has a good match. We will test comparisons that keep position, and evaluate on MVTec
+        LOCO.
+  \item \textbf{Robustness to poor reference photos.} We will measure how results change when good photos are
+        rotated, differently lit or slightly defective, and make the model robust to it.
+  \item \textbf{A demonstration application.} A simple application will take a test photo and optional good photos
+        and show the score, the map, the pass/fail decision and the explanation.
+\end{enumerate}
+
+\section{Conclusion}
+
+In the first term we reproduced four recent zero- and few-shot anomaly detectors, built a benchmark that scores them
+on equal terms, and extended AnomalyVFM into \OurModel{}, one model that works without good photos and improves with
+them. The second term will make its decisions calibrated and explainable, test it on harder data, and put it in a
+working application.
