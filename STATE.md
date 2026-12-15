@@ -46,11 +46,13 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   (BOOTSTRAP_PIXEL.csv: 465 pairs, 362 significant; zero-shot + transductive); impossible group rows hidden.
   Quota after: nanonanite ~4.0 h, hamadacghcvg ~13.2 h until 12-19 (estimates; check tools/kaggle_quota.py).
   OWNER 12-15 "yes, rerun it": hamadacghcvg/defectlens-bench-subspacead-ownkey v1 (KEY own, 8 sets, all scores;
-  pushed 15:35 UTC, QUEUED at first; do not double-push). Then import_run subspacead_ownkey (rows, new variant
+  pushed 15:35 UTC; RUNNING at 18:50 UTC; do not double-push). Then import_run subspacead_ownkey (rows, new variant
   R-standard-draws-ownkey; RESULTS prefers it), check_parity vs R-standard-draws, bootstrap_run + make_results.
   Open, owner's call: V1 extra training seeds (~7 GPU h each).
 - OWNER 12-15: THESIS (first-term B.Sc. graduation-project thesis, LaTeX) in thesis/: thesis/README.md holds every
   owner decision, the approved outline, the progress table (resume point) and where each fact comes from.
+  12-15: tables/charts generated (data/make_tables.py, make_figures.py); Ch1-3, Ch5, front matter, Appendix A drafted
+  and checked; builds (latexmk). NEXT: Ch4, then regenerate after the own-key import, then a full number check.
 - OWNER DECIDES: 3 training seeds for V1 (each extra seed ~7 GPU h: ~2.5 h training + 4.7 h full eval).
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
