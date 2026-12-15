@@ -8,11 +8,8 @@
 % ---------- page, fonts, spacing ----------
 \usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=3cm,right=2.5cm,headheight=15pt]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
-\usepackage{mathptmx}  % Times text and maths (installed with BasicTeX; newtx needs the tex-gyre fonts)
-\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}  % Computer Modern calligraphic and symbols:
-\DeclareSymbolFont{symbols}{OMS}{cmsy}{m}{n}      % mathptmx's own need the rsfs font, which BasicTeX lacks
-\DeclareSymbolFont{largesymbols}{OMX}{cmex}{m}{n}
+\usepackage{amsmath}
+\usepackage{newtxtext,newtxmath}  % Times text and maths; newtxmath includes the AMS symbols (needs tex-gyre fonts)
 \usepackage[final]{microtype}
 \usepackage{setspace}
 \onehalfspacing
