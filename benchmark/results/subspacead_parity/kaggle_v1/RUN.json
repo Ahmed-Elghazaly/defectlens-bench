@@ -1,0 +1,15 @@
+{
+ "eval_code_commit": "68b2ccb64a3cd9262a9e32a0ef9d83e576ca9953",
+ "anomalyvfm_repo_commit": "80cc190271221dd946ae4613cad40aa2d496c723",
+ "rows": 720,
+ "classes": 48,
+ "non_canonical_rows": 0,
+ "mask_sources": [
+  "canonical"
+ ],
+ "own_rank_match": [
+  720,
+  720
+ ],
+ "wall_min": 159.7
+}

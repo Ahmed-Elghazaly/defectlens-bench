@@ -356,6 +356,21 @@ subspacead,R-own-draws,visa,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"fe
 subspacead,R-own-draws-512px-copy,ksdd2,1,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws; KSDD2 512-px resized copy (official split), not the official release"
 subspacead,R-own-draws-512px-copy,ksdd2,2,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws; KSDD2 512-px resized copy (official split), not the official release"
 subspacead,R-own-draws-512px-copy,ksdd2,4,0 1 2 3 4,yes (5 seeds),no,canonical,own draws,"few-shot with its own reference draws (seeds 0-4), not the standard draws; KSDD2 512-px resized copy (official split), not the official release"
+subspacead,R-own-draws-rerun,btad,1,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=1
+subspacead,R-own-draws-rerun,btad,2,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=2
+subspacead,R-own-draws-rerun,btad,4,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=4
+subspacead,R-own-draws-rerun,dtd_synthetic,1,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=1
+subspacead,R-own-draws-rerun,dtd_synthetic,2,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=2
+subspacead,R-own-draws-rerun,dtd_synthetic,4,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=4
+subspacead,R-own-draws-rerun,mpdd,1,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=1
+subspacead,R-own-draws-rerun,mpdd,2,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=2
+subspacead,R-own-draws-rerun,mpdd,4,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=4
+subspacead,R-own-draws-rerun,mvtec,1,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=1
+subspacead,R-own-draws-rerun,mvtec,2,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=2
+subspacead,R-own-draws-rerun,mvtec,4,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=4
+subspacead,R-own-draws-rerun,visa,1,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=1
+subspacead,R-own-draws-rerun,visa,2,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=2
+subspacead,R-own-draws-rerun,visa,4,0 1 2 3 4,yes (5 seeds),yes (5 seeds),canonical,own draws,SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=4
 subspacead,R-standard-draws,btad,1,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=1
 subspacead,R-standard-draws,btad,2,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=2
 subspacead,R-standard-draws,btad,4,10 20 30,yes (3 seeds),yes (3 seeds),canonical,standard (benchmark/draws.csv),SubspaceAD functions from its notebook; DINOv2-g/reg 672 px; references benchmark/draws.csv k=4

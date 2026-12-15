@@ -60,6 +60,11 @@ mrad,stage3-ft-plus-rerun,"mrad stage3-ft-plus (recorded scores, same evaluator)
 mrad,stage3-ft-plus-rerun,"mrad stage3-ft-plus (recorded scores, same evaluator)",mpdd,6,6,0,0,-0.025068,0.238096,1.960784,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage3-ft-plus-rerun,"mrad stage3-ft-plus (recorded scores, same evaluator)",mvtec,15,15,0,0,-0.006370,0.125000,1.587302,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 mrad,stage3-ft-plus-rerun,"mrad stage3-ft-plus (recorded scores, same evaluator)",visa,12,12,0,0,0.001103,0.080000,1.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,R-own-draws-rerun,"subspacead R-own-draws (recorded scores, same evaluator)",btad,45,45,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,R-own-draws-rerun,"subspacead R-own-draws (recorded scores, same evaluator)",dtd_synthetic,180,180,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,R-own-draws-rerun,"subspacead R-own-draws (recorded scores, same evaluator)",mpdd,90,90,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,R-own-draws-rerun,"subspacead R-own-draws (recorded scores, same evaluator)",mvtec,225,225,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
+subspacead,R-own-draws-rerun,"subspacead R-own-draws (recorded scores, same evaluator)",visa,180,180,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",br35h,1,0,0,0,0.135543,0.135543,0.135543,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",brainmri,1,0,0,0,1.013226,1.013226,1.075630,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR
 subspacead,T-batch-zero-shot-rerun,"subspacead T-batch-zero-shot (recorded scores, same evaluator)",btad,3,3,0,0,0.000000,0.000000,0.000000,,,,I-AUROC I-AP I-AUPR I-F1max I-TPR@1%FPR I-TPR@5%FPR

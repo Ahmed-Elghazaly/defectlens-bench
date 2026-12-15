@@ -202,3 +202,11 @@ Evidence: tests (binned = exact sklearn within 0.01 on noise maps, = exact with 
 pooled histogram to 1e-10; the resample is fixed by the class and stratified).
 Consequences: the V1 + add-on column shares V1's maps (its pixel values are V1's), so their pixel difference is 0
 and not listed.
+
+## 2026-12-15 SubspaceAD runner proven equal to SubspaceAD's own few-shot code
+Source: technical (finding)   Supersedes: none (adds evidence to "SubspaceAD's rotation angles", same day)
+Evidence: kaggle/gap/subspacead_parity v1 (REFS = "own": SubspaceAD's recorded references per setting and its own
+rotation key, from its run's meta.json files): 720 / 720 PCA ranks equal; 720 / 720 rows equal SubspaceAD's
+recorded image metrics to 0.0000 on MVTec AD, VisA, MPDD, BTAD, DTD-Synthetic (PARITY.csv, R-own-draws-rerun).
+Consequences: the only difference between the benchmark's SubspaceAD standard-draw rows and SubspaceAD's own code
+given the same draws is the rotation key (which random angles are drawn).
