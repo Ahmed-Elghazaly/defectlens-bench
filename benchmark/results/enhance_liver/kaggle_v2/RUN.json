@@ -1,0 +1,29 @@
+{
+ "eval_code_commit": "6d04a125347566ff9f1e73130b0c631949ad648a",
+ "rows": 21,
+ "classes": 1,
+ "non_canonical_rows": 0,
+ "mask_sources": [
+  "canonical"
+ ],
+ "v1_weights_sha256": "e2a1817622a695fc95d747f6da0153e7d3ffcd593a5a53f5db450685c8244fea",
+ "frozen": {
+  "signal": "block12_top1",
+  "lam_u": 0.5,
+  "lam_loo": 0.25,
+  "zt_signal": "b12_top1",
+  "lam_zt": 0.5,
+  "zt_k": 8,
+  "seeds": [
+   10,
+   20,
+   30
+  ],
+  "k": [
+   1,
+   2,
+   4
+  ]
+ },
+ "wall_min": 103.3
+}

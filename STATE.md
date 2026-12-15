@@ -26,33 +26,20 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private NanoPhotonic/defectlens-bench-artifacts: all 975
    ledger files verified by SHA-256 on the Hub 12-14 (tools/upload_artifacts.py --verify-all).
 
-## In progress (2026-12-14 ~11:00 UTC; owner: "keep going without stopping", "use both Kaggle accounts", "make it perfect")
-- DONE today: evaluator 1.3.0 (float64 scores; canonical labels; Liver CT masks + training pool; truthful reasons);
-  RESULTS.md (make_results.py, own rules); import_run / check_parity / upload_artifacts tools; P7 re-scored (v6:
-  AdaptCLIP seeds 20/30 with maps reproduce recorded image metrics exactly); enhancement imported
-  (results/enhance: parity 0.0000); Liver CT prep (benchmark/kaggle/liver_prep/run_v1; masks in the store; draws);
-  SubspaceAD on the shared setup; ONLY + gap_run for gap runs; AdaptCLIP KSDD strips = variant "-340strips".
-- KAGGLE (hamadacghcvg: KAGGLE_API_TOKEN=~/.kaggle-friend/access_token): imported = enhance, mrad v2, rescore-p7 v6,
-  mrad_liver (recovered), subspacead v3, adaptclip_gap, subspacead_liver (all parity-checked; big maps on HF or Kaggle).
-  + anomalyvfm_liver v1, scores_extract v1 (20bac60). RUNNING: enhance-liver v2 (friend), enhance-zeroshot v1.
-  Import recipe: kernels output --file-pattern; import_run.py; build_table; check_parity; make_results; upload_artifacts
-  (never append to ARTIFACTS.csv while an upload runs); commit. AUPRO resolution finding: DECISIONS 12-14, README 2.
-- BOOTSTRAP: bootstrap.py (paired_diff_runs: 3 seeds, one shared resample) + bootstrap_run.py -> BOOTSTRAP.csv;
-  RESULTS.md ◆ = best cell above every other column (make_results.best_mark); DECISIONS 12-14; AGENTS rule 2.6.
-  Full run 1 (interim): 412 pairs, 270 significant, 0 I-AUROC mismatches; fixed since: rows naming files with the
-  output folder in front (AdaptCLIP gap); SubspaceAD seeds 20/30 lost -> RUNNING hamadacghcvg/defectlens-bench-
-  subspacead-scores v1 (BATCH off, KEEP_ALL_SCORES, KEEP_SEED none; rehearsed 11/11); QUEUED since 19:54 UTC, the
-  same job also pushed on nanonanite 20:36 (QUEUED): first to start runs, owner cancels the other. Then import with
-  tools/import_git.import_dir as results/subspacead_scores/kaggle_v1 (not as rows), check_parity (scores_rerun_parity:
-  rows = v3's, file SHA), re-run bootstrap, make_results, commit BOOTSTRAP.csv (interim copy: scratchpad).
-  Kaggle CLI 2.2.5 re-fetches every output file per call: use scratchpad/tools/kaggle_out.py (paged, resumes).
-- OWNER 12-14 "keep working while notebooks run". (a) DONE f797fce: RESULTS.md core/extended split (§ marks).
-  (b) SIZED, owner decides: V1 run v3 = 11,248 s (~2.5 h training, 200 steps x ~45 s, SEED = 12 in train_eval/main.py)
-  + full benchmark eval 4.7 h -> ~7 GPU h per extra training seed, ~14 h for 2; free ~11.7 h (nanonanite) + ~24 h
-  (hamadacghcvg) until 12-19. (c) RUNNING since 18:15 UTC: nanonanite/defectlens-bench-enhance-zeroshot
-  v1 (V1 k0 + transductive on the 10 sets without a training pool; rehearsed 27/27). Import as results/enhance_zs.
-  (d) see BOOTSTRAP above; (e) enhance-liver v2 + enhance-zeroshot v1 COMPLETE: downloading slowly (owner's internet), scratchpad
-  enh_liver_v2 / enh_zs_v1 (tools/kaggle_out.py resumes); import as results/enhance_liver, results/enhance_zeroshot.
-- Then: README results section, final checks (all tests, provenance, upload_artifacts --verify-all), push.
+## Status (2026-12-15; owner: "keep going", "make it perfect"; benchmark COMPLETE apart from the items below)
+- Evaluator 1.3.1 (wording fix: maps scored without masks say so). Every planned run is imported and parity-checked:
+  p7_maps v6, image_scores, enhance, mrad v2, mrad_liver, subspacead v3, subspacead_liver, adaptclip_gap,
+  anomalyvfm_liver, enhance_liver v2, enhance_zeroshot v1; scores_extract v1 and subspacead_scores v1 (scores only).
+  summary.csv 416 rows; PARITY.csv; ARTIFACTS on HF verified by hash.
+- BOOTSTRAP.csv final: 696 pairs, 543 computed, 355 significant (paired, 3 seeds shared resample; every row's scores
+  give back its I-AUROC). Not computed: 144 pixel-only (undefined), 9 SubspaceAD Liver CT few-shot (its seeds 20/30
+  scores lost; the re-run drew other rotation angles: DECISIONS 2026-12-15). RESULTS.md: ◆ = method beats every
+  other method beyond noise (variants of one method do not block; DECISIONS 2026-12-14).
+- Findings recorded: AUPRO resolution sensitivity (DECISIONS 12-14); SubspaceAD Liver CT angle sensitivity (+-1 point);
+  V1 transductive is below V1 k = 0 on HeadCT / BrainMRI / Br35H (RESULTS.md transductive vs zero-shot tables).
+- Kaggle: quota nanonanite 6.7 h, hamadacghcvg 19.4 h until 12-19 00:00 UTC. The SubspaceAD scores re-run ran on both
+  accounts (both left the queue together: ~2.7 h each; outputs byte-identical). Download tool for big outputs:
+  scratchpad/tools/kaggle_out.py (Kaggle CLI 2.2.5 re-fetches every file per call).
+- OWNER DECIDES: 3 training seeds for V1 (each extra seed ~7 GPU h: ~2.5 h training + 4.7 h full eval).
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)

@@ -186,27 +186,35 @@ zero-shot,0,ksdd,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-
 zero-shot,0,ksdd,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip-rerun,0,1,1,97.9051,92.0583,5.8468,3.1312,8.9010,True,1000,
 zero-shot,0,ksdd,AdaptCLIP,MRAD-FT+,retrain-b2-seed10-aux-mvtec,10,stage3-ft-plus-rerun,0,1,1,97.9051,96.2702,1.6349,0.5597,2.8823,True,1000,
 zero-shot,0,ksdd,AdaptCLIP,MRAD-CLIP+,retrain-b2-seed10-aux-mvtec,10,stage3-clip-plus-rerun,0,1,1,97.9051,92.3354,5.5697,3.2195,8.2647,True,1000,
+zero-shot,0,ksdd,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,1,1,97.9051,97.2290,0.6761,-0.7324,2.2063,False,1000,
 zero-shot,0,ksdd,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,1,1,96.9547,96.9685,-0.0139,-0.0637,0.0249,False,1000,
 zero-shot,0,ksdd,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf-rerun,0,1,1,96.9547,92.5793,4.3754,1.9008,7.3379,True,1000,
 zero-shot,0,ksdd,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft-rerun,0,1,1,96.9547,95.7216,1.2331,-0.2940,2.8464,False,1000,
 zero-shot,0,ksdd,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip-rerun,0,1,1,96.9547,92.0583,4.8964,2.6101,7.2908,True,1000,
 zero-shot,0,ksdd,AnomalyVFM (released),MRAD-FT+,released-radio,0,stage3-ft-plus-rerun,0,1,1,96.9547,96.2702,0.6844,-1.0677,2.4831,False,1000,
 zero-shot,0,ksdd,AnomalyVFM (released),MRAD-CLIP+,released-radio,0,stage3-clip-plus-rerun,0,1,1,96.9547,92.3354,4.6193,2.7183,6.6314,True,1000,
+zero-shot,0,ksdd,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,1,1,96.9547,97.2290,-0.2743,-0.6208,0.0527,False,1000,
 zero-shot,0,ksdd,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf-rerun,0,1,1,96.9685,92.5793,4.3893,1.9092,7.3297,True,1000,
 zero-shot,0,ksdd,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft-rerun,0,1,1,96.9685,95.7216,1.2470,-0.2883,2.8686,False,1000,
 zero-shot,0,ksdd,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip-rerun,0,1,1,96.9685,92.0583,4.9102,2.6240,7.2907,True,1000,
 zero-shot,0,ksdd,AnomalyVFM (our retrain),MRAD-FT+,retrain-code-seed12,0,stage3-ft-plus-rerun,0,1,1,96.9685,96.2702,0.6983,-1.0540,2.4774,False,1000,
 zero-shot,0,ksdd,AnomalyVFM (our retrain),MRAD-CLIP+,retrain-code-seed12,0,stage3-clip-plus-rerun,0,1,1,96.9685,92.3354,4.6331,2.7460,6.6564,True,1000,
+zero-shot,0,ksdd,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,1,1,96.9685,97.2290,-0.2605,-0.5959,0.0527,False,1000,
 zero-shot,0,ksdd,MRAD-TF,MRAD-FT,stage1-models-tf-rerun,0,stage1-models-ft-rerun,0,1,1,92.5793,95.7216,-3.1423,-5.4979,-1.2465,True,1000,
 zero-shot,0,ksdd,MRAD-TF,MRAD-CLIP,stage1-models-tf-rerun,0,stage1-models-clip-rerun,0,1,1,92.5793,92.0583,0.5209,-1.9509,2.7832,False,1000,
 zero-shot,0,ksdd,MRAD-TF,MRAD-FT+,stage1-models-tf-rerun,0,stage3-ft-plus-rerun,0,1,1,92.5793,96.2702,-3.6910,-5.9916,-1.7938,True,1000,
 zero-shot,0,ksdd,MRAD-TF,MRAD-CLIP+,stage1-models-tf-rerun,0,stage3-clip-plus-rerun,0,1,1,92.5793,92.3354,0.2438,-2.0457,2.5107,False,1000,
+zero-shot,0,ksdd,MRAD-TF,V1,stage1-models-tf-rerun,0,V1-k0,0,1,1,92.5793,97.2290,-4.6497,-7.5380,-2.2334,True,1000,
 zero-shot,0,ksdd,MRAD-FT,MRAD-CLIP,stage1-models-ft-rerun,0,stage1-models-clip-rerun,0,1,1,95.7216,92.0583,3.6633,1.4735,6.0077,True,1000,
 zero-shot,0,ksdd,MRAD-FT,MRAD-FT+,stage1-models-ft-rerun,0,stage3-ft-plus-rerun,0,1,1,95.7216,96.2702,-0.5487,-1.3800,0.1609,False,1000,
 zero-shot,0,ksdd,MRAD-FT,MRAD-CLIP+,stage1-models-ft-rerun,0,stage3-clip-plus-rerun,0,1,1,95.7216,92.3354,3.3862,1.4796,5.4755,True,1000,
+zero-shot,0,ksdd,MRAD-FT,V1,stage1-models-ft-rerun,0,V1-k0,0,1,1,95.7216,97.2290,-1.5074,-3.1264,0.0558,False,1000,
 zero-shot,0,ksdd,MRAD-CLIP,MRAD-FT+,stage1-models-clip-rerun,0,stage3-ft-plus-rerun,0,1,1,92.0583,96.2702,-4.2119,-6.8563,-1.6676,True,1000,
 zero-shot,0,ksdd,MRAD-CLIP,MRAD-CLIP+,stage1-models-clip-rerun,0,stage3-clip-plus-rerun,0,1,1,92.0583,92.3354,-0.2771,-1.8128,1.2471,False,1000,
+zero-shot,0,ksdd,MRAD-CLIP,V1,stage1-models-clip-rerun,0,V1-k0,0,1,1,92.0583,97.2290,-5.1707,-7.6150,-2.8593,True,1000,
 zero-shot,0,ksdd,MRAD-FT+,MRAD-CLIP+,stage3-ft-plus-rerun,0,stage3-clip-plus-rerun,0,1,1,96.2702,92.3354,3.9348,1.8728,6.1576,True,1000,
+zero-shot,0,ksdd,MRAD-FT+,V1,stage3-ft-plus-rerun,0,V1-k0,0,1,1,96.2702,97.2290,-0.9588,-2.6771,0.8036,False,1000,
+zero-shot,0,ksdd,MRAD-CLIP+,V1,stage3-clip-plus-rerun,0,V1-k0,0,1,1,92.3354,97.2290,-4.8936,-6.9997,-2.9759,True,1000,
 zero-shot,0,ksdd2,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,1,1,96.6494,97.2636,-0.6142,-2.4681,0.9388,False,1000,
 zero-shot,0,ksdd2,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,1,1,96.6494,97.2412,-0.5918,-2.4507,0.9697,False,1000,
 zero-shot,0,ksdd2,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf-rerun,0,1,1,96.6494,90.3295,6.3199,3.0894,10.0363,True,1000,
@@ -284,280 +292,355 @@ zero-shot,0,headct,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvte
 zero-shot,0,headct,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf,0,1,1,95.1200,69.2000,25.9200,18.9315,33.2822,True,1000,
 zero-shot,0,headct,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft,0,1,1,95.1200,96.9900,-1.8700,-4.3700,0.6320,False,1000,
 zero-shot,0,headct,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip,0,1,1,95.1200,96.6500,-1.5300,-3.9505,0.8002,False,1000,
+zero-shot,0,headct,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,1,1,95.1200,94.7050,0.4150,-2.5207,3.4515,False,1000,
 zero-shot,0,headct,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,1,1,94.0250,94.0500,-0.0250,-0.1000,0.0450,False,1000,
 zero-shot,0,headct,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf,0,1,1,94.0250,69.2000,24.8250,17.5749,32.4078,True,1000,
 zero-shot,0,headct,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft,0,1,1,94.0250,96.9900,-2.9650,-6.0850,-0.4847,True,1000,
 zero-shot,0,headct,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip,0,1,1,94.0250,96.6500,-2.6250,-5.8421,-0.0291,True,1000,
+zero-shot,0,headct,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,1,1,94.0250,94.7050,-0.6800,-1.2600,-0.1897,True,1000,
 zero-shot,0,headct,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf,0,1,1,94.0500,69.2000,24.8500,17.6085,32.4171,True,1000,
 zero-shot,0,headct,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft,0,1,1,94.0500,96.9900,-2.9400,-6.0753,-0.4448,True,1000,
 zero-shot,0,headct,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip,0,1,1,94.0500,96.6500,-2.6000,-5.8312,0.0355,False,1000,
+zero-shot,0,headct,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,1,1,94.0500,94.7050,-0.6550,-1.2350,-0.1649,True,1000,
 zero-shot,0,headct,MRAD-TF,MRAD-FT,stage1-models-tf,0,stage1-models-ft,0,1,1,69.2000,96.9900,-27.7900,-35.1612,-20.9565,True,1000,
 zero-shot,0,headct,MRAD-TF,MRAD-CLIP,stage1-models-tf,0,stage1-models-clip,0,1,1,69.2000,96.6500,-27.4500,-34.7030,-20.7488,True,1000,
+zero-shot,0,headct,MRAD-TF,V1,stage1-models-tf,0,V1-k0,0,1,1,69.2000,94.7050,-25.5050,-33.0502,-18.2475,True,1000,
 zero-shot,0,headct,MRAD-FT,MRAD-CLIP,stage1-models-ft,0,stage1-models-clip,0,1,1,96.9900,96.6500,0.3400,-0.1403,0.9105,False,1000,
+zero-shot,0,headct,MRAD-FT,V1,stage1-models-ft,0,V1-k0,0,1,1,96.9900,94.7050,2.2850,-0.0100,5.1915,False,1000,
+zero-shot,0,headct,MRAD-CLIP,V1,stage1-models-clip,0,V1-k0,0,1,1,96.6500,94.7050,1.9450,-0.4310,4.9954,False,1000,
 zero-shot,0,brainmri,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,1,1,91.2772,93.3772,-2.1001,-5.5434,0.9853,False,1000,
 zero-shot,0,brainmri,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,1,1,91.2772,93.4299,-2.1527,-5.5667,0.8859,False,1000,
 zero-shot,0,brainmri,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf,0,1,1,91.2772,94.0750,-2.7979,-6.7612,0.8764,False,1000,
 zero-shot,0,brainmri,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft,0,1,1,91.2772,96.9783,-5.7011,-8.5258,-2.9554,True,1000,
 zero-shot,0,brainmri,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip,0,1,1,91.2772,97.2548,-5.9776,-8.7495,-3.1995,True,1000,
+zero-shot,0,brainmri,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,1,1,91.2772,93.5648,-2.2877,-5.4881,0.6723,False,1000,
 zero-shot,0,brainmri,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,1,1,93.3772,93.4299,-0.0527,-0.1647,0.0362,False,1000,
 zero-shot,0,brainmri,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf,0,1,1,93.3772,94.0750,-0.6978,-4.0609,2.6638,False,1000,
 zero-shot,0,brainmri,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft,0,1,1,93.3772,96.9783,-3.6011,-5.8216,-1.3792,True,1000,
 zero-shot,0,brainmri,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip,0,1,1,93.3772,97.2548,-3.8776,-6.1393,-1.7577,True,1000,
+zero-shot,0,brainmri,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,1,1,93.3772,93.5648,-0.1876,-0.5961,0.1777,False,1000,
 zero-shot,0,brainmri,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf,0,1,1,93.4299,94.0750,-0.6452,-4.0184,2.7075,False,1000,
 zero-shot,0,brainmri,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft,0,1,1,93.4299,96.9783,-3.5484,-5.7712,-1.3390,True,1000,
 zero-shot,0,brainmri,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip,0,1,1,93.4299,97.2548,-3.8249,-6.0373,-1.7114,True,1000,
+zero-shot,0,brainmri,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,1,1,93.4299,93.5648,-0.1350,-0.5234,0.2107,False,1000,
 zero-shot,0,brainmri,MRAD-TF,MRAD-FT,stage1-models-tf,0,stage1-models-ft,0,1,1,94.0750,96.9783,-2.9032,-5.5828,-0.1536,True,1000,
 zero-shot,0,brainmri,MRAD-TF,MRAD-CLIP,stage1-models-tf,0,stage1-models-clip,0,1,1,94.0750,97.2548,-3.1797,-6.0566,-0.0915,True,1000,
+zero-shot,0,brainmri,MRAD-TF,V1,stage1-models-tf,0,V1-k0,0,1,1,94.0750,93.5648,0.5102,-2.7526,3.8513,False,1000,
 zero-shot,0,brainmri,MRAD-FT,MRAD-CLIP,stage1-models-ft,0,stage1-models-clip,0,1,1,96.9783,97.2548,-0.2765,-0.9087,0.3752,False,1000,
+zero-shot,0,brainmri,MRAD-FT,V1,stage1-models-ft,0,V1-k0,0,1,1,96.9783,93.5648,3.4134,1.2901,5.5504,True,1000,
+zero-shot,0,brainmri,MRAD-CLIP,V1,stage1-models-clip,0,V1-k0,0,1,1,97.2548,93.5648,3.6899,1.6751,5.7377,True,1000,
 zero-shot,0,br35h,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,1,1,95.5520,95.1212,0.4308,-0.3516,1.3275,False,1000,
 zero-shot,0,br35h,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,1,1,95.5520,95.1453,0.4067,-0.3683,1.3046,False,1000,
 zero-shot,0,br35h,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf,0,1,1,95.5520,91.0396,4.5124,3.3726,5.5189,True,1000,
 zero-shot,0,br35h,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft,0,1,1,95.5520,98.0041,-2.4521,-3.0747,-1.8025,True,1000,
 zero-shot,0,br35h,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip,0,1,1,95.5520,98.0902,-2.5382,-3.1620,-1.9171,True,1000,
+zero-shot,0,br35h,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,1,1,95.5520,94.8583,0.6937,-0.0826,1.5748,False,1000,
 zero-shot,0,br35h,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,1,1,95.1212,95.1453,-0.0241,-0.0365,-0.0108,True,1000,
 zero-shot,0,br35h,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf,0,1,1,95.1212,91.0396,4.0816,3.0144,5.1014,True,1000,
 zero-shot,0,br35h,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft,0,1,1,95.1212,98.0041,-2.8829,-3.5280,-2.2801,True,1000,
 zero-shot,0,br35h,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip,0,1,1,95.1212,98.0902,-2.9690,-3.6283,-2.3459,True,1000,
+zero-shot,0,br35h,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,1,1,95.1212,94.8583,0.2629,0.1718,0.3633,True,1000,
 zero-shot,0,br35h,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf,0,1,1,95.1453,91.0396,4.1057,3.0294,5.1260,True,1000,
 zero-shot,0,br35h,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft,0,1,1,95.1453,98.0041,-2.8588,-3.4995,-2.2649,True,1000,
 zero-shot,0,br35h,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip,0,1,1,95.1453,98.0902,-2.9449,-3.5965,-2.3156,True,1000,
+zero-shot,0,br35h,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,1,1,95.1453,94.8583,0.2870,0.2048,0.3822,True,1000,
 zero-shot,0,br35h,MRAD-TF,MRAD-FT,stage1-models-tf,0,stage1-models-ft,0,1,1,91.0396,98.0041,-6.9645,-7.8148,-6.0894,True,1000,
 zero-shot,0,br35h,MRAD-TF,MRAD-CLIP,stage1-models-tf,0,stage1-models-clip,0,1,1,91.0396,98.0902,-7.0506,-7.9286,-6.1292,True,1000,
+zero-shot,0,br35h,MRAD-TF,V1,stage1-models-tf,0,V1-k0,0,1,1,91.0396,94.8583,-3.8187,-4.8415,-2.7429,True,1000,
 zero-shot,0,br35h,MRAD-FT,MRAD-CLIP,stage1-models-ft,0,stage1-models-clip,0,1,1,98.0041,98.0902,-0.0860,-0.2489,0.0805,False,1000,
+zero-shot,0,br35h,MRAD-FT,V1,stage1-models-ft,0,V1-k0,0,1,1,98.0041,94.8583,3.1458,2.5324,3.7996,True,1000,
+zero-shot,0,br35h,MRAD-CLIP,V1,stage1-models-clip,0,V1-k0,0,1,1,98.0902,94.8583,3.2319,2.5733,3.8765,True,1000,
 zero-shot,0,isic,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,isic,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,isic,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,isic,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,MRAD-TF,MRAD-FT,stage1-models-tf-rerun,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,MRAD-TF,MRAD-CLIP,stage1-models-tf-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,isic,MRAD-TF,V1,stage1-models-tf-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,isic,MRAD-FT,MRAD-CLIP,stage1-models-ft-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,isic,MRAD-FT,V1,stage1-models-ft-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,isic,MRAD-CLIP,V1,stage1-models-clip-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_clinicdb,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_clinicdb,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_clinicdb,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,MRAD-TF,MRAD-FT,stage1-models-tf-rerun,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,MRAD-TF,MRAD-CLIP,stage1-models-tf-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_clinicdb,MRAD-TF,V1,stage1-models-tf-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_clinicdb,MRAD-FT,MRAD-CLIP,stage1-models-ft-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_clinicdb,MRAD-FT,V1,stage1-models-ft-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_clinicdb,MRAD-CLIP,V1,stage1-models-clip-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_colondb,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_colondb,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_colondb,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,MRAD-TF,MRAD-FT,stage1-models-tf-rerun,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,MRAD-TF,MRAD-CLIP,stage1-models-tf-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_colondb,MRAD-TF,V1,stage1-models-tf-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,cvc_colondb,MRAD-FT,MRAD-CLIP,stage1-models-ft-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_colondb,MRAD-FT,V1,stage1-models-ft-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,cvc_colondb,MRAD-CLIP,V1,stage1-models-clip-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,kvasir,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,kvasir,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,kvasir,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,MRAD-TF,MRAD-FT,stage1-models-tf-rerun,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,MRAD-TF,MRAD-CLIP,stage1-models-tf-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,kvasir,MRAD-TF,V1,stage1-models-tf-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,kvasir,MRAD-FT,MRAD-CLIP,stage1-models-ft-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,kvasir,MRAD-FT,V1,stage1-models-ft-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,kvasir,MRAD-CLIP,V1,stage1-models-clip-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,endo,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,endo,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,endo,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,MRAD-TF,MRAD-FT,stage1-models-tf-rerun,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,MRAD-TF,MRAD-CLIP,stage1-models-tf-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,endo,MRAD-TF,V1,stage1-models-tf-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,endo,MRAD-FT,MRAD-CLIP,stage1-models-ft-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,endo,MRAD-FT,V1,stage1-models-ft-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,endo,MRAD-CLIP,V1,stage1-models-clip-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,tn3k,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,tn3k,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,tn3k,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,MRAD-TF,MRAD-FT,stage1-models-tf-rerun,0,stage1-models-ft-rerun,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,MRAD-TF,MRAD-CLIP,stage1-models-tf-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,tn3k,MRAD-TF,V1,stage1-models-tf-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,tn3k,MRAD-FT,MRAD-CLIP,stage1-models-ft-rerun,0,stage1-models-clip-rerun,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,tn3k,MRAD-FT,V1,stage1-models-ft-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
+zero-shot,0,tn3k,MRAD-CLIP,V1,stage1-models-clip-rerun,0,V1-k0,0,,,,,,,,,,no class with both normal and defective images
 zero-shot,0,liver_ct,AdaptCLIP,AnomalyVFM (released),retrain-b2-seed10-aux-mvtec,10,released-radio,0,1,1,61.5994,60.9970,0.6023,-1.8859,3.3252,False,1000,
 zero-shot,0,liver_ct,AdaptCLIP,AnomalyVFM (our retrain),retrain-b2-seed10-aux-mvtec,10,retrain-code-seed12,0,1,1,61.5994,61.0107,0.5887,-1.9116,3.3165,False,1000,
 zero-shot,0,liver_ct,AdaptCLIP,MRAD-TF,retrain-b2-seed10-aux-mvtec,10,stage1-models-tf-rerun,0,1,1,61.5994,60.0085,1.5909,-0.8288,3.9331,False,1000,
 zero-shot,0,liver_ct,AdaptCLIP,MRAD-FT,retrain-b2-seed10-aux-mvtec,10,stage1-models-ft-rerun,0,1,1,61.5994,64.8241,-3.2247,-5.0562,-1.3058,True,1000,
 zero-shot,0,liver_ct,AdaptCLIP,MRAD-CLIP,retrain-b2-seed10-aux-mvtec,10,stage1-models-clip-rerun,0,1,1,61.5994,64.8130,-3.2136,-4.9707,-1.3685,True,1000,
+zero-shot,0,liver_ct,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10,V1-k0,0,1,1,61.5994,60.5800,1.0194,-1.4999,3.7560,False,1000,
 zero-shot,0,liver_ct,AnomalyVFM (released),AnomalyVFM (our retrain),released-radio,0,retrain-code-seed12,0,1,1,60.9970,61.0107,-0.0136,-0.0442,0.0154,False,1000,
 zero-shot,0,liver_ct,AnomalyVFM (released),MRAD-TF,released-radio,0,stage1-models-tf-rerun,0,1,1,60.9970,60.0085,0.9886,-1.7785,3.7875,False,1000,
 zero-shot,0,liver_ct,AnomalyVFM (released),MRAD-FT,released-radio,0,stage1-models-ft-rerun,0,1,1,60.9970,64.8241,-3.8271,-6.5761,-1.3027,True,1000,
 zero-shot,0,liver_ct,AnomalyVFM (released),MRAD-CLIP,released-radio,0,stage1-models-clip-rerun,0,1,1,60.9970,64.8130,-3.8160,-6.4713,-1.2203,True,1000,
+zero-shot,0,liver_ct,AnomalyVFM (released),V1,released-radio,0,V1-k0,0,1,1,60.9970,60.5800,0.4171,0.1050,0.7169,True,1000,
 zero-shot,0,liver_ct,AnomalyVFM (our retrain),MRAD-TF,retrain-code-seed12,0,stage1-models-tf-rerun,0,1,1,61.0107,60.0085,1.0022,-1.7643,3.8087,False,1000,
 zero-shot,0,liver_ct,AnomalyVFM (our retrain),MRAD-FT,retrain-code-seed12,0,stage1-models-ft-rerun,0,1,1,61.0107,64.8241,-3.8134,-6.5694,-1.2958,True,1000,
 zero-shot,0,liver_ct,AnomalyVFM (our retrain),MRAD-CLIP,retrain-code-seed12,0,stage1-models-clip-rerun,0,1,1,61.0107,64.8130,-3.8023,-6.4702,-1.2010,True,1000,
+zero-shot,0,liver_ct,AnomalyVFM (our retrain),V1,retrain-code-seed12,0,V1-k0,0,1,1,61.0107,60.5800,0.4307,0.1434,0.7127,True,1000,
 zero-shot,0,liver_ct,MRAD-TF,MRAD-FT,stage1-models-tf-rerun,0,stage1-models-ft-rerun,0,1,1,60.0085,64.8241,-4.8157,-6.3189,-3.4234,True,1000,
 zero-shot,0,liver_ct,MRAD-TF,MRAD-CLIP,stage1-models-tf-rerun,0,stage1-models-clip-rerun,0,1,1,60.0085,64.8130,-4.8046,-6.4031,-3.2586,True,1000,
+zero-shot,0,liver_ct,MRAD-TF,V1,stage1-models-tf-rerun,0,V1-k0,0,1,1,60.0085,60.5800,-0.5715,-3.3758,2.2992,False,1000,
 zero-shot,0,liver_ct,MRAD-FT,MRAD-CLIP,stage1-models-ft-rerun,0,stage1-models-clip-rerun,0,1,1,64.8241,64.8130,0.0111,-0.8267,1.0042,False,1000,
-few-shot,1,mvtec,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-visa,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
+zero-shot,0,liver_ct,MRAD-FT,V1,stage1-models-ft-rerun,0,V1-k0,0,1,1,64.8241,60.5800,4.2442,1.6182,6.9935,True,1000,
+zero-shot,0,liver_ct,MRAD-CLIP,V1,stage1-models-clip-rerun,0,V1-k0,0,1,1,64.8130,60.5800,4.2331,1.7072,6.8896,True,1000,
+few-shot,1,mvtec,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-visa,10 20 30,R-standard-draws,10 20 30,15,3,94.9139,95.3100,-0.3961,-1.5699,0.6635,False,1000,
 few-shot,1,mvtec,AdaptCLIP,V1,retrain-b2-seed10-aux-visa,10 20 30,V1-standard-draws,10 20 30,15,3,94.9139,96.5982,-1.6844,-2.7503,-0.4163,True,1000,
 few-shot,1,mvtec,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-visa,10 20 30,V1+addon-standard-draws,10 20 30,15,3,94.9139,97.1204,-2.2066,-3.2323,-1.1121,True,1000,
-few-shot,1,mvtec,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
-few-shot,1,mvtec,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
+few-shot,1,mvtec,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,15,3,95.3100,96.5982,-1.2883,-2.5658,-0.0636,True,1000,
+few-shot,1,mvtec,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,15,3,95.3100,97.1204,-1.8105,-2.9499,-0.7540,True,1000,
 few-shot,1,mvtec,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,15,3,96.5982,97.1204,-0.5222,-0.7971,-0.2718,True,1000,
-few-shot,1,visa,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
+few-shot,1,visa,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,12,3,90.1667,92.8662,-2.6995,-3.6991,-1.6588,True,1000,
 few-shot,1,visa,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,12,3,90.1667,93.9099,-3.7432,-4.8084,-2.6451,True,1000,
 few-shot,1,visa,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,12,3,90.1667,94.8354,-4.6687,-5.6542,-3.6471,True,1000,
-few-shot,1,visa,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
-few-shot,1,visa,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
+few-shot,1,visa,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,12,3,92.8662,93.9099,-1.0438,-2.0799,0.0507,False,1000,
+few-shot,1,visa,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,92.8662,94.8354,-1.9693,-2.9075,-1.0011,True,1000,
 few-shot,1,visa,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,93.9099,94.8354,-0.9255,-1.2265,-0.6677,True,1000,
-few-shot,1,mpdd,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
+few-shot,1,mpdd,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,6,3,83.4830,72.1640,11.3190,8.1388,14.7013,True,1000,
 few-shot,1,mpdd,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,6,3,83.4830,87.4525,-3.9695,-8.0511,-0.2095,True,1000,
 few-shot,1,mpdd,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,6,3,83.4830,87.9762,-4.4933,-7.9013,-1.1100,True,1000,
-few-shot,1,mpdd,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
-few-shot,1,mpdd,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
+few-shot,1,mpdd,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,6,3,72.1640,87.4525,-15.2885,-19.7727,-11.1158,True,1000,
+few-shot,1,mpdd,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,6,3,72.1640,87.9762,-15.8123,-19.5282,-12.1244,True,1000,
 few-shot,1,mpdd,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,6,3,87.4525,87.9762,-0.5238,-1.7532,0.8918,False,1000,
-few-shot,1,btad,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
+few-shot,1,btad,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,3,3,94.7065,97.5766,-2.8702,-4.5060,-1.4186,True,1000,
 few-shot,1,btad,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,3,3,94.7065,93.8642,0.8422,-1.1958,2.9482,False,1000,
 few-shot,1,btad,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,3,3,94.7065,95.0458,-0.3393,-2.1036,1.4708,False,1000,
-few-shot,1,btad,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
-few-shot,1,btad,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
+few-shot,1,btad,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,3,3,97.5766,93.8642,3.7124,1.8550,5.7827,True,1000,
+few-shot,1,btad,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,3,3,97.5766,95.0458,2.5308,0.9667,4.3018,True,1000,
 few-shot,1,btad,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,3,3,93.8642,95.0458,-1.1816,-1.8277,-0.6921,True,1000,
-few-shot,1,dtd_synthetic,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
+few-shot,1,dtd_synthetic,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,12,3,97.8857,99.5634,-1.6777,-2.3443,-1.1133,True,1000,
 few-shot,1,dtd_synthetic,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,12,3,97.8857,99.6717,-1.7861,-2.4608,-1.2419,True,1000,
 few-shot,1,dtd_synthetic,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,12,3,97.8857,99.7117,-1.8261,-2.4946,-1.2747,True,1000,
-few-shot,1,dtd_synthetic,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
-few-shot,1,dtd_synthetic,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
+few-shot,1,dtd_synthetic,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,12,3,99.5634,99.6717,-0.1084,-0.3489,0.1287,False,1000,
+few-shot,1,dtd_synthetic,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,99.5634,99.7117,-0.1484,-0.3516,0.0334,False,1000,
 few-shot,1,dtd_synthetic,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,99.6717,99.7117,-0.0400,-0.1254,0.0305,False,1000,
-few-shot,1,ksdd2,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
+few-shot,1,ksdd2,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,1,3,98.0134,94.9386,3.0747,1.5797,4.7838,True,1000,
 few-shot,1,ksdd2,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,1,3,98.0134,97.3695,0.6439,0.0378,1.3093,True,1000,
 few-shot,1,ksdd2,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,1,3,98.0134,97.5317,0.4817,-0.1066,1.1550,False,1000,
-few-shot,1,ksdd2,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
-few-shot,1,ksdd2,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
+few-shot,1,ksdd2,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,1,3,94.9386,97.3695,-2.4309,-3.9930,-1.0600,True,1000,
+few-shot,1,ksdd2,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,94.9386,97.5317,-2.5930,-4.1217,-1.2845,True,1000,
 few-shot,1,ksdd2,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,97.3695,97.5317,-0.1622,-0.3273,-0.0230,True,1000,
-few-shot,1,dagm,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
+few-shot,1,dagm,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,10,3,99.2839,99.9857,-0.7019,-0.9801,-0.4664,True,1000,
 few-shot,1,dagm,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,10,3,99.2839,99.9991,-0.7152,-0.9901,-0.4807,True,1000,
 few-shot,1,dagm,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.2839,99.9995,-0.7156,-0.9901,-0.4809,True,1000,
-few-shot,1,dagm,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
-few-shot,1,dagm,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
+few-shot,1,dagm,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,10,3,99.9857,99.9991,-0.0134,-0.0364,-0.0007,True,1000,
+few-shot,1,dagm,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.9857,99.9995,-0.0137,-0.0364,-0.0010,True,1000,
 few-shot,1,dagm,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.9991,99.9995,-0.0003,-0.0011,0.0000,False,1000,
 few-shot,1,liver_ct,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
-few-shot,2,mvtec,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-visa,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
+few-shot,1,liver_ct,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,1,3,58.6113,61.2155,-2.6042,-5.5613,0.3341,False,1000,
+few-shot,1,liver_ct,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,1,3,58.6113,61.7691,-3.1579,-5.7945,-0.4852,True,1000,
+few-shot,1,liver_ct,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
+few-shot,1,liver_ct,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
+few-shot,1,liver_ct,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,61.2155,61.7691,-0.5536,-0.9714,-0.1233,True,1000,
+few-shot,2,mvtec,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-visa,10 20 30,R-standard-draws,10 20 30,15,3,95.8573,96.7315,-0.8742,-1.7704,-0.0226,True,1000,
 few-shot,2,mvtec,AdaptCLIP,V1,retrain-b2-seed10-aux-visa,10 20 30,V1-standard-draws,10 20 30,15,3,95.8573,96.7301,-0.8728,-1.8950,0.3241,False,1000,
 few-shot,2,mvtec,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-visa,10 20 30,V1+addon-standard-draws,10 20 30,15,3,95.8573,96.9218,-1.0645,-1.9819,-0.0420,True,1000,
-few-shot,2,mvtec,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
-few-shot,2,mvtec,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
+few-shot,2,mvtec,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,15,3,96.7315,96.7301,0.0014,-1.0086,1.0695,False,1000,
+few-shot,2,mvtec,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,15,3,96.7315,96.9218,-0.1903,-1.0880,0.7161,False,1000,
 few-shot,2,mvtec,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,15,3,96.7301,96.9218,-0.1917,-0.5772,0.1861,False,1000,
-few-shot,2,visa,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
+few-shot,2,visa,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,12,3,91.8950,94.3357,-2.4407,-3.4215,-1.4093,True,1000,
 few-shot,2,visa,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,12,3,91.8950,94.2549,-2.3599,-3.3131,-1.2910,True,1000,
 few-shot,2,visa,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,12,3,91.8950,95.3660,-3.4710,-4.4501,-2.5639,True,1000,
-few-shot,2,visa,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
-few-shot,2,visa,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
+few-shot,2,visa,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,12,3,94.3357,94.2549,0.0808,-0.9214,1.0914,False,1000,
+few-shot,2,visa,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,94.3357,95.3660,-1.0303,-1.9242,-0.1751,True,1000,
 few-shot,2,visa,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,94.2549,95.3660,-1.1111,-1.4607,-0.8168,True,1000,
-few-shot,2,mpdd,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
+few-shot,2,mpdd,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,6,3,84.9583,76.1184,8.8399,5.8975,11.9335,True,1000,
 few-shot,2,mpdd,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,6,3,84.9583,89.4891,-4.5308,-8.4735,-0.6731,True,1000,
 few-shot,2,mpdd,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,6,3,84.9583,87.9293,-2.9710,-5.9362,0.0993,False,1000,
-few-shot,2,mpdd,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
-few-shot,2,mpdd,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
+few-shot,2,mpdd,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,6,3,76.1184,89.4891,-13.3707,-17.4865,-8.9317,True,1000,
+few-shot,2,mpdd,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,6,3,76.1184,87.9293,-11.8109,-14.9014,-8.6649,True,1000,
 few-shot,2,mpdd,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,6,3,89.4891,87.9293,1.5597,-0.3902,3.5246,False,1000,
-few-shot,2,btad,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
+few-shot,2,btad,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,3,3,94.8291,97.6646,-2.8355,-4.4782,-1.4195,True,1000,
 few-shot,2,btad,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,3,3,94.8291,94.5154,0.3136,-1.4983,2.2784,False,1000,
 few-shot,2,btad,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,3,3,94.8291,95.9849,-1.1558,-2.8127,0.4743,False,1000,
-few-shot,2,btad,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
-few-shot,2,btad,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
+few-shot,2,btad,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,3,3,97.6646,94.5154,3.1492,1.5386,5.0203,True,1000,
+few-shot,2,btad,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,3,3,97.6646,95.9849,1.6798,0.3758,3.1128,True,1000,
 few-shot,2,btad,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,3,3,94.5154,95.9849,-1.4694,-2.2657,-0.8697,True,1000,
-few-shot,2,dtd_synthetic,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
+few-shot,2,dtd_synthetic,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,12,3,98.1618,99.6457,-1.4839,-2.0985,-0.9489,True,1000,
 few-shot,2,dtd_synthetic,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,12,3,98.1618,99.7528,-1.5910,-2.2073,-1.0685,True,1000,
 few-shot,2,dtd_synthetic,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,12,3,98.1618,99.7519,-1.5901,-2.2108,-1.0724,True,1000,
-few-shot,2,dtd_synthetic,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
-few-shot,2,dtd_synthetic,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
+few-shot,2,dtd_synthetic,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,12,3,99.6457,99.7528,-0.1071,-0.3056,0.0641,False,1000,
+few-shot,2,dtd_synthetic,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,99.6457,99.7519,-0.1062,-0.2857,0.0577,False,1000,
 few-shot,2,dtd_synthetic,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,99.7528,99.7519,0.0009,-0.0515,0.0549,False,1000,
-few-shot,2,ksdd2,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
+few-shot,2,ksdd2,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,1,3,98.0554,94.9315,3.1239,1.5920,4.8857,True,1000,
 few-shot,2,ksdd2,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,1,3,98.0554,97.4897,0.5657,-0.0098,1.2215,False,1000,
 few-shot,2,ksdd2,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,1,3,98.0554,97.6774,0.3779,-0.1472,0.9889,False,1000,
-few-shot,2,ksdd2,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
-few-shot,2,ksdd2,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
+few-shot,2,ksdd2,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,1,3,94.9315,97.4897,-2.5581,-4.1028,-1.1703,True,1000,
+few-shot,2,ksdd2,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,94.9315,97.6774,-2.7459,-4.2926,-1.4242,True,1000,
 few-shot,2,ksdd2,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,97.4897,97.6774,-0.1878,-0.3935,-0.0130,True,1000,
-few-shot,2,dagm,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
+few-shot,2,dagm,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,10,3,99.3965,99.9867,-0.5902,-0.8442,-0.3790,True,1000,
 few-shot,2,dagm,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,10,3,99.3965,99.9994,-0.6029,-0.8592,-0.3954,True,1000,
 few-shot,2,dagm,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.3965,99.9996,-0.6031,-0.8595,-0.3956,True,1000,
-few-shot,2,dagm,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
-few-shot,2,dagm,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
+few-shot,2,dagm,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,10,3,99.9867,99.9994,-0.0127,-0.0342,-0.0007,True,1000,
+few-shot,2,dagm,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.9867,99.9996,-0.0129,-0.0346,-0.0009,True,1000,
 few-shot,2,dagm,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.9994,99.9996,-0.0002,-0.0008,0.0000,False,1000,
 few-shot,2,liver_ct,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
-few-shot,4,mvtec,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-visa,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
+few-shot,2,liver_ct,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,1,3,59.9800,61.5448,-1.5648,-4.2983,1.3177,False,1000,
+few-shot,2,liver_ct,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,1,3,59.9800,62.6255,-2.6455,-5.1897,0.1520,False,1000,
+few-shot,2,liver_ct,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
+few-shot,2,liver_ct,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
+few-shot,2,liver_ct,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,61.5448,62.6255,-1.0807,-1.3916,-0.7932,True,1000,
+few-shot,4,mvtec,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-visa,10 20 30,R-standard-draws,10 20 30,15,3,96.9018,98.0642,-1.1624,-1.9664,-0.4664,True,1000,
 few-shot,4,mvtec,AdaptCLIP,V1,retrain-b2-seed10-aux-visa,10 20 30,V1-standard-draws,10 20 30,15,3,96.9018,96.9736,-0.0718,-1.1073,1.1627,False,1000,
 few-shot,4,mvtec,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-visa,10 20 30,V1+addon-standard-draws,10 20 30,15,3,96.9018,97.9633,-1.0615,-1.8917,-0.0941,True,1000,
-few-shot,4,mvtec,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
-few-shot,4,mvtec,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 15 class(es), e.g. ['bottle', 'cable']"
+few-shot,4,mvtec,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,15,3,98.0642,96.9736,1.0906,0.1433,2.0683,True,1000,
+few-shot,4,mvtec,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,15,3,98.0642,97.9633,0.1009,-0.6392,0.8335,False,1000,
 few-shot,4,mvtec,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,15,3,96.9736,97.9633,-0.9897,-1.5130,-0.5944,True,1000,
-few-shot,4,visa,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
+few-shot,4,visa,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,12,3,92.8278,95.1681,-2.3403,-3.2498,-1.4115,True,1000,
 few-shot,4,visa,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,12,3,92.8278,94.5219,-1.6941,-2.6565,-0.6714,True,1000,
 few-shot,4,visa,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,12,3,92.8278,95.7819,-2.9540,-3.8554,-2.0280,True,1000,
-few-shot,4,visa,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
-few-shot,4,visa,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['candle', 'capsules']"
+few-shot,4,visa,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,12,3,95.1681,94.5219,0.6462,-0.3389,1.6348,False,1000,
+few-shot,4,visa,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,95.1681,95.7819,-0.6137,-1.4535,0.2127,False,1000,
 few-shot,4,visa,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,94.5219,95.7819,-1.2599,-1.6025,-0.9603,True,1000,
-few-shot,4,mpdd,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
+few-shot,4,mpdd,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,6,3,87.6405,81.9032,5.7373,3.0755,8.5548,True,1000,
 few-shot,4,mpdd,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,6,3,87.6405,89.9888,-2.3483,-5.9679,1.4925,False,1000,
 few-shot,4,mpdd,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,6,3,87.6405,91.1745,-3.5339,-6.2740,-0.6912,True,1000,
-few-shot,4,mpdd,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
-few-shot,4,mpdd,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 6 class(es), e.g. ['bracket_black', 'bracket_brown']"
+few-shot,4,mpdd,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,6,3,81.9032,89.9888,-8.0856,-12.3687,-3.6792,True,1000,
+few-shot,4,mpdd,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,6,3,81.9032,91.1745,-9.2713,-12.3616,-5.9316,True,1000,
 few-shot,4,mpdd,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,6,3,89.9888,91.1745,-1.1857,-2.9697,0.4894,False,1000,
-few-shot,4,btad,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
+few-shot,4,btad,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,3,3,94.8410,97.5813,-2.7403,-4.4967,-1.2412,True,1000,
 few-shot,4,btad,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,3,3,94.8410,94.6957,0.1453,-1.7557,2.0696,False,1000,
 few-shot,4,btad,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,3,3,94.8410,96.2844,-1.4433,-3.2597,0.2529,False,1000,
-few-shot,4,btad,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
-few-shot,4,btad,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 3 class(es), e.g. ['01', '02']"
+few-shot,4,btad,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,3,3,97.5813,94.6957,2.8856,1.1369,4.7665,True,1000,
+few-shot,4,btad,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,3,3,97.5813,96.2844,1.2969,-0.0909,2.7824,False,1000,
 few-shot,4,btad,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,3,3,94.6957,96.2844,-1.5886,-2.3504,-0.9723,True,1000,
-few-shot,4,dtd_synthetic,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
+few-shot,4,dtd_synthetic,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,12,3,98.3871,99.6837,-1.2967,-1.8231,-0.8221,True,1000,
 few-shot,4,dtd_synthetic,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,12,3,98.3871,99.7991,-1.4120,-1.9438,-0.9467,True,1000,
 few-shot,4,dtd_synthetic,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,12,3,98.3871,99.7872,-1.4001,-1.9210,-0.9307,True,1000,
-few-shot,4,dtd_synthetic,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
-few-shot,4,dtd_synthetic,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 12 class(es), e.g. ['Blotchy_099', 'Fibrous_183']"
+few-shot,4,dtd_synthetic,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,12,3,99.6837,99.7991,-0.1153,-0.2939,0.0463,False,1000,
+few-shot,4,dtd_synthetic,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,99.6837,99.7872,-0.1035,-0.2548,0.0272,False,1000,
 few-shot,4,dtd_synthetic,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,12,3,99.7991,99.7872,0.0119,-0.0413,0.0623,False,1000,
-few-shot,4,ksdd2,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
+few-shot,4,ksdd2,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,1,3,98.0181,94.5187,3.4994,1.9588,5.2053,True,1000,
 few-shot,4,ksdd2,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,1,3,98.0181,97.6049,0.4132,-0.1089,0.9988,False,1000,
 few-shot,4,ksdd2,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,1,3,98.0181,97.7669,0.2512,-0.2942,0.9010,False,1000,
-few-shot,4,ksdd2,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
-few-shot,4,ksdd2,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['ksdd2']"
+few-shot,4,ksdd2,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,1,3,94.5187,97.6049,-3.0862,-4.6727,-1.6890,True,1000,
+few-shot,4,ksdd2,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,94.5187,97.7669,-3.2483,-4.8309,-1.9229,True,1000,
 few-shot,4,ksdd2,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,97.6049,97.7669,-0.1620,-0.3642,0.0044,False,1000,
-few-shot,4,dagm,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
+few-shot,4,dagm,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,10,3,99.4437,99.9925,-0.5487,-0.7902,-0.3532,True,1000,
 few-shot,4,dagm,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,10,3,99.4437,99.9991,-0.5554,-0.7952,-0.3598,True,1000,
 few-shot,4,dagm,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.4437,99.9994,-0.5556,-0.7956,-0.3598,True,1000,
-few-shot,4,dagm,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
-few-shot,4,dagm,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 10 class(es), e.g. ['Class1', 'Class2']"
+few-shot,4,dagm,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,10,3,99.9925,99.9991,-0.0067,-0.0197,0.0004,False,1000,
+few-shot,4,dagm,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.9925,99.9994,-0.0069,-0.0198,0.0000,False,1000,
 few-shot,4,dagm,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,10,3,99.9991,99.9994,-0.0002,-0.0009,0.0000,False,1000,
 few-shot,4,liver_ct,AdaptCLIP,SubspaceAD,retrain-b2-seed10-aux-mvtec,10 20 30,R-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
+few-shot,4,liver_ct,AdaptCLIP,V1,retrain-b2-seed10-aux-mvtec,10 20 30,V1-standard-draws,10 20 30,1,3,63.3812,62.0750,1.3063,-1.4477,4.1730,False,1000,
+few-shot,4,liver_ct,AdaptCLIP,V1 + add-on,retrain-b2-seed10-aux-mvtec,10 20 30,V1+addon-standard-draws,10 20 30,1,3,63.3812,63.6061,-0.2249,-2.6940,2.4878,False,1000,
+few-shot,4,liver_ct,SubspaceAD,V1,R-standard-draws,10 20 30,V1-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
+few-shot,4,liver_ct,SubspaceAD,V1 + add-on,R-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,,,,,,,,,,"no per-image scores or no canonical test set for 1 class(es), e.g. ['liver_ct']"
+few-shot,4,liver_ct,V1,V1 + add-on,V1-standard-draws,10 20 30,V1+addon-standard-draws,10 20 30,1,3,62.0750,63.6061,-1.5312,-1.9279,-1.1500,True,1000,
 transductive,0,mvtec,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,15,1,96.5495,96.7452,-0.1957,-1.3892,1.0196,False,1000,
 transductive,0,mvtec,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,15,1,96.5495,97.1692,-0.6196,-1.7528,0.4949,False,1000,
 transductive,0,mvtec,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,15,1,96.7452,97.1692,-0.4239,-0.7781,-0.1255,True,1000,
@@ -573,9 +656,42 @@ transductive,0,btad,V1 (8 test images),V1 + add-on (8 test images),V1-transducti
 transductive,0,dtd_synthetic,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,12,1,98.7245,99.7246,-1.0001,-1.5869,-0.4863,True,1000,
 transductive,0,dtd_synthetic,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,12,1,98.7245,99.7755,-1.0510,-1.6599,-0.5540,True,1000,
 transductive,0,dtd_synthetic,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,12,1,99.7246,99.7755,-0.0509,-0.1454,0.0010,False,1000,
+transductive,0,ksdd,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,1,1,78.9570,96.7746,-17.8176,-22.0742,-13.7047,True,1000,
+transductive,0,ksdd,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,1,1,78.9570,95.8601,-16.9031,-21.2425,-12.7520,True,1000,
+transductive,0,ksdd,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,1,1,96.7746,95.8601,0.9144,0.4209,1.5519,True,1000,
 transductive,0,ksdd2,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,1,1,95.4901,97.6113,-2.1212,-3.6086,-0.8143,True,1000,
 transductive,0,ksdd2,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,1,1,95.4901,97.7771,-2.2870,-3.7655,-1.0531,True,1000,
 transductive,0,ksdd2,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,1,1,97.6113,97.7771,-0.1658,-0.3386,-0.0112,True,1000,
 transductive,0,dagm,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,10,1,98.7575,99.9990,-1.2415,-1.4935,-0.9969,True,1000,
 transductive,0,dagm,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,10,1,98.7575,99.9990,-1.2416,-1.4935,-0.9970,True,1000,
 transductive,0,dagm,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,10,1,99.9990,99.9990,-0.0001,-0.0004,0.0000,False,1000,
+transductive,0,headct,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,1,1,60.3800,93.7000,-33.3200,-41.3603,-25.6578,True,1000,
+transductive,0,headct,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,1,1,60.3800,94.2000,-33.8200,-41.5922,-26.2670,True,1000,
+transductive,0,headct,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,1,1,93.7000,94.2000,-0.5000,-1.1403,0.0700,False,1000,
+transductive,0,brainmri,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,1,1,76.7610,91.6919,-14.9309,-21.3170,-8.9388,True,1000,
+transductive,0,brainmri,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,1,1,76.7610,91.4220,-14.6610,-20.7645,-9.0510,True,1000,
+transductive,0,brainmri,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,1,1,91.6919,91.4220,0.2699,-0.4414,1.0732,False,1000,
+transductive,0,br35h,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,1,1,80.1641,94.3029,-14.1388,-15.7883,-12.4989,True,1000,
+transductive,0,br35h,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,1,1,80.1641,94.2051,-14.0410,-15.6439,-12.4686,True,1000,
+transductive,0,br35h,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,1,1,94.3029,94.2051,0.0978,-0.0499,0.2491,False,1000,
+transductive,0,isic,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,isic,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,isic,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,cvc_clinicdb,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,cvc_clinicdb,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,cvc_clinicdb,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,cvc_colondb,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,cvc_colondb,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,cvc_colondb,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,kvasir,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,kvasir,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,kvasir,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,endo,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,endo,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,endo,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,tn3k,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,tn3k,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,tn3k,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,,,,,,,,,,no class with both normal and defective images
+transductive,0,liver_ct,SubspaceAD (batch),V1 (8 test images),T-batch-zero-shot-rerun,0,V1-transductive-k8,0,1,1,58.0432,59.9330,-1.8898,-4.6702,0.9159,False,1000,
+transductive,0,liver_ct,SubspaceAD (batch),V1 + add-on (8 test images),T-batch-zero-shot-rerun,0,V1+addon-transductive-k8,0,1,1,58.0432,62.2316,-4.1884,-6.7659,-1.6073,True,1000,
+transductive,0,liver_ct,V1 (8 test images),V1 + add-on (8 test images),V1-transductive-k8,0,V1+addon-transductive-k8,0,1,1,59.9330,62.2316,-2.2986,-2.8689,-1.7525,True,1000,
