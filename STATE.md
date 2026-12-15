@@ -52,7 +52,8 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 - OWNER 12-15: THESIS (first-term B.Sc. graduation-project thesis, LaTeX) in thesis/: thesis/README.md holds every
   owner decision, the approved outline, the progress table (resume point) and where each fact comes from.
   12-15: tables/charts generated (data/make_tables.py, make_figures.py); Ch1-3, Ch5, front matter, Appendix A drafted
-  and checked; builds (latexmk). NEXT: Ch4, then regenerate after the own-key import, then a full number check.
+  and checked; Ch4 drafted (63 pages); fonts in user TeX tree. NEXT: overfull lines + visual check, own-key import
+  then regenerate tables/figures, then a number-check script.
 - OWNER DECIDES: 3 training seeds for V1 (each extra seed ~7 GPU h: ~2.5 h training + 4.7 h full eval).
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
