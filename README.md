@@ -28,7 +28,7 @@ folder map, how to run, differences and gaps, changes made at import.
 | `src/defectlens_bench/` | the evaluator itself (metrics, compact class files, scoring, protocol) |
 | `docs/team/` | team-wide documents: the team benchmark sheet and the enhancements deck (both on Hugging Face), suggested-extension tables |
 | `docs/templates/` | the README template every method follows |
-| `ledgers/` | `SOURCES.csv` (every source: repos, Kaggle accounts, Drive, Hugging Face), `PROVENANCE.csv` (one row per file in git: source, commit, path, SHA-256), `ARTIFACTS.csv` (one row per big file on Hugging Face), `ADAPTATIONS.csv` (every change after import, with the reason), `REMOVED.csv` (every superseded file removed in the clean-up, with the reason and what replaces it), `NOTEBOOKS.csv` (all 114 notebooks, Kaggle, Colab and one local: account, link, what it ran, local copy), `DATASETS.csv` (the 18 test datasets: size, licence, which method evaluated each and how) |
+| `ledgers/` | `SOURCES.csv` (every source: repos, Kaggle accounts, Drive, Hugging Face), `PROVENANCE.csv` (one row per file in git: source, commit, path, SHA-256), `ARTIFACTS.csv` (one row per big file on Hugging Face), `ADAPTATIONS.csv` (every change after import, with the reason), `REMOVED.csv` (every superseded file removed in the clean-up, with the reason and what replaces it), `NOTEBOOKS.csv` (all 117 notebooks, Kaggle, Colab and one local: account, link, what it ran, local copy), `DATASETS.csv` (the 18 test datasets: size, licence, which method evaluated each and how) |
 | `tools/` | import, provenance check, big-file fetch, reorganise; the one-off import and clean-up scripts are kept as records |
 | `tests/tools/` | tests of the tools |
 | `AGENTS.md`, `CLAUDE.md` | working rules (truth rules, layout, big files, permissions) |
@@ -56,7 +56,7 @@ Each method keeps its own pinned environment ([uv](https://docs.astral.sh/uv/));
 | MRAD | `uv run --no-project --python 3.12 --with-requirements requirements_v2.txt python -B -m pytest tests_v2 -q -p no:cacheprovider` | 34 passed, 1 skipped |
 | SubspaceAD | notebooks only (run on Kaggle) | – |
 | enhancements | see `enhancements/README.md` §5 | 287 passed, 3 skipped (score files fetched) |
-| tools, evaluator, benchmark (repo root) | `uv run --no-project --python 3.12 --with pytest --with numpy --with scipy --with scikit-learn --with ADEval==1.1.0 --with torch --with pandas --with huggingface_hub pytest tests -q` | 322 passed |
+| tools, evaluator, benchmark (repo root) | `uv run --no-project --python 3.12 --with pytest --with numpy --with scipy --with scikit-learn --with ADEval==1.1.0 --with torch --with pandas --with huggingface_hub pytest tests -q` | 348 passed |
 | provenance (repo root) | `python3 tools/check_provenance.py` | `provenance OK` |
 
 Clone with the pinned upstream code: `git clone --recurse-submodules <this repo>` (or `git submodule update --init`).
