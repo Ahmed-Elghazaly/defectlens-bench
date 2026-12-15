@@ -123,3 +123,14 @@ def test_groups_a_member_cannot_define_are_not_shown():
     assert not any("Medical, pixel-level" in ln for ln in image)  # the polyp sets etc. have no normal images
     core = next(v for k, v in mr.GROUPS.items() if k.startswith("Industrial, core"))
     assert all(mr.defines(m, d) for d in core for m in ("P-AUROC", "I-AUROC"))  # their groups stay in both tables
+
+
+def test_seed_spread_shows_each_training_seed_and_their_mean():
+    rows = []
+    for variant, val in (("stage3-ft-plus-rerun", 93.0), ("stage3-ft-plus-s222", 84.0), ("stage3-ft-plus-s333", 93.0)):
+        rows.append({**{m: "" for m in mr.METRICS}, "source": "mrad", "variant": variant, "dataset": "btad",
+                     "class": "01", "shots": "0", "seed": "0", "testset": "canonical", "I-AUROC": str(val)})
+    lines = mr.seed_spread(mr.seed_means(rows), "I-AUROC")
+    row = next(ln for ln in lines if ln.startswith("| BTAD"))
+    assert row == "| BTAD | 93.00 | 84.00 | 93.00 | 90.00 ± 5.20 |"
+    assert mr.seed_spread(mr.seed_means([]), "I-AUROC") == []  # no rows: no section

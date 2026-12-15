@@ -1,0 +1,39 @@
+{
+  "schema_version": "mrad_phase2_dataset_completion_v1",
+  "completed_at_utc": "2026-12-15T05:24:54+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "benchmark",
+  "dataset": "visa",
+  "heads": [
+    "mrad-ft"
+  ],
+  "dataset_manifest_hash": "61728adab24495fae0652af82790d84d2195daae4c783d88dc869ce29d0d6bec",
+  "split_comparison_status": "BENCHMARK_CANONICAL",
+  "paper_comparable": true,
+  "comparability_note": "benchmark canonical test set",
+  "head_inference_configs": {
+    "mrad-ft": {
+      "k": 0.5,
+      "top_m": null,
+      "use_hflip_tta": true,
+      "top_percentiles": [
+        0.01
+      ],
+      "percentile_weights": [
+        1.0
+      ]
+    }
+  },
+  "checkpoint_shas": {
+    "mrad-ft": "005381906c613eb232e0f387336f3053278660e157ffe85c180e0d854d9d5629"
+  },
+  "head_metric_files": {
+    "mrad-ft": "/kaggle/working/mrad/mrad_outputs/stage3_s333/visa/metrics_14_mrad_ft.json"
+  },
+  "heatmap_pack_samples": 0,
+  "heatmap_pack_bytes": 0,
+  "shared_wall_time_s": 2601.418,
+  "peak_vram_mb": 2169.03,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02"
+}

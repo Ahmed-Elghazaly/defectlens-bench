@@ -1,0 +1,8 @@
+{
+  "dataset": "ksdd2",
+  "head": "mrad-ft",
+  "per_category": {
+    "metal_plates": {}
+  },
+  "mean_200grid_fpr_coverage_pct": null
+}

@@ -118,8 +118,9 @@ def mask_root(tmp: Path) -> Path:
 
 def read_draws(folder: Path) -> dict[str, dict]:
     """key -> {"point": binned point, "draws": (B,)} of one pixel_draws output folder (status ok only)."""
-    idx, table = folder / "INDEX.csv", folder / "DRAWS.csv"
-    if not idx.exists():
+    idx = locate(folder, "INDEX.csv", staged_dir(folder))
+    table = locate(folder, "DRAWS.csv", staged_dir(folder))  # over 5 MB it is in the staging mirror (big files)
+    if idx is None or table is None:
         return {}
     with open(table, newline="") as fh:
         values = {r[0]: np.array([float(x) for x in r[1:]]) for r in csv.reader(fh)}

@@ -323,6 +323,22 @@ mrad,stage3-ft-plus-rerun,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (z
 mrad,stage3-ft-plus-rerun,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3); trained on visa; 518 px maps resized to 256 px
 mrad,stage3-ft-plus-rerun,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3); trained on visa; 518 px maps resized to 256 px
 mrad,stage3-ft-plus-rerun,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3); trained on mvtec; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s222,btad,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s222); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s222,dagm,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s222); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s222,dtd_synthetic,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s222); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s222,ksdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s222); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s222,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s222); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s222,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s222); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s222,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s222); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s222,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s222); trained on mvtec; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s333,btad,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s333); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s333,dagm,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s333); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s333,dtd_synthetic,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s333); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s333,ksdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s333); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s333,ksdd2,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s333); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s333,mpdd,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s333); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s333,mvtec,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s333); trained on visa; 518 px maps resized to 256 px
+mrad,stage3-ft-plus-s333,visa,0,0,yes (1 seeds),yes (1 seeds),canonical,n/a (zero-shot),MRAD's own code (stage3_s333); trained on mvtec; 518 px maps resized to 256 px
 subspacead,R-own-draws,br35h,1,0 1 2 3 4,yes (5 seeds),no,"other: different: 2990 of 3000 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
 subspacead,R-own-draws,br35h,2,0 1 2 3 4,yes (5 seeds),no,"other: different: 2990 of 3000 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"
 subspacead,R-own-draws,br35h,4,0 1 2 3 4,yes (5 seeds),no,"other: different: 2990 of 3000 canonical images present, 0 extra, 0 labels differ",not canonical (no train split),"few-shot with its own reference draws (seeds 0-4), not the standard draws; references from the test set (no train split)"

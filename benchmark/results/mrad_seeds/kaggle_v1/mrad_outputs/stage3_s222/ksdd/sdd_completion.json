@@ -1,0 +1,39 @@
+{
+  "schema_version": "mrad_phase2_dataset_completion_v1",
+  "completed_at_utc": "2026-12-15T09:04:05+00:00",
+  "status": "COMPLETE",
+  "exp_tag": "benchmark",
+  "dataset": "sdd",
+  "heads": [
+    "mrad-ft"
+  ],
+  "dataset_manifest_hash": "375d8a8516255a9ebe207559a666d262cd31654a0416284f48593c20449bf2f7",
+  "split_comparison_status": "BENCHMARK_CANONICAL",
+  "paper_comparable": true,
+  "comparability_note": "benchmark canonical test set",
+  "head_inference_configs": {
+    "mrad-ft": {
+      "k": 0.5,
+      "top_m": null,
+      "use_hflip_tta": true,
+      "top_percentiles": [
+        0.01
+      ],
+      "percentile_weights": [
+        1.0
+      ]
+    }
+  },
+  "checkpoint_shas": {
+    "mrad-ft": "b4e708f3e7a2c9121cf2b4ec8c8864421a5831516ee7990ae1ba3ac4783b3aaf"
+  },
+  "head_metric_files": {
+    "mrad-ft": "/kaggle/working/mrad/mrad_outputs/stage3_s222/ksdd/metrics_14_mrad_ft.json"
+  },
+  "heatmap_pack_samples": 0,
+  "heatmap_pack_bytes": 0,
+  "shared_wall_time_s": 475.011,
+  "peak_vram_mb": 2226.94,
+  "git_commit": "1fedf0e613343bdfa525889c800454c41b0394f7",
+  "clip_weights_sha256": "3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02"
+}

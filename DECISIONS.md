@@ -210,3 +210,15 @@ rotation key, from its run's meta.json files): 720 / 720 PCA ranks equal; 720 / 
 recorded image metrics to 0.0000 on MVTec AD, VisA, MPDD, BTAD, DTD-Synthetic (PARITY.csv, R-own-draws-rerun).
 Consequences: the only difference between the benchmark's SubspaceAD standard-draw rows and SubspaceAD's own code
 given the same draws is the rotation key (which random angles are drawn).
+
+## 2026-12-15 MRAD-FT+ training-seed spread (finding)
+Source: technical (finding)   Supersedes: none
+Context: MRAD's team trained FT+ with seeds 111, 222, 333 (one epoch each, same code commit, similar final training
+loss) and evaluated seed 111 only; no validation or test score of seeds 222 / 333 was recorded.
+Evidence: results/mrad_seeds (pinned checkpoints; the same runner path that reproduces MRAD's recorded seed-111
+values within 0.24): I-AUROC seed 111 / 222 / 333 on BTAD 93.44 / 83.63 / 93.59, MPDD 80.63 / 74.62 / 81.71,
+MVTec AD 92.74 / 89.24 / 92.85 (RESULTS.md, MRAD-FT+ training seeds).
+Consequences: a single training seed of a trained zero-shot head can move a dataset's I-AUROC by up to ~10 points;
+the benchmark's other trained models (AdaptCLIP retrain, AnomalyVFM retrain, V1) have one training seed each, so
+their comparisons carry this unmeasured source of variation (bootstrap intervals cover test-image noise only).
+MRAD-FT+'s column keeps seed 111 (MRAD's own evaluation); the 3-seed mean is shown beside it.
