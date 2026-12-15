@@ -166,3 +166,22 @@ add-on's effect). V1 and AnomalyVFM are different methods, so V1 must still beat
 Evidence: interim run: 9 marked rows (was 2); tests in tests/benchmark/test_make_results.py.
 Consequences: a mark means "this method is ahead of the other methods on this test set", not "this column is ahead
 of every column".
+
+## 2026-12-15 SubspaceAD's rotation angles: seeded from the runner's path key (kept); Liver CT angle sensitivity
+Source: technical (finding)   Supersedes: none
+Context: SubspaceAD draws n_aug rotation angles per reference image from zlib.crc32 of a key; its own notebook keys
+on "{dataset}/{category}/{path inside the dataset}" (_stat_key; machine-independent). benchmark/kaggle/subspacead
+keys on "{ds}/{class}/{absolute path without the leading /}" (os.path.relpath(p, "/")). The scores re-run
+(subspacead_scores, 2026-12-14) equals v3 byte for byte on the 7 industrial sets (531 class files; their data sit
+in fixed working folders) and differs on Liver CT, which is read from Kaggle's input mount, whose path format had
+changed between the two runs. The re-run's two copies (nanonanite, hamadacghcvg) are byte-identical on all 540 files.
+Options: switch to SubspaceAD's key (every R-standard-draws value changes; v3 no longer reproducible) or keep it.
+Decision: keep the key. The angles follow SubspaceAD's distribution (uniform 0-345 degrees, one fixed draw per
+image), only the draw differs from the one its own key would give: a different augmentation seed, not another
+method. The recorded Liver CT rows (subspacead_liver v1) stay the benchmark's; the re-run's Liver CT values are a
+second angle draw.
+Evidence: PARITY.csv (subspacead_scores rows): 0.0000 on all 14 metrics on btad, dagm, dtd_synthetic, ksdd2, mpdd,
+mvtec, visa; Liver CT mean I-AUROC -0.32 (largest image metric 3.03, pixel 1.04) with the same test images.
+Consequences: SubspaceAD's few-shot Liver CT values carry about +-1 point of augmentation-angle noise; its Liver CT
+seeds 20/30 have no per-image scores matching their rows, so those bootstrap pairs are not computed (the I-AUROC
+check refuses the re-run's scores). A future SubspaceAD run on a mounted dataset should copy it to a fixed folder.
