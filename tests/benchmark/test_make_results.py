@@ -110,3 +110,15 @@ def test_only_variants_of_one_method_give_no_mark():
     values = {"V1": 95.0, "V1 + add-on": 96.0}
     method = {"V1": "enhancements", "V1 + add-on": "enhancements"}
     assert mr.best_mark(values, sig(("V1 + add-on", "V1", 96.0, 95.0, True)), *KEY, method) is None
+
+
+def test_groups_a_member_cannot_define_are_not_shown():
+    assert mr.defines("P-AUROC", "kvasir") and not mr.defines("P-AUROC", "headct")  # masks
+    assert mr.defines("I-AUROC", "headct") and not mr.defines("I-AUROC", "kvasir")  # normal test images
+    rows = few_shot_rows([("enhancements", "V1-standard-draws", 95.0)])
+    methods = [m for m in mr.ZERO_SHOT if m[0] == "V1"]
+    pixel = mr.table(mr.seed_means(rows), methods, "P-AUROC", 0, None, tuple(mr.DATASETS))
+    image = mr.table(mr.seed_means(rows), methods, "I-AUROC", 0, None, tuple(mr.DATASETS))
+    assert not any("Medical, image-level" in ln for ln in pixel)  # HeadCT / BrainMRI / Br35H have no masks
+    assert not any("Medical, pixel-level" in ln for ln in image)  # the polyp sets etc. have no normal images
+    assert any("Industrial, core" in ln for ln in pixel) and any("Industrial, core" in ln for ln in image)

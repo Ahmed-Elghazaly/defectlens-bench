@@ -43,7 +43,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "benchmark"))
 from build_table import load_rows  # noqa: E402
 
-from defectlens_bench.eval.metrics import EVALUATOR_VERSION  # noqa: E402
+from defectlens_bench.eval.metrics import EVALUATOR_VERSION, PIXEL_METRICS  # noqa: E402
 from defectlens_bench.eval.protocol import DATASETS, FEW_SHOT_DATASETS  # noqa: E402
 
 SHOTS = (1, 2, 4)
@@ -179,6 +179,12 @@ def best_mark(values: dict[str, float], sig: dict, regime: str, shots: int, ds: 
     return best
 
 
+def defines(metric: str, ds: str) -> bool:
+    """Whether a dataset can have the metric at all: pixel metrics need masks, image metrics normal test images."""
+    spec = DATASETS[ds]
+    return spec.has_masks if metric in PIXEL_METRICS else spec.has_normal_test
+
+
 def table(sm: dict, methods: list, metric: str, shots: int, seeds: tuple[str, ...] | None,
           datasets: tuple[str, ...], regime: str = "", sig: dict | None = None) -> list[str]:
     """One markdown table: dataset rows (+ group rows), one column per method. sig (I-AUROC tables): the
@@ -209,6 +215,8 @@ def table(sm: dict, methods: list, metric: str, shots: int, seeds: tuple[str, ..
     shown: list[set] = []
     for g, members in GROUPS.items():
         if not set(members) <= set(datasets) or set(members) in shown:  # only whole groups, each set of sets once
+            continue
+        if not all(defines(metric, d) for d in members):  # a member can never have this metric: never complete
             continue
         shown.append(set(members))
         cells = []

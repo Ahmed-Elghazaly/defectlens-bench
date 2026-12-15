@@ -36,7 +36,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial (8)** | 91.73 | 95.30 | 95.30 | 80.84 | 91.13 | 90.98 | 91.41 | 91.67 | 95.39 |
 | **Few-shot sets (8)** | 87.19 | 90.81 | 90.81 | 76.77 | 87.27 | 87.57 | – (7/8) | – (7/8) | 90.81 |
 | **Medical, image-level (4)** | 85.89 | 85.88 | 85.91 | 78.58 | 89.20 | 89.20 | – (0/4) | – (0/4) | 85.93 |
-| **Medical, pixel-level (7)** | – (1/7) | – (1/7) | – (1/7) | – (1/7) | – (1/7) | – (1/7) | – (0/7) | – (0/7) | – (1/7) |
 
 ### Few-shot, k = 1 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -109,7 +108,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial (8)** | 89.95 | 96.13 | 96.31 |
 | **Few-shot sets (8)** | 87.33 | 91.53 | 92.11 |
 | **Medical, image-level (4)** | 68.84 | 84.91 | 85.51 |
-| **Medical, pixel-level (7)** | – (1/7) | – (1/7) | – (1/7) |
 
 ## I-AP
 
@@ -139,7 +137,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial (8)** | 89.59 | 94.34 | 94.32 | 79.34 | 89.44 | 88.19 | 89.69 | 88.19 | 94.30 |
 | **Few-shot sets (8)** | 86.75 | 89.78 | 89.76 | 76.76 | 87.06 | 86.88 | – (7/8) | – (7/8) | 89.63 |
 | **Medical, image-level (4)** | 85.66 | 82.75 | 82.77 | 78.61 | 87.60 | 87.33 | – (0/4) | – (0/4) | 82.92 |
-| **Medical, pixel-level (7)** | – (1/7) | – (1/7) | – (1/7) | – (1/7) | – (1/7) | – (1/7) | – (0/7) | – (0/7) | – (1/7) |
 
 ### Few-shot, k = 1 (standard draws, mean ± SD over seeds 10, 20, 30)
 
@@ -212,7 +209,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial (8)** | 81.91 | 94.98 | 94.94 |
 | **Few-shot sets (8)** | 84.45 | 90.14 | 90.65 |
 | **Medical, image-level (4)** | 64.05 | 81.45 | 81.66 |
-| **Medical, pixel-level (7)** | – (1/7) | – (1/7) | – (1/7) |
 
 ## P-AUROC
 
@@ -241,7 +237,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial, core (6)** | 95.52 | 95.43 | 95.40 | 89.42 | 96.54 | 96.11 | 96.72 | 96.43 | 95.18 |
 | **Industrial (8)** | 95.68 | 96.27 | 96.24 | 89.27 | 96.74 | 96.01 | 96.96 | 96.35 | 96.03 |
 | **Few-shot sets (8)** | 95.43 | 96.08 | 96.05 | 89.80 | 96.68 | 96.17 | – (7/8) | – (7/8) | 95.90 |
-| **Medical, image-level (4)** | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (0/4) | – (0/4) | – (1/4) |
 | **Medical, pixel-level (7)** | 86.45 | 89.98 | 89.99 | 81.06 | 88.29 | 87.92 | – (0/7) | – (0/7) | 90.37 |
 
 ### Few-shot, k = 1 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -314,7 +309,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial, core (6)** | 98.11 | 96.66 | 96.66 |
 | **Industrial (8)** | 98.16 | 97.26 | 97.26 |
 | **Few-shot sets (8)** | 97.94 | 97.07 | 97.07 |
-| **Medical, image-level (4)** | – (1/4) | – (1/4) | – (1/4) |
 | **Medical, pixel-level (7)** | 79.95 | 90.61 | 90.61 |
 
 ## P-AP
@@ -344,7 +338,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial, core (6)** | 44.95 | 48.58 | 48.47 | 24.45 | 46.04 | 44.69 | 46.71 | 46.27 | 47.55 |
 | **Industrial (8)** | 43.00 | 45.00 | 44.92 | 21.85 | 43.42 | 41.32 | 44.26 | 43.01 | 43.89 |
 | **Few-shot sets (8)** | 41.02 | 45.67 | 45.60 | 21.33 | 41.90 | 40.60 | – (7/8) | – (7/8) | 44.62 |
-| **Medical, image-level (4)** | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (0/4) | – (0/4) | – (1/4) |
 | **Medical, pixel-level (7)** | 43.24 | 51.75 | 51.83 | 34.20 | 46.70 | 46.78 | – (0/7) | – (0/7) | 53.70 |
 
 ### Few-shot, k = 1 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -417,7 +410,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial, core (6)** | 54.04 | 53.43 | 53.43 |
 | **Industrial (8)** | 48.21 | 49.76 | 49.76 |
 | **Few-shot sets (8)** | 48.41 | 50.53 | 50.53 |
-| **Medical, image-level (4)** | – (1/4) | – (1/4) | – (1/4) |
 | **Medical, pixel-level (7)** | 25.54 | 53.88 | 53.88 |
 
 ## AUPRO@30
@@ -447,7 +439,6 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial, core (6)** | 87.78 | 87.15 | 87.07 | 68.22 | 89.28 | 88.33 | 89.78 | 89.11 | 86.17 |
 | **Industrial (8)** | 86.95 | 88.72 | 88.64 | 65.10 | 88.35 | 86.62 | 88.98 | 87.54 | 87.71 |
 | **Few-shot sets (8)** | 87.18 | 89.21 | 89.15 | 69.44 | 89.73 | 88.69 | – (7/8) | – (7/8) | 88.48 |
-| **Medical, image-level (4)** | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (1/4) | – (0/4) | – (0/4) | – (1/4) |
 | **Medical, pixel-level (7)** | 72.32 | 83.61 | 83.62 | 61.02 | 77.04 | 75.79 | – (0/7) | – (0/7) | 84.36 |
 
 ### Few-shot, k = 1 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -520,5 +511,4 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | **Industrial, core (6)** | 95.18 | 90.04 | 90.04 |
 | **Industrial (8)** | 95.09 | 91.28 | 91.28 |
 | **Few-shot sets (8)** | 95.32 | 91.55 | 91.55 |
-| **Medical, image-level (4)** | – (1/4) | – (1/4) | – (1/4) |
 | **Medical, pixel-level (7)** | 52.74 | 84.45 | 84.45 |
