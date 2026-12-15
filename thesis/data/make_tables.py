@@ -34,9 +34,9 @@ MODEL = "AnomalyVFM-Ref"  # owner 2026-12-15: the thesis name of the repository'
 HEAD = {"AdaptCLIP": "AdaptCLIP", "AnomalyVFM (released)": "AnomalyVFM",
         "AnomalyVFM (our retrain)": "\\makecell{AnomalyVFM\\\\(our retrain)}", "MRAD-TF": "MRAD-TF",
         "MRAD-FT": "MRAD-FT", "MRAD-CLIP": "MRAD-CLIP", "SubspaceAD": "SubspaceAD",
-        "SubspaceAD (batch)": "\\makecell{SubspaceAD\\\\(batch)}", "V1": MODEL,
-        "V1 + add-on": f"\\makecell{{{MODEL}\\\\+ add-on}}", "V1 (8 test images)": MODEL,
-        "V1 + add-on (8 test images)": f"\\makecell{{{MODEL}\\\\+ add-on}}"}
+        "SubspaceAD (batch)": "\\makecell{SubspaceAD\\\\(batch)}", "V1": "\\makecell{AnomalyVFM-\\\\Ref}",
+        "V1 + add-on": "\\makecell{AnomalyVFM-\\\\Ref + add-on}", "V1 (8 test images)": "\\makecell{AnomalyVFM-\\\\Ref}",
+        "V1 + add-on (8 test images)": "\\makecell{AnomalyVFM-\\\\Ref + add-on}"}
 DROP = {"MRAD-FT+", "MRAD-CLIP+"}  # owner 2026-12-15: left out of the thesis
 MAIN_DROP = DROP | {"AnomalyVFM (our retrain)"}  # main-text zero-shot tables
 
@@ -125,11 +125,16 @@ def appendix(made: list[tuple[str, str, str]]) -> None:
         if metric != current:
             out += [f"\\section{{{metric}}}", f"\\label{{app:{stem.split('_')[1]}}}"]
             current = metric
+        short = (label[0].lower() + label[1:]).split(" (mean")[0]  # list-of-tables entry
         sig = (" \\best: significantly above every other method in its row (paired bootstrap, 95\\,\\%)."
                if metric == "I-AUROC" or (metric == "P-AUROC" and "fewshot" not in stem) else "")
         out += ["\\begin{table}[H]", "\\centering", "\\footnotesize",
-                f"\\caption{{{metric} (\\%), {label[0].lower() + label[1:]}. Bold: highest value of the row.{sig}}}",
-                f"\\label{{tab:app_{stem}}}", f"\\input{{tables/{stem}}}", "\\end{table}", ""]
+                f"\\caption[{metric}, {short}]{{{metric} (\\%), {label[0].lower() + label[1:]}. Bold: highest value of "
+                f"the row.{sig}}}",
+                f"\\label{{tab:app_{stem}}}",
+                # zero-shot tables have 8 model columns: scaled to the text width
+                f"\\resizebox{{\\textwidth}}{{!}}{{\\input{{tables/{stem}}}}}" if "zeroshot" in stem
+                else f"\\input{{tables/{stem}}}", "\\end{table}", ""]
     (OUT / "appendix_tables.tex").write_text("\n".join(out))
 
 
@@ -224,7 +229,8 @@ IDEAS = {
 
 def experiments() -> None:
     rows = md_table(ROOT / "enhancements" / "README.md", "## 2.")[1:]
-    out = ["\\begin{tabularx}{\\textwidth}{>{\\raggedright\\arraybackslash}p{3.3cm}Y>{\\raggedright\\arraybackslash}p{1.6cm}Y}",
+    left = ">{\\raggedright\\arraybackslash}"
+    out = [f"\\begin{{tabularx}}{{\\textwidth}}{{@{{}}{left}p{{2.6cm}}{left}X{left}p{{1.5cm}}{left}X@{{}}}}",
            "\\toprule", "Experiment & Idea & Outcome & Result by its pre-written rule \\\\", "\\midrule"]
     for rid, _, verdict in rows:
         idea, outcome = IDEAS[rid]

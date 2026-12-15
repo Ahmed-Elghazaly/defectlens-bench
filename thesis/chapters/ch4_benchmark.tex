@@ -71,7 +71,7 @@ test photo, the method's image score and anomaly map, and scores them all in one
 \begin{figure}[t]
   \centering
   \resizebox{\textwidth}{!}{\input{diagrams/pipeline}}
-  \caption{The benchmark pipeline. Every method's per-image scores and maps are scored by one evaluator against one
+  \caption[The benchmark pipeline]{The benchmark pipeline. Every method's per-image scores and maps are scored by one evaluator against one
            set of test lists, labels and masks, and checked against the method's own recorded numbers.}
   \label{fig:pipeline}
 \end{figure}
@@ -125,7 +125,7 @@ in that row (variants of the same method do not block it). \tabref{tab:bootcount
 \begin{table}[t]
   \centering
   \footnotesize
-  \caption{Paired bootstrap comparisons of image AUROC between the methods of this report. ``Not computable'': pairs on
+  \caption[Paired bootstrap comparisons of image AUROC]{Paired bootstrap comparisons of image AUROC between the methods of this report. ``Not computable'': pairs on
            sets without normal test images, or without per-image scores on a canonical test set.}
   \label{tab:bootcounts}
   \input{tables/bootstrap_counts}
@@ -147,18 +147,18 @@ in that row (variants of the same method do not block it). \tabref{tab:bootcount
   \label{tab:zs}
   \begin{subtable}{\textwidth}\centering
     \caption{Image AUROC.}
-    \input{tables/bench_iauroc_zeroshot_main}
+    {\setlength{\tabcolsep}{2.2pt}\input{tables/bench_iauroc_zeroshot_main}}
   \end{subtable}\\[6pt]
   \begin{subtable}{\textwidth}\centering
     \caption{Pixel AUROC.}
-    \input{tables/bench_pauroc_zeroshot_main}
+    {\setlength{\tabcolsep}{2.4pt}\input{tables/bench_pauroc_zeroshot_main}}
   \end{subtable}
 \end{table}
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/zeroshot_groups.pdf}
-  \caption{Zero-shot group means (from \tabref{tab:zs}): image AUROC (left two panels) and pixel AUROC (right two).}
+  \caption[Zero-shot group means]{Zero-shot group means (from \tabref{tab:zs}): image AUROC (left two panels) and pixel AUROC (right two).}
   \label{fig:zsgroups}
 \end{figure}
 
@@ -206,7 +206,7 @@ $k$, including $k = 0$ from the zero-shot table.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fewshot_curve.pdf}
-  \caption{Mean image and pixel AUROC on the six core industrial datasets against the number of good photos $k$
+  \caption[Few-shot results against the number of good photos]{Mean image and pixel AUROC on the six core industrial datasets against the number of good photos $k$
            (error bars: SD over the three draws). \OurModel{} and AdaptCLIP have a $k = 0$ point from the zero-shot
            setting. The add-on changes only the image score, so in the pixel panel the two \OurModel{} lines coincide.}
   \label{fig:fscurve}
@@ -236,7 +236,7 @@ $k$, including $k = 0$ from the zero-shot table.
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/bootstrap_forest.pdf}
-  \caption{Paired differences in image AUROC between \OurModel{} with the add-on and each rival, with 95\,\% bootstrap
+  \caption[Paired bootstrap differences, few-shot]{Paired differences in image AUROC between \OurModel{} with the add-on and each rival, with 95\,\% bootstrap
            intervals, on the core few-shot datasets. An interval that does not cross the zero line is a significant
            difference.}
   \label{fig:forest}
@@ -250,7 +250,7 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
 \begin{table}[t]
   \centering
   \footnotesize
-  \caption{Transductive image AUROC (percent). Bold: highest of the row; \best: significantly above the other method;
+  \caption[Transductive image AUROC]{Transductive image AUROC (percent). Bold: highest of the row; \best: significantly above the other method;
            \S: extended set.}
   \label{tab:td}
   \input{tables/bench_iauroc_transductive}
@@ -259,7 +259,7 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/transductive.pdf}
-  \caption{Image AUROC per dataset: \OurModel{} without good photos (hollow), with the add-on and 8 test photos as
+  \caption[Transductive references against no reference]{Image AUROC per dataset: \OurModel{} without good photos (hollow), with the add-on and 8 test photos as
            references (filled), and SubspaceAD fitted on all test photos (square).}
   \label{fig:td}
 \end{figure}

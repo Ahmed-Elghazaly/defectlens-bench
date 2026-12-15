@@ -27,7 +27,7 @@ defective test photos of a class.
         higher than a random normal one (ties count one half):
         \begin{equation}
           \mathrm{AUROC} = \frac{1}{|\mathcal{A}|\,|\mathcal{N}|}\sum_{a\in\mathcal{A}}\sum_{n\in\mathcal{N}}
-          \Big(\mathbb{1}[s_a > s_n] + \tfrac12\,\mathbb{1}[s_a = s_n]\Big).
+          \Big(\mathbf{1}[s_a > s_n] + \tfrac12\,\mathbf{1}[s_a = s_n]\Big).
           \label{eq:auroc}
         \end{equation}
         100\,\% is a perfect ranking and 50\,\% is a coin flip. It is the main metric of this report.
@@ -117,12 +117,12 @@ learns the magnitude directly and applies the low-rank correction to the directi
 \section{Datasets}
 \label{sec:datasets}
 
-Our benchmark uses the 18 test datasets on which the four reproduced methods were evaluated (\tabref{tab:datasets}).
+Our benchmark uses 18 public test datasets, 8 industrial and 10 medical (\tabref{tab:datasets}).
 
 \begin{table}[t]
   \centering
   \footnotesize
-  \caption{The 18 test datasets of the benchmark: classes, test photos (normal / defective), whether pixel masks
+  \caption[The 18 test datasets of the benchmark]{The 18 test datasets of the benchmark: classes, test photos (normal / defective), whether pixel masks
            exist, and whether normal training photos exist from which few-shot good photos can be drawn. Counts are
            those of the benchmark's fixed test lists.}
   \label{tab:datasets}

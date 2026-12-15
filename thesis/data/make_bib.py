@@ -11,9 +11,17 @@ def cr(doi):
     return m, au, yr
 def esc(s):
     return s.replace("&", "\\&").replace("_", "\\_").replace("%", "\\%")
+# the arXiv record of 2412.07679 lists one author as two entries (" Hongxu", " Yin"); it is Hongxu Yin, as in 2402.09353
+SPLIT_NAMES = {"2412.07679": ([" Hongxu", " Yin"], "Hongxu Yin")}
 def authors_ax(aid):
     out = []
-    for n in ax[aid]["authors"]:
+    names = list(ax[aid]["authors"])
+    if aid in SPLIT_NAMES:
+        parts, whole = SPLIT_NAMES[aid]
+        i = names.index(parts[0])
+        assert names[i:i + len(parts)] == parts, aid
+        names[i:i + len(parts)] = [whole]
+    for n in names:
         parts = n.split()
         out.append(f"{parts[-1]}, {' '.join(parts[:-1])}" if len(parts) > 1 else n)
     return " and ".join(out)
@@ -73,7 +81,7 @@ for key, (aid, typ, f) in ARX.items():
     out.append((key, typ, fields))
 for key, (doi, typ, cont) in CR.items():
     m, au, yr = cr(doi)
-    fields = {"author": " and ".join(au), "title": "{" + esc(m["title"][0]) + "}", cont: esc((m.get("container-title") or [""])[0]), "year": str(yr), "doi": doi}
+    fields = {"author": " and ".join(au), "title": "{" + esc(m["title"][0]) + "}", cont: esc(next((c for c in m.get("container-title") or [""] if c != "Lecture Notes in Computer Science"), "")), "year": str(yr), "doi": doi}
     if m.get("volume"): fields["volume"] = m["volume"]
     if m.get("issue"): fields["number"] = m["issue"]
     if m.get("page") and m["page"] not in ("01-06",): fields["pages"] = m["page"].replace("-", "--")
