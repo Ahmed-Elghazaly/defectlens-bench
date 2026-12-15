@@ -40,6 +40,13 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 - Kaggle: quota nanonanite 6.7 h, hamadacghcvg 19.4 h until 12-19 00:00 UTC. The SubspaceAD scores re-run ran on both
   accounts (both left the queue together: ~2.7 h each; outputs byte-identical). Download tool for big outputs:
   scratchpad/tools/kaggle_out.py (Kaggle CLI 2.2.5 re-fetches every file per call).
+- OWNER 12-15 "do all of it" (audit follow-ups). DONE: re-score parity for AnomalyVFM / AdaptCLIP vs their own
+  per-class metrics (image exact; AdaptCLIP's "AP" = trapezoid AUPR, README 1); impossible group rows hidden.
+  RUNNING (03:26 UTC): hamadacghcvg/defectlens-bench-mrad-seeds v1 (FT+ s222/s333, 8 sets) -> import as rows
+  results/mrad_seeds; nanonanite/defectlens-bench-subspacead-parity v1 (REFS own, 5 sets) -> import as rows
+  results/subspacead_parity, check_parity vs R-own-draws + RUN.json own_rank_match. PIXEL BOOTSTRAP: code done
+  (pixel_draws.py, bootstrap_pixel_run.py, kaggle/pixel_draws, tests); local draws running (142 jobs); then commit,
+  bundle, push kaggle/pixel_draws (CPU, nanonanite), import as results/pixel_draws_kaggle, `pair`, make_results.
 - OWNER DECIDES: 3 training seeds for V1 (each extra seed ~7 GPU h: ~2.5 h training + 4.7 h full eval).
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)

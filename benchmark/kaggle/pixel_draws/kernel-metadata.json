@@ -1,0 +1,23 @@
+{
+ "id": "nanonanite/defectlens-bench-pixel-draws",
+ "title": "defectlens-bench-pixel-draws",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "false",
+ "enable_internet": "false",
+ "dataset_sources": [
+  "nanonanite/defectlens-bench-eval-code",
+  "nanonanite/defectlens-bench-masks"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "nanonanite/anomalyvfm-repro-gpu8",
+  "nanonanite/adaptclip-repro-gpu9",
+  "nanonanite/defectlens-bench-adaptclip-maps",
+  "nanonanite/defectlens-bench-mrad",
+  "nanonanite/defectlens-bench-subspacead"
+ ],
+ "model_sources": []
+}

@@ -35,6 +35,8 @@ def main(out: Path) -> None:
     shutil.copytree(ROOT / "benchmark" / "testsets", data / "testsets")
     shutil.copy(ROOT / "benchmark" / "draws.csv", data / "draws.csv")
     shutil.copy(ROOT / "benchmark" / "subspacead_own_draws.json", data / "subspacead_own_draws.json")  # parity mode
+    shutil.copy(ROOT / "benchmark" / "pixel_draws.py", data / "pixel_draws.py")  # pixel-AUROC bootstrap draws
+    shutil.copy(ROOT / "benchmark/kaggle/pixel_draws/jobs.json", data / "pixel_draws_jobs.json")
     shutil.copy(ROOT / "methods/subspacead/notebooks/industrial_6datasets.stripped.ipynb", data / "subspacead.ipynb")
     shutil.copy(ROOT / "methods/mrad/KAGGLE_READY_V2/mrad_v2_bundles.json", data / "mrad_v2_bundles.json")
     shutil.copy(ROOT / "benchmark/kaggle/common.py", data / "kaggle_common.py")

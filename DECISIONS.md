@@ -185,3 +185,20 @@ mvtec, visa; Liver CT mean I-AUROC -0.32 (largest image metric 3.03, pixel 1.04)
 Consequences: SubspaceAD's few-shot Liver CT values carry about +-1 point of augmentation-angle noise; its Liver CT
 seeds 20/30 have no per-image scores matching their rows, so those bootstrap pairs are not computed (the I-AUROC
 check refuses the re-run's scores). A future SubspaceAD run on a mounted dataset should copy it to a fixed folder.
+
+## 2026-12-15 Pixel-AUROC intervals: per-method draws under a resample fixed by the class
+Source: technical (owner: "do all of it")   Supersedes: none
+Context: pixel metrics had no intervals; the maps behind the cells sit in two places (581 class files only in
+Kaggle outputs, 142 here: gap runs and enhancement raw files), too large (~20 GB) to bring together.
+Decision: benchmark/pixel_draws.py computes, wherever a file is, the pixel AUROC of its class for B = 1000 image
+resamples fixed by the class name alone (numpy's legacy RandomState, whose stream is frozen across versions;
+canonical id order; defective and normal images resampled separately), so draws made in different places pair.
+Per draw, pixel AUROC comes from per-image histograms over 4,096 quantile bins of that method's class map values
+(ties in a bin count one half) through a pair table (defective images x images), exactly equal to the pooled
+histogram; the binned point must be within 0.02 of the row's exact P-AUROC before a draw is used. Pairs and marks:
+BOOTSTRAP_PIXEL.csv, RESULTS.md ◆ on the zero-shot and transductive P-AUROC tables. Few-shot is not resampled
+(maps of seeds 20/30 were not kept for SubspaceAD and the enhancement); AUPRO and the PR metrics are not resampled.
+Evidence: tests (binned = exact sklearn within 0.01 on noise maps, = exact with one bin per value; pair table =
+pooled histogram to 1e-10; the resample is fixed by the class and stratified).
+Consequences: the V1 + add-on column shares V1's maps (its pixel values are V1's), so their pixel difference is 0
+and not listed.
