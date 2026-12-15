@@ -162,7 +162,7 @@ def test_gap_run_configure_sets_constants_and_refuses_unknown_names():
 def test_subspacead_flags_reach_the_workers():
     # the GPU workers are fresh processes: every constant a gap run may set must travel in SUBSPACEAD_FLAGS
     ss = _load("benchmark/kaggle/subspacead/main.py", "ss_flags_t")
-    assert set(ss.flags()) == {"BATCH", "KEEP_ALL_SCORES", "KEEP_SEED", "REFS"}
+    assert set(ss.flags()) == {"BATCH", "KEEP_ALL_SCORES", "KEEP_SEED", "REFS", "KEY"}
     src = (ROOT / "benchmark/kaggle/subspacead/main.py").read_text()
     entry = src[src.index('if __name__ == "__main__":'):]
     assert "SUBSPACEAD_FLAGS=json.dumps(flags())" in src
@@ -221,3 +221,43 @@ def test_subspacead_parity_job_covers_the_recorded_sets():
     assert consts["SETS"] == set(json.loads((ROOT / "benchmark/subspacead_own_draws.json").read_text()))
     ss = _load("benchmark/kaggle/subspacead/main.py", "ss_par_t")
     assert set(consts["SETTINGS"]) <= set(ss.flags()) and consts["SETTINGS"]["REFS"] == "own"
+
+
+def test_subspacead_own_keys_use_the_path_inside_the_dataset(tmp_path):
+    ss = _load("benchmark/kaggle/subspacead/main.py", "ss_key_t")
+    root = tmp_path / "dtd"
+    rel = "Blotchy_099/train/good/037.png"
+    (root / rel).parent.mkdir(parents=True)
+    (root / rel).write_bytes(b"x")
+    draws = tmp_path / "draws.csv"
+    draws.write_text("dataset,class,shots,seed,rank,id,path\n"
+                     f"dtd_synthetic,Blotchy_099,1,10,0,train/good/037.png,{rel}\n")
+    p = str((root / rel).resolve())
+    jobs = [{"ds": "dtd_synthetic", "c": "Blotchy_099", "refs": {"1_10": [p]}}, {"ds": "headct", "c": "x", "refs": {}}]
+    out = ss.own_keys(jobs, draws, {"dtd_synthetic": str(root)})
+    assert out[0]["ref_keys"] == {p: f"dtd/Blotchy_099/{rel}"}  # SubspaceAD's id for DTD-Synthetic is "dtd"
+    assert "ref_keys" not in out[1]  # no references (test-set sets): unchanged
+    bad = [{"ds": "dtd_synthetic", "c": "Blotchy_099", "refs": {"1_10": [str(tmp_path / "other.png")]}}]
+    with pytest.raises(RuntimeError, match="no draws.csv path"):
+        ss.own_keys(bad, draws, {"dtd_synthetic": str(root)})
+
+
+def test_subspacead_variant_follows_refs_and_key():
+    ss = _load("benchmark/kaggle/subspacead/main.py", "ss_var_t")
+    assert ss.r_variant() == "R-standard-draws"
+    ss.KEY = "own"
+    assert ss.r_variant() == "R-standard-draws-ownkey"
+    ss.REFS = "own"
+    assert ss.r_variant() == "R-own-draws-rerun"
+
+
+def test_subspacead_ownkey_job_covers_the_few_shot_sets():
+    import ast
+
+    from defectlens_bench.eval.protocol import FEW_SHOT_DATASETS
+
+    tree = ast.parse((ROOT / "benchmark/kaggle/gap/subspacead_ownkey/main.py").read_text())
+    consts = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+              if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") in ("SETS", "SETTINGS")}
+    assert consts["SETS"] == set(FEW_SHOT_DATASETS) and consts["SETTINGS"]["KEY"] == "own"
+    assert consts["SETTINGS"]["KEEP_ALL_SCORES"] is True  # the bootstrap needs every seed's scores

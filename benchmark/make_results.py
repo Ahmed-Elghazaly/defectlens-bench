@@ -90,7 +90,7 @@ ZERO_SHOT = [
 ]
 FEW_SHOT = [
     ("AdaptCLIP", "adaptclip", [cross("retrain-b2-seed10-aux-visa", "retrain-b2-seed10-aux-mvtec")]),
-    ("SubspaceAD", "subspacead", [same("R-standard-draws")]),
+    ("SubspaceAD", "subspacead", [same("R-standard-draws-ownkey"), same("R-standard-draws")]),  # own key first
     ("V1", "enhancements", [same("V1-standard-draws")]),
     ("V1 + add-on", "enhancements", [same("V1+addon-standard-draws")]),
 ]
