@@ -56,6 +56,16 @@ STAGE3_CONFIG = {"k": 0.5, "top_m": None, "use_hflip_tta": True, "top_percentile
 STAGE3_SETS = ["mvtec", "visa", "mpdd", "btad", "dtd_synthetic", "ksdd", "ksdd2", "dagm"]
 MRAD_NAME = {"ksdd": "sdd"}  # canonical -> MRAD's dataset name (where they differ)
 ONLY: set[str] | None = None  # canonical datasets to run (None = all); the gap-filling runs set it
+STAGE1 = True  # score the stage-1 heads (a gap run may score stage 3 only)
+FT_SEEDS = ("s111",)  # stage-3 FT+ training seeds to score: MRAD trained s111 / s222 / s333, evaluated s111 only;
+#                       s111 runs both heads (variant stage3-<head>-plus-rerun), the others FT+ alone (CLIP+ has one
+#                       seed) as variant stage3-ft-plus-<seed>
+EXPECT_FT = {  # FT+ checkpoints of the other seeds: SHA-256 in MRAD's consolidated_phase2_manifest.json
+    ("visa", "s222"): "b4e708f3e7a2c9121cf2b4ec8c8864421a5831516ee7990ae1ba3ac4783b3aaf",
+    ("visa", "s333"): "e3b94a06eab7dc3ab9deda3462babd1053a87e26dcf6de163a3a105c91d8c073",
+    ("mvtec", "s222"): "2aa9cfb1a0af65926406ae697c4c8872b5d0ffbf28947f53fafb4e9339207501",
+    ("mvtec", "s333"): "005381906c613eb232e0f387336f3053278660e157ffe85c180e0d854d9d5629",
+}
 DD = {"Prompt_length": 12, "learnabel_text_embedding_depth": 9, "learnabel_text_embedding_length": 4}
 
 
@@ -93,8 +103,10 @@ def find_artifacts() -> dict:
         arts[("stage1", aux)] = {"bank_dir": str(bank[0]), "bank_prefix": aux, "ckpt": ck}
     from huggingface_hub import snapshot_download
 
+    seeds = sorted({"s111", *FT_SEEDS})
     root = Path(snapshot_download("Ahmed03Ayman/mrad-clip-v2", local_dir=str(HF_DIR),
-                                  allow_patterns=["final_ckpts/*/*_s111/*.pth", "banks/official_banks/*/*"]))
+                                  allow_patterns=[*(f"final_ckpts/*/*_{s}/*.pth" for s in seeds),
+                                                  "banks/official_banks/*/*"]))
     by_sha = {sha256(p): p for p in root.glob("final_ckpts/*/*/*.pth")}
     for aux in ("visa", "mvtec"):
         ck = {}
@@ -105,6 +117,14 @@ def find_artifacts() -> dict:
             ck[head] = str(by_sha[want])
         bank_dir = root / "banks" / "official_banks" / f"{aux}_full_official"
         arts[("stage3", aux)] = {"bank_dir": str(bank_dir), "bank_prefix": f"{aux}_full_official", "ckpt": ck}
+        for seed in FT_SEEDS:
+            if seed == "s111":
+                continue
+            want = EXPECT_FT[(aux, seed)]
+            if want not in by_sha:
+                raise RuntimeError(f"no stage-3 FT+ {seed} checkpoint with the recorded SHA-256 for aux={aux}")
+            arts[(f"stage3_{seed}", aux)] = {"bank_dir": str(bank_dir), "bank_prefix": f"{aux}_full_official",
+                                             "ckpt": {"mrad-ft": str(by_sha[want])}}
     status.data["artifacts"] = {f"{k[0]}/{k[1]}": {"ckpt": {h: sha256(Path(p)) for h, p in v["ckpt"].items()},
                                                     "banks": {n: sha256(Path(v["bank_dir"]) / n) for n in
                                                               (f"cache_model_{v['bank_prefix']}.pt",
@@ -169,19 +189,21 @@ def main() -> None:
     unpack_mrad(data / "mrad_v2_bundles.json", Path(prep["clip"]))
     status.phase("artifacts")
     arts = find_artifacts()
-    jobs = [j for j in write_metas(prep, data) if j["has_masks"] or j["stage3"]]  # image-only sets: not re-run
+    jobs = [j for j in write_metas(prep, data) if (STAGE1 and j["has_masks"]) or j["stage3"]]  # image-only: no
+    status.data["flags"] = {"STAGE1": STAGE1, "FT_SEEDS": list(FT_SEEDS)}
     load, split = [0.0, 0.0], [[], []]
     for j in sorted(jobs, key=lambda j: -j["n"]):
         g = load.index(min(load))
         split[g].append(j)
-        load[g] += j["n"] * (3 + (4 if j["stage3"] else 0))  # stage 1: 3 heads; stage 3: 2 heads x 2 (flip)
+        s3 = sum(4 if s == "s111" else 2 for s in FT_SEEDS) if j["stage3"] else 0  # 2 heads (or FT+) x 2 (flip)
+        load[g] += j["n"] * (3 * STAGE1 + s3)  # stage 1: 3 heads
     status.record("jobs", {"datasets": len(jobs), "images": sum(j["n"] for j in jobs)})
     status.phase("gpu")
     procs = []
     gpus = [g for g in (0, 1) if split[g]]  # one job (the gap runs) needs one GPU; no idle worker
     for g in gpus:
         jp = MRAD_ROOT / f"jobs_gpu{g}.json"
-        jp.write_text(json.dumps({"jobs": split[g], "arts": arts}))
+        jp.write_text(json.dumps({"jobs": split[g], "arts": arts, "stage1": STAGE1, "ft_seeds": list(FT_SEEDS)}))
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(g), PYTHONPATH=f"{code}:{MRAD_ROOT}:{MRAD_ROOT / 'MRAD'}")
         log = open(LOGS / f"gpu{g}.log", "w")  # noqa: SIM115  (closed after the worker ends)
         procs.append((subprocess.Popen([sys.executable, __file__, "--worker", str(g), str(jp), str(code), str(data),
@@ -198,6 +220,9 @@ def main() -> None:
     missing = {j["ds"] for j in jobs} - {r["dataset"] for r in rows}
     if missing:
         raise RuntimeError(f"no result rows for {sorted(missing)}")
+    want = expected_variants(jobs, STAGE1, FT_SEEDS)
+    if {r["variant"] for r in rows} != want:  # the workers got STAGE1 / FT_SEEDS through the job files
+        raise RuntimeError(f"variants {sorted({r['variant'] for r in rows})} differ from the flags' {sorted(want)}")
     write_csv(OUT / "per_class.csv", rows, [*ROW_FIELDS, "map_scale_log2"])
     write_csv(OUT / "summary.csv", aggregate(rows), SUMMARY_FIELDS)
     (OUT / "RUN.json").write_text(json.dumps({
@@ -208,6 +233,27 @@ def main() -> None:
     status.data["ok"] = True  # Status starts False; set only when every step finished
     status.phase("done")
     status.save()
+
+
+def stage_runs(stage3: bool, stage1: bool, ft_seeds) -> list[tuple[str, str]]:
+    """(artifact stage key, variant template with {head}) of one dataset: stage 1's heads if stage1; on the stage-3
+    sets, s111's FT+ and CLIP+ ("stage3") and each other FT+ seed alone ("stage3_<seed>")."""
+    runs = [("stage1", "stage1-models-{head}-rerun")] if stage1 else []
+    if stage3:
+        for s in ft_seeds:
+            runs.append(("stage3", "stage3-{head}-plus-rerun") if s == "s111"
+                        else (f"stage3_{s}", f"stage3-{{head}}-plus-{s}"))
+    return runs
+
+
+def expected_variants(jobs: list[dict], stage1: bool, ft_seeds) -> set[str]:
+    """Every variant the workers must produce for these jobs (stage 1 runs on the sets with masks, stage 3 on its 8)."""
+    heads = {"stage1": ("tf", "ft", "clip"), "stage3": ("ft", "clip")}
+    out = set()
+    for j in jobs:
+        for stage, template in stage_runs(j["stage3"], stage1 and j["has_masks"], ft_seeds):
+            out |= {template.format(head=h) for h in heads.get(stage, ("ft",))}
+    return out
 
 
 def unpack_mrad(bundle: Path, clip: Path) -> None:
@@ -318,12 +364,16 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
         pk, pv = build_patch_cache_model(load_cache=True, clip_model=clip_model, train_loader_cache=None, device=dev,
                                          dir=str(bd / f"cache_patch_model_{pre}.pt"))
         p_ft = torch_load_compat(a["ckpt"]["mrad-ft"], map_location="cpu")
-        p_cl = torch_load_compat(a["ckpt"]["mrad-clip"], map_location="cpu")
         ip, im = int(pk.shape[1]), int(ck.shape[1])
         ft_im = MLP(d_model=im).to(dev).eval()
         ft_im.load_state_dict(p_ft["image_proj"])
         ft_pt = Projector(ip, im, length=2).to(dev).eval()
         ft_pt.load_state_dict(p_ft["patch_proj"])
+        if "mrad-clip" not in a["ckpt"]:  # an FT+ training seed alone (CLIP+ has one seed)
+            contexts[key] = {"cache_tuple": (ck, cv, pk, pv), "ft": {"image_proj": ft_im, "patch_proj": ft_pt},
+                             "shas": {"mrad-ft": sha256(Path(a["ckpt"]["mrad-ft"]))}}
+            return contexts[key]
+        p_cl = torch_load_compat(a["ckpt"]["mrad-clip"], map_location="cpu")
         cl_im = MLP(d_model=im).to(dev).eval()
         cl_im.load_state_dict(p_cl["image_proj"])
         cl_pt = Projector(ip, im, length=2).to(dev).eval()
@@ -357,10 +407,7 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
                  "paper_comparable": True, "comparability_note": "benchmark canonical test set",
                  "split_comparison_status": "BENCHMARK_CANONICAL", "aux_dataset": aux_of(ds),
                  "benchmark_tier": "BENCHMARK", "dataset_manifest_hash": sha256(Path(job["root"]) / "meta.json")}
-        runs = [("stage1", "stage1-models-{head}-rerun")]
-        if job["stage3"]:
-            runs.append(("stage3", "stage3-{head}-plus-rerun"))
-        for stage, variant in runs:
+        for stage, variant in stage_runs(job["stage3"], spec["stage1"], spec["ft_seeds"]):
             t0 = time.time()
             ctx = context(f"{stage}/{aux_of(ds)}")
             capture.update(ids=ids_by_cat, ds=ds, variant=variant, files=[])
@@ -373,11 +420,11 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
                     ckpt_shas={"mrad-tf": None, **ctx["shas"]}, repo_imports=repo_imports, image_size=518, sigma=4,
                     k=0.5, device=dev, verify_pro_canary=False)
             else:
+                heads = {h: ctx[h.split("-")[1]] for h in ("mrad-ft", "mrad-clip") if h.split("-")[1] in ctx}
                 evaluate_dataset_phase2(
                     dataset_name=name, dataset=dataset, dataset_audit=audit, out_dir=out_dir, exp_tag="benchmark",
-                    clip_model=clip_model, cache_tuple=ctx["cache_tuple"],
-                    heads_modules={"mrad-ft": ctx["ft"], "mrad-clip": ctx["clip"]},
-                    head_inference_configs={"mrad-ft": dict(STAGE3_CONFIG), "mrad-clip": dict(STAGE3_CONFIG)},
+                    clip_model=clip_model, cache_tuple=ctx["cache_tuple"], heads_modules=heads,
+                    head_inference_configs={h: dict(STAGE3_CONFIG) for h in heads},
                     ckpt_shas=ctx["shas"], repo_imports=repo_imports, image_size=518, sigma=4, device=dev,
                     save_heatmap_pack=False)
             rows = []

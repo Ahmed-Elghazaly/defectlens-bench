@@ -162,7 +162,7 @@ def test_gap_run_configure_sets_constants_and_refuses_unknown_names():
 def test_subspacead_flags_reach_the_workers():
     # the GPU workers are fresh processes: every constant a gap run may set must travel in SUBSPACEAD_FLAGS
     ss = _load("benchmark/kaggle/subspacead/main.py", "ss_flags_t")
-    assert set(ss.flags()) == {"BATCH", "KEEP_ALL_SCORES", "KEEP_SEED"}
+    assert set(ss.flags()) == {"BATCH", "KEEP_ALL_SCORES", "KEEP_SEED", "REFS"}
     src = (ROOT / "benchmark/kaggle/subspacead/main.py").read_text()
     entry = src[src.index('if __name__ == "__main__":'):]
     assert "SUBSPACEAD_FLAGS=json.dumps(flags())" in src
@@ -182,3 +182,42 @@ def test_subspacead_scores_job_covers_the_few_shot_sets_with_valid_settings():
     ss = _load("benchmark/kaggle/subspacead/main.py", "ss_scores_t")
     assert set(consts["SETTINGS"]) <= set(ss.flags())
     assert consts["SETTINGS"]["KEEP_SEED"] not in ("10", "20", "30")  # no maps kept: seed 10's are in v3
+
+
+def test_subspacead_own_draws_file_is_current():
+    od = _load("benchmark/subspacead_own_draws.py", "own_draws_t")
+    assert json.loads((ROOT / "benchmark/subspacead_own_draws.json").read_text()) == json.loads(
+        json.dumps(od.collect()))
+
+
+def test_subspacead_own_refs_use_its_references_and_rotation_key(tmp_path):
+    ss = _load("benchmark/kaggle/subspacead/main.py", "ss_own_t")
+    root = tmp_path / "mvtec"
+    for rel in ("bottle/train/good/001.png", "bottle/train/good/007.png"):
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes(b"x")
+    own = {"mvtec": {"bottle": {"sub_ds": "mvtec", "settings": {
+        "1_0": {"shots": ["bottle/train/good/007.png"], "rank": 900},
+        "2_0": {"shots": ["bottle/train/good/007.png", "bottle/train/good/001.png"], "rank": 950}}}}}
+    jobs = [{"ds": "mvtec", "c": "bottle", "refs": {"1_10": ["x"]}}, {"ds": "mvtec", "c": "cable", "refs": {}}]
+    out = ss.own_refs(jobs, own, {"mvtec": str(root)})
+    assert len(out) == 1  # classes SubspaceAD did not run are dropped
+    j = out[0]
+    assert sorted(j["refs"]) == ["1_0", "2_0"]
+    p7 = str((root / "bottle/train/good/007.png").resolve())
+    assert j["refs"]["1_0"] == [p7] and j["ref_keys"][p7] == "mvtec/bottle/bottle/train/good/007.png"
+    assert j["own_ranks"] == {"1_0": 900, "2_0": 950}
+    own["mvtec"]["bottle"]["settings"]["1_1"] = {"shots": ["bottle/train/good/999.png"], "rank": 1}
+    with pytest.raises(FileNotFoundError, match="999.png"):
+        ss.own_refs(jobs, own, {"mvtec": str(root)})
+
+
+def test_subspacead_parity_job_covers_the_recorded_sets():
+    import ast
+
+    tree = ast.parse((ROOT / "benchmark/kaggle/gap/subspacead_parity/main.py").read_text())
+    consts = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+              if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") in ("SETS", "SETTINGS")}
+    assert consts["SETS"] == set(json.loads((ROOT / "benchmark/subspacead_own_draws.json").read_text()))
+    ss = _load("benchmark/kaggle/subspacead/main.py", "ss_par_t")
+    assert set(consts["SETTINGS"]) <= set(ss.flags()) and consts["SETTINGS"]["REFS"] == "own"

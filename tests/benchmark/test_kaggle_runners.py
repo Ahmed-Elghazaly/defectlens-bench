@@ -247,3 +247,44 @@ def em_pixel_metrics():
     from defectlens_bench.eval.metrics import PIXEL_METRICS
 
     return PIXEL_METRICS
+
+
+mrad = _load(KAGGLE / "mrad" / "main.py", "bench_mrad_main")
+
+
+def test_mrad_default_runs_are_unchanged():
+    assert mrad.stage_runs(True, True, ("s111",)) == [("stage1", "stage1-models-{head}-rerun"),
+                                                      ("stage3", "stage3-{head}-plus-rerun")]
+    assert mrad.stage_runs(False, True, ("s111",)) == [("stage1", "stage1-models-{head}-rerun")]
+    jobs = [{"stage3": True, "has_masks": True}, {"stage3": False, "has_masks": True}]
+    assert mrad.expected_variants(jobs, True, ("s111",)) == {
+        "stage1-models-tf-rerun", "stage1-models-ft-rerun", "stage1-models-clip-rerun",
+        "stage3-ft-plus-rerun", "stage3-clip-plus-rerun"}
+
+
+def test_mrad_seed_runs_score_ft_plus_alone():
+    assert mrad.stage_runs(True, False, ("s222", "s333")) == [("stage3_s222", "stage3-{head}-plus-s222"),
+                                                              ("stage3_s333", "stage3-{head}-plus-s333")]
+    jobs = [{"stage3": True, "has_masks": True}]
+    assert mrad.expected_variants(jobs, False, ("s222", "s333")) == {"stage3-ft-plus-s222", "stage3-ft-plus-s333"}
+
+
+def test_mrad_ft_seed_checkpoints_equal_mrads_manifest_and_the_artifact_ledger():
+    man = json.loads((ROOT / "methods/mrad/results/3_improvements/consolidated_phase2_manifest.json").read_text())
+    with open(ROOT / "ledgers/ARTIFACTS.csv", newline="") as fh:
+        ledger = {r["dest_path"]: r["sha256"] for r in csv.DictReader(fh)}
+    base = "methods/mrad/results/3_improvements/checkpoints/final_ckpts"
+    for (aux, seed), sha in mrad.EXPECT_FT.items():
+        assert man["checkpoints"][aux][f"ft_plus_{seed}"]["sha256"] == sha
+        assert ledger[f"{base}/{aux}/ft_plus_{seed}/mrad_ft_plus_final.pth"] == sha
+    for aux in ("visa", "mvtec"):  # s111 = the checkpoint MRAD's final evaluation recorded
+        assert man["checkpoints"][aux]["ft_plus_s111"]["sha256"] == mrad.EXPECT[("stage3", aux)]["mrad-ft"]
+
+
+def test_mrad_seeds_job_covers_the_stage3_sets_with_valid_settings():
+    tree = ast.parse((KAGGLE / "gap" / "mrad_seeds" / "main.py").read_text())
+    consts = {n.targets[0].id: ast.literal_eval(n.value) for n in tree.body
+              if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") in ("SETS", "SETTINGS")}
+    assert consts["SETS"] == set(mrad.STAGE3_SETS)
+    assert consts["SETTINGS"] == {"STAGE1": False, "FT_SEEDS": ("s222", "s333")}
+    assert all(hasattr(mrad, k) for k in consts["SETTINGS"])

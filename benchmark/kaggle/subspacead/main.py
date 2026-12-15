@@ -39,6 +39,8 @@ SUBSPACEAD_FUNCS = {"load_view", "ViewDataset", "make_loader", "rotation_angles"
 KEEP_SEED = "10"
 ONLY: set[str] | None = None  # canonical datasets to run (None = all); the gap-filling runs set it
 BATCH = True  # also score batch zero-shot (PCA on the class's test images): a second feature pass over them
+REFS = "standard"  # "own": SubspaceAD's own recorded references and rotation key (benchmark_data/
+#                     subspacead_own_draws.json; parity mode, variant R-own-draws-rerun)
 KEEP_ALL_SCORES = False  # also keep per-image scores (ids, scores, labels; no maps) of settings whose maps are dropped,
 #                          listed in INDEX.csv by the scored file's SHA-256 (= the row's file_sha256) for the bootstrap
 
@@ -119,8 +121,8 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
         n_aug = 0 if job["cls"] in CFG["NO_AUG_CATEGORIES"] else int(CFG["N_AUG"])
         stats = {}
         for p in sorted({p for ps in job["refs"].values() for p in ps}):
-            rel = os.path.relpath(p, "/")
-            views = [(Path(p), a) for a in S["rotation_angles"](f"{job['ds']}/{job['c']}/{rel}", n_aug)]
+            key = job.get("ref_keys", {}).get(p) or f"{job['ds']}/{job['c']}/{os.path.relpath(p, '/')}"
+            views = [(Path(p), a) for a in S["rotation_angles"](key, n_aug)]
             S1 = torch.zeros(D, dtype=torch.float64, device=dev)
             S2 = torch.zeros(D, D, dtype=torch.float64, device=dev)
             n = 0
@@ -162,7 +164,8 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
         settings = [(c, *c.split("_")) for c in cfgs] + ([("T", "0", "0")] if BATCH else [])
         for j, (name, k, seed) in enumerate(settings):
             scores, maps = S["postprocess"](raw[:, j], dev, 256)
-            variant = "T-batch-zero-shot-rerun" if name == "T" else "R-standard-draws"
+            variant = "T-batch-zero-shot-rerun" if name == "T" else ("R-own-draws-rerun" if REFS == "own"
+                                                                     else "R-standard-draws")
             path = COMPACT / variant / job["ds"] / f"{k}shot_seed{seed}" / f"{job['c'].replace(' ', '_')}.npz"
             maps16, scale_log2 = compact.to_float16(maps)  # power-of-two factor: metric-neutral, avoids underflow
             entry = compact.save(path, job["ids"], scores, job["labels"], maps16)
@@ -171,6 +174,8 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
             row = score_file(path, source="subspacead", variant=variant, dataset=job["loader"], cls=job["cls"],
                              shots=int(k), seed=seed, note=note, testsets=testsets, masks=store)
             row["pca_rank"] = int(rT if name == "T" else models[j][2])
+            if "own_ranks" in job and name != "T":  # parity mode: the rank SubspaceAD's own run recorded
+                row["own_rank"] = int(job["own_ranks"][name])
             row["map_scale_log2"] = scale_log2
             row["map_kept"] = name == "T" or seed == KEEP_SEED
             if row["map_kept"]:
@@ -196,7 +201,30 @@ def worker(gpu: int, jobs_path: Path, code: Path, data: Path, masks: Path) -> No
 
 def flags() -> dict:
     """The constants a gap run may change that the GPU workers (fresh processes) must see."""
-    return {"BATCH": BATCH, "KEEP_ALL_SCORES": KEEP_ALL_SCORES, "KEEP_SEED": KEEP_SEED}
+    return {"BATCH": BATCH, "KEEP_ALL_SCORES": KEEP_ALL_SCORES, "KEEP_SEED": KEEP_SEED, "REFS": REFS}
+
+
+def own_refs(jobs: list[dict], own: dict, roots: dict) -> list[dict]:
+    """The jobs of the classes in SubspaceAD's recorded run, with its own references per setting ("<k>_<seed>") as
+    absolute paths, its rotation key per reference ("{its dataset id}/{category}/{path inside the dataset}", its
+    _stat_key) and the PCA rank it recorded per setting. Classes it did not run are dropped."""
+    out = []
+    for j in jobs:
+        entry = own.get(j["ds"], {}).get(j["c"])
+        if entry is None:
+            continue
+        root = Path(roots[j["ds"]])
+        refs, keys = {}, {}
+        for name, st in sorted(entry["settings"].items()):
+            paths = [str((root / rel).resolve()) for rel in st["shots"]]
+            missing = [p for p in paths if not Path(p).is_file()]
+            if missing:
+                raise FileNotFoundError(f"{j['ds']}/{j['c']} {name}: SubspaceAD's reference {missing[0]} is missing")
+            refs[name] = paths
+            keys.update({p: f"{entry['sub_ds']}/{j['c']}/{rel}" for p, rel in zip(paths, st["shots"], strict=True)})
+        out.append({**j, "refs": refs, "ref_keys": keys,
+                    "own_ranks": {n: st["rank"] for n, st in entry["settings"].items()}})
+    return out
 
 
 def write_index(rows: list[dict], path: Path, write_csv) -> int:
@@ -232,7 +260,10 @@ def main() -> None:
     prep = kaggle_common.setup(status, extract_d1=ONLY is None or bool(ONLY & {"mvtec", "visa"}))
     if ONLY and "liver_ct" in ONLY:
         kaggle_common.add_liver(prep, data)
-    jobs = kaggle_common.build_jobs(kaggle_common.only(prep, ONLY), data)
+    prep = kaggle_common.only(prep, ONLY)
+    jobs = kaggle_common.build_jobs(prep, data)
+    if REFS == "own":  # parity mode: SubspaceAD's recorded references and rotation key instead of the standard draws
+        jobs = own_refs(jobs, json.loads((data / "subspacead_own_draws.json").read_text()), prep["roots"])
     status.data["flags"] = flags()
     status.record("jobs", {"classes": len(jobs), "images": sum(len(j["files"]) for j in jobs),
                            "few_shot_classes": sum(bool(j["refs"]) for j in jobs)})
@@ -276,13 +307,20 @@ def main() -> None:
         raise RuntimeError("BATCH is off but a worker scored batch zero-shot")
     if any(r["map_kept"] != (r["variant"].startswith("T-") or str(r["seed"]) == KEEP_SEED) for r in rows):
         raise RuntimeError(f"maps kept for other seeds than KEEP_SEED = {KEEP_SEED}")
-    write_csv(OUT / "per_class.csv", rows, [*ROW_FIELDS, "pca_rank", "map_scale_log2", "map_kept", "scores_file"])
+    r_variant = "R-own-draws-rerun" if REFS == "own" else "R-standard-draws"
+    if any(not r["variant"].startswith("T-") and r["variant"] != r_variant for r in rows):
+        raise RuntimeError(f"REFS = {REFS} but a worker wrote another few-shot variant")
+    own = [r for r in rows if "own_rank" in r]
+    rank_match = [sum(r["pca_rank"] == r["own_rank"] for r in own), len(own)] if own else None
+    write_csv(OUT / "per_class.csv", rows,
+              [*ROW_FIELDS, "pca_rank", "own_rank", "map_scale_log2", "map_kept", "scores_file"])
     write_index(rows, OUT / "INDEX.csv", write_csv)
     write_csv(OUT / "summary.csv", aggregate(rows), SUMMARY_FIELDS)
     (OUT / "RUN.json").write_text(json.dumps({
         "eval_code_commit": man["commit"], "anomalyvfm_repo_commit": status.data.get("repo_commit"),
         "rows": len(rows), "classes": len(jobs), "non_canonical_rows": sum(r["testset"] != "canonical" for r in rows),
-        "mask_sources": sorted({r["mask_source"] for r in rows}), "wall_min": round((time.time() - T0) / 60, 1)},
+        "mask_sources": sorted({r["mask_source"] for r in rows}), "own_rank_match": rank_match,
+        "wall_min": round((time.time() - T0) / 60, 1)},
         indent=1))
     status.data["ok"] = True  # Status starts False; set only when every step finished
     status.phase("done")
@@ -293,7 +331,7 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--worker":
         given = json.loads(os.environ["SUBSPACEAD_FLAGS"])  # main's values (a gap run may have changed them)
         BATCH, KEEP_ALL_SCORES = bool(given["BATCH"]), bool(given["KEEP_ALL_SCORES"])
-        KEEP_SEED = str(given["KEEP_SEED"])
+        KEEP_SEED, REFS = str(given["KEEP_SEED"]), str(given["REFS"])
         worker(int(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5]), Path(sys.argv[6]))
     else:
         sys.path.insert(0, str(bundle_dir(lambda p: "anomalyvfm-repro-code-bundle" in p.read_text()) / "repo" / "src"))
