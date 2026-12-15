@@ -1,0 +1,28 @@
+\begin{tabular}{llrrrcc}
+\toprule
+Dataset & What is inspected & Classes & Normal & Defective & Masks & \makecell{Normal training\\images (few-shot)} \\
+\midrule
+\multicolumn{7}{l}{\textit{Industrial}} \\
+MVTec AD & 10 objects + 5 textures & 15 & 467 & 1,258 & yes & yes \\
+VisA & 12 object categories & 12 & 962 & 1,200 & yes & yes \\
+BTAD & 3 products: 01, 02, 03 & 3 & 451 & 290 & yes & yes \\
+MPDD & 6 metal-part classes & 6 & 176 & 282 & yes & yes \\
+DTD-Synthetic & 12 synthetic texture classes & 12 & 357 & 947 & yes & yes \\
+KolektorSDD & electrical commutators & 1 & 347 & 52 & yes & no \\
+KolektorSDD2 & electrical commutators & 1 & 894 & 110 & yes & yes \\
+DAGM 2007 & 10 synthetic grayscale textures & 10 & 6,996 & 1,054 & yes & yes \\
+\multicolumn{7}{l}{\textit{Medical}} \\
+HeadCT & brain CT, image-only & 1 & 100 & 100 & no & no \\
+BrainMRI & brain MRI, image-only & 1 & 98 & 155 & no & no \\
+Br35H & brain MRI, image-only & 1 & 1,500 & 1,500 & no & no \\
+ISIC & skin lesion, pixel-only & 1 & 0 & 379 & yes & no \\
+CVC-ColonDB & colon polyp, pixel-only & 1 & 0 & 380 & yes & no \\
+CVC-ClinicDB & colon polyp, pixel-only & 1 & 0 & 612 & yes & no \\
+Kvasir & colon polyp, pixel-only & 1 & 0 & 1,000 & yes & no \\
+Endo & colon polyp, pixel-only & 1 & 0 & 200 & yes & no \\
+Liver CT (BMAD) & liver CT slices; masks & 1 & 833 & 660 & yes & yes \\
+TN3K & thyroid ultrasound, pixel-only & 1 & 0 & 614 & yes & no \\
+\midrule
+Total (18) & & 70 & 13,181 & 10,793 & & \\
+\bottomrule
+\end{tabular}

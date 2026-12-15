@@ -43,6 +43,9 @@ ARX = {
  "angelopoulos2021conformal": ("2107.07511", "misc", {"howpublished": "arXiv preprint arXiv:2107.07511", "year": "2021"}),
  "gu2024anomalygpt": ("2308.15366", "inproceedings", {"booktitle": "Proceedings of the AAAI Conference on Artificial Intelligence", "year": "2024"}),
  "jiang2025mmad": ("2410.09453", "inproceedings", {"booktitle": "International Conference on Learning Representations (ICLR)", "year": "2025"}),
+ "hu2021lora": ("2106.09685", "misc", {"howpublished": "arXiv preprint arXiv:2106.09685", "year": "2021"}),
+ "liu2024dora": ("2402.09353", "inproceedings", {"booktitle": "International Conference on Machine Learning (ICML)", "year": "2024"}),
+ "ribeiro2026flownomaly": ("2610.32964", "misc", {"howpublished": "arXiv preprint arXiv:2610.32964 (accepted to WACV 2027)", "year": "2026"}),
 }
 CR = {  # Crossref-verified records
  "bergmann2019mvtec": ("10.1109/CVPR.2019.00982", "inproceedings", "booktitle"),
@@ -58,6 +61,7 @@ CR = {  # Crossref-verified records
  "hicks2021endotect": ("10.1007/978-3-030-68793-9_18", "inproceedings", "booktitle"),
  "jha2020kvasirseg": ("10.1007/978-3-030-37734-2_37", "inproceedings", "booktitle"),
  "bergmann2020uninformed": ("10.1109/CVPR42600.2020.00424", "inproceedings", "booktitle"),
+ "lin2017focal": ("10.1109/ICCV.2017.324", "inproceedings", "booktitle"),
  "cao2024adaclip": ("10.1007/978-3-031-72761-0_4", "inproceedings", "booktitle"),
  "heckler2026mvtecad2": ("10.1007/s11263-026-02743-0", "article", "journal"),
 }

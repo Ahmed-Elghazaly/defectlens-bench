@@ -1,0 +1,23 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Dataset & AdaptCLIP & AnomalyVFM & \makecell{AnomalyVFM\\(our retrain)} & MRAD-TF & MRAD-FT & MRAD-CLIP & AnomalyVFM-Ref \\
+\midrule
+MVTec AD & 96.42 & 97.97 & 97.97 & 90.01 & 96.69 & 96.57 & \textbf{98.07} \\
+VisA & 88.00 & \textbf{94.88} & 94.86 & 77.93 & 85.17 & 86.92 & 94.70 \\
+MPDD & 75.63 & 90.26 & 90.30 & 73.78 & 82.93 & 81.41 & \textbf{90.57} \\
+BTAD & 93.56 & 96.06 & 95.97 & 90.34 & \textbf{96.17} & 94.65 & 95.11 \\
+DTD-Synthetic & 98.26 & \textbf{99.82} & \textbf{99.82} & 89.58 & 97.67 & 98.26 & 99.80 \\
+KolektorSDD\,\S & 82.40 & 86.87 & 86.91 & 72.58 & 76.53 & 67.47 & \textbf{87.41} \\
+KolektorSDD2 & \textbf{91.03} & 89.02 & 88.91 & 82.68 & 86.21 & 85.54 & 88.98 \\
+DAGM 2007\,\S & 91.40 & \textbf{99.80} & \textbf{99.80} & 57.84 & 94.12 & 94.68 & 99.79 \\
+HeadCT & 93.97 & 93.07 & 93.11 & 73.57$^\dagger$ & \textbf{97.18}$^\dagger$ & 96.99$^\dagger$ & 94.17 \\
+BrainMRI & 92.95 & 94.37 & 94.40 & 96.82$^\dagger$ & \textbf{97.76}$^\dagger$ & 97.54$^\dagger$ & 94.65 \\
+Br35H & 95.96 & 93.17 & 93.17 & 92.15$^\dagger$ & \textbf{97.99}$^\dagger$ & 97.73$^\dagger$ & 92.86 \\
+Liver CT (BMAD)\,\S & \textbf{59.74} & 50.39 & 50.41 & 51.89 & 57.49 & 57.04 & 50.02 \\
+\midrule
+\textit{Industrial, core (6)} & 90.48 & \textbf{94.67} & 94.64 & 84.05 & 90.81 & 90.56 & 94.54 \\
+\textit{Industrial (8)} & 89.59 & \textbf{94.34} & 94.32 & 79.34 & 89.44 & 88.19 & 94.30 \\
+\textit{Few-shot sets (8)} & 86.75 & \textbf{89.78} & 89.76 & 76.76 & 87.06 & 86.88 & 89.63 \\
+\textit{Medical, image-level (4)} & 85.66 & 82.75 & 82.77 & 78.61 & \textbf{87.60} & 87.33 & 82.92 \\
+\bottomrule
+\end{tabular}

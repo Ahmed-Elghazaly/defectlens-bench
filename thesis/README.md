@@ -20,6 +20,10 @@ numbers are labelled "reported by".
 | Method depth | intuition + key equations + one diagram each; what is trained vs frozen |
 | Figures | the best tool per figure (TikZ diagrams, pgfplots charts from data files), many of them |
 | Extras | tools-and-resources section; appendix with full 14-metric tables |
+| Our model's name | "AnomalyVFM-Ref" (the repository's V1; "+ add-on" for the residual add-on); one sentence says the repo calls it V1 (owner, 2026-12-15) |
+| Appendix A | the 5 metrics of RESULTS.md (I-AUROC, I-AP, P-AUROC, P-AP, AUPRO@30) for every method and setting; the other 9 metrics named, pointing to summary.csv (owner, 2026-12-15) |
+| MRAD FT+ / CLIP+ | left out (one line at most; not in the tables; so the training-seed-spread finding is not a section) (owner, 2026-12-15) |
+| Tuned numbers | main text uses only the frozen, shared-evaluator benchmark numbers; development results only in the experiments table, labelled (owner, 2026-12-15) |
 | Term-2 plan | MLLM explanations; new test sets (Real-IAD, MVTec AD 2, MVTec LOCO); demo app; pass/fail threshold calibration; structural (missing / moved part) defects; robustness to bad reference photos. The teammate's Week-13 report: only these ideas, no claims or numbers from it; its "Option C" architecture left out |
 
 ## Outline (approved 2026-12-15)
@@ -40,10 +44,12 @@ Implementation and Results · 5 Conclusions and Second-Term Plan · References (
 | Teammate Week-13 report (~/Downloads/DefectLens_Week13_Submission.pdf, 35 p) | READ: unverified claims and numbers; only the ideas chosen above are used (no numbers) |
 | Skeleton | DONE: main.tex, config.tex (placeholders), frontmatter/title.tex |
 | Bibliography | DONE: references.bib (44 entries) from data/make_bib.py: authors and titles from the arXiv API and Crossref; venues only where confirmed (arXiv comment / journal_ref, literature registry); arXiv-only where no venue is confirmed (CLIP, DINOv2, ViT, RADIOv2.5, APRIL-GAN, BMAD, ISIC, conformal). DAGM and Br35H as the method papers' own bib files cite them; HeadCT / BrainMRI by Kaggle page (checked with the Kaggle CLI; owner names not shown, so no author). The AdaptCLIP bib's Br35H URL ("braintumor-detection") does not exist: we use ahmedhamada0/brain-tumor-detection |
+| Tables | DONE: data/make_tables.py (reuses benchmark/make_results.py: same cells and ◆ rule) -> tables/ (35 files: bench_* per metric and regime, appendix_tables.tex, datasets, repro_*, experiments, bootstrap_counts) |
+| Charts | DONE: data/make_figures.py -> figures/ (fewshot_curve, zeroshot_groups, bootstrap_forest, transductive; palette validated with the dataviz validator) |
+| Bibliography additions | DONE: LoRA, DoRA (ICML 2024 per arXiv comment), focal loss (Crossref), Flownomaly (arXiv; "accepted to WACV 2027" per its comment): 48 entries |
 | Front matter (acknowledgment, abstract, acronyms) | TODO |
 | Chapters 1-5, Appendix A | TODO |
 | Figures (TikZ diagrams; charts as vector PDF from data/make_figures.py; our own heatmaps from MRAD / SubspaceAD runs in the staging mirror, never the papers' figures) | TODO |
-| Tables (generated from benchmark files by data/make_tables.py, never typed) | TODO |
 | Compile + number check | TODO |
 
 ## Facts and where they come from (use these, nothing from memory)
@@ -59,12 +65,13 @@ Implementation and Results · 5 Conclusions and Second-Term Plan · References (
   ledgers/ARTIFACTS.csv.
 
 ## Build notes
-- This Mac has BasicTeX: pgfplots, cleveref, acronym, multirow, makecell, threeparttable, tocloft, placeins and
-  IEEEtran.bst are missing (installing is a global install: not done). So: TikZ for diagrams, matplotlib vector PDFs
-  for charts, plain LaTeX tables, a hand-made acronym table, bibliography style ieeetr.
-- Packages: the owner said to install any needed; tlmgr needs sudo, so the owner runs: sudo tlmgr update --self &&
-  sudo tlmgr install pgfplots multirow acronym bigfoot xstring cleveref tocloft threeparttable makecell placeins
-  ieeetran tikz-cd. After that, pgfplots / cleveref / acronym / IEEEtran may be used (check with kpsewhich first).
+- Packages: the owner installed (2026-12-15, tlmgr pointed at the frozen TL2025 archive
+  https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2025/tlnet-final) pgfplots, multirow, acronym, bigfoot,
+  xstring, cleveref, tocloft, threeparttable, makecell, placeins, ieeetran, tikz-cd (all found by kpsewhich).
+- Regenerate after any benchmark change: `PYTHONPATH=src uv run --no-project --python 3.12 --with numpy --with scipy
+  --with scikit-learn [--with matplotlib] python thesis/data/make_tables.py` (and make_figures.py), from the repo root.
+- Until the SubspaceAD own-key run is imported, SubspaceAD's few-shot cells carry † (make_results prefers the own-key
+  variant, which does not exist yet, so the old variant counts as the fallback); the import removes it.
 - In flight (benchmark): hamadacghcvg/defectlens-bench-subspacead-ownkey v1 (SubspaceAD standard draws with its own
   rotation key). When it lands: import, check_parity, bootstrap_run, make_results, then regenerate the thesis tables
   and figures (data/make_tables.py, data/make_figures.py) so the thesis shows the final SubspaceAD numbers.
