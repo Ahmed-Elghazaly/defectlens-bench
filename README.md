@@ -44,7 +44,7 @@ git keeps a code-only copy of each such notebook (`*.stripped.ipynb`). Fetch the
 python3 tools/fetch_artifacts.py methods/mrad/results/3_improvements/checkpoints
 ```
 
-`python3 tools/fetch_artifacts.py --all` fetches everything (about 10.3 GB, 2,463 files).
+`python3 tools/fetch_artifacts.py --all` fetches everything (about 11.0 GB, 3,014 files).
 
 ## How to run each part
 Each method keeps its own pinned environment ([uv](https://docs.astral.sh/uv/)); run inside its folder:
@@ -56,7 +56,7 @@ Each method keeps its own pinned environment ([uv](https://docs.astral.sh/uv/));
 | MRAD | `uv run --no-project --python 3.12 --with-requirements requirements_v2.txt python -B -m pytest tests_v2 -q -p no:cacheprovider` | 34 passed, 1 skipped |
 | SubspaceAD | notebooks only (run on Kaggle) | – |
 | enhancements | see `enhancements/README.md` §5 | 287 passed, 3 skipped (score files fetched) |
-| tools, evaluator, benchmark (repo root) | `uv run --no-project --python 3.12 --with pytest --with numpy --with scipy --with scikit-learn --with ADEval==1.1.0 --with torch --with pandas --with huggingface_hub pytest tests -q` | 313 passed |
+| tools, evaluator, benchmark (repo root) | `uv run --no-project --python 3.12 --with pytest --with numpy --with scipy --with scikit-learn --with ADEval==1.1.0 --with torch --with pandas --with huggingface_hub pytest tests -q` | 322 passed |
 | provenance (repo root) | `python3 tools/check_provenance.py` | `provenance OK` |
 
 Clone with the pinned upstream code: `git clone --recurse-submodules <this repo>` (or `git submodule update --init`).
