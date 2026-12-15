@@ -35,6 +35,12 @@ method's own labels that differ: AnomalyVFM's KSDD files label 2 defective image
 resize lost the defects). A method's own labels are used only for images outside the canonical set (AdaptCLIP's
 340 KSDD strips). Every recorded image-only file already had the canonical labels (no value changed).
 
+**AP is not one quantity across papers:** AdaptCLIP's own evaluator reports as "AP" a trapezoid area under its
+precision-recall curve (its fullmetrics' I-AUPR-trapz), up to 3.5 points below average precision on the same scores
+(MPDD connector); the benchmark's I-AP is average precision (sklearn) and its I-AUPR a trapezoid area with sklearn's
+curve. Compare AdaptCLIP's published AP with the benchmark's I-AUPR-like values only with that in mind
+(`PARITY.csv` compares AdaptCLIP's I-AUROC and F1-max, which agree to 1e-5).
+
 ## 2. What is scored
 - **Maps:** every method's anomaly maps are compared at 256 × 256 float16 (bilinear, antialiased when shrinking),
   masks resized nearest-neighbour (> 0.5): the compact format of `compact.py`, which AnomalyVFM-Repro and

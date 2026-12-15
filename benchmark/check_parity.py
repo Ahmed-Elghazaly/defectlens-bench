@@ -15,6 +15,8 @@ What: writes benchmark/PARITY.csv, one row per (source, re-run variant, dataset)
     as a collapse, not a small shift). MRAD's own metric files written inside the re-run are not used: the runner
     gives MRAD's loader no mask paths (the benchmark scores pixels on the canonical masks), so its own pixel values
     there are computed on empty masks;
+  - the re-scoring of AnomalyVFM's and AdaptCLIP's saved outputs against the per-class metrics their own evaluators
+    recorded in the same runs (image metrics should agree; pixel metrics differ by map size);
   - runs imported only for their per-image scores (INDEX.csv beside their own per_class.csv: SubspaceAD's scores
     re-run) against the benchmark rows of the same setting, every metric, with the count of byte-identical files;
   - the enhancement re-run against its recorded runs: V1 at k = 0 per class against V1 run v3's own
@@ -220,10 +222,82 @@ def scores_rerun_parity(rows: list[dict], results: Path = ROOT / "benchmark/resu
     return out
 
 
+AVFM_RECORDED = ROOT / "methods/anomalyvfm/outputs/P7-gpu8/v1"  # results.csv per model: per class, fractions
+AVFM_DIRS = {"released-radio": "released", "retrain-code-seed12": "code"}
+AVFM_COLS = {"AUROC-IMG": "I-AUROC", "AP-IMG": "I-AP", "F1-IMG": "I-F1max", "AUROC-PIXEL": "P-AUROC",
+             "AP-PIXEL": "P-AP", "F1-PIXEL": "P-F1max", "AUPRO-0.3": "AUPRO@30"}
+AC_RECORDED = ROOT / "methods/adaptclip/outputs/gpu9-v2/P7"  # <aux>2<target>/<k>shot_seed<s>/*_metrics_full.csv
+SUMMARY_NAMES = {"avg", "average", "mean"}  # the methods' own summary rows, not classes
+# percent; AdaptCLIP's own "I-AP" / "P-AP" are trapezoid areas under its precision-recall curve (= the I-AUPR-trapz
+# column of its fullmetrics.csv, e.g. MPDD connector 1-shot seed 30: 71.71), not average precision (75.22, equal to
+# the benchmark's I-AP and to its fullmetrics' AP): another quantity, so not compared
+AC_COLS = ("I-AUROC", "I-F1max", "P-AUROC", "P-F1max")
+AC_FULL_COLS = ("I-AUROC", "I-AP", "I-F1max", "I-TPR@1%FPR", "I-TPR@5%FPR", "P-AUROC", "P-AP", "P-F1max", "AUPRO@30",
+                "AUPRO@5")  # fractions; its I-AUPR-trapz / P-AUPR-trapz use another curve convention: not compared
+
+
+def recorded_metrics_parity(rows: list[dict], avfm: Path = AVFM_RECORDED, ac: Path = AC_RECORDED) -> list[dict]:
+    """The benchmark's re-scoring of AnomalyVFM's and AdaptCLIP's saved outputs (results/p7_maps, image_scores)
+    against the per-class metrics each method's own evaluator recorded in the same runs, per dataset. Image metrics
+    should agree; pixel metrics differ by the map size (the benchmark scores at 256 px, AnomalyVFM recorded at 518 px
+    and AdaptCLIP at 96 px) and the mask copy, so their mean differences are what the row shows."""
+    key = lambda r: (r["source"], r["variant"], r["dataset"], r["class"], str(r["shots"]), str(r["seed"]))  # noqa: E731
+    index = {key(r): r for r in rows}
+    refs: dict[tuple, list[tuple[dict | None, dict]]] = defaultdict(list)
+    for variant, folder in AVFM_DIRS.items():
+        f = avfm / folder / "results.csv"
+        if not f.exists():
+            continue
+        with open(f, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r["Category"].lower() in SUMMARY_NAMES:
+                    continue
+                ds, c = canonical(r["Dataset"], r["Category"])
+                ref = {AVFM_COLS[k]: 100 * num(v) for k, v in r.items() if k in AVFM_COLS}
+                refs[("anomalyvfm", variant, ds)].append((index.get(("anomalyvfm", variant, ds, c, "0", "0")), ref))
+    for f in sorted(ac.glob("*2*/*shot_seed*/*_test_metrics_full.csv")):
+        aux, target = f.parent.parent.name.split("2", 1)
+        k, seed = f.parent.name.split("shot_seed")
+        ds = DATASET_ALIASES.get(target.lower(), target.lower())
+        variant = f"retrain-b2-seed10-aux-{aux}" + ("-340strips" if ds == "ksdd" else "")  # its KSDD: the strips
+        with open(f, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r["Name"].lower() in SUMMARY_NAMES:
+                    continue
+                ds_c, c = canonical(target, r["Name"])
+                ref = {m: num(r[m]) for m in AC_COLS if m in r}
+                refs[("adaptclip", variant, ds_c)].append((index.get(("adaptclip", variant, ds_c, c, k, seed)), ref))
+    for f in sorted(ac.glob("*2*/*shot_seed*/*_test_fullmetrics.csv")):  # the repro's full-metric evaluator, every run
+        aux, target = f.parent.parent.name.split("2", 1)
+        k, seed = f.parent.name.split("shot_seed")
+        ds = DATASET_ALIASES.get(target.lower(), target.lower())
+        variant = f"retrain-b2-seed10-aux-{aux}" + ("-340strips" if ds == "ksdd" else "")
+        with open(f, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r["Name"].lower() in SUMMARY_NAMES:
+                    continue
+                ds_c, c = canonical(target, r["Name"])
+                ref = {m: 100 * num(r[m]) for m in AC_FULL_COLS if m in r}
+                row = index.get(("adaptclip", variant, ds_c, c, k, seed))
+                refs[("adaptclip-full", variant, ds_c)].append((row, ref))
+    names = {"anomalyvfm": "AnomalyVFM's own evaluator (results.csv, 518 px)",
+             "adaptclip": "AdaptCLIP's own evaluator (metrics_full.csv, 96 px)",
+             "adaptclip-full": "AdaptCLIP repro's full-metric evaluator (fullmetrics.csv, 96 px)"}
+    out = []
+    for (src, var, ds), pairs in sorted(refs.items()):
+        matched = [(a, b) for a, b in pairs if a is not None]
+        metrics = tuple(sorted({m for _, b in matched for m in b}))
+        name = names[src]
+        src = src.split("-")[0]
+        out.append(compare(src, var, f"{name}, same saved outputs", ds, matched, metrics, 0,
+                           len(pairs) - len(matched), "not recorded"))
+    return out
+
+
 def main() -> None:
     rows = load_rows()
     report = (rerun_vs_recorded(rows) + superseded_parity(rows) + mrad_own_parity(rows) + enhancement_parity(rows)
-              + scores_rerun_parity(rows))
+              + scores_rerun_parity(rows) + recorded_metrics_parity(rows))
     write_csv(ROOT / "benchmark/PARITY.csv", report, FIELDS)
     for r in report:
         print(f"{r['source']:12} {r['rerun_variant']:28} {r['dataset']:14} n={r['classes_compared']:>3} "

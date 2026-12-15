@@ -345,3 +345,31 @@ def test_scores_rerun_parity_counts_identical_files_and_compares_every_metric(tm
     assert row["classes_compared"] == 2 and "1 of 2 class files byte-identical" in row["reference"]
     assert row["max_abs_diff_I-AUROC"] == 0.0
     assert abs(row["max_abs_diff_pixel"] - 0.1) < 1e-9
+
+
+def test_recorded_metrics_parity_reads_each_methods_own_files(tmp_path):
+    from defectlens_bench.eval.metrics import METRICS
+
+    def row(src, variant, ds, cls, shots, seed, **vals):
+        return {"source": src, "variant": variant, "dataset": ds, "class": cls, "shots": shots, "seed": seed,
+                **{m: "" for m in METRICS}, **{k: str(v) for k, v in vals.items()}}
+
+    avfm = tmp_path / "avfm"
+    (avfm / "released").mkdir(parents=True)
+    (avfm / "released" / "results.csv").write_text(
+        "Dataset,Category,AUROC-IMG,F1-IMG,AP-IMG,AUROC-PIXEL,F1-PIXEL,AP-PIXEL,AUPRO-0.3\n"
+        "mvtec_ad,bottle,0.9,0.8,0.95,0.97,0.5,0.6,0.88\nmvtec_ad,Average,0.9,0.8,0.95,0.97,0.5,0.6,0.88\n")
+    ac = tmp_path / "ac"
+    run = ac / "mvtec2btad" / "1shot_seed20"
+    run.mkdir(parents=True)
+    (run / "btad_20seed_1shot_test_metrics_full.csv").write_text(
+        "Name,I-AUROC,I-AP,I-F1max,P-AUROC,P-AP,P-F1max\n01,91.0,50.0,80.0,96.0,40.0,45.0\nAvg,91,50,80,96,40,45\n")
+    rows = [row("anomalyvfm", "released-radio", "mvtec", "bottle", "0", "0", **{"I-AUROC": 90.0, "I-AP": 95.0,
+                "I-F1max": 80.0, "P-AUROC": 96.0}),
+            row("adaptclip", "retrain-b2-seed10-aux-mvtec", "btad", "01", "1", "20", **{"I-AUROC": 91.0,
+                "I-AP": 53.5, "I-F1max": 80.0, "P-AUROC": 96.2})]
+    out = {r["source"]: r for r in check_parity.recorded_metrics_parity(rows, avfm, ac)}
+    assert out["anomalyvfm"]["classes_compared"] == 1 and out["anomalyvfm"]["max_abs_diff_image"] < 1e-9
+    assert abs(out["anomalyvfm"]["mean_diff_P-AUROC"] - (-1.0)) < 1e-9  # pixel: reported as a mean shift
+    # AdaptCLIP's own "I-AP" is a trapezoid AUPR, another quantity: not compared, so it does not show as a difference
+    assert out["adaptclip"]["max_abs_diff_image"] < 1e-9 and "I-AP" not in out["adaptclip"]["metrics_compared"]
