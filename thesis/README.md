@@ -30,6 +30,8 @@ Implementation and Results · 5 Conclusions and Second-Term Plan · References (
 - "Perfect, very clear, not very complicated, not very large"; simple and easy to understand; no paranoid or useless
   rules. "Make extremely sure everything and all info is correct and verified to the max possible."
 - Ask the owner many questions (rounds of at most 4, recommended option first) whenever something is ambiguous.
+- "Being simple doesn't mean omitting details or being not very accurate": clear wording, full detail and exact
+  facts. Install any LaTeX package needed (owner, 2026-12-15).
 
 ## Progress (resume point; update after every step)
 | Step | Status |
@@ -60,6 +62,9 @@ Implementation and Results · 5 Conclusions and Second-Term Plan · References (
 - This Mac has BasicTeX: pgfplots, cleveref, acronym, multirow, makecell, threeparttable, tocloft, placeins and
   IEEEtran.bst are missing (installing is a global install: not done). So: TikZ for diagrams, matplotlib vector PDFs
   for charts, plain LaTeX tables, a hand-made acronym table, bibliography style ieeetr.
+- Packages: the owner said to install any needed; tlmgr needs sudo, so the owner runs: sudo tlmgr update --self &&
+  sudo tlmgr install pgfplots multirow acronym bigfoot xstring cleveref tocloft threeparttable makecell placeins
+  ieeetran tikz-cd. After that, pgfplots / cleveref / acronym / IEEEtran may be used (check with kpsewhich first).
 - In flight (benchmark): hamadacghcvg/defectlens-bench-subspacead-ownkey v1 (SubspaceAD standard draws with its own
   rotation key). When it lands: import, check_parity, bootstrap_run, make_results, then regenerate the thesis tables
   and figures (data/make_tables.py, data/make_figures.py) so the thesis shows the final SubspaceAD numbers.
