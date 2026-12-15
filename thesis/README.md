@@ -24,6 +24,9 @@ numbers are labelled "reported by".
 | Appendix A | the 5 metrics of RESULTS.md (I-AUROC, I-AP, P-AUROC, P-AP, AUPRO@30) for every method and setting; the other 9 metrics named, pointing to summary.csv (owner, 2026-12-15) |
 | MRAD FT+ / CLIP+ | left out (one line at most; not in the tables; so the training-seed-spread finding is not a section) (owner, 2026-12-15) |
 | Tuned numbers | main text uses only the frozen, shared-evaluator benchmark numbers; development results only in the experiments table, labelled (owner, 2026-12-15) |
+| Length | keep the 62-page draft (chapters ~34 pages; appendix tables are reference material) (owner, 2026-12-15) |
+| Extra front pages | none: no approval or supervisors sheet (supervisors are on the title page) (owner, 2026-12-15) |
+| Overleaf | deliver an Overleaf-ready zip of the thesis folder (pdfLaTeX) once the numbers are final (owner, 2026-12-15) |
 | Term-2 plan | MLLM explanations; new test sets (Real-IAD, MVTec AD 2, MVTec LOCO); demo app; pass/fail threshold calibration; structural (missing / moved part) defects; robustness to bad reference photos. The teammate's Week-13 report: only these ideas, no claims or numbers from it; its "Option C" architecture left out |
 
 ## Outline (approved 2026-12-15)
