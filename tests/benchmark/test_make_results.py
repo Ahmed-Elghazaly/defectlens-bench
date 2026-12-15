@@ -121,4 +121,5 @@ def test_groups_a_member_cannot_define_are_not_shown():
     image = mr.table(mr.seed_means(rows), methods, "I-AUROC", 0, None, tuple(mr.DATASETS))
     assert not any("Medical, image-level" in ln for ln in pixel)  # HeadCT / BrainMRI / Br35H have no masks
     assert not any("Medical, pixel-level" in ln for ln in image)  # the polyp sets etc. have no normal images
-    assert any("Industrial, core" in ln for ln in pixel) and any("Industrial, core" in ln for ln in image)
+    core = next(v for k, v in mr.GROUPS.items() if k.startswith("Industrial, core"))
+    assert all(mr.defines(m, d) for d in core for m in ("P-AUROC", "I-AUROC"))  # their groups stay in both tables
