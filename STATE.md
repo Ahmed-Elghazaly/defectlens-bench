@@ -45,8 +45,10 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   MRAD-FT+ seeds 222/333 imported (results/mrad_seeds; spread up to ~10 points, DECISIONS); pixel-AUROC intervals
   (BOOTSTRAP_PIXEL.csv: 465 pairs, 362 significant; zero-shot + transductive); impossible group rows hidden.
   Quota after: nanonanite ~4.0 h, hamadacghcvg ~13.2 h until 12-19 (estimates; check tools/kaggle_quota.py).
-  Open, owner's call: (1) SubspaceAD standard draws with SubspaceAD's own rotation key (~3 GPU h; would make its
-  benchmark rows exactly SubspaceAD's code); (2) V1 extra training seeds (~7 GPU h each).
+  OWNER 12-15 "yes, rerun it": hamadacghcvg/defectlens-bench-subspacead-ownkey v1 (KEY own, 8 sets, all scores;
+  pushed 15:35 UTC, QUEUED at first; do not double-push). Then import_run subspacead_ownkey (rows, new variant
+  R-standard-draws-ownkey; RESULTS prefers it), check_parity vs R-standard-draws, bootstrap_run + make_results.
+  Open, owner's call: V1 extra training seeds (~7 GPU h each).
 - OWNER DECIDES: 3 training seeds for V1 (each extra seed ~7 GPU h: ~2.5 h training + 4.7 h full eval).
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
