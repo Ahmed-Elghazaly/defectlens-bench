@@ -31,13 +31,11 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   p7_maps v6, image_scores, enhance, mrad v2, mrad_liver, subspacead v3, subspacead_liver, adaptclip_gap,
   anomalyvfm_liver, enhance_liver v2, enhance_zeroshot v1; scores_extract v1 and subspacead_scores v1 (scores only).
   summary.csv 416 rows; PARITY.csv; ARTIFACTS on HF verified by hash.
-- BOOTSTRAP.csv final: 696 pairs, 543 computed, 355 significant (paired, 3 seeds shared resample; every row's scores
-  give back its I-AUROC). Not computed: 144 pixel-only (undefined), 9 SubspaceAD Liver CT few-shot (its seeds 20/30
-  scores lost; the re-run drew other rotation angles: DECISIONS 2026-12-15). RESULTS.md: ◆ = method beats every
-  other method beyond noise (variants of one method do not block; DECISIONS 2026-12-14).
+- BOOTSTRAP.csv (rerun 12-17 with the own-key scores): 696 pairs, 552 computed; not computed: 144 pixel-only
+  (undefined). Every row's scores give back its I-AUROC (the 9 Liver CT pairs refused before now pass).
 - Findings recorded: AUPRO resolution sensitivity (DECISIONS 12-14); SubspaceAD Liver CT angle sensitivity (+-1 point);
   V1 transductive is below V1 k = 0 on HeadCT / BrainMRI / Br35H (RESULTS.md transductive vs zero-shot tables).
-- Kaggle: quota nanonanite 6.7 h, hamadacghcvg 19.4 h until 12-19 00:00 UTC. The SubspaceAD scores re-run ran on both
+- Kaggle: quota now in the line below (hamadacghcvg 3.05 h measured 12-17). The SubspaceAD scores re-run ran on both
   accounts (both left the queue together: ~2.7 h each; outputs byte-identical). Download tool for big outputs:
   scratchpad/tools/kaggle_out.py (Kaggle CLI 2.2.5 re-fetches every file per call).
 - OWNER 12-15 "do all of it" (audit follow-ups): ALL DONE. Re-score parity AnomalyVFM / AdaptCLIP (image exact;
