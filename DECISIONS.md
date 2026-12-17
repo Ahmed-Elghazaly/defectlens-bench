@@ -222,3 +222,18 @@ Consequences: a single training seed of a trained zero-shot head can move a data
 the benchmark's other trained models (AdaptCLIP retrain, AnomalyVFM retrain, V1) have one training seed each, so
 their comparisons carry this unmeasured source of variation (bootstrap intervals cover test-image noise only).
 MRAD-FT+'s column keeps seed 111 (MRAD's own evaluation); the 3-seed mean is shown beside it.
+
+## 2026-12-17 SubspaceAD standard draws with its own rotation key (imported); bootstrap index fix
+Source: technical   Supersedes: the R-standard-draws rows as the SubspaceAD few-shot column (kept, second choice)
+Context: owner 12-15 "Yes, rerun it": the SubspaceAD runner had seeded its rotation angles from a key built on the data
+path, which Kaggle's mount changed (Liver CT scores of the earlier run did not give back their rows' I-AUROC).
+Decision: RESULTS.md's few-shot SubspaceAD column takes `R-standard-draws-ownkey` (results/subspacead_ownkey, Kaggle
+hamadacghcvg/defectlens-bench-subspacead-ownkey v1); bootstrap_run.py skips an INDEX.csv that is not a score index
+(the pixel-draws index, imported after the last bootstrap run, stopped it with a KeyError; regression test added).
+Evidence: 540 of 540 rows equal their score files (PARITY.csv); dataset means vs the earlier key: at most 0.55 I-AUROC
+points (MPDD k = 1: 72.16 -> 71.61) and 0.05 P-AUROC; core few-shot mean I-AUROC 92.07 -> 91.94 (k = 1). Bootstrap:
+552 comparisons, 144 skipped (was 153: the 9 Liver CT pairs are now computed); with one good photo V1 + add-on stays
+significantly best on MVTec AD, VisA, MPDD (and DAGM); SubspaceAD on BTAD and now Liver CT.
+Consequences: the run cost about 10 GPU-session hours of the friend's quota (more than the 171-min scores run);
+the thesis tables, figures and deck were regenerated from these files.
+

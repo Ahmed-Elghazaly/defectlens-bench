@@ -44,16 +44,16 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   AdaptCLIP's "AP" = trapezoid AUPR); SubspaceAD parity 720/720 ranks + rows exact (results/subspacead_parity);
   MRAD-FT+ seeds 222/333 imported (results/mrad_seeds; spread up to ~10 points, DECISIONS); pixel-AUROC intervals
   (BOOTSTRAP_PIXEL.csv: 465 pairs, 362 significant; zero-shot + transductive); impossible group rows hidden.
-  Quota after: nanonanite ~4.0 h, hamadacghcvg ~13.2 h until 12-19 (estimates; check tools/kaggle_quota.py).
-  OWNER 12-15 "yes, rerun it": hamadacghcvg/defectlens-bench-subspacead-ownkey v1 (KEY own, 8 sets, all scores;
-  pushed 15:35 UTC; RUNNING at 18:50 UTC; do not double-push). Then import_run subspacead_ownkey (rows, new variant
-  R-standard-draws-ownkey; RESULTS prefers it), check_parity vs R-standard-draws, bootstrap_run + make_results.
+  Quota: hamadacghcvg 3.05 h left until 12-19 00:00 UTC (measured 12-17); nanonanite ~4.0 h (estimate).
+  OWNER 12-15 "yes, rerun it": DONE 12-17. subspacead_ownkey imported (540 rows = their score files; means moved <= 0.55);
+  bootstrap rerun (552 comparisons; index fix + test); RESULTS, thesis tables/figures and deck regenerated.
   Open, owner's call: V1 extra training seeds (~7 GPU h each).
 - OWNER 12-15: THESIS (first-term B.Sc. graduation-project thesis, LaTeX) in thesis/: thesis/README.md holds every
   owner decision, the approved outline, the progress table (resume point) and where each fact comes from.
   12-15: tables/charts generated (data/make_tables.py, make_figures.py); Ch1-3, Ch5, front matter, Appendix A drafted
-  and checked; full draft 62 pages, layout and typed numbers checked. NEXT: own-key import (RUNNING 18:00 UTC), then
-  regenerate thesis tables/figures, recheck Ch4/Ch5 significance sentences, Overleaf zip.
+  and checked; full draft 62 pages with final numbers; Overleaf zip (thesis/thesis_overleaf.zip, git-ignored).
+  12-17 DECK (owner: claude.ai Slides, ~20 min, simple, no notes): https://claude.ai/artifact/V84eRmvv4P89F9EyGXvj83
+  (30 slides, thesis/presentation/make_deck.py). Owner's own Ch1 edits are uncommitted (theirs to commit).
 - OWNER DECIDES: 3 training seeds for V1 (each extra seed ~7 GPU h: ~2.5 h training + 4.7 h full eval).
 ## Open / flagged for the owner
 - None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)

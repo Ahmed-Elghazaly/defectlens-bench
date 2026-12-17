@@ -88,6 +88,31 @@ def test_scores_from_the_extraction_by_sha(results):
     assert got is not None and np.array_equal(got[1], s)
 
 
+def test_other_kind_of_index_is_skipped(results):
+    """Regression (2026-12-17): the pixel-bootstrap draws' INDEX.csv (no sha256 / scores_file columns) sits next to
+    the score indexes; it must be ignored, not stop the run with a KeyError, and the score index must still work."""
+    ids, s, own, _ = btad01(np.random.default_rng(9))
+    original = results / "elsewhere.npz"
+    compact.save(original, ids, s, own)
+    px = results / "pixel_draws_kaggle" / "kaggle_v1"
+    px.mkdir(parents=True)
+    with open(px / "INDEX.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["key", "dataset", "class", "n_images", "n_bins", "point_binned", "status"])
+        w.writeheader()
+        w.writerow({"key": "k", "dataset": "btad", "class": "01", "n_images": 70, "n_bins": 4096,
+                    "point_binned": 90.0, "status": "ok"})
+    ex = results / "scores_extract" / "kaggle_v1"
+    (ex / "scores").mkdir(parents=True)
+    np.savez(ex / "scores" / "c.npz", ids=ids, scores=s, labels=own.astype(np.uint8))
+    with open(ex / "INDEX.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["source", "input_path", "sha256", "n", "scores_file"])
+        w.writeheader()
+        w.writerow({"source": "x", "input_path": "/kaggle/input/c.npz", "sha256": compact.sha256_of(original),
+                    "n": len(ids), "scores_file": "scores/c.npz"})
+    got = br.Scores([row(original, s, own, file="")]).get(("m", "v", "btad", "01", "0", "0"))
+    assert got is not None and np.array_equal(got[1], s)
+
+
 def write_index(folder: Path, entries: list[dict]) -> None:
     fields = ["source", "input_path", "sha256", "n", "scores_file", "variant", "dataset", "class", "shots", "seed"]
     with open(folder / "INDEX.csv", "w", newline="") as fh:

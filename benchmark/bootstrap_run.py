@@ -61,7 +61,10 @@ class Scores:
         for idx in sorted(RESULTS.glob("*/kaggle_v*/INDEX.csv")):  # score extraction; runs keeping all scores
             run = idx.parent
             with open(idx, newline="") as fh:
-                for e in csv.DictReader(fh):
+                reader = csv.DictReader(fh)
+                if not {"sha256", "scores_file"} <= set(reader.fieldnames or ()):
+                    continue  # another kind of index (the pixel-bootstrap draws of pixel_draws_kaggle), not scores
+                for e in reader:
                     self.extract[e["sha256"]] = (run, e["scores_file"])
                     if e.get("variant"):
                         key = (e["source"], e["variant"], e["dataset"], e["class"], e["shots"], e["seed"])
