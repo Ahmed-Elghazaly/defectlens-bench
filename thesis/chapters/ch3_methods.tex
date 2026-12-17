@@ -7,8 +7,7 @@
 In \chapref{ch:background} we reviewed the families of anomaly detectors and placed the four reproduced methods among
 them. In this chapter we explain each method in enough detail to understand its results: the idea, the key equations
 (in the papers' notation where possible), and which parts are trained and which are frozen. All diagrams use the same
-colours: \diagramlegend. We then present \OurModel{}, the model we built on top of AnomalyVFM. In the repository and
-in the run records it is called ``V1''.
+colours: \diagramlegend. We then present \OurModel{}, the model we built on top of AnomalyVFM.
 
 \section{AdaptCLIP}
 \label{sec:adaptclip}
@@ -241,7 +240,7 @@ weights. Training took 200 steps of 32 samples (153 minutes on two T4 GPUs).
 \label{sec:addon}
 
 On the development datasets (MPDD and VisA) the compare block helped, but on the held-out datasets (MVTec AD and BTAD)
-it fell short of its pre-written bar (\secref{sec:experiments}). The cause was measured in the trained weights: $w_1$
+it gained too little (\secref{sec:experiments}). The cause was measured in the trained weights: $w_1$
 and $w_2$ ended training at 0.0093 and 0.0076, so the photo comparison moved the image score by only a small fraction
 of a logit. The block had mostly sharpened the maps, which the image score never reads.
 

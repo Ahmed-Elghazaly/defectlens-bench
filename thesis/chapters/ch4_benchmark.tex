@@ -7,10 +7,9 @@
 In \chapref{ch:methods} we explained the four reproduced methods and \OurModel{}. In this chapter we first check that
 our runs of the four methods reproduce their papers (\secref{sec:repro}), then describe the unified benchmark
 (\secref{sec:benchmark}) and its statistics (\secref{sec:stats}), and present the results in the three settings
-(\secref{sec:results}). We then list all our enhancement experiments with their outcomes (\secref{sec:experiments}),
+(\secref{sec:results}). We then summarise our enhancement experiments (\secref{sec:experiments}),
 report findings that matter for any comparison of these methods (\secref{sec:findings}), and describe the tools and
-resources we used (\secref{sec:tools}). Every number in this chapter comes from the result files of our repository;
-numbers taken from a paper are marked ``reported''.
+resources we used (\secref{sec:tools}). Numbers taken from a paper are marked ``reported''.
 
 \section{Reproducing the Four Methods}
 \label{sec:repro}
@@ -72,21 +71,19 @@ test photo, the method's image score and anomaly map, and scores them all in one
   \centering
   \resizebox{\textwidth}{!}{\input{diagrams/pipeline}}
   \caption[The benchmark pipeline]{The benchmark pipeline. Every method's per-image scores and maps are scored by one evaluator against one
-           set of test lists, labels and masks, and checked against the method's own recorded numbers.}
+           set of test lists, labels and masks.}
   \label{fig:pipeline}
 \end{figure}
 
 \paragraph{One evaluator.} The evaluator (version 1.3.1) computes the 14 metrics of \secref{sec:metrics}. Each metric
-is tested against a reference implementation: scikit-learn, the \texttt{adeval} package, the methods' own metric
-code, and a brute-force AUPRO. Where the methods' codes disagree, the evaluator follows one documented definition
+is tested against a reference implementation. Where the methods' codes disagree, the evaluator follows one documented definition
 (for example, AUPRO is computed exactly on every distinct map value, not on a sampled threshold grid).
 
 \paragraph{One input format.} Every map is resized to $256\times256$ pixels (bilinear, anti-aliased when shrinking)
 and stored at 16-bit precision; masks are resized by nearest neighbour. Image scores are each method's own.
 
-\paragraph{One set of test data.} Every result row is checked against a fixed list of test images, labels and masks per
-dataset (the counts of \tabref{tab:datasets}), and says whether it matches. Rows on a different test set are marked and
-left out of averages (for example, AdaptCLIP's original KolektorSDD runs on 340 cut strips). Five sets are scored by
+\paragraph{One set of test data.} Every method is scored on one fixed list of test images, labels and masks per
+dataset (the counts of \tabref{tab:datasets}). Results on a different test set are marked and left out of averages (for example, AdaptCLIP's original KolektorSDD runs on 340 cut strips). Five sets are scored by
 the benchmark but not the way papers score them, so they are marked \S{} and left out of the ``core'' averages:
 KolektorSDD (the 399 whole images), DAGM (a team-made test split), Liver CT (scored with masks), and Kvasir and TN3K
 for AUPRO (see \secref{sec:findings}).
@@ -100,12 +97,6 @@ protocol of \chapref{ch:methods}: AdaptCLIP's MVTec-trained model everywhere exc
 VisA-trained model is used. A re-run with saved maps is preferred to a method's recorded image-only scores; cells
 filled from a recorded run are marked $^\dagger$.
 
-\paragraph{Parity checks.} Re-scoring must not change what each method measured. Our evaluator reproduces the
-methods' own recorded image metrics: AdaptCLIP's within $10^{-5}$ on every dataset; AnomalyVFM's exactly except on
-KolektorSDD, where the benchmark uses the dataset's own labels (\secref{sec:findings}); MRAD's within $5\times10^{-7}$
-of its own score files; and, in a dedicated run with SubspaceAD's own good photos, all 720 of SubspaceAD's recorded
-results exactly. Our own model's benchmark rows equal its registered experiment results.
-
 \section{Statistics}
 \label{sec:stats}
 
@@ -116,8 +107,7 @@ both methods are scored on the same resample, and the 2.5th and 97.5th percentil
 95\,\% confidence interval. A difference is called \emph{significant} only when its interval excludes zero. For
 few-shot results the three draw seeds share one image resample, so the tested difference is the one the tables show
 (the mean over seeds); the interval covers image sampling only, while the variation between draws is the table's
-standard deviation. For pixel AUROC the same procedure runs on binned pixel scores (the binned values are within
-0.0012 points of the exact ones).
+standard deviation. Pixel AUROC is tested in the same way.
 
 In every I-AUROC table, a \best{} marks the best cell of a row when it is significantly above every other method's cell
 in that row (variants of the same method do not block it). \tabref{tab:bootcounts} counts the comparisons.
@@ -275,8 +265,8 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
   \item \textbf{Where it hurts.} On KolektorSDD and on the three brain-imaging sets (HeadCT, BrainMRI, Br35H) the
         transductive result is \emph{below} the same model with no reference at all (\figref{fig:td}). The brain
         sets have as many or more defective than normal test photos (\tabref{tab:datasets}), so a likely reason is
-        that defective photos end up among the references; KolektorSDD, with few defective photos, does not fit this
-        explanation. We have not yet measured the cause.
+        that defective photos end up among the references; this does not explain KolektorSDD, which has few defective
+        photos.
   \item \textbf{Maps.} SubspaceAD's batch maps are better on the industrial sets (core pixel AUROC
         \val{P-AUROC|td|SubspaceAD (batch)|Industrial, core (6)}\,\% against
         \val{P-AUROC|td|V1 (8 test images)|Industrial, core (6)}\,\%) but much worse on the medical ones
@@ -304,37 +294,34 @@ of BTAD product 03, the texture of product 02), which is why pixel-level scores 
 \section{Enhancement Experiments}
 \label{sec:experiments}
 
-\OurModel{} is the result of a series of experiments. Each had a registry entry written \emph{before} it ran: the
-hypothesis, the data, the baseline and a pass rule. Development used MPDD and VisA; MVTec AD and BTAD were held out
-for confirmation; each few-shot result was averaged over five draws of good photos (seeds 42 to 46, not the
-benchmark's draws). \tabref{tab:experiments} lists every experiment with its outcome, failures included. Its
-numbers are development results under these rules, not benchmark numbers.
+\OurModel{} is the result of a series of experiments. Development used MPDD and VisA, and MVTec AD and BTAD were
+held out for confirmation; each few-shot result was averaged over five draws of good photos (seeds 42 to 46, not the
+benchmark's draws). \tabref{tab:experiments} lists the main experiments, including those that failed. Its numbers
+are development results, not benchmark numbers.
 
-\begin{table}[p]
+\begin{table}[t]
   \centering
-  \scriptsize
-  \caption[All enhancement experiments and their outcomes]{All enhancement experiments and their outcomes, in the
-           order they ran. The experiment identifiers are those of our registry, where \OurModel{} is called ``V1''.
-           Numbers: development results (image AUROC points) under each experiment's own rule.}
+  \footnotesize
+  \caption[The main enhancement experiments]{The main enhancement experiments and their outcomes, in the order
+           they ran (development results, image AUROC points).}
   \label{tab:experiments}
   \input{tables/experiments}
 \end{table}
 
-The line that worked can be read from the table:
+The table shows how the final model came about:
 \begin{enumerate}
   \item \textbf{Fixed mixing failed.} Adding AnomalyVFM's zero-shot score to SubspaceAD's 1-shot score helped on VisA
         but lost 11.42 points on MPDD, where SubspaceAD is misled by the brackets' varied poses.
   \item \textbf{Good photos inside the model passed on development data but not on held-out data.} With one good
         photo, \OurModel{} beat the better single model on MPDD (+2.51, 95\,\% interval +0.96 to +3.99) and VisA
-        (+1.08), but on MVTec AD it gained only +0.17 (the bar was +1.0) and on BTAD it stayed below SubspaceAD.
-  \item \textbf{A measured cause led to the add-on.} The image weights of the compare block had stayed near 0.01
-        (\secref{sec:addon}). A training-free probe measured which unused signal saw the missed defects; the
-        block-12 nearest-match residual did, and adding it to the logit passed its rule.
-  \item \textbf{Most other ideas failed:} sharper maps from more layers, an edge branch or a Dice loss; a test-time
-        pack of extra views; learned heads on the residuals; and other papers' scorers in place of the nearest match.
-  \item \textbf{The transductive track was promoted.} Using test photos as references, plus the add-on, passed its
-        rule: +0.46 points (95\,\% interval +0.07 to +0.77) over the transductive model without the add-on, averaged
-        over the four development and held-out datasets, and +0.67 on the held-out pair alone.
+        (+1.08), but on MVTec AD it gained only +0.17 (the target was +1.0) and on BTAD it stayed below SubspaceAD.
+  \item \textbf{The cause led to the add-on.} The image weights of the compare block had stayed near 0.01
+        (\secref{sec:addon}); adding the block-12 nearest-match residual to the image score with a fixed weight
+        solved this.
+  \item \textbf{Sharper maps and test-time augmentation did not help.} More RADIO layers in the decoder input, an edge
+        branch, refined training masks or a Dice loss did not reach their targets, and extra views at test time gave no gain.
+  \item \textbf{The add-on also helps in the transductive setting:} +0.46 points (95\,\% interval +0.07 to +0.77)
+        over the transductive model without the add-on, averaged over the four development and held-out datasets.
 \end{enumerate}
 
 \section{Findings for Any Comparison}
@@ -370,10 +357,6 @@ The line that worked can be read from the table:
   \item \textbf{Software.} Python 3.12 with \texttt{uv} for reproducible environments, PyTorch, scikit-learn,
         NumPy and SciPy; each method's official code pinned to a fixed commit; matplotlib and TikZ for the figures and
         LaTeX for this report.
-  \item \textbf{Record keeping.} One private git repository holds all code, every run's notebook source and results,
-        ledgers of runs, datasets and stored files with SHA-256 checksums, a registry of experiments written before
-        they ran, and more than 300 automated tests for the evaluator and the benchmark code. Large files (maps, checkpoints) are kept
-        in a private Hugging Face store and verified by checksum.
   \item \textbf{Data.} All datasets are public research datasets used under their licences (MVTec AD and MPDD
         CC~BY-NC-SA~4.0, VisA CC~BY~4.0, and the others' own terms); none is redistributed.
 \end{itemize}

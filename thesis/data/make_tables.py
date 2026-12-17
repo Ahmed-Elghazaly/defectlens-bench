@@ -9,7 +9,8 @@ Outputs (thesis/tables/, all generated; the chapters \\input them inside their o
   appendix_tables.tex                 Appendix A: every metric of RESULTS.md, every regime, with captions
   datasets.tex                        the 18 test sets (ledgers/DATASETS.csv + the protocol's flags)
   repro_<method>.tex                  reproduction vs paper, from each method README's section 3 table (as recorded)
-  experiments.tex                     every enhancement experiment with its verdict (enhancements/README.md section 2)
+  experiments.tex                     the enhancement experiments shown (EXPERIMENTS; numbers checked against
+                                      enhancements/README.md)
   bootstrap_counts.tex                how many paired I-AUROC differences were computed and significant
 Usage (repo root): PYTHONPATH=src uv run --no-project --python 3.12 --with numpy --with scipy --with scikit-learn
   python thesis/data/make_tables.py
@@ -213,34 +214,44 @@ def repro_tables() -> None:
         (OUT / f"repro_{method}.tex").write_text("\n".join(out))
 
 
-# enhancement experiments: plain idea text (ours) and the verdict class; the verdict text is the README's
-IDEAS = {
-    "EXP-T0-fusion": ("Add AnomalyVFM's zero-shot score and SubspaceAD's 1-shot score with fixed weights", "Fail"),
-    "EXP-T0b-gated": ("Trust the 1-shot score only where it agrees with the zero-shot one", "Fail"),
-    "EXP-V1-goodphoto": (f"{MODEL}: AnomalyVFM reads good photos through a trained compare block", "Pass (dev.)"),
-    "EXP-V1b-confirm": (f"{MODEL} on held-out sets (MVTec AD, BTAD)", "Fail"),
-    "EXP-V2-maps": ("Sharper zero-shot maps (more RADIO layers, edge branch, refined masks, Dice loss)", "Fail"),
-    "EXP-V1c-pack": ("Test-time pack (12 views, two sizes); test photos as good photos", "Fail / led on"),
-    "EXP-V1p-probe": ("Measure which unused evidence sees the defects the model misses", "Measured"),
-    "EXP-V1d-rawhead, EXP-V1e-w1b": ("Learn an image head on the raw residuals", "Fail"),
-    "EXP-W0-flownomaly": ("Re-run Flownomaly under our protocol as a referee", "Not finished"),
-    "EXP-V1f-cal": ("Residual add-on with leave-one-out calibration", "Pass (small)"),
-    "EXP-V1g-scorers": ("Other training-free scorers instead of nearest match", "Fail"),
-    "EXP-V1h-extra-scores": ("Two more scores on top (LocalSubspaceAD, PCA residual)", "Pass (tiny)"),
-    "EXP-V1j-zt-addon": ("Residual add-on in the transductive setting", "Pass"),
-}
+# The enhancement experiments shown in the thesis and the slides (owner 2026-12-17: only the line that worked and the
+# simple failures that explain it; the complex or unfinished ones are left out). (README row id, experiment, outcome,
+# result). Every number in a result must appear in that row's verdict in enhancements/README.md (checked below).
+EXPERIMENTS = [
+    ("EXP-T0-fusion", "Fixed-weight fusion of AnomalyVFM (zero-shot) and SubspaceAD (1-shot)", "Failed",
+     "MPDD −11.42 points against the better single model"),
+    ("EXP-V1-goodphoto", f"Compare block ({MODEL}), development sets", "Passed",
+     "k = 1: MPDD +2.51, VisA +1.08 points"),
+    ("EXP-V1b-confirm", "Compare block, held-out sets", "Failed",
+     "MVTec AD +0.17 points (target +1.0); BTAD −2.43 points against SubspaceAD"),
+    ("EXP-V2-maps", "Sharper zero-shot maps (more RADIO layers, an edge branch, refined masks, a Dice loss)", "Failed",
+     "No variant reached its target; refined masks came closest"),
+    ("EXP-V1c-pack", "Test-time augmentation (12 views, two image sizes)", "Failed",
+     "No gain; using test images as references was kept as the transductive setting"),
+    ("EXP-V1f-cal", "Residual add-on with leave-one-out calibration", "Passed",
+     f"The add-on lifts {MODEL} from 93.74 to 94.46; calibration adds +0.13 at k ≥ 2"),
+    ("EXP-V1j-zt-addon", "Residual add-on with transductive references", "Passed",
+     "+0.46 points (95 % CI +0.07 to +0.77)"),
+]
+
+
+def check_experiments() -> None:
+    """Each number of EXPERIMENTS' results must occur in the README verdict of its row (no typed result)."""
+    verdict = {r[0]: r[2] for r in md_table(ROOT / "enhancements" / "README.md", "## 2.")[1:]}
+    for rid, _, _, result in EXPERIMENTS:
+        for n in re.findall(r"\d+\.\d+", result):
+            if n not in verdict[rid]:
+                raise ValueError(f"{rid}: {n} is not in its README verdict {verdict[rid]!r}")
 
 
 def experiments() -> None:
-    rows = md_table(ROOT / "enhancements" / "README.md", "## 2.")[1:]
+    check_experiments()
     left = ">{\\raggedright\\arraybackslash}"
-    out = [f"\\begin{{tabularx}}{{\\textwidth}}{{@{{}}{left}p{{2.6cm}}{left}X{left}p{{1.5cm}}{left}X@{{}}}}",
-           "\\toprule", "Experiment & Idea & Outcome & Result by its pre-written rule \\\\", "\\midrule"]
-    for rid, _, verdict in rows:
-        idea, outcome = IDEAS[rid]
-        verdict = re.sub(r"\bV1\b", MODEL, verdict).replace("`", "")
-        name = rid.replace("EXP-", "").replace(", EXP-", ", ")
-        out.append(f"{tex_text(name)} & {tex_text(idea)} & {outcome} & {tex_text(verdict)} \\\\")
+    out = [f"\\begin{{tabularx}}{{\\textwidth}}{{@{{}}{left}X{left}p{{1.6cm}}{left}X@{{}}}}",
+           "\\toprule", "Experiment & Outcome & Result (development experiments, image AUROC) \\\\", "\\midrule"]
+    for _, name, outcome, result in EXPERIMENTS:
+        res = re.sub(r"\bk = (\d)", r"$k = \1$", tex_text(result)).replace("k $\\geq$ 2", "$k \\geq 2$")
+        out.append(f"{tex_text(name)} & {outcome} & {res} \\\\")
     out += ["\\bottomrule", "\\end{tabularx}", ""]
     (OUT / "experiments.tex").write_text("\n".join(out))
 

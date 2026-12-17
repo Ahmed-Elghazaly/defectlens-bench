@@ -153,20 +153,10 @@ def marked(metric: str, regime: str, k: int, column: str) -> list[str]:
     return out
 
 
-def experiments() -> dict[str, list[str]]:
-    groups: dict[str, list[str]] = {"Passed": [], "Failed": [], "Other": []}
-    short = {"EXP-T0-fusion": "Fixed-weight fusion with SubspaceAD", "EXP-T0b-gated": "Agreement-gated fusion",
-             "EXP-V1-goodphoto": "Compare block, development sets", "EXP-V1b-confirm": "Compare block, held-out sets",
-             "EXP-V2-maps": "Sharper zero-shot maps", "EXP-V1c-pack": "Test-time augmentation",
-             "EXP-V1p-probe": "Diagnostic probe (measurement only)", "EXP-V1d-rawhead, EXP-V1e-w1b": "Learned heads on the residuals",
-             "EXP-W0-flownomaly": "Flownomaly re-run (not finished)", "EXP-V1f-cal": "Residual add-on with calibration",
-             "EXP-V1g-scorers": "Other training-free scorers", "EXP-V1h-extra-scores": "Two additional scores (small gain)",
-             "EXP-V1j-zt-addon": "Residual add-on, transductive"}
-    for rid, _, _ in mt.md_table(ROOT / "enhancements" / "README.md", "## 2.")[1:]:
-        outcome = mt.IDEAS[rid][1]
-        g = "Passed" if outcome.startswith("Pass") else ("Failed" if outcome.startswith("Fail") else "Other")
-        groups[g].append(short[rid])
-    return groups
+def experiments() -> list[tuple[str, str, str]]:
+    """(experiment, outcome, result) of the experiments the thesis shows (make_tables.EXPERIMENTS, numbers checked)."""
+    mt.check_experiments()
+    return [(re.sub(r" \([^)]*\)", "", name), outcome, result) for _, name, outcome, result in mt.EXPERIMENTS]
 
 
 # ----------------------------------------------------------------------------------------------- the slides
@@ -288,7 +278,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 {cards([("Motivation", "After training, the weights of the comparison features in the image score were only 0.0093 and 0.0076, so good photos hardly changed the image score."),
         ("Residual add-on (no training)", "r = mean of the largest 1 % of block-12 nearest-match residuals. Score = logit + 0.5 r for k = 1, and logit + 0.25 r / μ<sub>loo</sub> for k ≥ 2."),
         ("Transductive references", "Without good photos, the 8 test images with the lowest k = 0 score (never the test image itself) are used as references.")], 3)}
-<p class="cap">The add-on weights were chosen on MPDD and VisA and fixed before the benchmark runs.</p>""", "s3")
+<p class="cap">The add-on weights were chosen on MPDD and VisA.</p>""", "s3")
 
     # 4 Benchmark and results
     rows_r = repro()
@@ -303,12 +293,11 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 <p class="cap">Image AUROC (%), each method’s own evaluator. AnomalyVFM’s paper table differs from the authors’ released result files, which the released checkpoint matches. The largest gap is {e(gap[0])} on {e(gap[1].split(",")[0])} ({gap_pts:.1f} points below the paper).</p>""", "s4")
 
     add("pipeline", f"""{head("4.2 Unified Benchmark")}
-<div class="figbox">{img("pipeline", 330, alt="The benchmark pipeline: each method's scores and maps go through one evaluator and parity checks")}</div>
+<div class="figbox">{img("pipeline", 330, alt="The benchmark pipeline: each method's scores and maps go through one evaluator")}</div>
 {bullets(["Evaluator: 14 metrics, each tested against a reference implementation",
           "Test data: 18 datasets with fixed test lists, labels and masks",
           "Few-shot references: the same draws for every method (k = 1, 2, 4; seeds 10, 20, 30)",
-          "Maps: all scored at 256 × 256 pixels",
-          "Parity: re-scoring reproduces each method’s recorded results (for example all 720 SubspaceAD results)"])}""", "s4")
+          "Maps: all scored at 256 × 256 pixels"])}""", "s4")
 
     n_pairs, n_sig = boot_counts()
     add("stats", f"""{head("4.3 Statistical Testing")}
@@ -364,12 +353,13 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 <div class="pair">{img("mrad_btad", 360, 930, alt="MRAD-CLIP anomaly maps on three BTAD products with ground-truth outlines")}{img("mrad_ksdd2", 360, 700, alt="MRAD-CLIP anomaly map on a KolektorSDD2 commutator with the ground-truth outline")}</div>
 <p class="cap">BTAD (left, one image per product) and KolektorSDD2 (right). Green: ground-truth outline; s: image score. The maps respond to the defects and also to normal structure, such as the ring edges of BTAD product 03.</p>""", "s4")
 
-    g = experiments()
-    lists = "".join(f'<div class="card"><h3>{e(k)} ({len(vv)})</h3><ul class="lst">'
-                    + "".join(f"<li>{e(x)}</li>" for x in vv) + "</ul></div>" for k, vv in g.items())
+    trs = "\n".join(f"<tr><td>{e(n)}</td><td><b>{e(o)}</b></td><td>{e(r)}</td></tr>" for n, o, r in experiments())
     add("experiments", f"""{head("4.8 Enhancement Experiments")}
-<div class="cards" style="grid-template-columns:1fr 1fr 1fr">{lists}</div>
-<p class="cap">Each experiment had a pass / fail rule written before it ran. Development sets: MPDD and VisA; held-out sets: MVTec AD and BTAD.</p>""", "s4")
+<table class="tbl">
+<tr><th style="width:44%">Experiment</th><th style="width:12%">Outcome</th><th style="width:44%">Result (image AUROC)</th></tr>
+{trs}
+</table>
+<p class="cap">Development sets: MPDD and VisA; held-out sets: MVTec AD and BTAD. Few-shot results are averaged over five draws of good photos.</p>""", "s4")
 
     add("findings", f"""{head("4.9 Findings")}
 {cards([("Mask resizing changed labels", "AnomalyVFM’s loader resizes masks to 96 pixels before deriving labels; two small KolektorSDD defects disappear, so two defective images count as normal."),

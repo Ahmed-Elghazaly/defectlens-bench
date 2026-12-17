@@ -1,10 +1,9 @@
 % The benchmark pipeline: every method's outputs go through one evaluator.
-\begin{tikzpicture}[node distance=4mm and 5mm]
-  \node[data, text width=2.6cm] (runs) {each method's own code on Kaggle GPUs (pinned versions)};
-  \node[free, right=of runs, text width=2.8cm] (cf) {class files: per image score and $256{\times}256$ map, SHA-256};
-  \node[data, above=of cf, text width=2.8cm] (canon) {canonical test lists, labels, masks; standard draws};
-  \node[free, right=of cf, text width=2.6cm] (ev) {one evaluator\\(14 metrics,\\version 1.3.1)};
-  \node[free, right=of ev, text width=2.6cm] (chk) {parity checks vs each method's own numbers};
-  \node[outp, right=of chk, text width=2.4cm] (res) {tables, paired bootstrap, this report};
-  \draw[arr] (runs) -- (cf); \draw[arr] (canon) -- (ev); \draw[arr] (cf) -- (ev); \draw[arr] (ev) -- (chk); \draw[arr] (chk) -- (res);
+\begin{tikzpicture}[node distance=4mm and 6mm]
+  \node[data, text width=2.8cm] (runs) {each method's own code on cloud GPUs};
+  \node[free, right=of runs, text width=3.0cm] (cf) {per-image scores and $256{\times}256$ anomaly maps};
+  \node[data, above=of cf, text width=3.0cm] (canon) {fixed test lists, labels and masks; the same draws of good photos};
+  \node[free, right=of cf, text width=2.8cm] (ev) {one evaluator\\(14 metrics)};
+  \node[outp, right=of ev, text width=3.0cm] (res) {result tables and paired bootstrap tests};
+  \draw[arr] (runs) -- (cf); \draw[arr] (canon) -- (ev); \draw[arr] (cf) -- (ev); \draw[arr] (ev) -- (res);
 \end{tikzpicture}

@@ -1,19 +1,13 @@
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Experiment & Idea & Outcome & Result by its pre-written rule \\
+Experiment & Outcome & Result (development experiments, image AUROC) \\
 \midrule
-T0-fusion & Add AnomalyVFM's zero-shot score and SubspaceAD's 1-shot score with fixed weights & Fail & failed (MPDD $-$11.42 vs the better single model) \\
-T0b-gated & Trust the 1-shot score only where it agrees with the zero-shot one & Fail & failed (BTAD $-$0.82) \\
-V1-goodphoto & AnomalyVFM-Ref: AnomalyVFM reads good photos through a trained compare block & Pass (dev.) & passed on development sets (k = 1: MPDD +2.51, VisA +1.08) \\
-V1b-confirm & AnomalyVFM-Ref on held-out sets (MVTec AD, BTAD) & Fail & failed (MVTec AD +0.17, below the +1.0 bar; BTAD $-$2.43 vs SubspaceAD) \\
-V2-maps & Sharper zero-shot maps (more RADIO layers, edge branch, refined masks, Dice loss) & Fail & closed: no flag passed (mask came closest) \\
-V1c-pack & Test-time pack (12 views, two sizes); test photos as good photos & Fail / led on & pack: no gain; test photos as good photos: entered the transductive track \\
-V1p-probe & Measure which unused evidence sees the defects the model misses & Measured & measured (training-free); led to the add-on \\
-V1d-rawhead, V1e-w1b & Learn an image head on the raw residuals & Fail & failed / not promoted (causes measured) \\
-W0-flownomaly & Re-run Flownomaly under our protocol as a referee & Not finished & smoke test passed; full run not done \\
-V1f-cal & Residual add-on with leave-one-out calibration & Pass (small) & promoted, small: leave-one-out calibration +0.13 over the plain add-on at k $\geq$ 2 (the add-on itself lifts AnomalyVFM-Ref from 93.74 to 94.46) \\
-V1g-scorers & Other training-free scorers instead of nearest match & Fail & none beats nearest match after fusion \\
-V1h-extra-scores & Two more scores on top (LocalSubspaceAD, PCA residual) & Pass (tiny) & promoted by the rule, small (+0.15 / +0.04) \\
-V1j-zt-addon & Residual add-on in the transductive setting & Pass & \textbf{promoted}: +0.46 (95 \% CI +0.07 to +0.77), held-out pair +0.67 \\
+Fixed-weight fusion of AnomalyVFM (zero-shot) and SubspaceAD (1-shot) & Failed & MPDD $-$11.42 points against the better single model \\
+Compare block (AnomalyVFM-Ref), development sets & Passed & $k = 1$: MPDD +2.51, VisA +1.08 points \\
+Compare block, held-out sets & Failed & MVTec AD +0.17 points (target +1.0); BTAD $-$2.43 points against SubspaceAD \\
+Sharper zero-shot maps (more RADIO layers, an edge branch, refined masks, a Dice loss) & Failed & No variant reached its target; refined masks came closest \\
+Test-time augmentation (12 views, two image sizes) & Failed & No gain; using test images as references was kept as the transductive setting \\
+Residual add-on with leave-one-out calibration & Passed & The add-on lifts AnomalyVFM-Ref from 93.74 to 94.46; calibration adds +0.13 at $k \geq 2$ \\
+Residual add-on with transductive references & Passed & +0.46 points (95 \% CI +0.07 to +0.77) \\
 \bottomrule
 \end{tabularx}
