@@ -219,7 +219,8 @@ $k$, including $k = 0$ from the zero-shot table.
         better than both rivals on MVTec AD, VisA and MPDD; against AdaptCLIP on MVTec AD, for example, the difference
         is \boot{fs1|V1 + add-on|AdaptCLIP|mvtec} points with 95\,\% interval
         \ci{fs1|V1 + add-on|AdaptCLIP|mvtec}. \figref{fig:forest} shows all these intervals.
-  \item \textbf{Where others win.} SubspaceAD is best on BTAD and AdaptCLIP on KolektorSDD2. SubspaceAD is weak at
+  \item \textbf{Where others win.} SubspaceAD is best on BTAD (and on the extended Liver CT set) and AdaptCLIP on
+        KolektorSDD2. SubspaceAD is weak at
         image level on MPDD (\valsd{I-AUROC|fs1|SubspaceAD|MPDD}\,\% at $k = 1$), whose metal parts appear in
         different positions and lighting, so one photo does not describe ``normal'' well.
   \item \textbf{The add-on helps.} It lifts the core mean of \OurModel{} from

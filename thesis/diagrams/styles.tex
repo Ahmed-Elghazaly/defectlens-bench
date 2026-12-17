@@ -1,0 +1,18 @@
+% Shared TikZ styles of every diagram (thesis and slides): \input by main.tex and data/render_diagrams.py.
+\definecolor{dlgray}{HTML}{595959}
+\definecolor{dlblue}{HTML}{1F4E79}
+% diagram styles: frozen (blue), trained (orange), training-free computation (grey), data (white)
+\definecolor{frozenfill}{HTML}{DEEAF6}
+\definecolor{trainfill}{HTML}{FBE5D6}
+\definecolor{freefill}{HTML}{EDEDED}
+\tikzset{
+  every node/.style={font=\small},
+  blk/.style={draw=dlgray, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+  frozen/.style={blk, fill=frozenfill},
+  trained/.style={blk, fill=trainfill},
+  free/.style={blk, fill=freefill},
+  data/.style={blk, fill=white},
+  outp/.style={blk, fill=white, draw=dlblue, thick},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=dlgray},
+  lbl/.style={font=\footnotesize\itshape, text=dlgray, align=center},
+}

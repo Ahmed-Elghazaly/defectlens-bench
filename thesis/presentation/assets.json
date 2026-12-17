@@ -1,0 +1,68 @@
+{
+ "deck": "https://claude.ai/artifact/V84eRmvv4P89F9EyGXvj83",
+ "settings": {
+  "url": "/_blob/20faa50cb37c15692c4283fae5c1859e",
+  "w": 1711,
+  "h": 637
+ },
+ "adaptclip": {
+  "url": "/_blob/98bc1a56289a233b3bfe356ec1a85bd2",
+  "w": 1815,
+  "h": 731
+ },
+ "anomalyvfm": {
+  "url": "/_blob/867a657a7aee382c88cf2beaf1e83df7",
+  "w": 1817,
+  "h": 634
+ },
+ "mrad": {
+  "url": "/_blob/0c63dcba7200e6ace99f7557a90e1223",
+  "w": 1673,
+  "h": 566
+ },
+ "subspacead": {
+  "url": "/_blob/4a98230e3ba513ba2bfb24a2704a6995",
+  "w": 1433,
+  "h": 417
+ },
+ "ref": {
+  "url": "/_blob/3bdeaa7a16465db300c7f169a34bdf81",
+  "w": 2273,
+  "h": 570
+ },
+ "pipeline": {
+  "url": "/_blob/0ccb444fe3bcebda43ee7bdd6066d906",
+  "w": 1967,
+  "h": 439
+ },
+ "mrad_btad": {
+  "url": "/_blob/957d285c0497a94830198a2cd9215e41",
+  "w": 1521,
+  "h": 576
+ },
+ "mrad_ksdd2": {
+  "url": "/_blob/7dd17e76435d14212bb85ae94fff7270",
+  "w": 1206,
+  "h": 594
+ },
+ "zeroshot_groups": {
+  "url": "/_blob/f1410df4a13c074fee7fb0ee9c75776a",
+  "w": 1831,
+  "h": 659
+ },
+ "fewshot_curve": {
+  "url": "/_blob/6147c3e44cea77f1eac7cb668333753c",
+  "w": 2250,
+  "h": 780
+ },
+ "transductive": {
+  "url": "/_blob/9c7efa0f421f26490f477754540c91c5",
+  "w": 2121,
+  "h": 1012
+ },
+ "bootstrap_forest": {
+  "url": "/_blob/dbd3583b7557e31c0f681f9acf0c9dd3",
+  "w": 2309,
+  "h": 749
+ }
+}

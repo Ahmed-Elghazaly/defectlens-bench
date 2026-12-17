@@ -35,7 +35,8 @@ HEAD = {"AdaptCLIP": "AdaptCLIP", "AnomalyVFM (released)": "AnomalyVFM",
         "AnomalyVFM (our retrain)": "\\makecell{AnomalyVFM\\\\(our retrain)}", "MRAD-TF": "MRAD-TF",
         "MRAD-FT": "MRAD-FT", "MRAD-CLIP": "MRAD-CLIP", "SubspaceAD": "SubspaceAD",
         "SubspaceAD (batch)": "\\makecell{SubspaceAD\\\\(batch)}", "V1": "\\makecell{AnomalyVFM-\\\\Ref}",
-        "V1 + add-on": "\\makecell{AnomalyVFM-\\\\Ref + add-on}", "V1 (8 test images)": "\\makecell{AnomalyVFM-\\\\Ref}",
+        "V1 + add-on": "\\makecell{AnomalyVFM-\\\\Ref + add-on}",
+        "V1 (8 test images)": "\\makecell{AnomalyVFM-\\\\Ref}",
         "V1 + add-on (8 test images)": "\\makecell{AnomalyVFM-\\\\Ref + add-on}"}
 DROP = {"MRAD-FT+", "MRAD-CLIP+"}  # owner 2026-12-15: left out of the thesis
 MAIN_DROP = DROP | {"AnomalyVFM (our retrain)"}  # main-text zero-shot tables
@@ -82,7 +83,7 @@ def to_latex(lines: list[str], methods: list, name_col: str = "Dataset") -> str:
         nums = [value(v) for v in vals]
         top = max((n for n in nums if not math.isnan(n)), default=math.nan)
         out = []
-        for v, n in zip(vals, nums):
+        for v, n in zip(vals, nums, strict=True):
             c = latex_cell(v)
             if not math.isnan(n) and f"{n:.2f}" == f"{top:.2f}" and sum(not math.isnan(x) for x in nums) > 1:
                 c = re.sub(r"^(\d+\.\d+)", r"\\textbf{\1}", c)
@@ -139,7 +140,8 @@ def appendix(made: list[tuple[str, str, str]]) -> None:
 
 
 def datasets() -> None:
-    rows = list(csv.DictReader(open(ROOT / "ledgers" / "DATASETS.csv", newline="")))
+    with open(ROOT / "ledgers" / "DATASETS.csv", newline="") as fh:
+        rows = list(csv.DictReader(fh))
     out = ["\\begin{tabular}{llrrrcc}", "\\toprule",
            "Dataset & What is inspected & Classes & Normal & Defective & Masks & \\makecell{Normal training\\\\"
            "images (few-shot)} \\\\", "\\midrule"]
@@ -156,7 +158,8 @@ def datasets() -> None:
                        f"{'yes' if spec.has_train_normals else 'no'} \\\\")
     total_n = sum(int(r["test_normal"]) for r in rows)
     total_a = sum(int(r["test_anomalous"]) for r in rows)
-    out += ["\\midrule", f"Total (18) & & {sum(int(r['categories']) for r in rows)} & {total_n:,} & {total_a:,} & & \\\\",
+    n_cls = sum(int(r["categories"]) for r in rows)
+    out += ["\\midrule", f"Total (18) & & {n_cls} & {total_n:,} & {total_a:,} & & \\\\",
             "\\bottomrule", "\\end{tabular}", ""]
     (OUT / "datasets.tex").write_text("\n".join(out))
 
@@ -164,7 +167,7 @@ def datasets() -> None:
 def md_table(path: Path, heading: str) -> list[list[str]]:
     """The first markdown table after a heading (rows of cells, header first, separator dropped)."""
     text = path.read_text().splitlines()
-    start = next(i for i, l in enumerate(text) if l.startswith(heading))
+    start = next(i for i, line in enumerate(text) if line.startswith(heading))
     rows, inside = [], False
     for line in text[start + 1:]:
         if line.startswith("|"):
@@ -177,7 +180,8 @@ def md_table(path: Path, heading: str) -> list[list[str]]:
 
 
 def tex_text(s: str) -> str:
-    s = s.replace("≥", "$\\geq$").replace("→", "$\\rightarrow$").replace("±", "$\\pm$").replace("−", "$-$").replace("%", "\\%")
+    for a, b in (("≥", "$\\geq$"), ("→", "$\\rightarrow$"), ("±", "$\\pm$"), ("−", "$-$"), ("%", "\\%")):
+        s = s.replace(a, b)
     return re.sub(r"\*\*(.*?)\*\*", r"\\textbf{\1}", s)
 
 
@@ -243,7 +247,8 @@ def experiments() -> None:
 
 def bootstrap_counts() -> None:
     """Computed / significant paired I-AUROC differences per regime (thesis columns only) and skipped pairs."""
-    rows = list(csv.DictReader(open(ROOT / "benchmark" / "BOOTSTRAP.csv", newline="")))
+    with open(ROOT / "benchmark" / "BOOTSTRAP.csv", newline="") as fh:
+        rows = list(csv.DictReader(fh))
     keep = [r for r in rows if r["method_a"] not in DROP and r["method_b"] not in DROP]
     done = Counter(r["regime"] for r in keep if not r["note"])
     sig = Counter(r["regime"] for r in keep if not r["note"] and r["significant"] == "True")
@@ -276,7 +281,7 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
             for line in mr.table(sm, methods, metric, k, seeds, dss)[2:]:
                 parts = [c.strip() for c in line.strip().strip("|").split("|")]
                 row = parts[0].strip("*").replace(" §", "")
-                for col, cell in zip(names, parts[1:]):
+                for col, cell in zip(names, parts[1:], strict=True):
                     m = re.match(r"(\d+\.\d+)(?: ± (\d+\.\d+))?", cell.strip("*"))
                     if m:
                         put(f"{metric}|{tag}|{col}|{row}", m.group(1))
@@ -287,7 +292,8 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
             tag = {"zero-shot": "zs", "few-shot": f"fs{k}", "transductive": "td"}[regime]
             put(f"{metric}|boot|{tag}|{a}|{b}|{ds}", f"{diff:+.2f}")
             put(f"{metric}|boot|{tag}|{b}|{a}|{ds}", f"{-diff:+.2f}")
-    rows = list(csv.DictReader(open(ROOT / "benchmark" / "BOOTSTRAP.csv", newline="")))
+    with open(ROOT / "benchmark" / "BOOTSTRAP.csv", newline="") as fh:
+        rows = list(csv.DictReader(fh))
     for r in rows:
         if r["note"]:
             continue

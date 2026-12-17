@@ -64,7 +64,8 @@ def main() -> None:
                 missing += 1
                 print(f"NOT FOUND  {f.name:24s} {plain}")
             elif show_all:
-                print(f"found      {f.name:24s} {plain:>10s}  {where.relative_to(ROOT) if ROOT in where.parents else where}")
+                shown = where.relative_to(ROOT) if ROOT in where.parents else where
+                print(f"found      {f.name:24s} {plain:>10s}  {shown}")
     print(f"{missing} typed numbers not found in the sources")
 
 

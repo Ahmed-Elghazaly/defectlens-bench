@@ -63,21 +63,7 @@
 \newcommand{\eqnref}[1]{Equation~\eqref{#1}}
 \newcommand{\best}{$\blacklozenge$}  % significance mark, as in benchmark/RESULTS.md
 \newcommand{\OurModel}{AnomalyVFM-Ref}   % our model (the repository's V1)
-% diagram styles: frozen (blue), trained (orange), training-free computation (grey), data (white)
-\definecolor{frozenfill}{HTML}{DEEAF6}
-\definecolor{trainfill}{HTML}{FBE5D6}
-\definecolor{freefill}{HTML}{EDEDED}
-\tikzset{
-  every node/.style={font=\small},
-  blk/.style={draw=dlgray, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
-  frozen/.style={blk, fill=frozenfill},
-  trained/.style={blk, fill=trainfill},
-  free/.style={blk, fill=freefill},
-  data/.style={blk, fill=white},
-  outp/.style={blk, fill=white, draw=dlblue, thick},
-  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=dlgray},
-  lbl/.style={font=\footnotesize\itshape, text=dlgray, align=center},
-}
+\input{diagrams/styles}  % diagram colours and TikZ styles, shared with the slides
 \DeclareRobustCommand{\diagramlegend}{%
   \tikz[baseline=-0.6ex]\node[frozen,minimum height=3mm,minimum width=5mm]{};~frozen\quad
   \tikz[baseline=-0.6ex]\node[trained,minimum height=3mm,minimum width=5mm]{};~trained\quad

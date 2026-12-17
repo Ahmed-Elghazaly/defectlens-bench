@@ -57,6 +57,18 @@ Implementation and Results · 5 Conclusions and Second-Term Plan · References (
 | Qualitative figure | TODO in Ch4: MRAD-CLIP reproduction overviews (methods/mrad/results/1_reproduction/heatmaps/group_b/{btad,ksdd2}/overview_MRAD-CLIP.png, local); the stage-4 grids show FT+ / CLIP+ (left out) |
 | Compile + number check | TODO |
 
+## Presentation (owner, 2026-12-17)
+- Format: a claude.ai Slides deck (owner's choice over .pptx / Beamer), about 20 minutes (30 slides), one agenda
+  slide (no repeated objectives / agenda slides, unlike the reference deck), no speaker notes. Structure studied from
+  the reference deck in Downloads (title, objectives, agenda, numbered sections, thank-you, references).
+- Deck: https://claude.ai/artifact/V84eRmvv4P89F9EyGXvj83 (private to the owner until shared).
+- Built by presentation/make_deck.py from tables/values.tex, the method READMEs, ledgers/DATASETS.csv,
+  enhancements/README.md and benchmark/BOOTSTRAP.csv (no typed results); pictures in presentation/assets.json:
+  diagrams rendered from diagrams/*.tex by data/render_diagrams.py (shared styles in diagrams/styles.tex), charts
+  from data/make_figures.py with FIG_STYLE=slides (sans-serif, larger text), MRAD-CLIP maps from figures/.
+- Rebuild after any change: make_tables.py, then the slide charts and diagrams (upload the changed pictures and update
+  assets.json), then make_deck.py OUT and publish OUT/project to the deck.
+
 ## Facts and where they come from (use these, nothing from memory)
 - Datasets (sizes, masks, licences): ledgers/DATASETS.csv.
 - Reproduction vs paper: methods/{anomalyvfm,adaptclip,mrad,subspacead}/README.md section 3 (paper numbers are

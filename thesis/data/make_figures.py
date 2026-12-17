@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import csv
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -29,15 +30,23 @@ sys.path.insert(0, str(ROOT / "benchmark"))
 import make_results as mr  # noqa: E402
 
 OUT = ROOT / "thesis" / "figures"
+# FIG_STYLE=slides: the same charts in a sans-serif face for the presentation deck, written to FIG_OUT
+SLIDES = os.environ.get("FIG_STYLE") == "slides"
+if SLIDES:
+    OUT = Path(os.environ["FIG_OUT"])
 MODEL = "AnomalyVFM-Ref"
 COLOR = {"AdaptCLIP": "#257de0", "AnomalyVFM": "#f47230", "MRAD": "#00b894", "SubspaceAD": "#f2a600",
          MODEL: "#6a4ce2"}
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 plt.rcParams.update({
-    "font.family": "serif", "font.serif": ["Times New Roman", "Nimbus Roman", "Times", "DejaVu Serif"],
+    "font.family": "sans-serif" if SLIDES else "serif",
+    "font.serif": ["Times New Roman", "Nimbus Roman", "Times", "DejaVu Serif"],
+    "font.sans-serif": ["Inter", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
     "mathtext.fontset": "stix", "font.size": 9, "axes.titlesize": 9.5, "axes.labelsize": 9,
     "xtick.labelsize": 8.5, "ytick.labelsize": 8.5, "legend.fontsize": 8.5, "pdf.fonttype": 42,
     "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2, "text.color": INK,
+    **({"font.size": 11.5, "axes.titlesize": 12, "axes.labelsize": 11.5, "xtick.labelsize": 11,
+        "ytick.labelsize": 11, "legend.fontsize": 11} if SLIDES else {}),  # slides: read from a distance
     "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID,
     "grid.linewidth": 0.6, "axes.axisbelow": True, "legend.frameon": False,
 })
@@ -51,7 +60,7 @@ def cells(sm: dict, methods: list, metric: str, shots: int, seeds, dss) -> dict[
     out = {}
     for line in lines[2:]:
         parts = [c.strip() for c in line.strip().strip("|").split("|")]
-        out[parts[0].strip("*").replace(" §", "")] = dict(zip(names, parts[1:]))
+        out[parts[0].strip("*").replace(" §", "")] = dict(zip(names, parts[1:], strict=True))
     return out
 
 
@@ -74,7 +83,7 @@ def fewshot_curve(sm: dict) -> None:
     series = [("AdaptCLIP", "AdaptCLIP", "AdaptCLIP", "o", "-"), ("SubspaceAD", "SubspaceAD", None, "s", "-"),
               (MODEL, "V1", "V1", "D", "--"), (f"{MODEL} + add-on", "V1 + add-on", None, "D", "-")]
     fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.7))
-    for ax, metric in zip(axes, ("I-AUROC", "P-AUROC")):
+    for ax, metric in zip(axes, ("I-AUROC", "P-AUROC"), strict=True):
         for label, col, zcol, marker, ls in series:
             ks, ys, es = [], [], []
             if zcol is not None:
@@ -88,7 +97,8 @@ def fewshot_curve(sm: dict) -> None:
                         mfc="white" if ls == "--" else hue, mec=hue, label=label)
         ax.set_xticks([0, 1, 2, 4])
         ax.set_xlabel("good photos per class, $k$")
-        ax.set_title(f"{'Image' if metric == 'I-AUROC' else 'Pixel'} AUROC (%), mean of 6 industrial sets")
+        name = f"{'Image' if metric == 'I-AUROC' else 'Pixel'} AUROC (%)"
+        ax.set_title(name if SLIDES else f"{name}, mean of 6 industrial sets")  # slides: the caption says which sets
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout(w_pad=2.0, rect=(0, 0.08, 1, 1))
@@ -106,9 +116,9 @@ def zeroshot_groups(sm: dict) -> None:
               ("P-AUROC", "Medical, pixel-level (7)", "Pixel AUROC (%)\nmedical, 7 sets")]
     tabs = {m: cells(sm, mr.ZERO_SHOT, m, 0, None, tuple(mr.DATASETS)) for m in ("I-AUROC", "P-AUROC")}
     fig, axes = plt.subplots(1, 4, figsize=(6.4, 2.5), sharey=True)
-    for ax, (metric, group, title) in zip(axes, panels):
+    for ax, (metric, group, title) in zip(axes, panels, strict=True):
         vals = [mean_sd(tabs[metric][group][c])[0] for _, c, _ in cols]
-        for i, ((name, _, marker), v) in enumerate(zip(cols, vals)):
+        for i, ((name, _, marker), v) in enumerate(zip(cols, vals, strict=True)):
             hue = COLOR["MRAD"] if name.startswith("MRAD") else COLOR[MODEL if name.startswith(MODEL) else name]
             ax.scatter([v], [i], s=34, color=hue, marker=marker, edgecolor="white", lw=0.8, zorder=3)
             ax.text(v + 0.9, i, f"{v:.1f}", va="center", ha="left", fontsize=7.5, color=INK)
@@ -124,11 +134,12 @@ def zeroshot_groups(sm: dict) -> None:
 
 def bootstrap_forest() -> None:
     """Paired I-AUROC differences (our model + add-on minus a rival) with 95 % bootstrap intervals, k = 1 and 4."""
-    rows = list(csv.DictReader(open(ROOT / "benchmark" / "BOOTSTRAP.csv", newline="")))
+    with open(ROOT / "benchmark" / "BOOTSTRAP.csv", newline="") as fh:
+        rows = list(csv.DictReader(fh))
     core = [d for d in mr.CORE_FEW_SHOT]
     rivals = [("AdaptCLIP", "o"), ("SubspaceAD", "s")]
     fig, axes = plt.subplots(1, 2, figsize=(6.3, 2.6), sharey=True)
-    for ax, k in zip(axes, (1, 4)):
+    for ax, k in zip(axes, (1, 4), strict=True):
         for j, (rival, marker) in enumerate(rivals):
             for i, ds in enumerate(core):
                 hit = [r for r in rows if r["regime"] == "few-shot" and int(r["shots"]) == k and r["dataset"] == ds
@@ -145,12 +156,12 @@ def bootstrap_forest() -> None:
                            label=f"minus {rival}" if i == 0 else None)
         ax.axvline(0, color=INK2, lw=0.9)
         ax.set_title(f"$k = {k}$ good photo{'s' if k > 1 else ''}")
-        ax.set_xlabel("difference in image AUROC (points)")
+        ax.set_xlabel("AUROC difference (points)" if SLIDES else "difference in image AUROC (points)")
         ax.grid(axis="y", visible=False)
     axes[0].set_yticks(range(len(core)), [mr.DATASETS[d].name for d in core])
     axes[0].invert_yaxis()
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, [f"{MODEL} + add-on {l}" for l in labels], loc="lower center", ncol=2,
+    fig.legend(handles, [f"{MODEL} + add-on {lab}" for lab in labels], loc="lower center", ncol=2,
                bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout(w_pad=1.5, rect=(0, 0.08, 1, 1))
     save(fig, "bootstrap_forest.pdf")
