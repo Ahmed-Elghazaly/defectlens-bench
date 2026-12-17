@@ -5,7 +5,7 @@ Why: the slides must say exactly what the thesis says. Every benchmark number co
 tables, dataset counts from ledgers/DATASETS.csv and the protocol, experiment outcomes from enhancements/README.md,
 and bootstrap counts from benchmark/BOOTSTRAP.csv; nothing on a slide is a typed result.
 Owner decisions (2026-12-17): a claude.ai deck, about 20 minutes, one agenda slide (no repeated objectives / agenda
-slides), no speaker notes.
+slides), no speaker notes; plain numbered titles and factual wording, no taglines or informal phrases.
 Output: OUT/project/{deck.json, deck.css, slides/<id>.html}, published with the artifact tools (assets.json holds the
 uploaded pictures' addresses).
 Usage (repo root): PYTHONPATH=src uv run --no-project --python 3.12 --with numpy --with scipy --with scikit-learn
@@ -69,8 +69,8 @@ def img(name: str, height: int, max_width: int = 1664, alt: str = "") -> str:
             f'style="width:{w}px;height:{height}px;object-fit:contain">')
 
 
-def head(eyebrow: str, title: str) -> str:
-    return f'<p class="eyebrow">{e(eyebrow)}</p>\n<h2>{e(title)}</h2>'
+def head(title: str) -> str:
+    return f"<h2>{e(title)}</h2>"
 
 
 def foot() -> str:
@@ -154,29 +154,29 @@ def marked(metric: str, regime: str, k: int, column: str) -> list[str]:
 
 
 def experiments() -> dict[str, list[str]]:
-    groups: dict[str, list[str]] = {"Worked": [], "Did not work": [], "Other": []}
-    short = {"EXP-T0-fusion": "Fixed mix with SubspaceAD", "EXP-T0b-gated": "Gated mix",
-             "EXP-V1-goodphoto": f"{MODEL} on development sets", "EXP-V1b-confirm": f"{MODEL} on held-out sets",
-             "EXP-V2-maps": "Sharper zero-shot maps", "EXP-V1c-pack": "Test-time pack of views",
-             "EXP-V1p-probe": "Probe of unused evidence (measured)", "EXP-V1d-rawhead, EXP-V1e-w1b": "Learned residual heads",
-             "EXP-W0-flownomaly": "Flownomaly referee (not finished)", "EXP-V1f-cal": "Add-on with calibration",
-             "EXP-V1g-scorers": "Other papers’ scorers", "EXP-V1h-extra-scores": "Two extra scores (tiny gain)",
-             "EXP-V1j-zt-addon": "Add-on, transductive"}
+    groups: dict[str, list[str]] = {"Passed": [], "Failed": [], "Other": []}
+    short = {"EXP-T0-fusion": "Fixed-weight fusion with SubspaceAD", "EXP-T0b-gated": "Agreement-gated fusion",
+             "EXP-V1-goodphoto": "Compare block, development sets", "EXP-V1b-confirm": "Compare block, held-out sets",
+             "EXP-V2-maps": "Sharper zero-shot maps", "EXP-V1c-pack": "Test-time augmentation",
+             "EXP-V1p-probe": "Diagnostic probe (measurement only)", "EXP-V1d-rawhead, EXP-V1e-w1b": "Learned heads on the residuals",
+             "EXP-W0-flownomaly": "Flownomaly re-run (not finished)", "EXP-V1f-cal": "Residual add-on with calibration",
+             "EXP-V1g-scorers": "Other training-free scorers", "EXP-V1h-extra-scores": "Two additional scores (small gain)",
+             "EXP-V1j-zt-addon": "Residual add-on, transductive"}
     for rid, _, _ in mt.md_table(ROOT / "enhancements" / "README.md", "## 2.")[1:]:
         outcome = mt.IDEAS[rid][1]
-        g = "Worked" if outcome.startswith("Pass") else ("Did not work" if outcome.startswith("Fail") else "Other")
+        g = "Passed" if outcome.startswith("Pass") else ("Failed" if outcome.startswith("Fail") else "Other")
         groups[g].append(short[rid])
     return groups
 
 
 # ----------------------------------------------------------------------------------------------- the slides
 def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
-    """[(id, html, section key)] in order, and the section descriptions."""
+    """[(id, html, section key)] in order, and the section descriptions. Owner 2026-12-17: plain, numbered titles as
+    in the supervisor's reference deck, factual sentences only (no taglines, questions or informal phrases)."""
     S: list[tuple[str, str, str]] = []
-    secs = {"s0": "Title and agenda", "s1": "Introduction: the problem, the settings and what we did",
-            "s2": "Background: metrics, datasets and foundation models",
-            "s3": "The four reproduced methods and our enhanced model",
-            "s4": "Benchmark and results in the three settings", "s5": "Conclusions, limitations and the plan"}
+    secs = {"s0": "Title and agenda", "s1": "1. Introduction", "s2": "2. Background and Related Work",
+            "s3": "3. The Four Methods and Our Enhanced Model", "s4": "4. Benchmark, Implementation and Results",
+            "s5": "5. Conclusions and Second-Term Plan"}
 
     def add(sid, body, sec, cls=""):
         if "</h2>" in body:  # the body below the title is centred in the space left (the title stays at the top)
@@ -184,178 +184,165 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
             body = body[:i] + '\n<div class="body">' + body[i:] + "\n</div>"
         S.append((sid, slide(sid, body + ("\n" + foot() if cls != "dark cover" else ""), cls), sec))
 
-    # 1 cover
-    add("cover", f"""<p class="eyebrow light">Graduation project · First-term report</p>
+    def bullets(items: list[str]) -> str:
+        return '<ul class="lst">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+    # title and agenda
+    add("cover", f"""<p class="kicker">Graduation Project – First-Term Report</p>
 <h1>{e(TITLE)}</h1>
-<p class="sub">Four methods reproduced · one shared benchmark · our enhanced model</p>
 <div class="spacer"></div>
-<p class="who"><b>Presented by</b> [Member Name 1], [Member Name 2], [Member Name 3], [Member Name 4]</p>
-<p class="who"><b>Supervised by</b> [Supervisor Name 1], [Supervisor Name 2]</p>
-<p class="who">[University Name] · [Faculty of Engineering] · [Department Name] · [Month Year]</p>""", "s0", "dark cover")
+<p class="who"><b>Presented by:</b> [Member Name 1], [Member Name 2], [Member Name 3], [Member Name 4]</p>
+<p class="who"><b>Supervised by:</b> [Supervisor Name 1], [Supervisor Name 2]</p>
+<p class="who">[University Name], [Faculty of Engineering], [Department Name] – [Month Year]</p>""", "s0", "dark cover")
 
-    # 2 agenda
-    rows = [("1", "Introduction", "the problem, three settings, what we did"),
-            ("2", "Background", "how detection is measured, datasets, foundation models"),
-            ("3", "Methods", "AdaptCLIP, AnomalyVFM, MRAD, SubspaceAD and our model"),
-            ("4", "Benchmark and results", "reproduction, one evaluator, statistics, results"),
-            ("5", "Conclusions and plan", "the best models, limitations, the second term")]
-    items = "\n".join(f'<div class="ag"><p class="agn">{n}</p><div class="agt"><h3>{e(t)}</h3>'
-                      f'<p class="ct">{e(d)}</p></div></div>' for n, t, d in rows)
-    add("agenda", f'{head("Overview", "Agenda")}\n<div class="agl">\n{items}\n</div>', "s0")
+    chapters = ["Introduction", "Background and Related Work", "The Four Methods and Our Enhanced Model",
+                "Benchmark, Implementation and Results", "Conclusions and Second-Term Plan"]
+    items = "\n".join(f'<div class="ag"><p class="agn">{n}.</p><h3>{e(t)}</h3></div>' for n, t in enumerate(chapters, 1))
+    add("agenda", f'{head("Agenda")}\n<div class="agl">\n{items}\n</div>', "s0")
 
-    # ---- 1 Introduction
-    add("problem", f"""{head("1 · Introduction", "Finding defects without photos of defects")}
-<p class="lead">Defects are rare and varied, so a factory cannot collect enough defective photos to train a classifier. <b>Anomaly detection</b> learns what normal looks like and flags whatever deviates.</p>
-{cards([("Anomaly score", "One number per photo: <b>is it defective?</b> Used to accept or reject the part."),
-        ("Anomaly map", "One value per pixel: <b>where is the defect?</b> Used to explain the decision.")], 2)}
-<p class="lead">Since 2023, <b>vision foundation models</b> (CLIP, DINOv2, RADIO) let a detector work on a product it was never trained on, with no or only a few normal photos.</p>""", "s1")
+    # 1 Introduction
+    add("problem", f"""{head("1.1 Problem Statement")}
+<p class="lead">Defects are rare and varied, so enough defective images to train a classifier are usually not available. Anomaly detection models only what normal parts look like and flags deviations from it.</p>
+{cards([("Anomaly score", "One value per image: is the part defective? Used to accept or reject it."),
+        ("Anomaly map", "One value per pixel: where is the defect? Used to localise and explain it.")], 2)}
+<p class="lead">Detectors built on vision foundation models (CLIP, DINOv2, RADIO) can be applied to products they were not trained on, with no normal images of the product or only a few.</p>""", "s1")
 
-    add("settings", f"""{head("1 · Introduction", "Three settings: what the method may see")}
-<div class="figbox">{img("settings", 540, alt="The three settings: zero-shot, few-shot with k good photos, and transductive with the unlabelled test photos")}</div>
-<p class="cap">Every setting returns an anomaly score and an anomaly map. Few-shot uses k = 1, 2, 4 good photos, averaged over three fixed draws.</p>""", "s1")
+    add("settings", f"""{head("1.2 Evaluation Settings")}
+<div class="figbox">{img("settings", 520, alt="The three settings: zero-shot, few-shot with k good photos, and transductive with the unlabelled test images")}</div>
+<p class="cap">Few-shot: k = 1, 2 or 4 normal training images of the product (good photos), averaged over three fixed random draws. Transductive: the unlabelled test images of the product are available.</p>""", "s1")
 
-    add("whybench", f"""{head("1 · Introduction", "Published numbers cannot be compared directly")}
-{cards([("Different metric code", "AdaptCLIP’s “AP” is a trapezoid area under its precision–recall curve, up to 3.5 points below average precision."),
-        ("Different map sizes", "AUPRO moves by about 17 points on Kvasir and TN3K between maps scored at 518 and at 256 pixels."),
-        ("Different test data", "KolektorSDD is tested on 399 whole images by some methods and on 340 cut strips by others."),
-        ("Different draws, no uncertainty", "Few-shot results depend on which good photos are drawn, and papers report single numbers.")], 2)}""", "s1")
+    add("whybench", f"""{head("1.3 Motivation")}
+<p class="lead">The published results of recent methods cannot be compared directly:</p>
+{cards([("Different evaluation code", "AdaptCLIP’s evaluator reports as “AP” a trapezoidal area under the precision–recall curve, up to 3.5 points below average precision."),
+        ("Different map resolution", "Scoring the same maps at 256 instead of 518 pixels changes AUPRO by about 17 points on Kvasir and TN3K."),
+        ("Different test data", "KolektorSDD is evaluated on 399 whole images in some papers and on 340 cut strips in others."),
+        ("Different reference images", "Few-shot results depend on which normal images are drawn, and papers report single values without confidence intervals.")], 2)}""", "s1")
 
-    add("didwhat", f"""{head("1 · Introduction", "What we did this term")}
-{cards([("Reproduced 4 methods", "AdaptCLIP, AnomalyVFM and MRAD from their official code; SubspaceAD as our own implementation."),
-        ("Built one benchmark", "One evaluator, 14 metrics, 18 datasets, fixed test lists, the same good photos, paired bootstrap."),
-        (MODEL, "AnomalyVFM that also reads good photos, plus a training-free residual add-on."),
-        ("Recorded everything", "Each experiment had a rule written before it ran; failures are reported too.")], 4)}""", "s1")
+    add("didwhat", f"""{head("1.4 Contributions")}
+{cards([("Reproduction", "AdaptCLIP, AnomalyVFM and MRAD from their official code; SubspaceAD re-implemented by our team."),
+        ("Unified benchmark", "One evaluator (14 metrics), 18 datasets, fixed test lists, identical reference images and paired bootstrap tests."),
+        (MODEL, "AnomalyVFM extended to use any number of good photos, with a training-free residual add-on."),
+        ("Findings", "Differences in metric definitions, map resolution and test data that change published results.")], 4)}""", "s1")
 
-    # ---- 2 Background
-    add("metrics", f"""{head("2 · Background", "How detectors are measured")}
-{cards([("Image AUROC · main metric", "The chance that a random defective photo scores above a random normal one: 100 % is perfect, 50 % a coin flip."),
-        ("Pixel AUROC and pixel AP", "The same idea over all pixels of a class. AP is much stricter, because defects cover few pixels."),
-        ("AUPRO", "Gives every defect region the same weight, however small, up to a 30 % false-positive rate.")], 3)}
-<p class="cap">All metrics are threshold-free and averaged over the classes of each dataset. Image metrics need normal test photos; pixel metrics need masks.</p>""", "s2")
+    # 2 Background
+    add("metrics", f"""{head("2.1 Evaluation Metrics")}
+{cards([("Image AUROC (main metric)", "Probability that a randomly chosen defective image scores higher than a randomly chosen normal image (100 % = perfect ranking, 50 % = random)."),
+        ("Pixel AUROC and pixel AP", "The same measures computed over all pixels of a class; AP is stricter because defects cover few pixels."),
+        ("AUPRO", "Area under the per-region-overlap curve up to a 30 % false-positive rate; every defect region counts equally.")], 3)}
+<p class="cap">All metrics are threshold-free and averaged over the classes of each dataset. Image metrics need normal test images; pixel metrics need masks.</p>""", "s2")
 
     d = dataset_facts()
-    add("datasets", f"""{head("2 · Background", "18 public test datasets")}
+    add("datasets", f"""{head("2.2 Datasets")}
 <div class="two">
 <div class="card"><h3>Industrial ({len(d["industrial"])})</h3><p class="ct">{e(", ".join(d["industrial"]))}</p></div>
 <div class="card"><h3>Medical ({len(d["medical"])})</h3><p class="ct">{e(", ".join(d["medical"]))}</p></div>
 </div>
-<div class="nums">
-<div class="num"><p class="big">{d["classes"]}</p><p class="ct">product classes</p></div>
-<div class="num"><p class="big">{d["normal"]:,}</p><p class="ct">normal test photos</p></div>
-<div class="num"><p class="big">{d["defective"]:,}</p><p class="ct">defective test photos</p></div>
-<div class="num"><p class="big">{len(d["fewshot"])}</p><p class="ct">sets with normal training photos (few-shot)</p></div>
-</div>""", "s2")
+{bullets([f"{d['classes']} classes; {d['normal']:,} normal and {d['defective']:,} defective test images",
+          f"{len(d['fewshot'])} datasets have normal training images; only these are used for the few-shot comparisons"])}""", "s2")
 
-    add("vfm", f"""{head("2 · Background", "Built on vision foundation models")}
-{cards([("CLIP", "Trained to match images with captions, so its features can be compared with text such as “a damaged object”."),
-        ("DINOv2", "Trained without labels or text; its patch features keep fine spatial detail."),
-        ("RADIO", "Distilled from several teachers, among them CLIP and DINOv2, into one network.")], 3)}
-<p class="lead">Fully retraining such a model needs far more data. <b>LoRA / DoRA adapters</b> freeze its weights and learn a small low-rank correction instead.</p>""", "s2")
+    add("vfm", f"""{head("2.3 Vision Foundation Models")}
+{cards([("CLIP", "Image–text model trained on image–caption pairs; its features can be compared with text prompts such as “a photo of a damaged object”."),
+        ("DINOv2", "Self-supervised image model trained without labels or text; its patch features preserve fine spatial detail."),
+        ("RADIO", "Distilled from several teacher models, including CLIP and DINOv2, into one network.")], 3)}
+<p class="lead">Adapters (LoRA, DoRA): the pre-trained weights stay frozen and only a small low-rank update is trained.</p>""", "s2")
 
-    # ---- 3 Methods
+    # 3 Methods
     table = """<table class="tbl">
 <tr><th style="width:15%">Method</th><th style="width:19%">Backbone (frozen)</th><th style="width:26%">What is trained</th><th style="width:24%">Training data</th><th style="width:16%">Settings</th></tr>
 <tr><td><b>AdaptCLIP</b></td><td>CLIP ViT-L/14, 518 px</td><td>visual, textual and prompt-query adapters</td><td>one auxiliary dataset with masks</td><td>zero-, few-shot</td></tr>
-<tr><td><b>AnomalyVFM</b></td><td>RADIOv2.5 ViT-L/16, 768 px</td><td>low-rank adapters, decoder, image head</td><td>synthetic defect photos only</td><td>zero-shot</td></tr>
+<tr><td><b>AnomalyVFM</b></td><td>RADIOv2.5 ViT-L/16, 768 px</td><td>low-rank adapters, decoder, image head</td><td>synthetic defect images only</td><td>zero-shot</td></tr>
 <tr><td><b>MRAD</b></td><td>CLIP ViT-L/14, 518 px</td><td>nothing (TF); two projections (FT); prompts (CLIP)</td><td>one auxiliary dataset with masks</td><td>zero-shot</td></tr>
 <tr><td><b>SubspaceAD</b></td><td>DINOv2-G, 672 px</td><td>nothing</td><td>none</td><td>few-shot, transductive</td></tr>
 </table>"""
-    add("methods", f"""{head("3 · Methods", "Four recent methods, four different ideas")}
+    add("methods", f"""{head("3.1 The Four Reproduced Methods")}
 {table}
-<p class="cap">Venues: AdaptCLIP (AAAI 2026), AnomalyVFM (CVPR 2026), MRAD (ICLR 2026), SubspaceAD (CVPR 2026).</p>""", "s3")
+<p class="cap">AdaptCLIP (AAAI 2026), AnomalyVFM (CVPR 2026), MRAD (ICLR 2026), SubspaceAD (CVPR 2026).</p>""", "s3")
 
-    legend = '<p class="cap">Blue: frozen · orange: trained · grey: computed, no training.</p>'
-    for sid, title, pic, idea, tf in [
-        ("adaptclip", "AdaptCLIP: three small adapters around a frozen CLIP", "adaptclip",
-         "Learn to compare a test photo with good photos, on top of a frozen CLIP.",
-         "<b>Trained:</b> visual, textual and prompt-query adapters, 15 epochs on MVTec AD or VisA. "
-         "<b>Frozen:</b> CLIP ViT-L/14 image and text encoders, 518 px."),
-        ("anomalyvfm", "AnomalyVFM: tuned on synthetic defects only", "anomalyvfm",
-         "An image generator paints defects into normal photos; no photo of any test product is used.",
-         "<b>Trained:</b> low-rank adapters (DoRA in the released code), a conv decoder and an image head. "
-         "<b>Frozen:</b> RADIOv2.5 ViT-L/16 at 768 px."),
-        ("mrad", "MRAD: classify by retrieval from a labelled memory", "mrad",
-         "A feature that resembles remembered defects is probably a defect.",
-         "<b>Trained:</b> nothing (TF), two projections W<sub>q</sub>, W<sub>k</sub> (FT), or text prompts (CLIP). "
-         "<b>Frozen:</b> CLIP ViT-L/14 at 518 px and the memory."),
-        ("subspacead", "SubspaceAD: a PCA model of normal patches", "subspacead",
-         "Normal patches lie near a linear subspace; a defect falls outside it.",
-         "<b>Trained:</b> nothing; the PCA is fitted in closed form, keeping 99 % of the variance. "
-         "<b>Frozen:</b> DINOv2-G at 672 px, layers 22–28 averaged.")]:
-        add(sid, f"""{head("3 · Methods", title)}
+    legend = '<p class="cap">Colours: blue = frozen, orange = trained, grey = fixed computation.</p>'
+    for sid, title, pic, method, tf in [
+        ("adaptclip", "3.2 AdaptCLIP", "adaptclip",
+         "Three small adapters on a frozen CLIP: visual and textual adapters for zero-shot use, and a prompt-query adapter that compares the test image with good photos.",
+         "<b>Trained:</b> the three adapters, 15 epochs on MVTec AD or VisA. <b>Frozen:</b> CLIP ViT-L/14 image and text encoders, 518 px."),
+        ("anomalyvfm", "3.3 AnomalyVFM", "anomalyvfm",
+         "A frozen RADIO model is adapted with low-rank adapters, a decoder and an image head, trained only on synthetic defect images generated with FLUX.",
+         "<b>Trained:</b> the adapters (DoRA in the released code), the decoder and the image head. <b>Frozen:</b> RADIOv2.5 ViT-L/16, 768 px."),
+        ("mrad", "3.4 MRAD", "mrad",
+         "A memory of normal and anomalous CLIP features is built from an auxiliary dataset; each test patch is scored by soft retrieval from this memory.",
+         "<b>Trained:</b> nothing (TF), two projections W<sub>q</sub>, W<sub>k</sub> (FT), or text prompts (CLIP). <b>Frozen:</b> CLIP ViT-L/14, 518 px, and the memory."),
+        ("subspacead", "3.5 SubspaceAD", "subspacead",
+         "A PCA subspace is fitted to the patch features of the good photos; each test patch is scored by its reconstruction error.",
+         "<b>Trained:</b> nothing; the PCA is computed in closed form and keeps 99 % of the variance. <b>Frozen:</b> DINOv2-G, 672 px, layers 22–28 averaged.")]:
+        add(sid, f"""{head(title)}
 <div class="side">
 <div class="sidefig"><div class="figbox">{img(pic, 520, 1150, alt=title)}</div>{legend}</div>
-<div class="sidecards">{card("Idea", idea, "card small")}{card("Trained and frozen", tf, "card small")}</div>
+<div class="sidecards">{card("Method", method, "card small")}{card("Trained / frozen", tf, "card small")}</div>
 </div>""", "s3")
 
-    add("ourmodel", f"""{head("3 · Our model", f"{MODEL}: AnomalyVFM that also reads good photos")}
-<div class="figbox">{img("ref", 390, alt=f"{MODEL}: good photos and the test photo pass through the encoder; a trained compare block corrects the tokens; an add-on adds a residual to the score")}</div>
-{cards([("Compare block", "Finds each test token’s nearest good-photo token and turns the difference into a correction for the decoder."),
-        ("Training", "AnomalyVFM’s released recipe from the start, on its 6,400 synthetic samples; 30 % of samples get no good photo."),
-        ("One model for every k", "With k = 0 the block is skipped, so the model also works with no good photo.")], 3, "card small")}""", "s3")
+    add("ourmodel", f"""{head(f"3.6 Our Model: {MODEL}")}
+<div class="figbox">{img("ref", 390, alt=f"{MODEL}: good photos and the test image pass through the encoder; a trained compare block corrects the tokens; an add-on adds a residual to the score")}</div>
+{cards([("Compare block", "For each test token, the nearest good-photo token is found; their difference becomes a correction for the decoder."),
+        ("Training", "AnomalyVFM’s released training recipe on the same 6,400 synthetic samples; 30 % of the samples have no good photo."),
+        ("Without good photos", "With k = 0 the compare block is skipped, so the same model also works zero-shot.")], 3, "card small")}""", "s3")
 
-    add("addon", f"""{head("3 · Our model", "The residual add-on and transductive references")}
-{cards([("Why it was needed", "After training, the two image weights were only 0.0093 and 0.0076: the comparison barely reached the image score."),
-        ("Residual add-on (no training)", "r = mean of the worst 1 % of block-12 residuals. Score = logit + 0.5 r with one good photo; + 0.25 r / μ<sub>loo</sub> with two or more."),
-        ("Transductive references", "No good photo? Use the 8 test photos the model finds most normal, never the photo itself, as references.")], 3)}
-<p class="cap">The add-on weights were chosen on MPDD and VisA and frozen before the benchmark runs.</p>""", "s3")
+    add("addon", f"""{head(f"3.6 Our Model: {MODEL} (cont’d)")}
+{cards([("Motivation", "After training, the weights of the comparison features in the image score were only 0.0093 and 0.0076, so good photos hardly changed the image score."),
+        ("Residual add-on (no training)", "r = mean of the largest 1 % of block-12 nearest-match residuals. Score = logit + 0.5 r for k = 1, and logit + 0.25 r / μ<sub>loo</sub> for k ≥ 2."),
+        ("Transductive references", "Without good photos, the 8 test images with the lowest k = 0 score (never the test image itself) are used as references.")], 3)}
+<p class="cap">The add-on weights were chosen on MPDD and VisA and fixed before the benchmark runs.</p>""", "s3")
 
-    # ---- 4 Benchmark and results
+    # 4 Benchmark and results
     rows_r = repro()
+    gap = max(rows_r, key=lambda r: float(r[2].split()[0]) - float(r[3].split()[0]))
+    gap_pts = float(gap[2].split()[0]) - float(gap[3].split()[0])
     trs = "\n".join(f"<tr><td><b>{e(m)}</b></td><td>{e(s)}</td><td>{e(p)}</td><td>{e(o)}</td></tr>" for m, s, p, o in rows_r)
-    add("repro", f"""{head("4 · Benchmark and results", "Our runs reproduce the papers closely")}
+    add("repro", f"""{head("4.1 Reproduction Results")}
 <table class="tbl">
 <tr><th style="width:17%">Method</th><th style="width:33%">Test set and setting</th><th style="width:24%">Paper (reported)</th><th style="width:26%">Ours (measured)</th></tr>
 {trs}
 </table>
-<p class="cap">Image AUROC (%), each method’s own evaluator. AnomalyVFM’s paper table differs from its authors’ own result files, which the released checkpoint matches. The largest gap is MRAD-FT on VisA (one training run).</p>""", "s4")
+<p class="cap">Image AUROC (%), each method’s own evaluator. AnomalyVFM’s paper table differs from the authors’ released result files, which the released checkpoint matches. The largest gap is {e(gap[0])} on {e(gap[1].split(",")[0])} ({gap_pts:.1f} points below the paper).</p>""", "s4")
 
-    add("pipeline", f"""{head("4 · Benchmark and results", "One evaluator for every method")}
+    add("pipeline", f"""{head("4.2 Unified Benchmark")}
 <div class="figbox">{img("pipeline", 330, alt="The benchmark pipeline: each method's scores and maps go through one evaluator and parity checks")}</div>
-<div class="nums">
-<div class="num"><p class="big">14</p><p class="ct">metrics, each tested against a reference</p></div>
-<div class="num"><p class="big">18</p><p class="ct">datasets with fixed test lists</p></div>
-<div class="num"><p class="big">3 × 3</p><p class="ct">standard draws: k = 1, 2, 4; seeds 10, 20, 30</p></div>
-<div class="num"><p class="big">256 px</p><p class="ct">every map scored at one size</p></div>
-</div>
-<p class="cap">Parity: re-scoring gives back each method’s own recorded numbers (for example all 720 SubspaceAD results exactly).</p>""", "s4")
+{bullets(["Evaluator: 14 metrics, each tested against a reference implementation",
+          "Test data: 18 datasets with fixed test lists, labels and masks",
+          "Few-shot references: the same draws for every method (k = 1, 2, 4; seeds 10, 20, 30)",
+          "Maps: all scored at 256 × 256 pixels",
+          "Parity: re-scoring reproduces each method’s recorded results (for example all 720 SubspaceAD results)"])}""", "s4")
 
     n_pairs, n_sig = boot_counts()
-    add("stats", f"""{head("4 · Benchmark and results", "Is a difference real? A paired bootstrap")}
-<div class="two">
-<div class="card"><h3>How it works</h3><p class="ct">Resample the test images of each class 1,000 times (normal and defective separately), score both methods on the same resample, and take the 95 % interval of the difference.</p><p class="ct">A difference counts as <b>significant</b> only when its interval excludes zero.</p></div>
-<div class="nums col">
-<div class="num"><p class="big">{n_pairs}</p><p class="ct">paired image-AUROC comparisons</p></div>
-<div class="num"><p class="big">{n_sig}</p><p class="ct">significant</p></div>
-</div>
-</div>
-<p class="cap">◆ in the thesis tables marks a result significantly above every other method in its row.</p>""", "s4")
+    add("stats", f"""{head("4.3 Statistical Testing")}
+<div class="card"><h3>Paired, stratified bootstrap</h3><p class="ct">The test images of each class are resampled 1,000 times, normal and defective images separately. Both methods are scored on the same resamples, and the 2.5th and 97.5th percentiles of the differences give a 95 % confidence interval.</p><p class="ct">A difference is called significant only when its interval excludes zero.</p></div>
+{bullets([f"{n_pairs} paired comparisons of image AUROC between the methods; {n_sig} are significant",
+          "The intervals reflect test-image sampling only; the spread over the three few-shot draws is reported as a standard deviation"])}""", "s4")
 
-    add("zeroshot", f"""{head("4 · Results · zero-shot", "AnomalyVFM leads the image level, MRAD-FT the industrial maps")}
-<div class="figbox">{img("zeroshot_groups", 540, alt="Zero-shot group means of image and pixel AUROC for each method")}</div>
-<p class="cap">Mean of 6 core industrial sets, image AUROC: AnomalyVFM {pct(v(f"I-AUROC|zs|AnomalyVFM (released)|{CORE}"))}, {MODEL} (no photo) {pct(v(f"I-AUROC|zs|V1|{CORE}"))}, AdaptCLIP {pct(v(f"I-AUROC|zs|AdaptCLIP|{CORE}"))}. Pixel AUROC: MRAD-FT {pct(v(f"P-AUROC|zs|MRAD-FT|{CORE}"))}.</p>""", "s4")
+    add("zeroshot", f"""{head("4.4 Zero-Shot Results")}
+<div class="figbox">{img("zeroshot_groups", 500, alt="Zero-shot group means of image and pixel AUROC for each method")}</div>
+{bullets([f"Image AUROC, 6 core industrial sets: AnomalyVFM {pct(v(f'I-AUROC|zs|AnomalyVFM (released)|{CORE}'))}, {MODEL} (k = 0) {pct(v(f'I-AUROC|zs|V1|{CORE}'))}, AdaptCLIP {pct(v(f'I-AUROC|zs|AdaptCLIP|{CORE}'))}, MRAD-CLIP {pct(v(f'I-AUROC|zs|MRAD-CLIP|{CORE}'))}",
+          f"Pixel AUROC: MRAD-FT is best on the industrial sets ({pct(v(f'P-AUROC|zs|MRAD-FT|{CORE}'))}), {MODEL} on the medical sets ({pct(v('P-AUROC|zs|V1|Medical, pixel-level (7)'))})"])}""", "s4")
 
-    add("fewshot", f"""{head("4 · Results · few-shot", f"{MODEL} + add-on leads the image level at every k")}
-<div class="figbox">{img("fewshot_curve", 540, alt="Mean image and pixel AUROC of six core industrial sets against the number of good photos")}</div>
-<p class="cap">Means of the 6 core industrial sets. Image AUROC at k = 1 / 4: {MODEL} + add-on {pct(v(f"I-AUROC|fs1|V1 + add-on|{CORE}"))} / {pct(v(f"I-AUROC|fs4|V1 + add-on|{CORE}"))}, AdaptCLIP {pct(v(f"I-AUROC|fs1|AdaptCLIP|{CORE}"))} / {pct(v(f"I-AUROC|fs4|AdaptCLIP|{CORE}"))}, SubspaceAD {pct(v(f"I-AUROC|fs1|SubspaceAD|{CORE}"))} / {pct(v(f"I-AUROC|fs4|SubspaceAD|{CORE}"))}. SubspaceAD keeps the best maps.</p>""", "s4")
+    add("fewshot", f"""{head("4.5 Few-Shot Results")}
+<div class="figbox">{img("fewshot_curve", 500, alt="Mean image and pixel AUROC of six core industrial sets against the number of good photos")}</div>
+{bullets([f"Image AUROC, 6 core industrial sets, k = 1 / 4: {MODEL} + add-on {pct(v(f'I-AUROC|fs1|V1 + add-on|{CORE}'))} / {pct(v(f'I-AUROC|fs4|V1 + add-on|{CORE}'))}, AdaptCLIP {pct(v(f'I-AUROC|fs1|AdaptCLIP|{CORE}'))} / {pct(v(f'I-AUROC|fs4|AdaptCLIP|{CORE}'))}, SubspaceAD {pct(v(f'I-AUROC|fs1|SubspaceAD|{CORE}'))} / {pct(v(f'I-AUROC|fs4|SubspaceAD|{CORE}'))}",
+          f"Pixel AUROC: SubspaceAD is best at every k ({pct(v(f'P-AUROC|fs1|SubspaceAD|{CORE}'))} at k = 1)"])}""", "s4")
 
-    sig1 = marked("I-AUROC", "few-shot", 1, "V1 + add-on")
-    sig1 = [s for s in sig1 if s in [mr.DATASETS[x].name for x in mr.CORE_FEW_SHOT]]
+    core_names = [mr.DATASETS[x].name for x in mr.CORE_FEW_SHOT]
+    sig1 = [s for s in marked("I-AUROC", "few-shot", 1, "V1 + add-on") if s in core_names]
     others = marked("I-AUROC", "few-shot", 1, "SubspaceAD")
-    if not sig1:
-        forest_title = "With one good photo, no dataset shows a significant gain"
-    elif len(sig1) == 1:
-        forest_title = f"With one good photo, a significant gain on {sig1[0]}"
-    else:
-        forest_title = "With one good photo, significant gains on " + ", ".join(sig1[:-1]) + " and " + sig1[-1]
-    add("forest", f"""{head("4 · Results · few-shot", forest_title)}
-<div class="figbox">{img("bootstrap_forest", 540, alt="Paired differences in image AUROC with 95 percent bootstrap intervals")}</div>
-<p class="cap">Differences of {MODEL} + add-on against each rival, with 95 % intervals. Not everywhere: SubspaceAD is significantly best on {(" and ".join(others) if len(others) <= 2 else ", ".join(others[:-1]) + " and " + others[-1]) or "no dataset"} at k = 1, and AdaptCLIP has the highest mean on KolektorSDD2.</p>""", "s4")
+
+    def join(xs: list[str]) -> str:
+        return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+    first = (f"With one good photo, {MODEL} + add-on is significantly better than both other methods on {join(sig1)}"
+             if sig1 else f"With one good photo, {MODEL} + add-on is not significantly better than both other methods on any core dataset")
+    second = (f"SubspaceAD is significantly better on {join(others)}; AdaptCLIP has the highest mean on KolektorSDD2"
+              if others else "AdaptCLIP has the highest mean on KolektorSDD2")
+    add("forest", f"""{head("4.5 Few-Shot Results (cont’d)")}
+<div class="figbox">{img("bootstrap_forest", 500, alt="Paired differences in image AUROC with 95 percent bootstrap intervals")}</div>
+{bullets([first, second])}""", "s4")
 
     sm = mr.seed_means(mr.load_rows())
-    td_rows = mt_rows = mr.table(sm, mr.TRANSDUCTIVE, "I-AUROC", 0, None, tuple(mr.DATASETS))
+    td_rows = mr.table(sm, mr.TRANSDUCTIVE, "I-AUROC", 0, None, tuple(mr.DATASETS))
     zs_rows = mr.table(sm, mt.cols(mr.ZERO_SHOT, mt.DROP), "I-AUROC", 0, None, tuple(mr.DATASETS))
-    del mt_rows
 
     def cell(lines, col, names):
         out = {}
@@ -368,55 +355,57 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
     zt = cell(td_rows, "V1 + add-on (8 test images)", [c for c, _, _ in mr.TRANSDUCTIVE])
     k0 = cell(zs_rows, "V1", [c for c, _, _ in mt.cols(mr.ZERO_SHOT, mt.DROP)])
     worse = [ds for ds in zt if ds in k0 and zt[ds] < k0[ds]]
-    add("transductive", f"""{head("4 · Results · transductive", "Test photos as references help industrial sets, hurt brain scans")}
-<div class="figbox">{img("transductive", 540, alt="Image AUROC per dataset with no photo, with 8 test photos as references, and SubspaceAD batch")}</div>
-<p class="cap">Core industrial mean: {MODEL} + add-on {pct(v(f"I-AUROC|td|V1 + add-on (8 test images)|{CORE}"))}, SubspaceAD batch {pct(v(f"I-AUROC|td|SubspaceAD (batch)|{CORE}"))}. Below the no-photo model on {", ".join(worse[:-1])} and {worse[-1]}.</p>""", "s4")
+    add("transductive", f"""{head("4.6 Transductive Results")}
+<div class="figbox">{img("transductive", 500, alt="Image AUROC per dataset with no reference, with 8 test images as references, and SubspaceAD batch")}</div>
+{bullets([f"Image AUROC, 6 core industrial sets: {MODEL} + add-on {pct(v(f'I-AUROC|td|V1 + add-on (8 test images)|{CORE}'))}, SubspaceAD (batch) {pct(v(f'I-AUROC|td|SubspaceAD (batch)|{CORE}'))}",
+          f"With test images as references the score is lower than without references on {join(worse)}"])}""", "s4")
 
-    add("maps", f"""{head("4 · Results", "What the maps look like: our MRAD-CLIP run")}
+    add("maps", f"""{head("4.7 Example Anomaly Maps (MRAD-CLIP, Our Run)")}
 <div class="pair">{img("mrad_btad", 360, 930, alt="MRAD-CLIP anomaly maps on three BTAD products with ground-truth outlines")}{img("mrad_ksdd2", 360, 700, alt="MRAD-CLIP anomaly map on a KolektorSDD2 commutator with the ground-truth outline")}</div>
-<p class="cap">Green: ground-truth outline; s: image score. The maps light up on defects but also on normal structure, which is why pixel scores trail image scores.</p>""", "s4")
+<p class="cap">BTAD (left, one image per product) and KolektorSDD2 (right). Green: ground-truth outline; s: image score. The maps respond to the defects and also to normal structure, such as the ring edges of BTAD product 03.</p>""", "s4")
 
     g = experiments()
     lists = "".join(f'<div class="card"><h3>{e(k)} ({len(vv)})</h3><ul class="lst">'
                     + "".join(f"<li>{e(x)}</li>" for x in vv) + "</ul></div>" for k, vv in g.items())
-    add("experiments", f"""{head("4 · Enhancement experiments", f"{sum(len(x) for x in g.values())} experiments, each with a rule written before it ran")}
+    add("experiments", f"""{head("4.8 Enhancement Experiments")}
 <div class="cards" style="grid-template-columns:1fr 1fr 1fr">{lists}</div>
-<p class="lead">The lesson: a good photo helps only if the image score actually reads the comparison.</p>""", "s4")
+<p class="cap">Each experiment had a pass / fail rule written before it ran. Development sets: MPDD and VisA; held-out sets: MVTec AD and BTAD.</p>""", "s4")
 
-    add("findings", f"""{head("4 · Findings", "Details that change numbers in any comparison")}
-{cards([("Mask resizing changes labels", "AnomalyVFM’s 96-pixel mask resize loses two small KolektorSDD defects, so two defective photos count as normal."),
-        ("Threshold grids change PRO", "MRAD’s 200-step grid gives MRAD-FT a PRO of 73.42 on MVTec AD against 85.4 reported; exact AUPRO is unaffected."),
-        ("Draws can repeat a photo", "16 of AdaptCLIP’s 531 recorded few-shot lists contain the same photo twice."),
-        ("Same name, different metric", "“AP” and “PRO” are computed differently across the papers’ evaluators.")], 2)}""", "s4")
+    add("findings", f"""{head("4.9 Findings")}
+{cards([("Mask resizing changed labels", "AnomalyVFM’s loader resizes masks to 96 pixels before deriving labels; two small KolektorSDD defects disappear, so two defective images count as normal."),
+        ("PRO on a threshold grid", "MRAD’s evaluator samples 200 thresholds; MRAD-FT’s recorded PRO on MVTec AD is 73.42 against 85.4 reported, while the exact AUPRO is not affected."),
+        ("Repeated reference images", "16 of AdaptCLIP’s 531 recorded few-shot lists contain the same image twice.")], 3)}""", "s4")
 
-    # ---- 5 Conclusions and plan
+    # 5 Conclusions and plan
     best = f"""<table class="tbl">
-<tr><th style="width:18%">Setting</th><th style="width:41%">Image level: is it defective?</th><th style="width:41%">Pixel level: where is it?</th></tr>
-<tr><td><b>Zero-shot</b></td><td>AnomalyVFM and {MODEL}, tied ({pct(v(f"I-AUROC|zs|AnomalyVFM (released)|{CORE}"))} / {pct(v(f"I-AUROC|zs|V1|{CORE}"))}); MRAD on medical sets</td><td>MRAD-FT on industrial sets ({pct(v(f"P-AUROC|zs|MRAD-FT|{CORE}"))}); {MODEL} on medical sets ({pct(v("P-AUROC|zs|V1|Medical, pixel-level (7)"))})</td></tr>
+<tr><th style="width:18%">Setting</th><th style="width:41%">Image level (is it defective?)</th><th style="width:41%">Pixel level (where is it?)</th></tr>
+<tr><td><b>Zero-shot</b></td><td>AnomalyVFM and {MODEL}, tied ({pct(v(f"I-AUROC|zs|AnomalyVFM (released)|{CORE}"))} / {pct(v(f"I-AUROC|zs|V1|{CORE}"))}); MRAD on the medical sets</td><td>MRAD-FT on the industrial sets ({pct(v(f"P-AUROC|zs|MRAD-FT|{CORE}"))}); {MODEL} on the medical sets ({pct(v("P-AUROC|zs|V1|Medical, pixel-level (7)"))})</td></tr>
 <tr><td><b>Few-shot</b></td><td>{MODEL} + add-on ({pct(v(f"I-AUROC|fs1|V1 + add-on|{CORE}"))} at k = 1)</td><td>SubspaceAD ({pct(v(f"P-AUROC|fs1|SubspaceAD|{CORE}"))} at k = 1)</td></tr>
-<tr><td><b>Transductive</b></td><td>{MODEL} + add-on ({pct(v(f"I-AUROC|td|V1 + add-on (8 test images)|{CORE}"))})</td><td>SubspaceAD on industrial sets ({pct(v(f"P-AUROC|td|SubspaceAD (batch)|{CORE}"))})</td></tr>
+<tr><td><b>Transductive</b></td><td>{MODEL} + add-on ({pct(v(f"I-AUROC|td|V1 + add-on (8 test images)|{CORE}"))})</td><td>SubspaceAD on the industrial sets ({pct(v(f"P-AUROC|td|SubspaceAD (batch)|{CORE}"))})</td></tr>
 </table>"""
-    add("best", f"""{head("5 · Conclusions", "No single best model: it depends on the setting")}
+    add("best", f"""{head("5.1 Conclusions: Best Method per Setting")}
 {best}
-<p class="cap">Means of the 6 core industrial sets unless stated. Image AUROC on the left, pixel AUROC on the right.</p>""", "s5", "accent")
+<p class="cap">Means of the 6 core industrial sets unless stated otherwise. Image AUROC in the middle column, pixel AUROC in the right column.</p>""", "s5")
 
-    add("limits", f"""{head("5 · Conclusions", "Limitations")}
-{cards([("One training run", f"{MODEL} was trained once; the spread between training runs is not measured."),
-        ("Development on test sets", "Our settings were chosen on the MPDD and VisA test sets, so those results are not clean held-out estimates."),
-        ("Maps", f"{MODEL}’s anomaly maps stay behind SubspaceAD’s in the few-shot setting."),
-        ("Free compute", "All runs used free Kaggle GPUs, which limited training runs and seeds.")], 2)}""", "s5")
+    liver = {k: float(x) for k, x in VALUES.items() if k.startswith("I-AUROC|") and k.endswith("|Liver CT (BMAD)")}
+    best_liver = max(liver.values())
+    add("limits", f"""{head("5.2 Limitations")}
+{cards([("One training run", f"{MODEL} was trained once; the variation between training runs is not measured."),
+        ("Development on test sets", "Settings were chosen on the MPDD and VisA test sets, so the results there are not held-out estimates."),
+        ("Anomaly maps", f"In the few-shot setting, {MODEL}’s maps remain below SubspaceAD’s."),
+        ("Medical images", f"On Liver CT no method exceeds {best_liver:.2f} % image AUROC.")], 2)}""", "s5")
 
-    add("plan", f"""{head("5 · Second-term plan", "What comes next")}
-{cards([("Explanations in words", "A multimodal language model describes the defect from our map and score."),
+    add("plan", f"""{head("5.3 Second-Term Plan")}
+{cards([("Text explanations", "Use a multimodal language model to describe the defect from the anomaly map and score."),
         ("New test sets", "Real-IAD, MVTec AD 2 and MVTec LOCO."),
-        ("Calibrated pass / fail", "Thresholds with a guaranteed false-rejection rate (conformal prediction)."),
-        ("Structural defects", "Missing or moved parts, which nearest-patch comparison cannot see."),
-        ("Poor reference photos", "Robustness to rotated, differently lit or slightly defective good photos."),
-        ("A demonstration app", "Test photo in; score, map, decision and explanation out.")], 3)}""", "s5")
+        ("Pass / fail thresholds", "Calibrate decision thresholds with a guaranteed false-rejection rate (conformal prediction)."),
+        ("Structural defects", "Detect missing or misplaced parts, which nearest-patch comparison cannot detect."),
+        ("Robust references", "Measure and improve robustness to rotated, differently lit or slightly defective good photos."),
+        ("Demonstration application", "Show the score, the map, the pass / fail decision and the explanation for a test image.")], 3)}""", "s5")
 
     add("thanks", """<div class="spacer"></div>
 <h1>Thank you</h1>
-<p class="sub">Questions?</p>
+<p class="sub">Any questions?</p>
 <div class="spacer"></div>""", "s5", "dark")
     return S, secs
 
@@ -430,6 +419,7 @@ h1 { font-family:'Space Grotesk', Arial, sans-serif; font-size:76px; font-weight
 h2 { font-family:'Space Grotesk', Arial, sans-serif; font-size:52px; font-weight:700; line-height:1.12; color:#172033; margin:0; }
 h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:34px; font-weight:700; line-height:1.2; color:#172033; margin:0; }
 .body { flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:28px; }
+.kicker { font-size:28px; font-weight:600; color:#9DB5F2; margin:0; }
 .eyebrow { font-size:24px; font-weight:600; color:#2F5FD0; letter-spacing:1px; margin:0 0 -12px 0; }
 .eyebrow.light { color:#9DB5F2; }
 .lead { font-size:28px; line-height:1.45; color:#3E4A5C; margin:0; }
@@ -454,7 +444,7 @@ h3 { font-family:'Space Grotesk', Arial, sans-serif; font-size:34px; font-weight
 .sidefig { display:flex; flex-direction:column; gap:16px; width:1180px; }
 .sidecards { display:flex; flex-direction:column; gap:24px; width:452px; }
 .agl { display:flex; flex-direction:column; gap:22px; }
-.ag { display:flex; align-items:center; gap:36px; }
+.ag { display:flex; align-items:center; gap:28px; }
 .agn { font-family:'Space Grotesk', Arial, sans-serif; font-size:52px; font-weight:700; color:#2F5FD0; width:72px; margin:0; }
 .agt { display:flex; flex-direction:column; gap:2px; }
 .foot { position:absolute; left:128px; bottom:56px; width:1664px; height:36px; display:flex; justify-content:space-between; align-items:center; }
