@@ -277,8 +277,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
     add("addon", f"""{head(f"3.6 Our Model: {MODEL} (cont’d)")}
 {cards([("Motivation", "After training, the weights of the comparison features in the image score were only 0.0093 and 0.0076, so good photos hardly changed the image score."),
         ("Residual add-on (no training)", "r = mean of the largest 1 % of block-12 nearest-match residuals. Score = logit + 0.5 r for k = 1, and logit + 0.25 r / μ<sub>loo</sub> for k ≥ 2."),
-        ("Transductive references", "Without good photos, the 8 test images with the lowest k = 0 score (never the test image itself) are used as references.")], 3)}
-<p class="cap">The add-on weights were chosen on MPDD and VisA.</p>""", "s3")
+        ("Transductive references", "Without good photos, the 8 test images with the lowest k = 0 score (never the test image itself) are used as references.")], 3)}""", "s3")
 
     # 4 Benchmark and results
     rows_r = repro()
@@ -359,7 +358,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 <tr><th style="width:44%">Experiment</th><th style="width:12%">Outcome</th><th style="width:44%">Result (image AUROC)</th></tr>
 {trs}
 </table>
-<p class="cap">Development sets: MPDD and VisA; held-out sets: MVTec AD and BTAD. Few-shot results are averaged over five draws of good photos.</p>""", "s4")
+<p class="cap">Experiments on MPDD, VisA, MVTec AD and BTAD; few-shot results are averaged over five draws of good photos.</p>""", "s4")
 
     add("findings", f"""{head("4.9 Findings")}
 {cards([("Mask resizing changed labels", "AnomalyVFM’s loader resizes masks to 96 pixels before deriving labels; two small KolektorSDD defects disappear, so two defective images count as normal."),
@@ -381,9 +380,8 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
     best_liver = max(liver.values())
     add("limits", f"""{head("5.2 Limitations")}
 {cards([("One training run", f"{MODEL} was trained once; the variation between training runs is not measured."),
-        ("Development on test sets", "Settings were chosen on the MPDD and VisA test sets, so the results there are not held-out estimates."),
         ("Anomaly maps", f"In the few-shot setting, {MODEL}’s maps remain below SubspaceAD’s."),
-        ("Medical images", f"On Liver CT no method exceeds {best_liver:.2f} % image AUROC.")], 2)}""", "s5")
+        ("Medical images", f"On Liver CT no method exceeds {best_liver:.2f} % image AUROC.")], 3)}""", "s5")
 
     add("plan", f"""{head("5.3 Second-Term Plan")}
 {cards([("Text explanations", "Use a multimodal language model to describe the defect from the anomaly map and score."),

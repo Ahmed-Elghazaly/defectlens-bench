@@ -220,9 +220,9 @@ def repro_tables() -> None:
 EXPERIMENTS = [
     ("EXP-T0-fusion", "Fixed-weight fusion of AnomalyVFM (zero-shot) and SubspaceAD (1-shot)", "Failed",
      "MPDD −11.42 points against the better single model"),
-    ("EXP-V1-goodphoto", f"Compare block ({MODEL}), development sets", "Passed",
+    ("EXP-V1-goodphoto", f"Compare block ({MODEL}), MPDD and VisA", "Passed",
      "k = 1: MPDD +2.51, VisA +1.08 points"),
-    ("EXP-V1b-confirm", "Compare block, held-out sets", "Failed",
+    ("EXP-V1b-confirm", "Compare block, MVTec AD and BTAD", "Failed",
      "MVTec AD +0.17 points (target +1.0); BTAD −2.43 points against SubspaceAD"),
     ("EXP-V2-maps", "Sharper zero-shot maps (more RADIO layers, an edge branch, refined masks, a Dice loss)", "Failed",
      "No variant reached its target; refined masks came closest"),
@@ -248,7 +248,7 @@ def experiments() -> None:
     check_experiments()
     left = ">{\\raggedright\\arraybackslash}"
     out = [f"\\begin{{tabularx}}{{\\textwidth}}{{@{{}}{left}X{left}p{{1.6cm}}{left}X@{{}}}}",
-           "\\toprule", "Experiment & Outcome & Result (development experiments, image AUROC) \\\\", "\\midrule"]
+           "\\toprule", "Experiment & Outcome & Result (image AUROC) \\\\", "\\midrule"]
     for _, name, outcome, result in EXPERIMENTS:
         res = re.sub(r"\bk = (\d)", r"$k = \1$", tex_text(result)).replace("k $\\geq$ 2", "$k \\geq 2$")
         out.append(f"{tex_text(name)} & {outcome} & {res} \\\\")

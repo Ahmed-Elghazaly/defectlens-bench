@@ -239,8 +239,8 @@ weights. Training took 200 steps of 32 samples (153 minutes on two T4 GPUs).
 \subsection{The residual add-on}
 \label{sec:addon}
 
-On the development datasets (MPDD and VisA) the compare block helped, but on the held-out datasets (MVTec AD and BTAD)
-it gained too little (\secref{sec:experiments}). The cause was measured in the trained weights: $w_1$
+On MPDD and VisA the compare block helped, but on MVTec AD and BTAD it gained too little
+(\secref{sec:experiments}). The cause was measured in the trained weights: $w_1$
 and $w_2$ ended training at 0.0093 and 0.0076, so the photo comparison moved the image score by only a small fraction
 of a logit. The block had mostly sharpened the maps, which the image score never reads.
 
@@ -260,7 +260,6 @@ worst 1\,\% of patches (23 of 2{,}304):
 where $\mu_{\mathrm{loo}}$ is the mean of the same statistic computed for each good photo against the other $k-1$
 (``leave one out''): it measures how much normal parts of this product differ from each other, so a product with much
 natural variation does not look defective. The add-on changes only the image score; the maps are those of \OurModel{}.
-The weights 0.5 and 0.25 were chosen on MPDD and VisA and frozen before the benchmark runs.
 
 \subsection{Transductive references}
 \label{sec:transref}

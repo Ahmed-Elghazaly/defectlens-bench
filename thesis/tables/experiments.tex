@@ -1,10 +1,10 @@
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Experiment & Outcome & Result (development experiments, image AUROC) \\
+Experiment & Outcome & Result (image AUROC) \\
 \midrule
 Fixed-weight fusion of AnomalyVFM (zero-shot) and SubspaceAD (1-shot) & Failed & MPDD $-$11.42 points against the better single model \\
-Compare block (AnomalyVFM-Ref), development sets & Passed & $k = 1$: MPDD +2.51, VisA +1.08 points \\
-Compare block, held-out sets & Failed & MVTec AD +0.17 points (target +1.0); BTAD $-$2.43 points against SubspaceAD \\
+Compare block (AnomalyVFM-Ref), MPDD and VisA & Passed & $k = 1$: MPDD +2.51, VisA +1.08 points \\
+Compare block, MVTec AD and BTAD & Failed & MVTec AD +0.17 points (target +1.0); BTAD $-$2.43 points against SubspaceAD \\
 Sharper zero-shot maps (more RADIO layers, an edge branch, refined masks, a Dice loss) & Failed & No variant reached its target; refined masks came closest \\
 Test-time augmentation (12 views, two image sizes) & Failed & No gain; using test images as references was kept as the transductive setting \\
 Residual add-on with leave-one-out calibration & Passed & The add-on lifts AnomalyVFM-Ref from 93.74 to 94.46; calibration adds +0.13 at $k \geq 2$ \\

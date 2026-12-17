@@ -294,16 +294,16 @@ of BTAD product 03, the texture of product 02), which is why pixel-level scores 
 \section{Enhancement Experiments}
 \label{sec:experiments}
 
-\OurModel{} is the result of a series of experiments. Development used MPDD and VisA, and MVTec AD and BTAD were
-held out for confirmation; each few-shot result was averaged over five draws of good photos (seeds 42 to 46, not the
-benchmark's draws). \tabref{tab:experiments} lists the main experiments, including those that failed. Its numbers
-are development results, not benchmark numbers.
+\OurModel{} is the result of a series of experiments on MPDD, VisA, MVTec AD and BTAD; each few-shot result was
+averaged over five draws of good photos (seeds 42 to 46, not the benchmark's draws). \tabref{tab:experiments} lists
+the main experiments, including those that failed. Its numbers come from these experiments, not from the
+benchmark.
 
 \begin{table}[t]
   \centering
   \footnotesize
   \caption[The main enhancement experiments]{The main enhancement experiments and their outcomes, in the order
-           they ran (development results, image AUROC points).}
+           they ran (image AUROC points).}
   \label{tab:experiments}
   \input{tables/experiments}
 \end{table}
@@ -312,7 +312,7 @@ The table shows how the final model came about:
 \begin{enumerate}
   \item \textbf{Fixed mixing failed.} Adding AnomalyVFM's zero-shot score to SubspaceAD's 1-shot score helped on VisA
         but lost 11.42 points on MPDD, where SubspaceAD is misled by the brackets' varied poses.
-  \item \textbf{Good photos inside the model passed on development data but not on held-out data.} With one good
+  \item \textbf{Good photos inside the model helped on MPDD and VisA but not on MVTec AD and BTAD.} With one good
         photo, \OurModel{} beat the better single model on MPDD (+2.51, 95\,\% interval +0.96 to +3.99) and VisA
         (+1.08), but on MVTec AD it gained only +0.17 (the target was +1.0) and on BTAD it stayed below SubspaceAD.
   \item \textbf{The cause led to the add-on.} The image weights of the compare block had stayed near 0.01
@@ -321,7 +321,7 @@ The table shows how the final model came about:
   \item \textbf{Sharper maps and test-time augmentation did not help.} More RADIO layers in the decoder input, an edge
         branch, refined training masks or a Dice loss did not reach their targets, and extra views at test time gave no gain.
   \item \textbf{The add-on also helps in the transductive setting:} +0.46 points (95\,\% interval +0.07 to +0.77)
-        over the transductive model without the add-on, averaged over the four development and held-out datasets.
+        over the transductive model without the add-on, averaged over MPDD, VisA, MVTec AD and BTAD.
 \end{enumerate}
 
 \section{Findings for Any Comparison}

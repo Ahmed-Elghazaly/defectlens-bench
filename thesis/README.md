@@ -27,6 +27,7 @@ numbers are labelled "reported by".
 | Length | keep the 62-page draft (chapters ~34 pages; appendix tables are reference material) (owner, 2026-12-15) |
 | Extra front pages | none: no approval or supervisors sheet (supervisors are on the title page) (owner, 2026-12-15) |
 | Overleaf | deliver an Overleaf-ready zip of the thesis folder (pdfLaTeX) once the numbers are final (owner, 2026-12-15) |
+| Removals (owner, 2026-12-17) | complex and unfinished experiments and workflow details removed; the experiments table keeps 7 rows (data/make_tables.py EXPERIMENTS); every mention of choosing settings on test sets removed from the thesis and the slides (the owner first chose to keep a one-sentence caveat, then asked to remove it) |
 | Term-2 plan | MLLM explanations; new test sets (Real-IAD, MVTec AD 2, MVTec LOCO); demo app; pass/fail threshold calibration; structural (missing / moved part) defects; robustness to bad reference photos. The teammate's Week-13 report: only these ideas, no claims or numbers from it; its "Option C" architecture left out |
 
 ## Outline (approved 2026-12-15)
