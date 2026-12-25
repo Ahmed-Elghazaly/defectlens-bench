@@ -7,8 +7,8 @@
 In \chapref{ch:methods} we explained the four reproduced methods and \OurModel{}. In this chapter we first check that
 our runs of the four methods reproduce their papers (\secref{sec:repro}), then describe the unified benchmark
 (\secref{sec:benchmark}) and its statistics (\secref{sec:stats}), and present the results in the three settings
-(\secref{sec:results}). We then summarise our enhancement experiments (\secref{sec:experiments}),
-report findings that matter for any comparison of these methods (\secref{sec:findings}), and describe the tools and
+(\secref{sec:results}). We then summarise our enhancement experiments (\secref{sec:experiments}), measure what each
+part of \OurModel{} contributes (\secref{sec:ablation}), report findings that matter for any comparison of these methods (\secref{sec:findings}), and describe the tools and
 resources we used (\secref{sec:tools}). Numbers taken from a paper are marked ``reported''.
 
 \section{Reproducing the Four Methods}
@@ -171,6 +171,7 @@ in that row (variants of the same method do not block it). \tabref{tab:bootcount
         \val{I-AUROC|zs|MRAD-FT|Industrial, core (6)}\,\% for MRAD-FT).
 \end{itemize}
 
+\FloatBarrier
 \subsection{Few-shot}
 
 \tabref{tab:fs} gives image AUROC with one and four good photos, and \figref{fig:fscurve} the group means for every
@@ -242,6 +243,7 @@ $k$, including $k = 0$ from the zero-shot table.
   \label{fig:forest}
 \end{figure}
 
+\FloatBarrier
 \subsection{Transductive}
 
 \tabref{tab:td} and \figref{fig:td} compare the transductive methods: SubspaceAD fitted on the whole unlabelled test
@@ -308,6 +310,7 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
   \label{fig:brainrefs}
 \end{figure}
 
+\FloatBarrier
 \subsection{What the Maps Look Like}
 \label{sec:maps}
 
@@ -421,6 +424,59 @@ The table shows how the final model came about:
         benchmark uses.
 \end{enumerate}
 
+\section{Ablation Study}
+\label{sec:ablation}
+
+An ablation study changes one part of the model at a time and keeps the rest. All results in this section use the
+benchmark's protocol: the six core industrial sets, the standard draws and the same evaluator.
+\tabref{tab:ablation} gives the image AUROC of \OurModel{} with the add-on and of its variants, and
+\tabref{tab:ablationmaps} the variants of the compare block without the add-on, including their maps. The settings of
+the model were fixed before these runs and were not changed afterwards.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption[Ablation study, image AUROC]{Ablation study: image AUROC (percent), mean over the standard draws. The right
+           half leaves out MVTec AD and VisA, on which the settings of the add-on were chosen.}
+  \label{tab:ablation}
+  \input{tables/ablation}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption[Ablation study, maps and compare block]{The compare block without the add-on: means of the six core
+           industrial sets (percent). The two models without a compare block cannot use good photos, so their
+           $k = 0$ values hold for every $k$.}
+  \label{tab:ablationmaps}
+  {\setlength{\tabcolsep}{3pt}\input{tables/ablation_maps}}
+\end{table}
+
+\paragraph{What each part contributes.} The add-on needs no training, so it can also be added to the original
+AnomalyVFM. This gives the same image AUROC as our full model: averaged over $k = 1, 2, 4$,
+\val{ABB|vfm|add-on|mean|changed}\,\% against \val{ABB|vfm|add-on|mean|full}\,\% (difference
+\val{ABB|vfm|add-on|mean}, 95\,\% interval \val{ABB|vfm|add-on|mean|ci}). The gain at image level therefore comes from
+the add-on, and our training does not improve the image score further. The trained compare block improves the maps.
+With one good photo it raises the pixel AP from \val{ABM|vfm|P-AP|k0}\,\% (original AnomalyVFM) to
+\val{ABM|ref|P-AP|k1}\,\% and AUPRO from \val{ABM|vfm|AUPRO@30|k0} to \val{ABM|ref|AUPRO@30|k1}\,\%, and AUPRO is higher
+in \val{ABM|ref|AUPRO@30|above|k1} of the 49 classes. Without a good photo, its maps are slightly weaker than those of
+AnomalyVFM (AUPRO \val{ABM|ref|AUPRO@30|k0}\,\%).
+
+\paragraph{Settings of the add-on.} The add-on works with every layer and with both statistics: at $k = 4$ all six
+combinations lie between \val{AB|add-on map|final layer, maximum|core_k4} and
+\val{AB|add-on map|block 12, maximum|core_k4}\,\%. The setting we use is not the best one in this table. At $k = 1$
+every other layer and statistic gives a higher mean, and so do the smaller weights, for example
+\val{AB|add-on weight|weight 1|core_k1}\,\% with $\lambda = 1$ against \val{AB|model|full model|core_k1}\,\% with
+$\lambda = 4$. We keep the setting that was chosen on MVTec AD and VisA, because choosing the best row here would mean
+choosing on the results we report.
+
+\paragraph{When one good photo misleads the add-on.} With one good photo, the add-on lowers the image AUROC of a few
+classes strongly: MVTec AD \emph{capsule} falls from \val{CLS|k0|capsule}\,\% without a good photo to
+\val{CLS|k1|capsule}\,\%, and MPDD \emph{bracket white} from \val{CLS|k0|bracket white} to
+\val{CLS|k1|bracket white}\,\%. A likely reason is that good parts of these classes differ in pose or print, so a single
+photo does not show everything that is normal, and the add-on scores the difference as a defect. With four good photos
+\emph{capsule} recovers to \val{CLS|k4|capsule}\,\% and \emph{bracket white} to \val{CLS|k4|bracket white}\,\%.
+
 \section{Findings for Any Comparison}
 \label{sec:findings}
 
@@ -464,5 +520,7 @@ Our runs reproduce AdaptCLIP, AnomalyVFM and SubspaceAD closely and MRAD with ga
 the unified benchmark no method wins everywhere: AnomalyVFM leads zero-shot image detection, MRAD-FT and
 SubspaceAD give the best maps in their settings, and \OurModel{} with the residual add-on has the best image-level
 mean with good photos and in the transductive setting on industrial data. Its lead over both few-shot methods is
-significant on MVTec AD and VisA at every $k$ and on MPDD from $k = 2$. The findings show that several published metrics cannot be compared across papers without care.
+significant on MVTec AD and VisA at every $k$ and on MPDD from $k = 2$. The ablation study shows that this image-level
+gain comes from the add-on, while our training improves the maps. The findings show that several published metrics
+cannot be compared across papers without care.
 The next chapter concludes the report and plans the second term.

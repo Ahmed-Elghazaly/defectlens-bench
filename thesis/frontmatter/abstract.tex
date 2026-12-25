@@ -15,13 +15,15 @@ paired bootstrap confidence intervals. In the zero-shot setting AnomalyVFM leads
 head localises defects best by pixel AUROC (\val{P-AUROC|zs|MRAD-FT|Industrial, core (6)}\,\%) and AUPRO
 (\val{AUPRO@30|zs|MRAD-FT|Industrial, core (6)}\,\%).
 
-We then extended AnomalyVFM into \OurModel{}, one model that also reads good photos of the product through a trained
-compare block, plus a training-free residual add-on that lets the image score use that comparison. With a single good
-photo it reaches a mean image AUROC of \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% on the six core industrial
+We then extended AnomalyVFM into \OurModel{}, one model that also reads good photos of the product: a trained compare
+block uses them for the anomaly maps, and a training-free residual add-on uses them for the image score. With a single
+good photo it reaches a mean image AUROC of \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% on the six core industrial
 datasets (AdaptCLIP \val{I-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\%, SubspaceAD
 \val{I-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\%) and
-\val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% with four, while SubspaceAD keeps the best maps. When no good photo
-exists, using the test set's most normal-looking photos as references raises image AUROC on most industrial datasets
+\val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% with four. An ablation study shows what each part contributes: the
+add-on gives the same image AUROC on the original AnomalyVFM, and our training improves the maps (with one good photo,
+AUPRO \val{ABM|ref|AUPRO@30|k1}\,\% against \val{ABM|vfm|AUPRO@30|k0}\,\% for AnomalyVFM). SubspaceAD keeps the best
+maps. When no good photo exists, using the test set's most normal-looking photos as references raises image AUROC on most industrial datasets
 but lowers it on three brain-imaging datasets. We also report the main enhancements that did not help, and plan the second term:
 explanations in words, new test sets, a demonstration application, calibrated pass/fail thresholds, structural
 defects and robustness to poor reference photos.

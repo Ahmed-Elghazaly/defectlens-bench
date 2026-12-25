@@ -26,8 +26,11 @@ draw the conclusions of the first term (\secref{sec:concl}), state the limitatio
         \val{I-AUROC|fs2|V1 + add-on|Industrial, core (6)} and \val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\%
         for $k = 0, 1, 2, 4$: the highest group mean of the compared methods at every $k$ (not every
         per-dataset difference is significant, \secref{sec:results}).
-  \item \textbf{A good photo only helps if the score reads the comparison.} The trained compare block mostly sharpened
-        the maps; the image score improved only once the training-free add-on gave the comparison a real weight.
+  \item \textbf{The training improves the maps and the add-on improves the image score.} With one good photo the trained
+        compare block raises AUPRO on the core industrial sets from \val{ABM|vfm|AUPRO@30|k0} (AnomalyVFM) to
+        \val{ABM|ref|AUPRO@30|k1}\,\%. The image score improves only when the add-on gives the comparison enough weight.
+        The add-on works equally well on the original AnomalyVFM, so our training brings no measurable gain at image
+        level.
   \item \textbf{Test photos as references help industrial sets and can hurt medical ones.} Using the test set's most
         normal-looking photos raised image AUROC on most industrial sets but lowered it on HeadCT, BrainMRI and Br35H.
 \end{enumerate}

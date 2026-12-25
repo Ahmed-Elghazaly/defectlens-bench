@@ -10,9 +10,9 @@ A row that changes the residual map uses the weight EXP-S1's rule picks for it o
 enhance/s1/decision.json), so no row is handicapped by another row's weight; the original AnomalyVFM's weight is chosen
 by the same rule on its own standard-draw scores of MVTec AD + VisA (it has no development draws).
 Check: the full model's row must equal benchmark/results/enhance/per_class.csv.
-The second file holds the model without the add-on, whose changes also change the maps: image AUROC and three map metrics
-at k = 0, 1, 2, 4 (mean of the six sets), from the runs' per_class.csv, and in how many of the 49 classes each value is
-above the original AnomalyVFM's (above_k*).
+The second file holds the model without the add-on, whose changes also change the maps: image AUROC and three map
+metrics at k = 0, 1, 2, 4 (mean of the six sets), from the runs' per_class.csv, and in how many of the 49 classes each
+value is above the original AnomalyVFM's (above_k*).
 Usage: PYTHONPATH=src python benchmark/ablation_table.py [--staging DIR]   -> benchmark/ABLATION.csv, ABLATION_MAPS.csv
 """
 
@@ -109,7 +109,7 @@ def check_full(t: dict) -> None:
 
 def map_rows(rows: list[dict], run: str, label: str, original: dict | None = None) -> list[dict]:
     """Core means of the model without the add-on. The two models without a compare block have k = 0 only: their maps
-    and logits do not depend on the references. original: the original AnomalyVFM's {(metric, dataset, class): value}."""
+    and logits do not depend on the references. original: {(metric, dataset, class): value} of AnomalyVFM."""
     out = []
     for metric in MAP_METRICS:
         line = {"run": run, "metric": metric}

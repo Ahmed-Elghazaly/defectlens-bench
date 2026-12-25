@@ -288,20 +288,20 @@ def read_csv(path: Path) -> list[dict]:
 
 
 ABLATION_ROWS = [  # (heading, [(group, row of benchmark/ABLATION.csv, text in the thesis)])
-    ("Parts of the model", [
-        ("model", "full model", f"{MODEL} + add-on (full model)"),
+    ("Parts of the model (with the add-on unless stated)", [
+        ("model", "full model", f"{MODEL} (full model)"),
         ("model", "without the add-on", "without the add-on"),
-        ("model", "our AnomalyVFM retrain + add-on", "without the compare block (our AnomalyVFM retrain + add-on)"),
-        ("model", "original AnomalyVFM + add-on", "original AnomalyVFM + add-on")]),
-    ("Compare block", [
-        ("compare block", "one view per reference (no rotations)", "one view per reference image instead of four"),
-        ("compare block", "no median / MAD normalisation", "residual map without the median/MAD normalisation"),
-        ("compare block", "every training photo with a reference", "always a reference in training (no dropout)")]),
+        ("model", "our AnomalyVFM retrain + add-on", "no compare block (our AnomalyVFM retrain)"),
+        ("model", "original AnomalyVFM + add-on", "original AnomalyVFM")]),
+    ("Compare block (with the add-on)", [
+        ("compare block", "one view per reference (no rotations)", "one view per good photo instead of four"),
+        ("compare block", "no median / MAD normalisation", "no median/MAD normalisation"),
+        ("compare block", "every training photo with a reference", "a good photo in every training sample")]),
     ("Residual map of the add-on", [
         ("add-on map", "block 18, top 1% mean (used)", "layer 18, mean of the top 1\\,\\% (used)"),
-        ("add-on map", "layer 18, maximum", "layer 18, maximum"),
+        ("add-on map", "block 18, maximum", "layer 18, maximum"),
         ("add-on map", "block 12, top 1% mean", "layer 12, mean of the top 1\\,\\%"),
-        ("add-on map", "layer 12, maximum", "layer 12, maximum"),
+        ("add-on map", "block 12, maximum", "layer 12, maximum"),
         ("add-on map", "final layer, top 1% mean", "last layer, mean of the top 1\\,\\%"),
         ("add-on map", "final layer, maximum", "last layer, maximum")]),
     ("Weight of the add-on", [
@@ -316,7 +316,7 @@ def ablation() -> None:
     rows = {(r["group"], r["row"]): r for r in read_csv(ROOT / "benchmark" / "ABLATION.csv")}
     cells_of = ("core_k1", "core_k2", "core_k4", "unseen_k1", "unseen_k2", "unseen_k4")
     out = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
-           " & \\multicolumn{3}{c}{Six core sets} & \\multicolumn{3}{c}{Four sets not used for choosing} \\\\",
+           " & \\multicolumn{3}{c}{Six core sets} & \\multicolumn{3}{c}{\\makecell{Four sets not\\\\used for choosing}} \\\\",
            "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}", "Variant" + " & $k = 1$ & $k = 2$ & $k = 4$" * 2 + " \\\\"]
     for heading, members in ABLATION_ROWS:
         out += ["\\midrule", f"\\multicolumn{{7}}{{l}}{{\\textit{{{heading}}}}} \\\\"]
@@ -327,10 +327,10 @@ def ablation() -> None:
     (OUT / "ablation.tex").write_text("\n".join(out))
 
 
-MAP_ROWS = [("vfm", "original AnomalyVFM"), ("vfm-code", "our AnomalyVFM retrain (no compare block)"), ("ref", MODEL),
-            ("rot1", "one view per reference image instead of four"),
-            ("nomad", "without the median/MAD normalisation"),
-            ("nodrop", "always a reference in training (no dropout)")]
+MAP_ROWS = [("vfm", "original AnomalyVFM"), ("vfm-code", "our AnomalyVFM retrain"), ("ref", MODEL),
+            ("rot1", "one view per good photo"),
+            ("nomad", "no median/MAD normalisation"),
+            ("nodrop", "good photo in every sample")]
 
 
 def ablation_maps() -> None:
@@ -340,7 +340,7 @@ def ablation_maps() -> None:
     out = ["\\begin{tabular}{lrrrrrrrrr}", "\\toprule",
            "".join(f" & \\multicolumn{{3}}{{c}}{{{name}}}" for _, name in metrics) + " \\\\",
            "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}",
-           "Model, without the add-on" + " & $k = 0$ & $k = 1$ & $k = 4$" * 3 + " \\\\", "\\midrule"]
+           "Model (no add-on)" + " & $k = 0$ & $k = 1$ & $k = 4$" * 3 + " \\\\", "\\midrule"]
     for run, text in MAP_ROWS:
         cells = [rows[(run, m)][k] for m, _ in metrics for k in ("k0", "k1", "k4")]  # a missing run stops the script
         out.append(f"{text} & " + " & ".join(f"{float(c):.2f}" if c else "--" for c in cells) + " \\\\")
@@ -383,6 +383,11 @@ PER_CLASS = [("AdaptCLIP", 0), ("AnomalyVFM (released)", 0), ("V1", 0), ("AdaptC
              ("V1 + add-on", 1), ("AdaptCLIP", 4), ("SubspaceAD", 4), ("V1 + add-on", 4)]
 
 
+PER_CLASS_HEAD = {"AdaptCLIP": "\\makecell[r]{Adapt-\\\\CLIP}", "SubspaceAD": "\\makecell[r]{Subspace-\\\\AD}",
+                  "AnomalyVFM (released)": "\\makecell[r]{Anomaly-\\\\VFM}", "V1": "\\makecell[r]{Anomaly-\\\\VFM-Ref}",
+                  "V1 + add-on": "\\makecell[r]{Anomaly-\\\\VFM-Ref\\\\+ add-on}"}
+
+
 def per_class() -> None:
     """perclass_<dataset>.tex: image AUROC of every class of MVTec AD and VisA (few-shot: mean over the three draws)."""
     by = {}
@@ -402,7 +407,7 @@ def per_class() -> None:
             if any(len(v) != (len(mr.STANDARD_SEEDS) if k else 1) for v in vals.values()):
                 raise ValueError(f"{ds} {col} k = {k}: {({c: len(v) for c, v in vals.items()})}")
             cols_.append({c: statistics.mean(v) for c, v in vals.items()})
-        heads = [HEAD[c] for c, _ in PER_CLASS]
+        heads = [PER_CLASS_HEAD[c] for c, _ in PER_CLASS]
         out = ["\\begin{tabular}{l" + "r" * len(PER_CLASS) + "}", "\\toprule",
                " & \\multicolumn{3}{c}{$k = 0$} & \\multicolumn{3}{c}{$k = 1$} & \\multicolumn{3}{c}{$k = 4$} \\\\",
                "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}", "Class & " + " & ".join(heads) + " \\\\",
@@ -517,7 +522,13 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
                 put(f"CB|{key}|{r['class'].replace('_', ' ')}", f"{float(r[key]):.{digits}f}")
     for r in read_csv(ROOT / "benchmark" / "ABLATION.csv"):
         for c in ("core_k1", "core_k2", "core_k4", "unseen_k1", "unseen_k2", "unseen_k4"):
-            put(f"AB|{r['group']}|{r['row']}|{c}", f"{float(r[c]):.2f}")
+            put(f"AB|{r['group']}|{r['row'].replace('%', ' percent')}|{c}", f"{float(r[c]):.2f}")  # % would comment
+    classes: dict[tuple, list] = {}
+    for r in mr.load_rows():  # image AUROC per class of our model, quoted in the ablation section
+        if r["variant"] in ("V1-k0", "V1+addon-standard-draws") and r["dataset"] in ("mvtec", "visa", "mpdd"):
+            classes.setdefault((r["shots"], r["class"]), []).append(float(r["I-AUROC"]))
+    for (k, c), vals in classes.items():
+        put(f"CLS|k{k}|{c.replace('_', ' ')}", f"{statistics.mean(vals):.2f}")
     for r in read_csv(ROOT / "benchmark" / "ABLATION_MAPS.csv"):
         for c in ("k0", "k1", "k2", "k4"):
             if r[c]:
