@@ -385,6 +385,23 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 </table>
 <p class="cap">Experiments on MPDD, VisA, MVTec AD and BTAD; few-shot results are averaged over five draws of good photos.</p>""", "s4")
 
+    def ab_row(name: str, image: str, maps: str, ks: tuple[str, str]) -> str:
+        cells = [v(f"AB|model|{image}|core_k{k}") if image else v("ABM|vfm|I-AUROC|k0") for k in (1, 4)]
+        cells += [v(f"ABM|{maps}|AUPRO@30|{k}") for k in ks]
+        return f"<tr><td><b>{e(name)}</b></td>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
+    ab = "\n".join([ab_row("AnomalyVFM (cannot use good photos)", "", "vfm", ("k0", "k0")),
+                    ab_row("AnomalyVFM + add-on", "original AnomalyVFM + add-on", "vfm", ("k0", "k0")),
+                    ab_row(MODEL, "without the add-on", "ref", ("k1", "k4")),
+                    ab_row(f"{MODEL} + add-on", "full model", "ref", ("k1", "k4"))])
+    add("ablation", f"""{head("4.10 Ablation Study")}
+<table class="tbl">
+<tr><th style="width:40%">Model</th><th style="width:15%">Image AUROC, k = 1</th><th style="width:15%">Image AUROC, k = 4</th><th style="width:15%">AUPRO, k = 1</th><th style="width:15%">AUPRO, k = 4</th></tr>
+{ab}
+</table>
+{bullets(["Image level: the gain comes from the add-on, which works equally well on the original AnomalyVFM",
+          f"Maps: the trained compare block raises AUPRO in {v('ABM|ref|AUPRO@30|above|k1')} of 49 classes with one good photo"])}
+<p class="cap">Means of the 6 core industrial sets (%).</p>""", "s4")
+
     add("findings", f"""{head("4.11 Findings")}
 {cards([("Mask resizing changed labels", "AnomalyVFM’s loader resizes masks to 96 pixels before deriving labels; two small KolektorSDD defects disappear, so two defective images count as normal."),
         ("PRO on a threshold grid", "MRAD’s evaluator samples 200 thresholds; MRAD-FT’s recorded PRO on MVTec AD is 73.42 against 85.4 reported, while the exact AUPRO is not affected."),

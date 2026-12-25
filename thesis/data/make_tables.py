@@ -316,7 +316,8 @@ def ablation() -> None:
     rows = {(r["group"], r["row"]): r for r in read_csv(ROOT / "benchmark" / "ABLATION.csv")}
     cells_of = ("core_k1", "core_k2", "core_k4", "unseen_k1", "unseen_k2", "unseen_k4")
     out = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
-           " & \\multicolumn{3}{c}{Six core sets} & \\multicolumn{3}{c}{\\makecell{Four sets not\\\\used for choosing}} \\\\",
+           " & \\multicolumn{3}{c}{Six core sets} & "
+           "\\multicolumn{3}{c}{\\makecell{Four sets not\\\\used for choosing}} \\\\",
            "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}", "Variant" + " & $k = 1$ & $k = 2$ & $k = 4$" * 2 + " \\\\"]
     for heading, members in ABLATION_ROWS:
         out += ["\\midrule", f"\\multicolumn{{7}}{{l}}{{\\textit{{{heading}}}}} \\\\"]
