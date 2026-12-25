@@ -383,12 +383,16 @@ The table shows how the final model came about:
         photo, \OurModel{} beat the better single model on MPDD (+2.51, 95\,\% interval +0.96 to +3.99) and VisA
         (+1.08), but on MVTec AD it gained only +0.17 (the target was +1.0) and on BTAD it stayed below SubspaceAD.
   \item \textbf{The cause led to the add-on.} The image weights of the compare block had stayed near 0.01
-        (\secref{sec:addon}); adding the block-12 nearest-match residual to the image score with a fixed weight
-        solved this.
+        (\secref{sec:addon}). A first add-on, which added a layer-12 nearest-match residual to the image score with
+        $\lambda = 0.5$, raised the mean over the four datasets and $k = 1, 2, 4$ from 93.74 to 94.46.
   \item \textbf{Sharper maps and test-time augmentation did not help.} More RADIO layers in the decoder input, an edge
         branch, refined training masks or a Dice loss did not reach their targets, and extra views at test time gave no gain.
   \item \textbf{The add-on also helps in the transductive setting:} +0.46 points (95\,\% interval +0.07 to +0.77)
         over the transductive model without the add-on, averaged over MPDD, VisA, MVTec AD and BTAD.
+  \item \textbf{The final settings were chosen on two datasets only.} The first add-on had been designed with all four
+        datasets in view. We therefore chose its layer, statistic and weight again, by a rule fixed in advance, on
+        MVTec AD and VisA alone. The result is the add-on of \secref{sec:addon} (layer 18, $\lambda = 4$), which the
+        benchmark uses.
 \end{enumerate}
 
 \section{Findings for Any Comparison}

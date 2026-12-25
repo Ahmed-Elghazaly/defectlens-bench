@@ -2,16 +2,17 @@
 \toprule
 Dataset & AdaptCLIP & SubspaceAD & \makecell{AnomalyVFM-\\Ref} & \makecell{AnomalyVFM-\\Ref + add-on} \\
 \midrule
-MVTec AD & 97.67{\,\scriptsize$\pm$\,0.22} & 97.74{\,\scriptsize$\pm$\,0.72} & 98.10{\,\scriptsize$\pm$\,0.03} & \textbf{98.33}{\,\scriptsize$\pm$\,0.04} \\
-VisA & 92.12{\,\scriptsize$\pm$\,1.32} & 92.29{\,\scriptsize$\pm$\,0.54} & 95.27{\,\scriptsize$\pm$\,0.20} & \textbf{95.80}{\,\scriptsize$\pm$\,0.30} \\
-MPDD & 84.00{\,\scriptsize$\pm$\,3.48} & 73.22{\,\scriptsize$\pm$\,2.68} & 90.89{\,\scriptsize$\pm$\,0.52} & \textbf{91.23}{\,\scriptsize$\pm$\,1.49} \\
-BTAD & 96.33{\,\scriptsize$\pm$\,0.94} & \textbf{98.73}{\,\scriptsize$\pm$\,0.22} & 94.84{\,\scriptsize$\pm$\,0.59} & 96.05{\,\scriptsize$\pm$\,0.38} \\
-DTD-Synthetic & 99.17{\,\scriptsize$\pm$\,0.10} & 99.82{\,\scriptsize$\pm$\,0.03} & 99.85{\,\scriptsize$\pm$\,0.01} & \textbf{99.86}{\,\scriptsize$\pm$\,0.01} \\
-KolektorSDD2 & \textbf{90.95}{\,\scriptsize$\pm$\,0.46} & 70.62{\,\scriptsize$\pm$\,4.05} & 89.77{\,\scriptsize$\pm$\,0.40} & 90.21{\,\scriptsize$\pm$\,0.41} \\
-DAGM 2007\,\S & 96.93{\,\scriptsize$\pm$\,0.47} & 99.85{\,\scriptsize$\pm$\,0.18} & 99.99{\,\scriptsize$\pm$\,0.00} & \textbf{100.00}{\,\scriptsize$\pm$\,0.00} \\
-Liver CT (BMAD)\,\S & 52.96{\,\scriptsize$\pm$\,2.21} & \textbf{57.67}{\,\scriptsize$\pm$\,9.78} & 50.41{\,\scriptsize$\pm$\,0.83} & 51.08{\,\scriptsize$\pm$\,0.88} \\
+MVTec AD & 97.67{\,\scriptsize$\pm$\,0.22} & 97.74{\,\scriptsize$\pm$\,0.72} & 98.10{\,\scriptsize$\pm$\,0.03} & \textbf{98.41}{\,\scriptsize$\pm$\,0.33} \\
+VisA & 92.12{\,\scriptsize$\pm$\,1.32} & 92.29{\,\scriptsize$\pm$\,0.54} & \textbf{95.27}{\,\scriptsize$\pm$\,0.20} & 95.02{\,\scriptsize$\pm$\,1.20} \\
+MPDD & 84.00{\,\scriptsize$\pm$\,3.48} & 73.22{\,\scriptsize$\pm$\,2.68} & \textbf{90.89}{\,\scriptsize$\pm$\,0.52} & 87.73{\,\scriptsize$\pm$\,0.97} \\
+BTAD & 96.33{\,\scriptsize$\pm$\,0.94} & \textbf{98.73}{\,\scriptsize$\pm$\,0.22} & 94.84{\,\scriptsize$\pm$\,0.59} & 97.02{\,\scriptsize$\pm$\,0.57} \\
+DTD-Synthetic & 99.17{\,\scriptsize$\pm$\,0.10} & 99.82{\,\scriptsize$\pm$\,0.03} & \textbf{99.85}{\,\scriptsize$\pm$\,0.01} & 99.84{\,\scriptsize$\pm$\,0.01} \\
+KolektorSDD2 & \textbf{90.95}{\,\scriptsize$\pm$\,0.46} & 70.62{\,\scriptsize$\pm$\,4.05} & 89.77{\,\scriptsize$\pm$\,0.40} & 88.39{\,\scriptsize$\pm$\,0.44} \\
+DAGM 2007\,\S & 96.93{\,\scriptsize$\pm$\,0.47} & 99.85{\,\scriptsize$\pm$\,0.18} & \textbf{99.99}{\,\scriptsize$\pm$\,0.00} & 99.98{\,\scriptsize$\pm$\,0.01} \\
+Liver CT (BMAD)\,\S & 52.96{\,\scriptsize$\pm$\,2.21} & \textbf{57.67}{\,\scriptsize$\pm$\,9.78} & 50.41{\,\scriptsize$\pm$\,0.83} & 53.15{\,\scriptsize$\pm$\,5.04} \\
 \midrule
-\textit{Industrial, core (6)} & 93.37{\,\scriptsize$\pm$\,0.75} & 88.74{\,\scriptsize$\pm$\,0.68} & 94.79{\,\scriptsize$\pm$\,0.16} & \textbf{95.25}{\,\scriptsize$\pm$\,0.25} \\
-\textit{Few-shot sets (8)} & 88.77{\,\scriptsize$\pm$\,0.83} & 86.24{\,\scriptsize$\pm$\,0.74} & 89.89{\,\scriptsize$\pm$\,0.17} & \textbf{90.32}{\,\scriptsize$\pm$\,0.19} \\
+\textit{Industrial, core (6)} & 93.37{\,\scriptsize$\pm$\,0.75} & 88.74{\,\scriptsize$\pm$\,0.68} & \textbf{94.79}{\,\scriptsize$\pm$\,0.16} & 94.40{\,\scriptsize$\pm$\,0.41} \\
+\textit{Core without MVTec AD, VisA (4)} & 92.61{\,\scriptsize$\pm$\,0.86} & 85.60{\,\scriptsize$\pm$\,1.09} & \textbf{93.84}{\,\scriptsize$\pm$\,0.27} & 93.25{\,\scriptsize$\pm$\,0.34} \\
+\textit{Few-shot sets (8)} & 88.77{\,\scriptsize$\pm$\,0.83} & 86.24{\,\scriptsize$\pm$\,0.74} & 89.89{\,\scriptsize$\pm$\,0.17} & \textbf{89.94}{\,\scriptsize$\pm$\,0.94} \\
 \bottomrule
 \end{tabular}
