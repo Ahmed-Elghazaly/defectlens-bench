@@ -461,8 +461,9 @@ the model were fixed before these runs and were not changed afterwards.
 \paragraph{What each part contributes.} The add-on needs no training, so it can also be added to the original
 AnomalyVFM. This gives the same image AUROC as our full model: averaged over $k = 1, 2, 4$,
 \val{ABB|vfm|add-on|mean|changed}\,\% against \val{ABB|vfm|add-on|mean|full}\,\% (difference
-\val{ABB|vfm|add-on|mean} before rounding, 95\,\% interval \val{ABB|vfm|add-on|mean|ci}). The gain at image level therefore comes from
-the add-on, and our training does not improve the image score further. Two other training runs of our model are even
+\val{ABB|vfm|add-on|mean} before rounding, 95\,\% interval \val{ABB|vfm|add-on|mean|ci}). Without the add-on, the
+trained compare block also raises the image AUROC, from \val{ABM|vfm|I-AUROC|k0} to \val{ABM|ref|I-AUROC|k4}\,\% at
+$k = 4$, but once the add-on is used our training brings no further gain at image level. Two other training runs of our model are even
 slightly below this combination (\secref{sec:seeds}). The trained compare block improves the maps.
 With one good photo it raises the pixel AP from \val{ABM|vfm|P-AP|k0}\,\% (original AnomalyVFM) to
 \val{ABM|ref|P-AP|k1}\,\% and AUPRO from \val{ABM|vfm|AUPRO@30|k0} to \val{ABM|ref|AUPRO@30|k1}\,\%, and AUPRO is higher
@@ -603,6 +604,7 @@ the unified benchmark no method wins everywhere: AnomalyVFM leads zero-shot imag
 SubspaceAD give the best maps in their settings, and \OurModel{} with the residual add-on has the best image-level
 mean with good photos and in the transductive setting on industrial data. Its lead over both few-shot methods is
 significant on MVTec AD and VisA at every $k$ and on MPDD from $k = 2$, and it holds there in all three training runs.
-The ablation study shows that this image-level gain comes from the add-on, while our training improves the maps. The findings show that several published metrics
+The ablation study shows that the add-on reaches the same image-level result on the original AnomalyVFM, and that our
+training improves the maps. The findings show that several published metrics
 cannot be compared across papers without care.
 The next chapter concludes the report and plans the second term.

@@ -18,8 +18,8 @@ block uses them for the anomaly maps, and a training-free residual add-on uses t
 good photo it reaches a mean image AUROC of \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% on six core industrial
 datasets, against \val{I-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\% for AdaptCLIP and
 \val{I-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\% for SubspaceAD, and it stays ahead of both in all three training
-runs. An ablation study shows that this gain comes from the add-on, which works equally well on the original AnomalyVFM,
-while our training improves the maps. The main limitations are that SubspaceAD's maps remain better, and that a single
+runs. An ablation study shows that the add-on gives the same image AUROC on the original AnomalyVFM, and that our training
+improves the maps. The main limitations are that SubspaceAD's maps remain better, and that a single
 good photo can mislead the add-on on products whose good parts differ from each other. In the second term we will add explanations in words, new test sets, calibrated pass/fail decisions and a demonstration
 application.
 

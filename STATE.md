@@ -51,7 +51,7 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   ALL RUNS DONE and imported: EXP-S1, A1, A2, A3, speed of every method, map comparison, compare-block figure,
   contamination count, per-class tables (results: registry `result:` lines, DECISIONS 12-25 / 12-26). Thesis 70 pages with
   every result, thesis/thesis_overleaf.zip rebuilt 12-26 (compiles alone); online deck republished (34 slides, version
-  1798241032-79ad). Main messages: the add-on gives the image-level gain (also on the original AnomalyVFM), our training
+  1798241888-9242). Main messages: the add-on gives the image-level gain (also on the original AnomalyVFM), our training
   gives better maps, few-shot lead stable over 3 seeds, zero-shot level depends on the seed (12 is the best).
 ## Open / flagged for the owner
 - Asked 12-25, no answer yet: the friend's newer thesis .tex (59 comments done there); until then our version.

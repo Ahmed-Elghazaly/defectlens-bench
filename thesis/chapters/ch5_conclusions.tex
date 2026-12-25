@@ -29,11 +29,11 @@ draw the conclusions of the first term (\secref{sec:concl}), state the limitatio
         Without good photos only one of the three runs reaches AnomalyVFM (\secref{sec:seeds}).
   \item \textbf{The training improves the maps and the add-on improves the image score.} With one good photo the trained
         compare block raises AUPRO on the core industrial sets from \val{ABM|vfm|AUPRO@30|k0} (AnomalyVFM) to
-        \val{ABM|ref|AUPRO@30|k1}\,\%. The image score improves only when the add-on gives the comparison enough weight.
-        The add-on works equally well on the original AnomalyVFM, so our training brings no measurable gain at image
-        level.
+        \val{ABM|ref|AUPRO@30|k1}\,\%. It also raises the image score, but the add-on raises it further, and on the original
+        AnomalyVFM the add-on gives the same result. Once the add-on is used, our training therefore brings no
+        measurable gain at image level.
   \item \textbf{Test photos as references help industrial sets and can hurt medical ones.} Using the test set's most
-        normal-looking photos raised image AUROC on most industrial sets but lowered it on HeadCT, BrainMRI and Br35H.
+        normal-looking photos raised image AUROC on most industrial sets but lowered it on KolektorSDD and on the brain scans of HeadCT, BrainMRI and Br35H.
 \end{enumerate}
 
 \section{Limitations}
@@ -44,7 +44,7 @@ draw the conclusions of the first term (\secref{sec:concl}), state the limitatio
         best of three at image level. The mean of the three runs is 0.2 to 0.3 points lower with good photos and
         1.15 points lower without them (\secref{sec:seeds}). On the extended and medical sets only one run was measured,
         so small differences there should not be trusted.
-  \item \textbf{Our training does not improve the image score.} The add-on reaches the same image AUROC on the original
+  \item \textbf{No image-level gain from our training once the add-on is used.} The add-on reaches the same image AUROC on the original
         AnomalyVFM (\secref{sec:ablation}). A likely reason is that in training the good photo is a changed copy of the
         photo itself or its clean twin, while at test time it shows another part.
   \item \textbf{Maps.} \OurModel{}'s anomaly maps remain behind SubspaceAD's in the few-shot setting. With one good photo

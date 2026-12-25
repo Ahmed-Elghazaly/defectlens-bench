@@ -425,7 +425,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 <tr><th style="width:40%">Model</th><th style="width:15%">Image AUROC, k = 1</th><th style="width:15%">Image AUROC, k = 4</th><th style="width:15%">AUPRO, k = 1</th><th style="width:15%">AUPRO, k = 4</th></tr>
 {ab}
 </table>
-{bullets(["Image level: the gain comes from the add-on, which works equally well on the original AnomalyVFM",
+{bullets(["Image level: with the add-on, the original AnomalyVFM reaches the same image AUROC as our model",
           f"Maps: the trained compare block raises AUPRO in {v('ABM|ref|AUPRO@30|above|k1')} of 49 classes with one good photo",
           "Without the normalisation of the residual, the compare block hardly uses the good photos"])}
 <p class="cap">Means of the 6 core industrial sets (%). AnomalyVFM was scored again for this study ({pct(v("ABM|vfm|I-AUROC|k0"))} here, {pct(v(f"I-AUROC|zs|AnomalyVFM (released)|{CORE}"))} in the benchmark).</p>""", "s4")
@@ -451,7 +451,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
     few = [f"{runs[k]:.1f}" for k in mr.SHOTS]
     add("limits", f"""{head("5.2 Limitations")}
 {cards([("Training runs", f"The tables show one training run, the best of three. The mean of the three is {min(few)} to {max(few)} points lower with good photos and {runs[0]:.2f} points lower without."),
-        ("Image score", "The gain at image level comes from the add-on. Our training improves the maps, not the image score."),
+        ("Image score", "With the add-on, the original AnomalyVFM reaches the same image AUROC. Our training then improves only the maps."),
         ("Anomaly maps", f"With one good photo, AUPRO is {pct(v(f'AUPRO@30|fs1|V1|{CORE}'))} against {pct(v(f'AUPRO@30|fs1|SubspaceAD|{CORE}'))} for SubspaceAD (6 core industrial sets)."),
         ("One good photo", f"A single photo can mislead the add-on: on MVTec AD capsule, image AUROC falls from {v('CLS|k0|capsule')} to {pct(v('CLS|k1|capsule'))}."),
         ("Training references", "In training, the good photo is a changed copy or the clean twin of the image. At test time it shows another part."),

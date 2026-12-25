@@ -282,4 +282,4 @@ All four models trained with seed 12 (also AnomalyVFM without the block) reach 9
 the zero-shot level seems to follow the seed, not the block. T4, one image: Ref + add-on 163 ms (k = 1), SubspaceAD 316,
 MRAD-FT 565 and AdaptCLIP 585 (both 32-bit in their released code).
 Consequences: no setting is changed (rule of EXP-A2). Thesis (70 pages), Overleaf zip and the online deck (34 slides,
-version 1798241032-79ad) carry all results.
+version 1798241888-9242) carry all results.
