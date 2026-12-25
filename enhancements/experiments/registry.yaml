@@ -251,6 +251,7 @@
   cost_cap_usd: 0
   stop_rule: "stop if a training loss is not finite; the first step's loss must equal V1's (2.2560: the compare block starts at zero)"
   label: confirmatory
+  result: "2026-12-26: (1) V1 minus one view, core mean I-AUROC over k: +0.10 [+0.05, +0.15] without and +0.06 [-0.02, +0.13] with the add-on; the one large change is pcb1 (+4.6 without the add-on). (2) no MAD: the block hardly uses references: AUPRO at k = 1 87.63 (V1 89.73, seeds 89.73-90.15), I-AUROC without the add-on 94.35-94.36 at every k; same as V1 with the add-on. (3) no dropout: k >= 1 as V1 within the seed spread; k = 0 maps weaker (AUPRO 84.85, V1's three seeds 85.84-86.48). No setting changed (benchmark/ABLATION*.csv)"
 - id: EXP-A3-training-seeds
   unit: "supervisor comment 4.3"
   hypothesis: "V1's gains over the other methods are larger than its spread over training seeds"

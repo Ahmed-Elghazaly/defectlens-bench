@@ -476,13 +476,21 @@ photo its AUPRO is \val{ABM|nomad|AUPRO@30|k1}\,\%, close to its value without a
 \val{ABM|ref|AUPRO@30|k1}\,\%. Its image AUROC without the add-on also stays the same from $k = 1$ to $k = 4$
 (\val{ABM|nomad|I-AUROC|k1} and \val{ABM|nomad|I-AUROC|k4}\,\%). A likely reason is that the level of $s$ differs from
 product to product, while $z$ has the same scale in every photo. With the add-on, the image score is the same with and
-without the normalisation, because the add-on reads its own raw residual. Four views of each good photo instead of one
+without the normalisation, because the add-on reads its own raw residual.
+
+Four views of each good photo instead of one
 change little on average (\val{ABB|rot1|none|mean} points without the add-on, 95\,\% interval
 \val{ABB|rot1|none|mean|ci}). The one large gain without the add-on is
 on VisA \emph{pcb1} (\val{ROT|none|pcb1} points), whose boards are photographed in both orientations
 (\figref{fig:compareblock}). With the add-on the effect is mixed: \emph{pcb1} and
 MVTec AD \emph{screw} gain \val{ROT|add-on|pcb1} and \val{ROT|add-on|screw} points, and VisA \emph{pcb3} loses
 \val{ROT|add-on|pcb3}.
+
+Finally, we retrained the model with a good photo in every training sample, instead of leaving it
+out in 30\,\%. With good photos the results stay about the same, but without one the maps get weaker: AUPRO is
+\val{ABM|nodrop|AUPRO@30|k0}\,\%, against \val{ABM|ref|AUPRO@30|k0}\,\% for the full model and
+\val{ABM|s14|AUPRO@30|k0} to \val{ABM|s13|AUPRO@30|k0}\,\% over its three training runs. The samples without a good
+photo therefore seem to help the model when $k = 0$.
 
 \paragraph{Settings of the add-on.} The add-on works with every layer and with both statistics: at $k = 4$ all six
 combinations lie between \val{AB|add-on map|final layer, maximum|core_k4} and
@@ -538,8 +546,10 @@ the add-on stayed the same. \tabref{tab:seeds} compares the means and \tabref{ta
         seed 12.
   \item \textbf{Without good photos the runs differ more.} Seed 12 is level with AnomalyVFM, and the other two are 1.4
         and 2.0 points below it. The largest drop is on MPDD (\val{SEED|zero-shot|0|none|I-AUROC|mpdd|s12},
-        \val{SEED|zero-shot|0|none|I-AUROC|mpdd|s13} and \val{SEED|zero-shot|0|none|I-AUROC|mpdd|s14}\,\%). We did not
-        train AnomalyVFM itself with other seeds, so we do not know whether it varies as much.
+        \val{SEED|zero-shot|0|none|I-AUROC|mpdd|s13} and \val{SEED|zero-shot|0|none|I-AUROC|mpdd|s14}\,\%). The
+        cause seems to be the seed and not the compare block: all models we trained with seed 12, including AnomalyVFM
+        without the compare block, reach \val{ABM|nodrop|I-AUROC|k0} to \val{ABM|ref|I-AUROC|k0}\,\%
+        (\tabref{tab:ablationmaps}). AnomalyVFM may therefore vary as much, but we did not train it with other seeds.
   \item \textbf{The add-on makes the result steadier.} At $k = 1$ the SD over the three runs falls from
         \val{SEED|few-shot|1|none|I-AUROC|core|sd} points without the add-on to
         \val{SEED|few-shot|1|add-on|I-AUROC|core|sd} with it.

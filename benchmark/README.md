@@ -144,6 +144,15 @@ and transductive tables only): each method's 1,000 draws are computed where its 
 `kaggle/pixel_draws` for the maps that stay on Kaggle, here for the rest), under a resample fixed by the class name so
 that they pair; every binned point value must equal the row's exact P-AUROC within 0.02 (DECISIONS 2026-12-15).
 
+**Our model's ablation, training seeds and cost (2026-12-25/26; six core sets, same protocol):** the runs are in
+`results/ablation_<arm>/` (imported and checked by `import_ablation.py`; not part of summary.csv or RESULTS.md).
+`ablation_table.py` writes `ABLATION.csv` (image AUROC, one choice changed at a time) and `ABLATION_MAPS.csv` (maps without
+the add-on), `ablation_bootstrap.py` writes `ABLATION_BOOTSTRAP.csv` (paired intervals, full model minus the changed one) and
+`seed_table.py` writes `SEEDS.csv` (training seeds 12, 13, 14 against the other methods; a lead is stable if all three are
+above). `speed_table.py` writes `SPEED.csv` from `results/speed/` (time, memory and parameters on one T4), `compare_block.py`
+writes `COMPARE_BLOCK.csv` and `contamination.py` writes `CONTAMINATION.csv`. Rules and results: EXP-S1, A1, A2, A3 in
+`enhancements/experiments/registry.yaml`.
+
 **Importing a finished run:** `import_run.py NAME DOWNLOADED_DIR --kernel OWNER/SLUG --version N` copies the output
 into `results/NAME/kaggle_vN/` with provenance, re-checks every row against its class file (SHA-256, image ids,
 labels, test-set verdict) and writes `results/NAME/per_class.csv`; for the MRAD re-run (scored with 1.0.0) it

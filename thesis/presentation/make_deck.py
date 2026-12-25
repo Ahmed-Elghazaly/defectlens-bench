@@ -20,7 +20,6 @@ import html
 import json
 import re
 import sys
-from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -153,10 +152,27 @@ def marked(metric: str, regime: str, k: int, column: str) -> list[str]:
     return out
 
 
+EXPERIMENT_TEXT = {  # one line per experiment on the slide: (experiment, result) in place of the thesis table's texts
+    "EXP-T0-fusion": ("Fixed-weight fusion with SubspaceAD", None),
+    "EXP-V1b-confirm": (None, "MVTec AD +0.17 (target +1.0), BTAD −2.43 points"),
+    "EXP-V2-maps": (None, "No variant reached its target"),
+    "EXP-V1c-pack": (None, "No gain"),
+    "EXP-V1f-cal": ("First residual add-on (layer 12), four datasets", "Mean from 93.74 to 94.46"),
+    "EXP-S1-heldout-selection": ("Add-on settings chosen on MVTec AD, VisA only", "Their mean: 97.02, first settings 96.39"),
+}
+
+
 def experiments() -> list[tuple[str, str, str]]:
-    """(experiment, outcome, result) of the experiments the thesis shows (make_tables.EXPERIMENTS, numbers checked)."""
+    """(experiment, outcome, result) of the experiments the thesis shows (make_tables.EXPERIMENTS, numbers checked);
+    a shorter text may only use numbers of the thesis table's text."""
     mt.check_experiments()
-    return [(re.sub(r" \([^)]*\)", "", name), outcome, result) for _, name, outcome, result in mt.EXPERIMENTS]
+    out = []
+    for rid, name, outcome, result in mt.EXPERIMENTS:
+        short, res = EXPERIMENT_TEXT.get(rid, (None, None))
+        if res and not set(re.findall(r"\d+\.\d+", res)) <= set(re.findall(r"\d+\.\d+", result)):
+            raise ValueError(f"{rid}: the slide has a number that the thesis table does not have")
+        out.append((short or re.sub(r" \([^)]*\)", "", name), outcome, res or result))
+    return out
 
 
 # ----------------------------------------------------------------------------------------------- the slides
@@ -395,13 +411,14 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 </table>
 <p class="cap">Experiments on MPDD, VisA, MVTec AD and BTAD; few-shot results are averaged over five draws of good photos.</p>""", "s4")
 
-    def ab_row(name: str, image: str, maps: str, ks: tuple[str, str]) -> str:
-        cells = [v(f"AB|model|{image}|core_k{k}") if image else v("ABM|vfm|I-AUROC|k0") for k in (1, 4)]
+    def ab_row(name: str, image: str, maps: str, ks: tuple[str, str], group: str = "model") -> str:
+        cells = [v(f"AB|{group}|{image}|core_k{k}") if image else v("ABM|vfm|I-AUROC|k0") for k in (1, 4)]
         cells += [v(f"ABM|{maps}|AUPRO@30|{k}") for k in ks]
         return f"<tr><td><b>{e(name)}</b></td>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
     ab = "\n".join([ab_row("AnomalyVFM (cannot use good photos)", "", "vfm", ("k0", "k0")),
                     ab_row("AnomalyVFM + add-on", "original AnomalyVFM + add-on", "vfm", ("k0", "k0")),
                     ab_row(MODEL, "without the add-on", "ref", ("k1", "k4")),
+                    ab_row(f"{MODEL} without the normalisation", "no median / MAD normalisation", "nomad", ("k1", "k4"), "compare block, without the add-on"),
                     ab_row(f"{MODEL} + add-on", "full model", "ref", ("k1", "k4"))])
     add("ablation", f"""{head("4.10 Ablation Study")}
 <table class="tbl">
@@ -409,8 +426,9 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 {ab}
 </table>
 {bullets(["Image level: the gain comes from the add-on, which works equally well on the original AnomalyVFM",
-          f"Maps: the trained compare block raises AUPRO in {v('ABM|ref|AUPRO@30|above|k1')} of 49 classes with one good photo"])}
-<p class="cap">Means of the 6 core industrial sets (%).</p>""", "s4")
+          f"Maps: the trained compare block raises AUPRO in {v('ABM|ref|AUPRO@30|above|k1')} of 49 classes with one good photo",
+          "Without the normalisation of the residual, the compare block hardly uses the good photos"])}
+<p class="cap">Means of the 6 core industrial sets (%). AnomalyVFM was scored again for this study ({pct(v("ABM|vfm|I-AUROC|k0"))} here, {pct(v(f"I-AUROC|zs|AnomalyVFM (released)|{CORE}"))} in the benchmark).</p>""", "s4")
 
     add("findings", f"""{head("4.11 Findings")}
 {cards([("Mask resizing changed labels", "AnomalyVFM’s loader resizes masks to 96 pixels before deriving labels; two small KolektorSDD defects disappear, so two defective images count as normal."),
@@ -503,11 +521,13 @@ def main() -> None:
     (out / "project" / "slides").mkdir(parents=True, exist_ok=True)
     slides, secs = build()
     for sid, body, _ in slides:
+        body = re.sub("(\\d)[ \u2009]%", "\\1\u202f%", body)  # a number and its % stay on one line
         (out / "project" / "slides" / f"{sid}.html").write_text(body)
     starts = {}
     for sid, _, sec in slides:
         starts.setdefault(sec, sid)
-    index = {"v": 5, "createdOnFiles": {"v": 1, "at": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")},
+    # createdOnFiles: when the online deck was first made; it stays the same at every rebuild
+    index = {"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-17T00:03:00Z"},
              "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]},
              "title": "Towards Reliable Zero- and Few-Shot Defect Detection — First-Term Presentation",
              "cover": "cover", "order": [s for s, _, _ in slides],

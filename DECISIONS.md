@@ -272,3 +272,14 @@ Consequences: the few-shot lead over AdaptCLIP and SubspaceAD is stable (all thr
 strength" is not: only seed 12 reaches it. Seed 12, the one in the benchmark tables, is the best of the three; the thesis
 says so and gives the three-seed means. Seed 12 stays in the tables: it was fixed before any result, and the other seeds
 have no runs on the extended and medical sets.
+
+## 2026-12-26 Choices inside the compare block (EXP-A2); cost of every method
+Source: technical (finding; supervisor comments 4.12, 4.16)   Supersedes: none
+Evidence: benchmark/ABLATION*.csv, SPEED.csv. Without the median / MAD normalisation the retrained block hardly uses the
+references (AUPRO at k = 1 87.63 against 89.73). With a reference in every training sample the k = 0 maps get weaker (AUPRO
+84.85 against 86.17) and k >= 1 stays within the seed spread. One view instead of four: small mean change, pcb1 loses 4.6.
+All four models trained with seed 12 (also AnomalyVFM without the block) reach 94.17-94.33 at k = 0, seeds 13 and 14 do not:
+the zero-shot level seems to follow the seed, not the block. T4, one image: Ref + add-on 163 ms (k = 1), SubspaceAD 316,
+MRAD-FT 565 and AdaptCLIP 585 (both 32-bit in their released code).
+Consequences: no setting is changed (rule of EXP-A2). Thesis (70 pages), Overleaf zip and the online deck (34 slides,
+version 1798241032-79ad) carry all results.

@@ -46,16 +46,13 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   12-15: tables/charts generated (data/make_tables.py, make_figures.py); Ch1-3, Ch5, front matter, Appendix A drafted
   and checked; full draft 62 pages with final numbers; Overleaf zip (thesis/thesis_overleaf.zip, git-ignored).
   12-17 DECK (owner: claude.ai Slides, ~20 min, simple, no notes): https://claude.ai/artifact/V84eRmvv4P89F9EyGXvj83
-  (30 slides, thesis/presentation/make_deck.py). Owner's own Ch1 edits are uncommitted (theirs to commit).
+  (34 slides, thesis/presentation/make_deck.py). Owner's own Ch1 edits are uncommitted (theirs to commit).
 - OWNER 12-25 "do all runs and everything" (supervisor review + friend's response table). Branch runs/ablation-seeds.
-  DONE: EXP-S1 (add-on settings on MVTec AD + VisA only), EXP-A1 (add-on on the original AnomalyVFM: no image-level gain
-  from our training, better maps), one view vs four, EXP-A3 (seeds 13, 14: few-shot lead stable, zero-shot not), speed of
-  all methods but AdaptCLIP, map comparison, compare-block figure, contamination count, per-class tables.
-  Also DONE: retrain without MAD (the block then hardly uses the references), AdaptCLIP speed (SPEED.csv complete),
-  layout pass (69 pages). RUNNING: nanonanite abl-nodrop only (EXP-A2, since 12-25 19:05 UTC).
-  THEN: import_ablation.py, ablation_table.py, ablation_bootstrap.py, speed_table.py, make_tables.py; paragraph on the
-  compare-block choices in Ch4; Overleaf zip; publish the deck (pictures uploaded, assets.json current; version
-  1797530636-77d6 on the site = our 12-17 files, no owner edits).
+  ALL RUNS DONE and imported: EXP-S1, A1, A2, A3, speed of every method, map comparison, compare-block figure,
+  contamination count, per-class tables (results: registry `result:` lines, DECISIONS 12-25 / 12-26). Thesis 70 pages with
+  every result, thesis/thesis_overleaf.zip rebuilt 12-26 (compiles alone); online deck republished (34 slides, version
+  1798241032-79ad). Main messages: the add-on gives the image-level gain (also on the original AnomalyVFM), our training
+  gives better maps, few-shot lead stable over 3 seeds, zero-shot level depends on the seed (12 is the best).
 ## Open / flagged for the owner
 - Asked 12-25, no answer yet: the friend's newer thesis .tex (59 comments done there); until then our version.
 - (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
