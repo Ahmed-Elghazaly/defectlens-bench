@@ -276,7 +276,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 
     add("addon", f"""{head(f"3.6 Our Model: {MODEL} (cont’d)")}
 {cards([("Motivation", "After training, the weights of the comparison features in the image score were only 0.0093 and 0.0076, so good photos hardly changed the image score."),
-        ("Residual add-on (no training)", "r = mean of the largest 1 % of block-12 nearest-match residuals. Score = logit + 0.5 r for k = 1, and logit + 0.25 r / μ<sub>loo</sub> for k ≥ 2."),
+        ("Residual add-on (no training)", "r = mean of the largest 1 % of the layer-18 nearest-match residuals. Score = logit + 4 r for every k ≥ 1. Layer and weight were chosen on MVTec AD and VisA."),
         ("Transductive references", "Without good photos, the 8 test images with the lowest k = 0 score (never the test image itself) are used as references.")], 3)}""", "s3")
 
     # 4 Benchmark and results
