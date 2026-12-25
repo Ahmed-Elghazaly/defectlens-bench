@@ -1,0 +1,21 @@
+{
+ "id": "nanonanite/defectlens-bench-speed-adaptclip",
+ "title": "defectlens-bench-speed-adaptclip",
+ "code_file": "main.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": "true",
+ "enable_gpu": "true",
+ "enable_internet": "true",
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "nanonanite/adaptclip-repro-code",
+  "nanonanite/defectlens-bench-eval-code"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [
+  "nanonanite/adaptclip-repro-data",
+  "nanonanite/adaptclip-repro-gpu3"
+ ],
+ "model_sources": []
+}

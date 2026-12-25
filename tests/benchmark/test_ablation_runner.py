@@ -252,4 +252,4 @@ def test_notebook_sources_hold_what_the_arms_read():
 
 
 def test_bundle_carries_the_runner():
-    assert '"enhance", "subspacead", "mrad", "ablation"' in (ROOT / "benchmark/kaggle/make_code_bundle.py").read_text()
+    assert '"mrad", "ablation", "speed"' in (ROOT / "benchmark/kaggle/make_code_bundle.py").read_text()
