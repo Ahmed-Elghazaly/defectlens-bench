@@ -205,19 +205,22 @@ $k$, including $k = 0$ from the zero-shot table.
 \begin{itemize}
   \item \textbf{Image level.} \OurModel{} with the add-on has the highest core mean at every $k$
         (\valsd{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% at $k = 1$,
-        \valsd{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% at $k = 4$). With one good photo it is significantly
-        better than both rivals on MVTec AD, VisA and MPDD; against AdaptCLIP on MVTec AD, for example, the difference
+        \valsd{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% at $k = 4$). It is significantly better than both
+        rivals on MVTec AD and VisA at every $k$, and on MPDD at $k = 2$ and $k = 4$. MVTec AD and VisA are the two
+        datasets on which the add-on's settings were chosen (\secref{sec:addon}). Against AdaptCLIP on MVTec AD with
+        one good photo, for example, the difference
         is \boot{fs1|V1 + add-on|AdaptCLIP|mvtec} points with 95\,\% interval
         \ci{fs1|V1 + add-on|AdaptCLIP|mvtec}. \figref{fig:forest} shows all these intervals.
-  \item \textbf{Where others win.} SubspaceAD is best on BTAD (and on the extended Liver CT set) and AdaptCLIP on
-        KolektorSDD2. SubspaceAD is weak at
+  \item \textbf{Where others win.} SubspaceAD has the highest value on BTAD (and on the extended Liver CT set) and
+        AdaptCLIP on KolektorSDD2. SubspaceAD is weak at
         image level on MPDD (\valsd{I-AUROC|fs1|SubspaceAD|MPDD}\,\% at $k = 1$), whose metal parts appear in
         different positions and lighting, so one photo does not describe ``normal'' well.
-  \item \textbf{The add-on helps.} It lifts the core mean of \OurModel{} from
-        \val{I-AUROC|fs1|V1|Industrial, core (6)} to \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% at
+  \item \textbf{The add-on helps with more good photos.} On the six core datasets it changes the mean of \OurModel{}
+        from \val{I-AUROC|fs1|V1|Industrial, core (6)} to \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% at
         $k = 1$ and from \val{I-AUROC|fs4|V1|Industrial, core (6)} to
-        \val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% at $k = 4$, with the largest gains on VisA and
-        BTAD.
+        \val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% at $k = 4$. On the four of them that took no part in
+        choosing its settings, the gain appears only at $k = 4$; with one good photo the add-on lowers the result on
+        MPDD (\secref{sec:ablation}).
   \item \textbf{Pixel level.} SubspaceAD's maps are the best in the few-shot setting (core pixel AUROC
         \val{P-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\% at $k = 1$, against
         \val{P-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\% for AdaptCLIP and
@@ -389,6 +392,6 @@ The table shows how the final model came about:
 Our runs reproduce AdaptCLIP, AnomalyVFM and SubspaceAD closely and MRAD with gaps of up to a few points on VisA. In
 the unified benchmark no method wins everywhere: AnomalyVFM leads zero-shot image detection, MRAD-FT and
 SubspaceAD give the best maps in their settings, and \OurModel{} with the residual add-on has the best image-level
-results with good photos and in the transductive setting on industrial data, with significant gains on MVTec AD, VisA
-and MPDD at $k = 1$. The findings show that several published metrics cannot be compared across papers without care.
+mean with good photos and in the transductive setting on industrial data. Its lead over both few-shot methods is
+significant on MVTec AD and VisA at every $k$ and on MPDD from $k = 2$. The findings show that several published metrics cannot be compared across papers without care.
 The next chapter concludes the report and plans the second term.
