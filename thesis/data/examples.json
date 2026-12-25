@@ -1,0 +1,164 @@
+{
+ "grid": [
+  {
+   "dataset": "mvtec",
+   "class": "hazelnut",
+   "what": "typical",
+   "id": "/hazelnut/test/cut/014.png",
+   "index": 32,
+   "pixel_ap": 0.8555,
+   "class_median_ap": 0.8658,
+   "references": [
+    "hazelnut/train/good/171.png",
+    "hazelnut/train/good/072.png",
+    "hazelnut/train/good/091.png",
+    "hazelnut/train/good/089.png"
+   ]
+  },
+  {
+   "dataset": "mvtec",
+   "class": "transistor",
+   "what": "typical",
+   "id": "/transistor/test/misplaced/002.png",
+   "index": 92,
+   "pixel_ap": 0.6313,
+   "class_median_ap": 0.6291,
+   "references": [
+    "transistor/train/good/056.png",
+    "transistor/train/good/108.png",
+    "transistor/train/good/147.png",
+    "transistor/train/good/058.png"
+   ]
+  },
+  {
+   "dataset": "visa",
+   "class": "pcb1",
+   "what": "typical",
+   "id": "/pcb1/test/bad/045.JPG",
+   "index": 45,
+   "pixel_ap": 0.4376,
+   "class_median_ap": 0.4344,
+   "references": [
+    "pcb1/Data/Images/Normal/0081.JPG",
+    "pcb1/Data/Images/Normal/0021.JPG",
+    "pcb1/Data/Images/Normal/0435.JPG",
+    "pcb1/Data/Images/Normal/0293.JPG"
+   ]
+  },
+  {
+   "dataset": "mpdd",
+   "class": "metal_plate",
+   "what": "typical",
+   "id": "/metal_plate/test/total_rust/007.png",
+   "index": 81,
+   "pixel_ap": 0.9083,
+   "class_median_ap": 0.9083,
+   "references": [
+    "metal_plate/train/good/023.png",
+    "metal_plate/train/good/021.png",
+    "metal_plate/train/good/042.png",
+    "metal_plate/train/good/049.png"
+   ]
+  },
+  {
+   "dataset": "btad",
+   "class": "01",
+   "what": "typical",
+   "id": "/01/test/ko/0029.bmp",
+   "index": 28,
+   "pixel_ap": 0.3045,
+   "class_median_ap": 0.3045,
+   "references": [
+    "01/train/ok/0137.bmp",
+    "01/train/ok/0205.bmp",
+    "01/train/ok/0132.bmp",
+    "01/train/ok/0367.bmp"
+   ]
+  },
+  {
+   "dataset": "liver_ct",
+   "class": "liver_ct",
+   "what": "typical",
+   "id": "test/ungood/img/4_452.png",
+   "index": 1065,
+   "pixel_ap": 0.3199,
+   "class_median_ap": 0.3201,
+   "references": [
+    "train/good/img0032_117_segmentation_flip_DIY_hist.png",
+    "train/good/img0005_73_segmentation_flip_DIY_hist.png",
+    "train/good/img0036_137_segmentation_flip_DIY_hist.png",
+    "train/good/img0022_70_segmentation_flip_DIY_hist.png"
+   ]
+  },
+  {
+   "dataset": "mpdd",
+   "class": "bracket_black",
+   "what": "failure",
+   "id": "/bracket_black/test/hole/003.png",
+   "index": 35,
+   "pixel_ap": 0.0099,
+   "class_median_ap": 0.2725,
+   "references": [
+    "bracket_black/train/good/052.png",
+    "bracket_black/train/good/157.png",
+    "bracket_black/train/good/176.png",
+    "bracket_black/train/good/174.png"
+   ]
+  },
+  {
+   "dataset": "btad",
+   "class": "03",
+   "what": "failure",
+   "id": "/03/test/ko/0011.bmp",
+   "index": 11,
+   "pixel_ap": 0.1323,
+   "class_median_ap": 0.5068,
+   "references": [
+    "03/train/ok/0937.bmp",
+    "03/train/ok/0405.bmp",
+    "03/train/ok/0932.bmp",
+    "03/train/ok/0567.bmp"
+   ]
+  }
+ ],
+ "transductive": {
+  "dataset": "brainmri",
+  "class": "brainmri",
+  "id": "/yes/Y39.jpg",
+  "index": 102,
+  "references": [
+   {
+    "id": "/no/39 no.jpg",
+    "defective": 0
+   },
+   {
+    "id": "/no/14 no.jpg",
+    "defective": 0
+   },
+   {
+    "id": "/no/No11.jpg",
+    "defective": 0
+   },
+   {
+    "id": "/no/no 7.jpeg",
+    "defective": 0
+   },
+   {
+    "id": "/no/no 98.jpg",
+    "defective": 0
+   },
+   {
+    "id": "/no/no 2.jpg",
+    "defective": 0
+   },
+   {
+    "id": "/no/no 923.jpg",
+    "defective": 0
+   },
+   {
+    "id": "/no/21 no.jpg",
+    "defective": 0
+   }
+  ]
+ }
+}

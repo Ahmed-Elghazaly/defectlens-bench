@@ -22,7 +22,7 @@ What: writes benchmark/PARITY.csv, one row per (source, re-run variant, dataset)
   - the enhancement re-run against its recorded runs: V1 at k = 0 per class against V1 run v3's own
     metrics_image.csv (k = 0; VisA and MPDD; I-AUROC, I-AP, I-F1max; EXP-V1d's "rawhead" rows are a W1 variant, not
     this model), and the transductive rows (k = 8) per dataset against EXP-V1j's decision.json (V1 alone: v1_zt;
-    with the add-on: the primary signal at its frozen weight).
+    with the add-on: the primary signal at the weight of that run, so the rows as the run wrote them: as_run).
 Why: a re-run replaces a recorded number only if it reproduces it. GPU kernels are not bit-exact, so small
 differences are expected; they are reported, never hidden. Different test images (ids differ) explain larger ones.
 Usage: PYTHONPATH=src python benchmark/check_parity.py
@@ -195,6 +195,16 @@ def enhancement_parity(rows: list[dict], v1_image: Path = V1_IMAGE, v1j: Path = 
     return out
 
 
+def as_run(rows: list[dict], results: Path = ROOT / "benchmark/results") -> list[dict]:
+    """rows with the add-on rows as the runs wrote them (results/enhance*/kaggle_v*/per_class.csv). The benchmark's
+    add-on rows were recomputed with the settings of EXP-S1 (reapply_addon.py); EXP-V1j's reference has the old ones."""
+    out = [r for r in rows if not r["variant"].startswith("V1+addon")]
+    for f in sorted(results.glob("enhance*/kaggle_v*/per_class.csv")):
+        with open(f, newline="") as fh:
+            out += [r for r in csv.DictReader(fh) if r["variant"].startswith("V1+addon")]
+    return out
+
+
 def scores_rerun_parity(rows: list[dict], results: Path = ROOT / "benchmark/results") -> list[dict]:
     """Runs imported only for their per-image scores (an INDEX.csv next to their own per_class.csv, e.g. SubspaceAD's
     scores re-run) against the benchmark rows of the same setting: every metric, per dataset. The reference text
@@ -296,8 +306,8 @@ def recorded_metrics_parity(rows: list[dict], avfm: Path = AVFM_RECORDED, ac: Pa
 
 def main() -> None:
     rows = load_rows()
-    report = (rerun_vs_recorded(rows) + superseded_parity(rows) + mrad_own_parity(rows) + enhancement_parity(rows)
-              + scores_rerun_parity(rows) + recorded_metrics_parity(rows))
+    report = (rerun_vs_recorded(rows) + superseded_parity(rows) + mrad_own_parity(rows)
+              + enhancement_parity(as_run(rows)) + scores_rerun_parity(rows) + recorded_metrics_parity(rows))
     write_csv(ROOT / "benchmark/PARITY.csv", report, FIELDS)
     for r in report:
         print(f"{r['source']:12} {r['rerun_variant']:28} {r['dataset']:14} n={r['classes_compared']:>3} "

@@ -245,29 +245,31 @@ and $w_2$ ended training at 0.0093 and 0.0076, so the photo comparison moved the
 of a logit. The block had mostly sharpened the maps, which the image score never reads.
 
 The \textbf{residual add-on} fixes this without training. While the encoder runs, it also records the tokens of a
-middle layer (block 12 of 24), which keeps more local detail than the last layer. For each test patch it computes the
-residual $\rho_i = 1 - \max_{u}\cos(u_i, u)$ against all good-photo views, and summarises the photo by the mean of its
-worst 1\,\% of patches (23 of 2{,}304):
+middle layer (layer 18 of 24), which keeps more local detail than the last layer. For each test patch it computes the
+residual $\rho_i = 1 - \max_{u}\cos(u_i, u)$ against all good-photo views, summarises the photo by the mean of its
+worst 1\,\% of patches (23 of 2{,}304), and adds this to the image logit with a fixed weight:
 \begin{equation}
-  r = \mathrm{mean}_{\text{top 1\,\%}}(\rho), \qquad
-  \text{score} =
-  \begin{cases}
-    \ell + 0.5\, r & k = 1,\\[2pt]
-    \ell + 0.25\, r / \mu_{\mathrm{loo}} & k \ge 2,
-  \end{cases}
+  r = \mathrm{mean}_{\text{top 1\,\%}}(\rho), \qquad \text{score} = \ell + \lambda\, r, \qquad \lambda = 4,
   \label{eq:addon}
 \end{equation}
-where $\mu_{\mathrm{loo}}$ is the mean of the same statistic computed for each good photo against the other $k-1$
-(``leave one out''): it measures how much normal parts of this product differ from each other, so a product with much
-natural variation does not look defective. The add-on changes only the image score; the maps are those of \OurModel{}.
+for every $k \ge 1$. The add-on changes only the image score; the maps are those of \OurModel{}.
+
+The layer, the statistic and $\lambda$ were chosen on MVTec AD and VisA only, with other draws of good photos than the
+benchmark's. The other datasets took no part in the choice, so their results show how the add-on behaves on new
+products. \secref{sec:ablation} compares the alternatives.
 
 \subsection{Transductive references}
 \label{sec:transref}
 
 When no good photo exists but the unlabelled test photos of a product are available, \OurModel{} can pick its own
 references: it scores every test photo with $k = 0$, and for test photo $i$ uses the 8 photos it found most normal
-(never photo $i$ itself) as good photos, each in four rotations, then applies the add-on with weight 0.5. Nothing is
-trained. A defective photo among the 8 can only hide a defect that appears in the same form elsewhere.
+(never photo $i$ itself) as good photos, each in four rotations. The add-on is applied in the same way, here with the
+average token of layers 9 to 15 and again $\lambda = 4$. Nothing is trained. These settings were also chosen on
+MVTec AD and VisA, where the mean image AUROC with the add-on was \val{S1|m|1}, \val{S1|m|2}, \val{S1|m|4} and
+\val{S1|m|8}\,\% for 1, 2, 4 and 8 reference photos (each with its own best layer, statistic and $\lambda$); more
+than 8 were not tried. Some of the 8 photos can be
+defective, which can hide a defect that looks the same in the test photo; \secref{sec:results} counts how often this
+happens.
 
 \section{Conclusion}
 

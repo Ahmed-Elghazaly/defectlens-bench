@@ -12,6 +12,9 @@ Outputs (thesis/tables/, all generated; the chapters \\input them inside their o
   experiments.tex                     the enhancement experiments shown (EXPERIMENTS; numbers checked against
                                       enhancements/README.md)
   bootstrap_counts.tex                how many paired I-AUROC differences were computed and significant
+  ablation.tex, seeds.tex             one design choice changed at a time; three training seeds (benchmark/ABLATION.csv)
+  perclass_<mvtec|visa>.tex           image AUROC of every class at k = 0, 1, 4
+  contamination.tex                   defective photos among the transductive references (benchmark/CONTAMINATION.csv)
 Usage (repo root): PYTHONPATH=src uv run --no-project --python 3.12 --with numpy --with scipy --with scikit-learn
   python thesis/data/make_tables.py
 """
@@ -19,8 +22,10 @@ Usage (repo root): PYTHONPATH=src uv run --no-project --python 3.12 --with numpy
 from __future__ import annotations
 
 import csv
+import json
 import math
 import re
+import statistics
 import sys
 from collections import Counter
 from pathlib import Path
@@ -273,6 +278,144 @@ def bootstrap_counts() -> None:
     (OUT / "bootstrap_counts.tex").write_text("\n".join(out))
 
 
+def read_csv(path: Path) -> list[dict]:
+    with open(path, newline="") as fh:
+        return list(csv.DictReader(fh))
+
+
+ABLATION_ROWS = [  # (heading, [(group, row of benchmark/ABLATION.csv, text in the thesis)])
+    ("Parts of the model", [
+        ("model", "full model", f"{MODEL} + add-on (full model)"),
+        ("model", "without the add-on", "without the add-on"),
+        ("model", "our AnomalyVFM retrain + add-on", "without the compare block (our AnomalyVFM retrain + add-on)"),
+        ("model", "original AnomalyVFM + add-on", "original AnomalyVFM + add-on")]),
+    ("Compare block", [
+        ("compare block", "one view per reference (no rotations)", "one view per reference image instead of four"),
+        ("compare block", "no median / MAD normalisation", "residual map without the median/MAD normalisation"),
+        ("compare block", "every training photo with a reference", "always a reference in training (no dropout)")]),
+    ("Residual map of the add-on", [
+        ("add-on map", "block 18, top 1% mean (used)", "block 18, mean of the top 1\\,\\% (used)"),
+        ("add-on map", "block 18, maximum", "block 18, maximum"),
+        ("add-on map", "block 12, top 1% mean", "block 12, mean of the top 1\\,\\%"),
+        ("add-on map", "block 12, maximum", "block 12, maximum"),
+        ("add-on map", "final layer, top 1% mean", "last layer, mean of the top 1\\,\\%"),
+        ("add-on map", "final layer, maximum", "last layer, maximum")]),
+    ("Weight of the add-on", [
+        ("add-on weight", "weight 1", "$\\lambda = 1$"), ("add-on weight", "weight 2", "$\\lambda = 2$"),
+        ("add-on weight", "weight 4 (used)", "$\\lambda = 4$ (used)"),
+        ("add-on weight", "weight 8", "$\\lambda = 8$"), ("add-on weight", "weight 16", "$\\lambda = 16$")]),
+]
+
+
+def ablation() -> None:
+    """ablation.tex: image AUROC, mean of the six core sets and of the four that no setting was chosen on."""
+    rows = {(r["group"], r["row"]): r for r in read_csv(ROOT / "benchmark" / "ABLATION.csv")}
+    cells_of = ("core_k1", "core_k2", "core_k4", "unseen_k1", "unseen_k2", "unseen_k4")
+    out = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
+           " & \\multicolumn{3}{c}{Six core sets} & \\multicolumn{3}{c}{Four sets not used for choosing} \\\\",
+           "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}", "Variant" + " & $k = 1$ & $k = 2$ & $k = 4$" * 2 + " \\\\"]
+    for heading, members in ABLATION_ROWS:
+        out += ["\\midrule", f"\\multicolumn{{7}}{{l}}{{\\textit{{{heading}}}}} \\\\"]
+        for group, name, text in members:
+            r = rows[(group, name)]  # a missing run stops the script: no half table
+            out.append(f"{text} & " + " & ".join(f"{float(r[c]):.2f}" for c in cells_of) + " \\\\")
+    out += ["\\bottomrule", "\\end{tabular}", ""]
+    (OUT / "ablation.tex").write_text("\n".join(out))
+
+
+def seeds() -> None:
+    """seeds.tex: our model trained with three seeds (core mean image AUROC) next to the two few-shot methods."""
+    rows = {(r["group"], r["row"]): r for r in read_csv(ROOT / "benchmark" / "ABLATION.csv")}
+    ks = ("core_k1", "core_k2", "core_k4")
+    out = ["\\begin{tabular}{lrrr}", "\\toprule", "Model & $k = 1$ & $k = 2$ & $k = 4$ \\\\"]
+    for text, base, group in ((MODEL, "without the add-on", "training seed, without the add-on"),
+                              (f"{MODEL} + add-on", "full model", "training seed")):
+        runs = [rows[("model", base)], rows[(group, "training seed 13")], rows[(group, "training seed 14")]]
+        out += ["\\midrule", f"\\multicolumn{{4}}{{l}}{{\\textit{{{text}}}}} \\\\"]
+        for seed, r in zip((12, 13, 14), runs, strict=True):
+            out.append(f"training seed {seed} & " + " & ".join(f"{float(r[c]):.2f}" for c in ks) + " \\\\")
+        stats = [[float(r[c]) for r in runs] for c in ks]
+        out.append("mean {\\scriptsize$\\pm$} SD & " + " & ".join(
+            f"{statistics.mean(v):.2f}{{\\,\\scriptsize$\\pm$\\,{statistics.stdev(v):.2f}}}" for v in stats)
+            + " \\\\")
+    sm = mr.seed_means(mr.load_rows())
+    out += ["\\midrule", "\\multicolumn{4}{l}{\\textit{Other methods}} \\\\"]
+    for col in ("AdaptCLIP", "SubspaceAD"):
+        method = [m for m in mr.FEW_SHOT if m[0] == col]
+        vals = []
+        for k in mr.SHOTS:
+            line = [x for x in mr.table(sm, method, "I-AUROC", k, mr.STANDARD_SEEDS, mr.FEW_SHOT_DATASETS)
+                    if x.startswith("| **Industrial, core (6)**") or x.startswith("| **Few-shot sets, core (6)**")]
+            vals.append(re.search(r"\| (\d+\.\d+)", line[0]).group(1))
+        out.append(f"{col} & " + " & ".join(vals) + " \\\\")
+    out += ["\\bottomrule", "\\end{tabular}", ""]
+    (OUT / "seeds.tex").write_text("\n".join(out))
+
+
+PER_CLASS = [("AdaptCLIP", 0), ("AnomalyVFM (released)", 0), ("V1", 0), ("AdaptCLIP", 1), ("SubspaceAD", 1),
+             ("V1 + add-on", 1), ("AdaptCLIP", 4), ("SubspaceAD", 4), ("V1 + add-on", 4)]
+
+
+def per_class() -> None:
+    """perclass_<dataset>.tex: image AUROC of every class of MVTec AD and VisA (few-shot: mean over the three draws)."""
+    by = {}
+    for r in mr.load_rows():
+        by.setdefault((r["source"], r["variant"], r["dataset"], int(r["shots"])), []).append(r)
+    chooser = {**{c: (s, v) for c, s, v in mr.ZERO_SHOT}, **{c + "|few": (s, v) for c, s, v in mr.FEW_SHOT}}
+    for ds in ("mvtec", "visa"):
+        cols_ = []
+        for col, k in PER_CLASS:
+            source, variants = chooser[col + ("|few" if k else "")]
+            keys = [(source, v(ds), ds, k) for v in variants]
+            rs = next(by[key] for key in keys if key in by)
+            rs = [r for r in rs if not k or str(r["seed"]) in mr.STANDARD_SEEDS]
+            vals = {}
+            for r in rs:
+                vals.setdefault(r["class"], []).append(float(r["I-AUROC"]))
+            if any(len(v) != (len(mr.STANDARD_SEEDS) if k else 1) for v in vals.values()):
+                raise ValueError(f"{ds} {col} k = {k}: {({c: len(v) for c, v in vals.items()})}")
+            cols_.append({c: statistics.mean(v) for c, v in vals.items()})
+        heads = [HEAD[c] for c, _ in PER_CLASS]
+        out = ["\\begin{tabular}{l" + "r" * len(PER_CLASS) + "}", "\\toprule",
+               " & \\multicolumn{3}{c}{$k = 0$} & \\multicolumn{3}{c}{$k = 1$} & \\multicolumn{3}{c}{$k = 4$} \\\\",
+               "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}", "Class & " + " & ".join(heads) + " \\\\",
+               "\\midrule"]
+        body = [(c.replace("_", " "), [m[c] for m in cols_]) for c in sorted(cols_[0])]
+        mean = ("\\textit{Mean}", [statistics.mean(m.values()) for m in cols_])
+        for i, (name, vals) in enumerate([*body, mean]):
+            if i == len(body):
+                out.append("\\midrule")
+            cells = []
+            for g in range(0, len(vals), 3):
+                top = f"{max(vals[g:g + 3]):.2f}"
+                cells += [f"\\textbf{{{v:.2f}}}" if f"{v:.2f}" == top else f"{v:.2f}" for v in vals[g:g + 3]]
+            out.append(f"{name} & " + " & ".join(cells) + " \\\\")
+        out += ["\\bottomrule", "\\end{tabular}", ""]
+        (OUT / f"perclass_{ds}.tex").write_text("\n".join(out))
+
+
+def contamination() -> None:
+    """contamination.tex: per dataset, the defective photos among the 8 transductive references of each class."""
+    rows = read_csv(ROOT / "benchmark" / "CONTAMINATION.csv")
+    out = ["\\begin{tabular}{lrrl}", "\\toprule",
+           "Dataset & \\makecell[r]{Defective share of\\\\the test photos (\\%)} & "
+           "\\makecell[r]{Defective photos\\\\among the references} & Classes affected \\\\", "\\midrule"]
+    only_bad = []
+    for ds, spec in mr.DATASETS.items():
+        mine = [r for r in rows if r["dataset"] == ds]
+        bad, n = sum(int(r["defective"]) for r in mine), sum(int(r["test_photos"]) for r in mine)
+        if bad == n:
+            only_bad.append(spec.name)
+            continue
+        hit = [f"{r['class'].replace('_', ' ')} ({r['defective_refs']})" for r in mine if r["defective_refs"] != "0"]
+        out.append(f"{spec.name} & {100 * bad / n:.0f} & {sum(int(r['defective_refs']) for r in mine)} of "
+                   f"{sum(int(r['refs']) for r in mine)} & {', '.join(hit) or '--'} \\\\")
+    out += ["\\bottomrule", "\\end{tabular}", ""]
+    (OUT / "contamination.tex").write_text("\n".join(out))
+    if len(only_bad) != 6:
+        raise ValueError(f"the text says six sets have defective test photos only: {only_bad}")
+
+
 def values(sm: dict, sig: dict, psig: dict) -> None:
     """tables/values.tex: every cell of the benchmark tables and every bootstrap pair as a lookup for the prose
     (\\val{metric|regime|column|row}, \\valsd{...}, \\boot{regime|a|b|dataset}), so no number in the text is typed.
@@ -312,6 +455,9 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
         lo, hi = float(r["lo"]), float(r["hi"])
         put(f"I-AUROC|ci|{tag}|{r['method_a']}|{r['method_b']}|{r['dataset']}", f"[{lo:+.2f}, {hi:+.2f}]")
         put(f"I-AUROC|ci|{tag}|{r['method_b']}|{r['method_a']}|{r['dataset']}", f"[{-hi:+.2f}, {-lo:+.2f}]")
+    s1 = json.loads((ROOT / "enhancements/outputs/enhance/s1/decision.json").read_text())["transductive"]
+    for m, v in s1["best_per_m"].items():  # EXP-S1: MVTec AD + VisA, m transductive references, add-on included
+        put(f"S1|m|{m}", f"{v:.2f}")
     (OUT / "values.tex").write_text("\n".join(defs) + "\n")
 
 
@@ -325,6 +471,10 @@ def main() -> None:
     repro_tables()
     experiments()
     bootstrap_counts()
+    per_class()
+    contamination()
+    ablation()
+    seeds()
     values(sm, sig, psig)
     print(f"thesis/tables: {len(list(OUT.glob('*.tex')))} files")
 
