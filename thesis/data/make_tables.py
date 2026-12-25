@@ -563,6 +563,15 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
             classes.setdefault((r["shots"], r["class"]), []).append(float(r["I-AUROC"]))
     for (k, c), vals in classes.items():
         put(f"CLS|k{k}|{c.replace('_', ' ')}", f"{statistics.mean(vals):.2f}")
+    for end in ("-standard-draws", "+addon-standard-draws"):  # four views of a reference minus one, per class
+        four, one = ({}, {})
+        for folder, label, into in (("enhance", "V1", four), ("ablation_ref-rot1", "V1rot1", one)):
+            for r in read_csv(ROOT / "benchmark" / "results" / folder / "per_class.csv"):
+                if r["variant"] == label + end and r["class"] in ("pcb1", "pcb3", "screw"):
+                    into.setdefault(r["class"], []).append(float(r["I-AUROC"]))
+        for c in four:
+            put(f"ROT|{'add-on' if end[0] == '+' else 'none'}|{c}",
+                f"{abs(statistics.mean(four[c]) - statistics.mean(one[c])):.1f}")  # the text says gain or loss
     for r in read_csv(ROOT / "benchmark" / "ABLATION_MAPS.csv"):
         for c in ("k0", "k1", "k2", "k4"):
             if r[c]:

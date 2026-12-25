@@ -468,6 +468,21 @@ With one good photo it raises the pixel AP from \val{ABM|vfm|P-AP|k0}\,\% (origi
 in \val{ABM|ref|AUPRO@30|above|k1} of the 49 classes. Without a good photo, its maps are slightly weaker than those of
 AnomalyVFM (AUPRO \val{ABM|ref|AUPRO@30|k0}\,\%).
 
+\paragraph{Choices inside the compare block.} The normalisation of the residual matters most. We retrained the model
+without it, so that the block reads the raw residual $s$ instead of $z$. This model hardly uses the good photos: with one
+photo its AUPRO is \val{ABM|nomad|AUPRO@30|k1}\,\%, close to its value without a photo
+(\val{ABM|nomad|AUPRO@30|k0}\,\%), while the full model rises from \val{ABM|ref|AUPRO@30|k0} to
+\val{ABM|ref|AUPRO@30|k1}\,\%. Its image AUROC without the add-on also stays the same from $k = 1$ to $k = 4$
+(\val{ABM|nomad|I-AUROC|k1} and \val{ABM|nomad|I-AUROC|k4}\,\%). A likely reason is that the level of $s$ differs from
+product to product, while $z$ has the same scale in every photo. With the add-on, the image score is the same with and
+without the normalisation, because the add-on reads its own raw residual. Four views of each good photo instead of one
+change little on average (\val{ABB|rot1|none|mean} points without the add-on, 95\,\% interval
+\val{ABB|rot1|none|mean|ci}). The one large gain without the add-on is
+on VisA \emph{pcb1} (\val{ROT|none|pcb1} points), whose boards are photographed in both orientations
+(\figref{fig:compareblock}). With the add-on the effect is mixed: \emph{pcb1} and
+MVTec AD \emph{screw} gain \val{ROT|add-on|pcb1} and \val{ROT|add-on|screw} points, and VisA \emph{pcb3} loses
+\val{ROT|add-on|pcb3}.
+
 \paragraph{Settings of the add-on.} The add-on works with every layer and with both statistics: at $k = 4$ all six
 combinations lie between \val{AB|add-on map|final layer, maximum|core_k4} and
 \val{AB|add-on map|block 12, maximum|core_k4}\,\%. The setting we use is not the best one in this table. At $k = 1$
