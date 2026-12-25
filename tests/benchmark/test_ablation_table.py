@@ -64,13 +64,13 @@ def rows_of(label: str, few: bool, value=lambda ds, k: 90.0) -> list[dict]:
             for k, seed in [(0, 0), *((k, s) for k in tab.KS for s in tab.SEEDS if few)]:
                 name = f"{label}-k0" if k == 0 else f"{label}-standard-draws"
                 out.append({"variant": name, "shots": str(k), "seed": str(seed), "dataset": ds, "class": str(c),
-                            "I-AUROC": str(value(ds, k)), "AUPRO@30": "50"})
+                            **dict.fromkeys(tab.MAP_METRICS, "50"), "I-AUROC": str(value(ds, k))})
     return out
 
 
 def test_map_rows_weigh_every_dataset_the_same():
     got = tab.map_rows(rows_of("V1x", True, lambda ds, k: 60.0 + k if ds == "ksdd2" else 90.0 + k), "x", "V1x")
-    assert [r["metric"] for r in got] == ["I-AUROC", "AUPRO@30"]
+    assert [r["metric"] for r in got] == list(tab.MAP_METRICS)
     assert float(got[0]["k0"]) == pytest.approx(85.0) and float(got[0]["k4"]) == pytest.approx(89.0)
 
 
@@ -81,3 +81,12 @@ def test_map_rows_of_a_model_without_a_compare_block_stop_at_k0():
 def test_map_rows_refuse_a_missing_class():
     with pytest.raises(RuntimeError, match="rows"):
         tab.map_rows(rows_of("V1x", True)[:-1], "x", "V1x")
+
+
+def test_map_rows_count_the_classes_above_the_original():
+    rows = rows_of("V1x", True, lambda ds, k: 90.0 + k)
+    original = {(m, r["dataset"], r["class"]): 91.5 if m == "I-AUROC" else 50.0
+                for r in rows for m in tab.MAP_METRICS}
+    got = tab.map_rows(rows, "x", "V1x", original)
+    assert [got[0][f"above_k{k}"] for k in (0, 1, 2, 4)] == [0, 0, 49, 49]
+    assert got[1]["above_k4"] == 0  # equal is not above

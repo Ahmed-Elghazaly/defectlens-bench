@@ -10,8 +10,9 @@ A row that changes the residual map uses the weight EXP-S1's rule picks for it o
 enhance/s1/decision.json), so no row is handicapped by another row's weight; the original AnomalyVFM's weight is chosen
 by the same rule on its own standard-draw scores of MVTec AD + VisA (it has no development draws).
 Check: the full model's row must equal benchmark/results/enhance/per_class.csv.
-The second file holds the model without the add-on, whose changes also change the maps: image AUROC and AUPRO@30 at
-k = 0, 1, 2, 4 (mean of the six sets), from the runs' per_class.csv.
+The second file holds the model without the add-on, whose changes also change the maps: image AUROC and three map metrics
+at k = 0, 1, 2, 4 (mean of the six sets), from the runs' per_class.csv, and in how many of the 49 classes each value is
+above the original AnomalyVFM's (above_k*).
 Usage: PYTHONPATH=src python benchmark/ablation_table.py [--staging DIR]   -> benchmark/ABLATION.csv, ABLATION_MAPS.csv
 """
 
@@ -38,7 +39,8 @@ RUNS = {"ref": "enhance", "vfm": "ablation_vfm", "vfm-code": "ablation_vfm-code"
         "s14": "ablation_ref-s14"}
 MAP_RUNS = {"ref": "V1", "rot1": "V1rot1", "nomad": "V1nomad", "nodrop": "V1nodrop", "s13": "V1s13", "s14": "V1s14",
             "vfm-code": "AnomalyVFMcode", "vfm": "AnomalyVFM"}  # the variants' first part in per_class.csv
-MAP_FIELDS = ["run", "metric", "k0", "k1", "k2", "k4"]
+MAP_METRICS = ("I-AUROC", "P-AUROC", "P-AP", "AUPRO@30")
+MAP_FIELDS = ["run", "metric", "k0", "k1", "k2", "k4", "above_k0", "above_k1", "above_k2", "above_k4"]
 FIELDS = ["group", "row", "run", "signal", "lam", *(f"core_k{k}" for k in KS), *(f"unseen_k{k}" for k in KS),
           *(f"{d}_k{k}" for d in CORE for k in KS)]
 
@@ -105,11 +107,11 @@ def check_full(t: dict) -> None:
             raise RuntimeError(f"{ds} k = {k}: {v} here, {want} in the benchmark")
 
 
-def map_rows(rows: list[dict], run: str, label: str) -> list[dict]:
+def map_rows(rows: list[dict], run: str, label: str, original: dict | None = None) -> list[dict]:
     """Core means of the model without the add-on. The two models without a compare block have k = 0 only: their maps
-    and logits do not depend on the references."""
+    and logits do not depend on the references. original: the original AnomalyVFM's {(metric, dataset, class): value}."""
     out = []
-    for metric in ("I-AUROC", "AUPRO@30"):
+    for metric in MAP_METRICS:
         line = {"run": run, "metric": metric}
         for k in (0, *KS):
             name = f"{label}-k0" if k == 0 else f"{label}-standard-draws"
@@ -121,6 +123,11 @@ def map_rows(rows: list[dict], run: str, label: str) -> list[dict]:
                 raise RuntimeError(f"{run} {name} k = {k}: {len(mine)} rows, {want} expected")
             per_set = [np.mean([float(r[metric]) for r in mine if r["dataset"] == d]) for d in CORE]
             line[f"k{k}"] = f"{np.mean(per_set):.4f}"
+            if original:
+                per_class: dict[tuple, list] = {}
+                for r in mine:
+                    per_class.setdefault((metric, r["dataset"], r["class"]), []).append(float(r[metric]))
+                line[f"above_k{k}"] = sum(np.mean(v) > original[key] for key, v in per_class.items())
         out.append(line)
     return out
 
@@ -178,19 +185,24 @@ def main() -> None:
         w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    maps = []
-    for name, label in MAP_RUNS.items():
+    maps, by_run = [], {}
+    for name in MAP_RUNS:
         f = ROOT / "benchmark/results" / RUNS[name] / "per_class.csv"
         if f.is_file():
             with open(f, newline="") as fh:
-                maps += map_rows(list(csv.DictReader(fh)), name, label)
+                by_run[name] = list(csv.DictReader(fh))
+    original = {(m, r["dataset"], r["class"]): float(r[m]) for r in by_run["vfm"] if r["variant"] == "AnomalyVFM-k0"
+                for m in MAP_METRICS}
+    for name, rs in by_run.items():
+        maps += map_rows(rs, name, MAP_RUNS[name], original)
     with open(ROOT / "benchmark" / "ABLATION_MAPS.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, MAP_FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(maps)
     for r in maps:
         print(f"{r['run']:9s} {r['metric']:9s}" + " ".join(f"{float(r[k]):6.2f}" if r.get(k) else "    --"
-                                                           for k in MAP_FIELDS[2:]))
+                                                           for k in MAP_FIELDS[2:6])
+              + "  classes above the original: " + " ".join(str(r.get(k, "--")) for k in MAP_FIELDS[6:]))
     for r in rows:
         print(f"{r['group'][:26]:26s} {r['row'][:40]:40s} {str(r['lam']):8s}"
               + " ".join(f"{float(r[f'core_k{k}']):6.2f}" for k in KS) + "  |"

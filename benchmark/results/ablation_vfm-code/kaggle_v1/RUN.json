@@ -1,0 +1,37 @@
+{
+ "eval_code_commit": "b393a2fbb3eebac0848a8890ff73464598fba32b",
+ "smoke": false,
+ "arms": {
+  "vfm": {
+   "weights": "released",
+   "label": "AnomalyVFM",
+   "silent": true
+  },
+  "vfm-code": {
+   "weights": "code",
+   "label": "AnomalyVFMcode",
+   "silent": true
+  }
+ },
+ "results": {
+  "vfm": {
+   "rows": 490,
+   "weights_sha256": "d4f735e2a92b8aca6e53b0559073092ed7d50b57baf97b2d0de63e70f17ecf9a",
+   "train_min": 0.0,
+   "score_min": 59.7
+  },
+  "vfm-code": {
+   "rows": 490,
+   "weights_sha256": "dc00b1b946f0e1275349db204e32cdba6a6e0e5d99cc8f5fb76c7009d1c25180",
+   "train_min": 0.0,
+   "score_min": 60.2
+  }
+ },
+ "addon": {
+  "signal": "block18_top1",
+  "lam": 4.0,
+  "zt_signal": "mid_top1",
+  "lam_zt": 4.0
+ },
+ "wall_min": 160.9
+}

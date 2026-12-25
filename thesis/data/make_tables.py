@@ -327,6 +327,29 @@ def ablation() -> None:
     (OUT / "ablation.tex").write_text("\n".join(out))
 
 
+MAP_ROWS = [("vfm", "original AnomalyVFM"), ("vfm-code", "our AnomalyVFM retrain (no compare block)"), ("ref", MODEL),
+            ("rot1", "one view per reference image instead of four"),
+            ("nomad", "without the median/MAD normalisation"),
+            ("nodrop", "always a reference in training (no dropout)")]
+
+
+def ablation_maps() -> None:
+    """ablation_maps.tex: the model without the add-on, image AUROC and map metrics at k = 0, 1, 4 (core mean)."""
+    rows = {(r["run"], r["metric"]): r for r in read_csv(ROOT / "benchmark" / "ABLATION_MAPS.csv")}
+    metrics = (("I-AUROC", "Image AUROC"), ("P-AP", "Pixel AP"), ("AUPRO@30", "AUPRO"))
+    out = ["\\begin{tabular}{lrrrrrrrrr}", "\\toprule",
+           "".join(f" & \\multicolumn{{3}}{{c}}{{{name}}}" for _, name in metrics) + " \\\\",
+           "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-10}",
+           "Model, without the add-on" + " & $k = 0$ & $k = 1$ & $k = 4$" * 3 + " \\\\", "\\midrule"]
+    for run, text in MAP_ROWS:
+        cells = [rows[(run, m)][k] for m, _ in metrics for k in ("k0", "k1", "k4")]  # a missing run stops the script
+        out.append(f"{text} & " + " & ".join(f"{float(c):.2f}" if c else "--" for c in cells) + " \\\\")
+        if run in ("vfm-code", "ref"):
+            out.append("\\midrule")
+    out += ["\\bottomrule", "\\end{tabular}", ""]
+    (OUT / "ablation_maps.tex").write_text("\n".join(out))
+
+
 def seeds() -> None:
     """seeds.tex: our model trained with three seeds (core mean image AUROC) next to the two few-shot methods."""
     rows = {(r["group"], r["row"]): r for r in read_csv(ROOT / "benchmark" / "ABLATION.csv")}
@@ -492,6 +515,20 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
         for key, digits in (("s_defect", 2), ("s_rest", 2), ("s_normal_photos", 2), ("auroc_s", 1), ("auroc_z", 1)):
             if r[key]:
                 put(f"CB|{key}|{r['class'].replace('_', ' ')}", f"{float(r[key]):.{digits}f}")
+    for r in read_csv(ROOT / "benchmark" / "ABLATION.csv"):
+        for c in ("core_k1", "core_k2", "core_k4", "unseen_k1", "unseen_k2", "unseen_k4"):
+            put(f"AB|{r['group']}|{r['row']}|{c}", f"{float(r[c]):.2f}")
+    for r in read_csv(ROOT / "benchmark" / "ABLATION_MAPS.csv"):
+        for c in ("k0", "k1", "k2", "k4"):
+            if r[c]:
+                put(f"ABM|{r['run']}|{r['metric']}|{c}", f"{float(r[c]):.2f}")
+                put(f"ABM|{r['run']}|{r['metric']}|above|{c}", r[f"above_{c}"])
+    for r in read_csv(ROOT / "benchmark" / "ABLATION_BOOTSTRAP.csv"):
+        key = f"{r['changed']}|{'add-on' if r['add_on'] == 'yes' else 'none'}|{r['k']}"
+        put(f"ABB|{key}", f"{float(r['diff']):+.2f}")
+        put(f"ABB|{key}|ci", f"[{float(r['lo']):+.2f}, {float(r['hi']):+.2f}]")
+        put(f"ABB|{key}|full", f"{float(r['full']):.2f}")
+        put(f"ABB|{key}|changed", f"{float(r['changed_value']):.2f}")
     for r in read_csv(ROOT / "benchmark" / "SPEED.csv"):
         name = r["method"].split(",")[0].split(" / ")[-1].replace(" + add-on", "")
         for key, digits in (("model_ms", 0), ("peak_gb", 1), ("refs_s", 1), ("params_m", 0)):
@@ -514,6 +551,7 @@ def main() -> None:
     contamination()
     cost()
     ablation()
+    ablation_maps()
     seeds()
     values(sm, sig, psig)
     print(f"thesis/tables: {len(list(OUT.glob('*.tex')))} files")
