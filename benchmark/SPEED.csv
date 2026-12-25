@@ -1,0 +1,8 @@
+method,k,precision,params_m,trained_m,load_ms,model_ms,total_ms,refs_s,memory_mb,peak_gb,score_max_diff,gpu,torch
+"AnomalyVFM / AnomalyVFM-Ref, k = 0",0,fp16 autocast,355.8835,36.0023,40.3725,145.2708,185.6433,,,1.6408,0.00e+00,Tesla T4,2.10.0+cu128
+"AnomalyVFM-Ref + add-on, k = 1",1,fp16 autocast,355.8835,36.0023,40.5604,163.1727,203.7331,0.7291,75.4975,1.7173,0.00e+00,Tesla T4,2.10.0+cu128
+"AnomalyVFM-Ref + add-on, k = 4",4,fp16 autocast,355.8835,36.0023,40.3332,207.9998,248.3329,3.0140,301.9899,2.0937,0.00e+00,Tesla T4,2.10.0+cu128
+"MRAD-FT, zero-shot",0,fp32,431.5118,2.7556,44.4272,565.0908,609.5180,,19.3526,2.2472,0.00e+00,Tesla T4,2.11.0+cu130
+"MRAD-CLIP, zero-shot",0,fp32,442.9706,14.2144,44.4272,574.6186,619.0458,,19.3526,2.2472,0.00e+00,Tesla T4,2.11.0+cu130
+"SubspaceAD, k = 1",1,fp16 autocast,824.7839,0.0000,39.9745,315.9620,355.9365,11.8199,5.1118,3.8668,1.22e-07,Tesla T4,2.11.0+cu130
+"SubspaceAD, k = 4",4,fp16 autocast,824.7839,0.0000,39.8112,317.3933,357.2046,49.2650,5.5603,3.8673,7.82e-08,Tesla T4,2.11.0+cu130

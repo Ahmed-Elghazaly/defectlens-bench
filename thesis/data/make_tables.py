@@ -14,6 +14,7 @@ Outputs (thesis/tables/, all generated; the chapters \\input them inside their o
   bootstrap_counts.tex                how many paired I-AUROC differences were computed and significant
   ablation.tex, seeds.tex             one design choice changed at a time; three training seeds (benchmark/ABLATION.csv)
   perclass_<mvtec|visa>.tex           image AUROC of every class at k = 0, 1, 4
+  cost.tex                            time, memory and parameters at test time (benchmark/SPEED.csv)
   contamination.tex                   defective photos among the transductive references (benchmark/CONTAMINATION.csv)
 Usage (repo root): PYTHONPATH=src uv run --no-project --python 3.12 --with numpy --with scipy --with scikit-learn
   python thesis/data/make_tables.py
@@ -397,6 +398,29 @@ def per_class() -> None:
         (OUT / f"perclass_{ds}.tex").write_text("\n".join(out))
 
 
+def cost() -> None:
+    """cost.tex: one row per method and number of good photos; stops if a method is missing."""
+    rows = read_csv(ROOT / "benchmark" / "SPEED.csv")
+    order = ["AdaptCLIP, k = 0", "AdaptCLIP, k = 1", "AdaptCLIP, k = 4", "MRAD-FT, zero-shot", "MRAD-CLIP, zero-shot",
+             "SubspaceAD, k = 1", "SubspaceAD, k = 4", "AnomalyVFM / AnomalyVFM-Ref, k = 0",
+             "AnomalyVFM-Ref + add-on, k = 1", "AnomalyVFM-Ref + add-on, k = 4"]
+    by = {r["method"]: r for r in rows}
+    out = ["\\begin{tabular}{lcrrrrr}", "\\toprule",
+           "Method & $k$ & \\makecell[r]{Parameters\\\\(M)} & \\makecell[r]{Trained\\\\(M)} & "
+           "\\makecell[r]{Time per\\\\image (ms)} & \\makecell[r]{GPU memory\\\\(GB)} & "
+           "\\makecell[r]{Reading the\\\\good photos (s)} \\\\", "\\midrule"]
+    for name in order:
+        r = by[name]
+        label = name.split(", ")[0].replace("AnomalyVFM / AnomalyVFM-Ref", "AnomalyVFM, AnomalyVFM-Ref")
+        label += "$^*$" if r["precision"] == "fp32" else ""
+        trained = "0" if float(r["trained_m"]) == 0 else f"{float(r['trained_m']):.1f}"
+        refs = f"{float(r['refs_s']):.1f}" if r["refs_s"] else "--"
+        out.append(f"{label} & {r['k']} & {float(r['params_m']):.0f} & {trained} & {float(r['model_ms']):.0f} & "
+                   f"{float(r['peak_gb']):.1f} & {refs} \\\\")
+    out += ["\\bottomrule", "\\end{tabular}", ""]
+    (OUT / "cost.tex").write_text("\n".join(out))
+
+
 def contamination() -> None:
     """contamination.tex: per dataset, the defective photos among the 8 transductive references of each class, and how
     well the distance to these references alone finds the defective photos."""
@@ -479,6 +503,7 @@ def main() -> None:
     bootstrap_counts()
     per_class()
     contamination()
+    cost()
     ablation()
     seeds()
     values(sm, sig, psig)
