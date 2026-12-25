@@ -358,6 +358,32 @@ defects, few of which may cover a whole part: on the rusty plate the comparison 
 final map marks only a part of it. Second, the decoder keeps marking some normal parts that look unusual, such as the
 central hole of BTAD class 01, although the reference shows the same hole.
 
+\subsection{Cost at Test Time}
+\label{sec:cost}
+
+An inspection system must also be fast enough for the production line. \tabref{tab:cost} gives the time, the GPU
+memory and the number of parameters of each method on the same GPU (one NVIDIA T4), for the 83 test photos of MVTec AD
+\emph{bottle}, one photo at a time. The times are for the model only; reading a photo from disk adds about 40\,ms for
+every method.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption[Cost of the methods at test time]{Cost at test time on one T4 GPU, batch size 1 (median of three passes).
+           GPU memory: the highest use while scoring. Reading the good photos is needed once per product.
+           $^*$: the method's own code computes in 32-bit precision; the others use 16-bit precision, which is faster.}
+  \label{tab:cost}
+  \input{tables/cost}
+\end{table}
+
+\OurModel{} has the same cost as AnomalyVFM without good photos (\val{SPEED|model_ms|AnomalyVFM-Ref|0}\,ms per photo),
+because the compare block is skipped. One good photo adds about 18\,ms and four add about 63\,ms, since the test photo
+is compared with more reference patches. This is still less than SubspaceAD
+(\val{SPEED|model_ms|SubspaceAD|1}\,ms), whose backbone has more than twice as many parameters and which also needs more
+time to read the good photos (\val{SPEED|refs_s|SubspaceAD|4}\,s for four photos, against
+\val{SPEED|refs_s|AnomalyVFM-Ref|4}\,s), because it encodes 30 rotations of each. The times of MRAD and AdaptCLIP are
+those of their released code; in 16-bit precision they would be shorter.
+
 \section{Enhancement Experiments}
 \label{sec:experiments}
 

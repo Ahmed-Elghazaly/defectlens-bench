@@ -18,3 +18,25 @@ lacks some sets of the group. Rows whose metric is undefined for every method (f
 without normal test photos) are left out. Few-shot cells are the mean $\pm$ SD over the three standard draws.
 
 \input{tables/appendix_tables}
+
+\section*{Image AUROC per product class}
+
+\tabref{tab:perclassmvtec} and \tabref{tab:perclassvisa} give the image AUROC of every class of the two standard
+datasets for the methods that can use good photos and for AnomalyVFM. Few-shot values are means over the three standard
+draws. Bold: highest value among the methods with the same $k$.
+
+\begin{table}[p]
+  \centering
+  \footnotesize
+  \caption[Image AUROC per class, MVTec AD]{Image AUROC (percent) per class of MVTec AD.}
+  \label{tab:perclassmvtec}
+  {\setlength{\tabcolsep}{3pt}\input{tables/perclass_mvtec}}
+\end{table}
+
+\begin{table}[p]
+  \centering
+  \footnotesize
+  \caption[Image AUROC per class, VisA]{Image AUROC (percent) per class of VisA.}
+  \label{tab:perclassvisa}
+  {\setlength{\tabcolsep}{3pt}\input{tables/perclass_visa}}
+\end{table}

@@ -492,6 +492,11 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
         for key, digits in (("s_defect", 2), ("s_rest", 2), ("s_normal_photos", 2), ("auroc_s", 1), ("auroc_z", 1)):
             if r[key]:
                 put(f"CB|{key}|{r['class'].replace('_', ' ')}", f"{float(r[key]):.{digits}f}")
+    for r in read_csv(ROOT / "benchmark" / "SPEED.csv"):
+        name = r["method"].split(",")[0].split(" / ")[-1].replace(" + add-on", "")
+        for key, digits in (("model_ms", 0), ("peak_gb", 1), ("refs_s", 1), ("params_m", 0)):
+            if r[key]:
+                put(f"SPEED|{key}|{name}|{r['k']}", f"{float(r[key]):.{digits}f}")
     (OUT / "values.tex").write_text("\n".join(defs) + "\n")
 
 

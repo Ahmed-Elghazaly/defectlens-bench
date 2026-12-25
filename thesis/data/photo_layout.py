@@ -202,3 +202,15 @@ def draw_all(panels, ex: dict, pack_root: Path, trace_root: Path, figures: Path,
     traced = [g for g in typical if (trace_root / f"{g['dataset']}__{g['class']}.npz").exists()]
     if traced:
         compare_block(panels, pack, traced, trace_root, figures / "compare_block.pdf", red, blue)
+
+
+def draw_slides(panels, ex: dict, pack_root: Path, trace_root: Path, out: Path, columns, red, blue) -> None:
+    """The same figures with three rows each, so that a slide can show them large enough."""
+    style()
+    pack = Pack(pack_root)
+    typical = {g["class"]: g for g in ex["grid"] if g["what"] == "typical"}
+    grid(panels, pack, [typical[c] for c in ("hazelnut", "pcb1", "metal_plate")], columns, out / "slide_grid.pdf", red,
+         blue)
+    grid(panels, pack, [g for g in ex["grid"] if g["what"] == "failure"], columns, out / "slide_fail.pdf", red, blue)
+    compare_block(panels, pack, [typical[c] for c in ("hazelnut", "pcb1", "transistor")], trace_root,
+                  out / "slide_compare.pdf", red, blue)

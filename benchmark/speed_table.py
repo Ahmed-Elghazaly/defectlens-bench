@@ -4,6 +4,8 @@ What is measured and how: the docstring of benchmark/kaggle/speed/main.py (one T
 at a time, 3 passes, medians). This script keeps the numbers, adds the precision each method's scoring code runs in (it
 changes the time a lot, so the table must show it) and proves that the timed code is the benchmark's code: the image
 scores of the timed photos are compared with the benchmark's saved ones (score_max_diff; more than TOLERANCE stops it).
+AdaptCLIP's notebook has no photos.json: its loader's order is the order of its saved scores (another order would fail
+the comparison).
 Usage: PYTHONPATH=src python benchmark/speed_table.py [--staging DIR]
 """
 
@@ -12,6 +14,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -32,6 +35,16 @@ def by_id(ids, scores) -> dict[str, float]:
     return {norm_id(str(i), DS): float(s) for i, s in zip(ids, scores, strict=True)}
 
 
+def adaptclip_scores() -> dict[str, tuple]:
+    """{k: (ids, scores, labels)} of the VisA-trained model on the timed class, as the bootstrap reads them."""
+    sys.path.insert(0, str(ROOT / "benchmark"))
+    import bootstrap_run
+
+    saved = bootstrap_run.Scores(bootstrap_run.load_rows())
+    v = "retrain-b2-seed10-aux-visa"
+    return {k: saved.get(("adaptclip", v, DS, CLS, k, "10")) for k in ("0", "1", "4")}
+
+
 def saved_scores(method: str, k: int, results: Path, git: Path) -> dict[str, float]:
     """The benchmark's own image scores of the timed class (few-shot: draw seed 10)."""
     if method.startswith("AnomalyVFM"):
@@ -44,7 +57,8 @@ def saved_scores(method: str, k: int, results: Path, git: Path) -> dict[str, flo
     if method.startswith("SubspaceAD"):
         f = results / f"subspacead_ownkey/kaggle_v1/scores/R-standard-draws-ownkey/{DS}/{k}shot_seed10/{CLS}.npz"
     elif method.startswith("AdaptCLIP"):
-        f = sorted(results.glob(f"adaptclip*/**/visa2mvtec/**/{k}shot_seed10/{CLS}.npz"))[0]
+        ids, scores, _ = adaptclip_scores()[str(k)]
+        return by_id(ids, scores)
     else:
         head = "ft" if "FT" in method else "clip"
         recs = json.loads((git / f"mrad/kaggle_v2/mrad_outputs/stage1/{DS}/scores_mrad_{head}.json").read_text())
@@ -66,14 +80,15 @@ def main() -> None:
     a = ap.parse_args()
     rows = []
     for run in sorted(RUNS.glob("kaggle*")):
-        ids = json.loads((run / "photos.json").read_text())["ids"]
+        photos = run / "photos.json"
+        listed = json.loads(photos.read_text())["ids"] if photos.exists() else None
         for f in sorted(run.glob("*.json")):
             d = json.loads(f.read_text())
-            if not isinstance(d, dict) or "gpu" not in d:
+            if f.name in ("photos.json", "STATUS.json") or "gpu" not in d:
                 continue
             for r in d["rows"]:
-                diff = score_diff(r["scores"], ids, saved_scores(r["method"], r["k"], a.staging / "benchmark/results",
-                                                                 ROOT / "benchmark/results"))
+                want = saved_scores(r["method"], r["k"], a.staging / "benchmark/results", ROOT / "benchmark/results")
+                diff = score_diff(r["scores"], listed or list(want)[:len(r["scores"])], want)
                 if diff > TOLERANCE:
                     raise SystemExit(f"{r['method']}: scores differ from the benchmark's by {diff:.2e} of their range")
                 rows.append({"precision": next(p for m, p in PRECISION.items() if r["method"].startswith(m)),

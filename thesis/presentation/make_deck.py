@@ -274,8 +274,13 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
         ("Training", "AnomalyVFM’s released training recipe on the same 6,400 synthetic samples; 30 % of the samples have no good photo."),
         ("Without good photos", "With k = 0 the compare block is skipped, so the same model also works zero-shot.")], 3, "card small")}""", "s3")
 
+    add("compare", f"""{head("3.6 Our Model: Compare Block on Real Images")}
+<div class="figbox">{img("slide_compare", 590, alt="Test image, reference image, nearest reference patches, residual, normalised residual and final maps for three products")}</div>
+{bullets(["The residual is high where the test image has something the reference image does not have",
+          f"Missing transistor: the residual is high in the whole image ({v('CB|s_rest|transistor')}, against {v('CB|s_normal_photos|transistor')} on normal images); the normalisation removes most of it"])}""", "s3")
+
     add("addon", f"""{head(f"3.6 Our Model: {MODEL} (cont’d)")}
-{cards([("Motivation", "After training, the weights of the comparison features in the image score were only 0.0093 and 0.0076, so good photos hardly changed the image score."),
+{cards([("Motivation", "The trained model uses the comparison for the map but hardly for the image score, and the normalisation hides changes of the whole image."),
         ("Residual add-on (no training)", "r = mean of the largest 1 % of the layer-18 nearest-match residuals. Score = logit + 4 r for every k ≥ 1. Layer and weight were chosen on MVTec AD and VisA."),
         ("Transductive references", "Without good photos, the 8 test images with the lowest k = 0 score (never the test image itself) are used as references.")], 3)}""", "s3")
 
@@ -348,19 +353,39 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 {bullets([f"Image AUROC, 6 core industrial sets: {MODEL} + add-on {pct(v(f'I-AUROC|td|V1 + add-on (8 test images)|{CORE}'))}, SubspaceAD (batch) {pct(v(f'I-AUROC|td|SubspaceAD (batch)|{CORE}'))}",
           f"With test images as references the score is lower than without references on {join(worse)}"])}""", "s4")
 
-    add("maps", f"""{head("4.7 Example Anomaly Maps (MRAD-CLIP, Our Run)")}
-<div class="pair">{img("mrad_btad", 360, 930, alt="MRAD-CLIP anomaly maps on three BTAD products with ground-truth outlines")}{img("mrad_ksdd2", 360, 700, alt="MRAD-CLIP anomaly map on a KolektorSDD2 commutator with the ground-truth outline")}</div>
-<p class="cap">BTAD (left, one image per product) and KolektorSDD2 (right). Green: ground-truth outline; s: image score. The maps respond to the defects and also to normal structure, such as the ring edges of BTAD product 03.</p>""", "s4")
+    add("maps", f"""{head("4.7 Example Anomaly Maps")}
+<div class="figbox">{img("slide_grid", 640, alt="Anomaly maps of AdaptCLIP, SubspaceAD, AnomalyVFM and our model on three products")}</div>
+<p class="cap">One typical defective image per product, chosen by a fixed rule (median pixel AP of {MODEL}). Red: scores that are rare on normal images. Blue: ground truth. Number: pixel AP (%).</p>""", "s4")
+
+    add("mapsfail", f"""{head("4.7 Example Anomaly Maps: Failures")}
+<div class="figbox">{img("slide_fail", 540, alt="Two failures of our model with the maps of the other methods")}</div>
+{bullets(["MPDD bracket: all methods mark normal parts instead of the small hole defect",
+          "BTAD class 03: the defect is found, but the normal pattern in the centre scores as high",
+          f"Pixel AP on VisA, k = 1: {MODEL} {pct(v('P-AP|fs1|V1|VisA'))}, SubspaceAD {pct(v('P-AP|fs1|SubspaceAD|VisA'))}"])}""", "s4")
+
+    def cost_row(label: str, name: str, k: int, note: str = "") -> str:
+        refs = VALUES.get(f"SPEED|refs_s|{name}|{k}", "–")
+        return (f"<tr><td><b>{e(label)}</b></td><td>{k}</td><td>{v(f'SPEED|params_m|{name}|{k}')}</td>"
+                f"<td>{v(f'SPEED|model_ms|{name}|{k}')}{note}</td><td>{v(f'SPEED|peak_gb|{name}|{k}')}</td><td>{refs}</td></tr>")
+    cost = "\n".join([cost_row("AdaptCLIP", "AdaptCLIP", 1, "*"), cost_row("MRAD-FT", "MRAD-FT", 0, "*"),
+                      cost_row("SubspaceAD", "SubspaceAD", 1), cost_row(f"AnomalyVFM, {MODEL}", MODEL, 0),
+                      cost_row(f"{MODEL} + add-on", MODEL, 1), cost_row(f"{MODEL} + add-on", MODEL, 4)])
+    add("cost", f"""{head("4.8 Cost at Test Time")}
+<table class="tbl">
+<tr><th style="width:32%">Method</th><th style="width:8%">k</th><th style="width:15%">Parameters (M)</th><th style="width:15%">Time per image (ms)</th><th style="width:15%">GPU memory (GB)</th><th style="width:15%">Reading the references (s)</th></tr>
+{cost}
+</table>
+<p class="cap">One NVIDIA T4 GPU, one image at a time (MVTec AD bottle). * The released code computes in 32-bit precision; the other methods use 16-bit precision, which is faster.</p>""", "s4")
 
     trs = "\n".join(f"<tr><td>{e(n)}</td><td><b>{e(o)}</b></td><td>{e(r)}</td></tr>" for n, o, r in experiments())
-    add("experiments", f"""{head("4.8 Enhancement Experiments")}
+    add("experiments", f"""{head("4.9 Enhancement Experiments")}
 <table class="tbl">
 <tr><th style="width:44%">Experiment</th><th style="width:12%">Outcome</th><th style="width:44%">Result (image AUROC)</th></tr>
 {trs}
 </table>
 <p class="cap">Experiments on MPDD, VisA, MVTec AD and BTAD; few-shot results are averaged over five draws of good photos.</p>""", "s4")
 
-    add("findings", f"""{head("4.9 Findings")}
+    add("findings", f"""{head("4.11 Findings")}
 {cards([("Mask resizing changed labels", "AnomalyVFM’s loader resizes masks to 96 pixels before deriving labels; two small KolektorSDD defects disappear, so two defective images count as normal."),
         ("PRO on a threshold grid", "MRAD’s evaluator samples 200 thresholds; MRAD-FT’s recorded PRO on MVTec AD is 73.42 against 85.4 reported, while the exact AUPRO is not affected."),
         ("Repeated reference images", "16 of AdaptCLIP’s 531 recorded few-shot lists contain the same image twice.")], 3)}""", "s4")
