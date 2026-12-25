@@ -12,7 +12,8 @@ Outputs (thesis/tables/, all generated; the chapters \\input them inside their o
   experiments.tex                     the enhancement experiments shown (EXPERIMENTS; numbers checked against
                                       enhancements/README.md)
   bootstrap_counts.tex                how many paired I-AUROC differences were computed and significant
-  ablation.tex, seeds.tex             one design choice changed at a time; three training seeds (benchmark/ABLATION.csv)
+  ablation.tex, ablation_maps.tex     one design choice changed at a time (benchmark/ABLATION.csv, ABLATION_MAPS.csv)
+  seeds.tex, seeds_sets.tex           our model trained with three seeds (benchmark/SEEDS.csv)
   perclass_<mvtec|visa>.tex           image AUROC of every class at k = 0, 1, 4
   cost.tex                            time, memory and parameters at test time (benchmark/SPEED.csv)
   contamination.tex                   defective photos among the transductive references (benchmark/CONTAMINATION.csv)
@@ -351,33 +352,65 @@ def ablation_maps() -> None:
     (OUT / "ablation_maps.tex").write_text("\n".join(out))
 
 
+# (heading, metric, [(row, regime, k, our model, the method it is compared with)]); None: AnomalyVFM's k = 0
+SEED_ROWS = [
+    ("Image AUROC", "I-AUROC", [
+        ("Zero-shot", "zero-shot", 0, MODEL, "AnomalyVFM (released)"),
+        ("$k = 1$", "few-shot", 1, f"{MODEL} + add-on", "AdaptCLIP"),
+        ("$k = 2$", "few-shot", 2, f"{MODEL} + add-on", "AdaptCLIP"),
+        ("$k = 4$", "few-shot", 4, f"{MODEL} + add-on", "AdaptCLIP"),
+        ("Transductive", "transductive", 8, f"{MODEL} + add-on", "SubspaceAD (batch)")]),
+    ("AUPRO", "AUPRO@30", [("Zero-shot", "zero-shot", 0, MODEL, "AnomalyVFM (released)"),
+                           ("$k = 1$", "few-shot", 1, MODEL, None), ("$k = 4$", "few-shot", 4, MODEL, None)]),
+    ("Pixel AP", "P-AP", [("Zero-shot", "zero-shot", 0, MODEL, "AnomalyVFM (released)"),
+                          ("$k = 1$", "few-shot", 1, MODEL, None), ("$k = 4$", "few-shot", 4, MODEL, None)]),
+]
+
+
+def seed_rows() -> dict:
+    """(regime, k, model, metric, dataset, other method) -> row of benchmark/SEEDS.csv."""
+    return {(r["regime"], int(r["k"]), r["model"], r["metric"], r["dataset"], r["other"]): r
+            for r in read_csv(ROOT / "benchmark" / "SEEDS.csv")}
+
+
 def seeds() -> None:
-    """seeds.tex: our model trained with three seeds (core mean image AUROC) next to the two few-shot methods."""
-    rows = {(r["group"], r["row"]): r for r in read_csv(ROOT / "benchmark" / "ABLATION.csv")}
-    ks = ("core_k1", "core_k2", "core_k4")
-    out = ["\\begin{tabular}{lrrr}", "\\toprule", "Model & $k = 1$ & $k = 2$ & $k = 4$ \\\\"]
-    for text, base, group in ((MODEL, "without the add-on", "training seed, without the add-on"),
-                              (f"{MODEL} + add-on", "full model", "training seed")):
-        runs = [rows[("model", base)], rows[(group, "training seed 13")], rows[(group, "training seed 14")]]
-        out += ["\\midrule", f"\\multicolumn{{4}}{{l}}{{\\textit{{{text}}}}} \\\\"]
-        for seed, r in zip((12, 13, 14), runs, strict=True):
-            out.append(f"training seed {seed} & " + " & ".join(f"{float(r[c]):.2f}" for c in ks) + " \\\\")
-        stats = [[float(r[c]) for r in runs] for c in ks]
-        out.append("mean {\\scriptsize$\\pm$} SD & " + " & ".join(
-            f"{statistics.mean(v):.2f}{{\\,\\scriptsize$\\pm$\\,{statistics.stdev(v):.2f}}}" for v in stats)
-            + " \\\\")
-    sm = mr.seed_means(mr.load_rows())
-    out += ["\\midrule", "\\multicolumn{4}{l}{\\textit{Other methods}} \\\\"]
-    for col in ("AdaptCLIP", "SubspaceAD"):
-        method = [m for m in mr.FEW_SHOT if m[0] == col]
-        vals = []
-        for k in mr.SHOTS:
-            line = [x for x in mr.table(sm, method, "I-AUROC", k, mr.STANDARD_SEEDS, mr.FEW_SHOT_DATASETS)
-                    if x.startswith("| **Industrial, core (6)**") or x.startswith("| **Few-shot sets, core (6)**")]
-            vals.append(re.search(r"\| (\d+\.\d+)", line[0]).group(1))
-        out.append(f"{col} & " + " & ".join(vals) + " \\\\")
+    """seeds.tex: core means of our model trained with three seeds; image AUROC next to the best other method of each
+    setting, the maps next to AnomalyVFM, on which the model is built. seeds_sets.tex: per dataset, mean and
+    SD over the three seeds with the add-on; a dagger where all three are above AdaptCLIP and SubspaceAD."""
+    by = seed_rows()
+    pm = "{\\,\\scriptsize$\\pm$\\,"
+    out = ["\\begin{tabular}{lrrrrlr}", "\\toprule",
+           " & \\multicolumn{3}{c}{Training seed} & & & \\\\", "\\cmidrule(lr){2-4}",
+           "Setting & 12 & 13 & 14 & Mean $\\pm$ SD & Compared with & \\makecell[r]{Seeds\\\\above it} \\\\"]
+    for heading, metric, lines in SEED_ROWS:
+        out += ["\\midrule", f"\\multicolumn{{7}}{{l}}{{\\textit{{{heading}}}}} \\\\"]
+        for label, regime, k, model, other in lines:
+            r = next(v for key, v in by.items() if key[:5] == (regime, k, model, metric, "core")
+                     and (other is None or key[5] == other))
+            name = "AnomalyVFM" if other is None else other.replace(" (released)", "")
+            ref = by[("zero-shot", 0, MODEL, metric, "core", "AnomalyVFM (released)")] if other is None else r
+            v = [float(r[c]) for c in ("s12", "s13", "s14")]
+            w = float(ref["other_value"])
+            rivals = [float(x["other_value"]) for key, x in by.items() if key[:5] == (regime, k, model, metric, "core")]
+            if metric == "I-AUROC" and w < max(rivals):
+                raise ValueError(f"{label}: {other} is not the best other method")
+            out.append(f"{label} & " + " & ".join(f"{x:.2f}" for x in v)
+                       + f" & {float(r['mean']):.2f}{pm}{float(r['sd']):.2f}}} & {name} {w:.2f} & "
+                       f"{sum(x > w for x in v)} of 3 \\\\")
     out += ["\\bottomrule", "\\end{tabular}", ""]
     (OUT / "seeds.tex").write_text("\n".join(out))
+    out = ["\\begin{tabular}{lrrr}", "\\toprule", "Dataset & $k = 1$ & $k = 2$ & $k = 4$ \\\\", "\\midrule"]
+    for ds in (*mr.CORE_INDUSTRIAL, "core"):
+        cells = []
+        for k in mr.SHOTS:
+            rs = [by[("few-shot", k, f"{MODEL} + add-on", "I-AUROC", ds, m)] for m in ("AdaptCLIP", "SubspaceAD")]
+            mark = "$^\\dagger$" if all(r["stable"] == "True" for r in rs) else "\\phantom{$^\\dagger$}"
+            cells.append(f"{float(rs[0]['mean']):.2f}{pm}{float(rs[0]['sd']):.2f}}}{mark}")
+        if ds == "core":
+            out.append("\\midrule")
+        out.append(("\\textit{Mean}" if ds == "core" else mr.DATASETS[ds].name) + " & " + " & ".join(cells) + " \\\\")
+    out += ["\\bottomrule", "\\end{tabular}", ""]
+    (OUT / "seeds_sets.tex").write_text("\n".join(out))
 
 
 PER_CLASS = [("AdaptCLIP", 0), ("AnomalyVFM (released)", 0), ("V1", 0), ("AdaptCLIP", 1), ("SubspaceAD", 1),
@@ -535,6 +568,11 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
             if r[c]:
                 put(f"ABM|{r['run']}|{r['metric']}|{c}", f"{float(r[c]):.2f}")
                 put(f"ABM|{r['run']}|{r['metric']}|above|{c}", r[f"above_{c}"])
+    ours = {key[:5]: r for key, r in seed_rows().items()}  # one row per setting: the other methods share our values
+    for (regime, k, model, metric, ds), r in ours.items():  # our three training seeds
+        key = f"SEED|{regime}|{k}|{'add-on' if model.endswith('add-on') else 'none'}|{metric}|{ds}"
+        for c in ("s12", "s13", "s14", "mean", "sd"):
+            put(f"{key}|{c}", f"{float(r[c]):.2f}")
     for r in read_csv(ROOT / "benchmark" / "ABLATION_BOOTSTRAP.csv"):
         key = f"{r['changed']}|{'add-on' if r['add_on'] == 'yes' else 'none'}|{r['k']}"
         put(f"ABB|{key}", f"{float(r['diff']):+.2f}")

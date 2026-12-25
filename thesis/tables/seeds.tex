@@ -1,0 +1,24 @@
+\begin{tabular}{lrrrrlr}
+\toprule
+ & \multicolumn{3}{c}{Training seed} & & & \\
+\cmidrule(lr){2-4}
+Setting & 12 & 13 & 14 & Mean $\pm$ SD & Compared with & \makecell[r]{Seeds\\above it} \\
+\midrule
+\multicolumn{7}{l}{\textit{Image AUROC}} \\
+Zero-shot & 94.33 & 92.90 & 92.30 & 93.18{\,\scriptsize$\pm$\,1.04} & AnomalyVFM 94.26 & 1 of 3 \\
+$k = 1$ & 94.90 & 94.55 & 94.30 & 94.58{\,\scriptsize$\pm$\,0.30} & AdaptCLIP 93.19 & 3 of 3 \\
+$k = 2$ & 95.85 & 95.66 & 95.47 & 95.66{\,\scriptsize$\pm$\,0.19} & AdaptCLIP 93.96 & 3 of 3 \\
+$k = 4$ & 96.58 & 96.27 & 96.22 & 96.36{\,\scriptsize$\pm$\,0.19} & AdaptCLIP 94.77 & 3 of 3 \\
+Transductive & 95.87 & 94.70 & 94.58 & 95.05{\,\scriptsize$\pm$\,0.71} & SubspaceAD (batch) 90.31 & 3 of 3 \\
+\midrule
+\multicolumn{7}{l}{\textit{AUPRO}} \\
+Zero-shot & 86.17 & 86.48 & 85.84 & 86.16{\,\scriptsize$\pm$\,0.32} & AnomalyVFM 87.15 & 0 of 3 \\
+$k = 1$ & 89.73 & 90.15 & 90.06 & 89.98{\,\scriptsize$\pm$\,0.22} & AnomalyVFM 87.15 & 3 of 3 \\
+$k = 4$ & 90.10 & 90.52 & 90.45 & 90.36{\,\scriptsize$\pm$\,0.23} & AnomalyVFM 87.15 & 3 of 3 \\
+\midrule
+\multicolumn{7}{l}{\textit{Pixel AP}} \\
+Zero-shot & 47.55 & 47.68 & 45.65 & 46.96{\,\scriptsize$\pm$\,1.14} & AnomalyVFM 48.58 & 0 of 3 \\
+$k = 1$ & 52.90 & 52.72 & 51.45 & 52.36{\,\scriptsize$\pm$\,0.79} & AnomalyVFM 48.58 & 3 of 3 \\
+$k = 4$ & 53.71 & 53.52 & 52.24 & 53.16{\,\scriptsize$\pm$\,0.80} & AnomalyVFM 48.58 & 3 of 3 \\
+\bottomrule
+\end{tabular}

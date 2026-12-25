@@ -1,0 +1,533 @@
+regime,k,model,metric,dataset,s12,s13,s14,mean,sd,other,other_value,above,stable
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mvtec,96.5560,95.0037,94.3720,95.3106,1.1239,AdaptCLIP,92.4984,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mvtec,96.5560,95.0037,94.3720,95.3106,1.1239,AnomalyVFM (released),96.4495,1,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mvtec,96.5560,95.0037,94.3720,95.3106,1.1239,MRAD-TF,78.9990,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mvtec,96.5560,95.0037,94.3720,95.3106,1.1239,MRAD-FT,92.4234,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mvtec,96.5560,95.0037,94.3720,95.3106,1.1239,MRAD-CLIP,92.3254,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,visa,92.6516,92.1694,91.0589,91.9600,0.8167,AdaptCLIP,85.1520,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,visa,92.6516,92.1694,91.0589,91.9600,0.8167,AnomalyVFM (released),92.8944,0,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,visa,92.6516,92.1694,91.0589,91.9600,0.8167,MRAD-TF,73.1221,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,visa,92.6516,92.1694,91.0589,91.9600,0.8167,MRAD-FT,82.1735,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,visa,92.6516,92.1694,91.0589,91.9600,0.8167,MRAD-CLIP,84.8460,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mpdd,86.2566,81.8188,81.8275,83.3009,2.5597,AdaptCLIP,76.3086,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mpdd,86.2566,81.8188,81.8275,83.3009,2.5597,AnomalyVFM (released),85.7259,1,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mpdd,86.2566,81.8188,81.8275,83.3009,2.5597,MRAD-TF,67.8848,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mpdd,86.2566,81.8188,81.8275,83.3009,2.5597,MRAD-FT,80.4277,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,mpdd,86.2566,81.8188,81.8275,83.3009,2.5597,MRAD-CLIP,79.8948,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,btad,93.7710,93.1153,91.3802,92.7555,1.2353,AdaptCLIP,92.2525,2,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,btad,93.7710,93.1153,91.3802,92.7555,1.2353,AnomalyVFM (released),93.6245,1,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,btad,93.7710,93.1153,91.3802,92.7555,1.2353,MRAD-TF,86.3005,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,btad,93.7710,93.1153,91.3802,92.7555,1.2353,MRAD-FT,92.6573,2,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,btad,93.7710,93.1153,91.3802,92.7555,1.2353,MRAD-CLIP,92.2186,2,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.5428,99.3181,99.2954,99.3854,0.1368,AdaptCLIP,95.4512,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.5428,99.3181,99.2954,99.3854,0.1368,AnomalyVFM (released),99.5925,0,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.5428,99.3181,99.2954,99.3854,0.1368,MRAD-TF,79.1053,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.5428,99.3181,99.2954,99.3854,0.1368,MRAD-FT,94.5344,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.5428,99.3181,99.2954,99.3854,0.1368,MRAD-CLIP,95.7999,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,ksdd2,97.1741,95.9767,95.8638,96.3382,0.7261,AdaptCLIP,96.6494,1,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,ksdd2,97.1741,95.9767,95.8638,96.3382,0.7261,AnomalyVFM (released),97.2636,0,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,ksdd2,97.1741,95.9767,95.8638,96.3382,0.7261,MRAD-TF,90.3295,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,ksdd2,97.1741,95.9767,95.8638,96.3382,0.7261,MRAD-FT,92.9927,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,ksdd2,97.1741,95.9767,95.8638,96.3382,0.7261,MRAD-CLIP,92.2310,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,core,94.3253,92.9003,92.2996,93.1751,1.0404,AdaptCLIP,89.7187,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,core,94.3253,92.9003,92.2996,93.1751,1.0404,AnomalyVFM (released),94.2584,1,False
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,core,94.3253,92.9003,92.2996,93.1751,1.0404,MRAD-TF,79.2902,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,core,94.3253,92.9003,92.2996,93.1751,1.0404,MRAD-FT,89.2015,3,True
+zero-shot,0,AnomalyVFM-Ref,I-AUROC,core,94.3253,92.9003,92.2996,93.1751,1.0404,MRAD-CLIP,89.5526,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mvtec,91.9843,92.0512,91.8647,91.9667,0.0945,AdaptCLIP,91.0837,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mvtec,91.9843,92.0512,91.8647,91.9667,0.0945,AnomalyVFM (released),92.0547,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mvtec,91.9843,92.0512,91.8647,91.9667,0.0945,MRAD-TF,86.7600,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mvtec,91.9843,92.0512,91.8647,91.9667,0.0945,MRAD-FT,92.4763,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mvtec,91.9843,92.0512,91.8647,91.9667,0.0945,MRAD-CLIP,92.0459,1,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,visa,95.6268,95.7714,95.8282,95.7421,0.1039,AdaptCLIP,95.4083,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,visa,95.6268,95.7714,95.8282,95.7421,0.1039,AnomalyVFM (released),95.6621,2,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,visa,95.6268,95.7714,95.8282,95.7421,0.1039,MRAD-TF,90.9965,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,visa,95.6268,95.7714,95.8282,95.7421,0.1039,MRAD-FT,95.9062,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,visa,95.6268,95.7714,95.8282,95.7421,0.1039,MRAD-CLIP,95.5942,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mpdd,96.7366,97.1818,96.9852,96.9679,0.2231,AdaptCLIP,95.9389,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mpdd,96.7366,97.1818,96.9852,96.9679,0.2231,AnomalyVFM (released),96.8636,2,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mpdd,96.7366,97.1818,96.9852,96.9679,0.2231,MRAD-TF,92.6961,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mpdd,96.7366,97.1818,96.9852,96.9679,0.2231,MRAD-FT,97.8170,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,mpdd,96.7366,97.1818,96.9852,96.9679,0.2231,MRAD-CLIP,97.5589,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,btad,88.4991,87.9569,87.0468,87.8343,0.7339,AdaptCLIP,94.4138,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,btad,88.4991,87.9569,87.0468,87.8343,0.7339,AnomalyVFM (released),89.3590,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,btad,88.4991,87.9569,87.0468,87.8343,0.7339,MRAD-TF,80.5084,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,btad,88.4991,87.9569,87.0468,87.8343,0.7339,MRAD-FT,95.9159,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,btad,88.4991,87.9569,87.0468,87.8343,0.7339,MRAD-CLIP,95.1329,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.4873,99.4521,99.4621,99.4672,0.0181,AdaptCLIP,97.6748,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.4873,99.4521,99.4621,99.4672,0.0181,AnomalyVFM (released),99.4866,1,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.4873,99.4521,99.4621,99.4672,0.0181,MRAD-TF,90.7337,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.4873,99.4521,99.4621,99.4672,0.0181,MRAD-FT,97.9391,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.4873,99.4521,99.4621,99.4672,0.0181,MRAD-CLIP,98.4183,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,ksdd2,98.7568,99.0486,98.9815,98.9290,0.1528,AdaptCLIP,98.5910,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,ksdd2,98.7568,99.0486,98.9815,98.9290,0.1528,AnomalyVFM (released),99.1370,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,ksdd2,98.7568,99.0486,98.9815,98.9290,0.1528,MRAD-TF,94.8308,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,ksdd2,98.7568,99.0486,98.9815,98.9290,0.1528,MRAD-FT,99.1912,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,ksdd2,98.7568,99.0486,98.9815,98.9290,0.1528,MRAD-CLIP,97.9193,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,core,95.1818,95.2437,95.0281,95.1512,0.1110,AdaptCLIP,95.5184,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,core,95.1818,95.2437,95.0281,95.1512,0.1110,AnomalyVFM (released),95.4272,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,core,95.1818,95.2437,95.0281,95.1512,0.1110,MRAD-TF,89.4209,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,core,95.1818,95.2437,95.0281,95.1512,0.1110,MRAD-FT,96.5410,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AUROC,core,95.1818,95.2437,95.0281,95.1512,0.1110,MRAD-CLIP,96.1116,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,mvtec,48.9422,47.8768,45.5958,47.4716,1.7096,AdaptCLIP,38.3709,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,mvtec,48.9422,47.8768,45.5958,47.4716,1.7096,AnomalyVFM (released),49.7367,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,mvtec,48.9422,47.8768,45.5958,47.4716,1.7096,MRAD-TF,23.1502,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,mvtec,48.9422,47.8768,45.5958,47.4716,1.7096,MRAD-FT,44.2401,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,mvtec,48.9422,47.8768,45.5958,47.4716,1.7096,MRAD-CLIP,42.7466,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,visa,25.9620,26.2983,25.3380,25.8661,0.4873,AdaptCLIP,25.6290,2,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,visa,25.9620,26.2983,25.3380,25.8661,0.4873,AnomalyVFM (released),26.5515,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,visa,25.9620,26.2983,25.3380,25.8661,0.4873,MRAD-TF,9.6263,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,visa,25.9620,26.2983,25.3380,25.8661,0.4873,MRAD-FT,24.7104,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,visa,25.9620,26.2983,25.3380,25.8661,0.4873,MRAD-CLIP,25.2841,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,mpdd,34.6320,36.2606,34.6042,35.1656,0.9484,AdaptCLIP,25.5618,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,mpdd,34.6320,36.2606,34.6042,35.1656,0.9484,AnomalyVFM (released),35.8652,1,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,mpdd,34.6320,36.2606,34.6042,35.1656,0.9484,MRAD-TF,12.0325,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,mpdd,34.6320,36.2606,34.6042,35.1656,0.9484,MRAD-FT,32.7833,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,mpdd,34.6320,36.2606,34.6042,35.1656,0.9484,MRAD-CLIP,32.2596,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,btad,31.6076,31.6157,26.2208,29.8147,3.1124,AdaptCLIP,44.2536,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,btad,31.6076,31.6157,26.2208,29.8147,3.1124,AnomalyVFM (released),33.9843,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,btad,31.6076,31.6157,26.2208,29.8147,3.1124,MRAD-TF,12.1568,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,btad,31.6076,31.6157,26.2208,29.8147,3.1124,MRAD-FT,50.0894,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,btad,31.6076,31.6157,26.2208,29.8147,3.1124,MRAD-CLIP,41.7187,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,dtd_synthetic,78.4657,77.9512,78.3308,78.2492,0.2668,AdaptCLIP,67.3819,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,dtd_synthetic,78.4657,77.9512,78.3308,78.2492,0.2668,AnomalyVFM (released),77.6919,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,dtd_synthetic,78.4657,77.9512,78.3308,78.2492,0.2668,MRAD-TF,42.0936,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,dtd_synthetic,78.4657,77.9512,78.3308,78.2492,0.2668,MRAD-FT,61.8537,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,dtd_synthetic,78.4657,77.9512,78.3308,78.2492,0.2668,MRAD-CLIP,64.7990,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,ksdd2,65.6824,66.0725,63.8016,65.1855,1.2143,AdaptCLIP,68.4821,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,ksdd2,65.6824,66.0725,63.8016,65.1855,1.2143,AnomalyVFM (released),67.6457,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,ksdd2,65.6824,66.0725,63.8016,65.1855,1.2143,MRAD-TF,47.6109,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,ksdd2,65.6824,66.0725,63.8016,65.1855,1.2143,MRAD-FT,62.5445,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,ksdd2,65.6824,66.0725,63.8016,65.1855,1.2143,MRAD-CLIP,61.3379,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,core,47.5486,47.6792,45.6485,46.9588,1.1366,AdaptCLIP,44.9466,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,core,47.5486,47.6792,45.6485,46.9588,1.1366,AnomalyVFM (released),48.5792,0,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,core,47.5486,47.6792,45.6485,46.9588,1.1366,MRAD-TF,24.4450,3,True
+zero-shot,0,AnomalyVFM-Ref,P-AP,core,47.5486,47.6792,45.6485,46.9588,1.1366,MRAD-FT,46.0369,2,False
+zero-shot,0,AnomalyVFM-Ref,P-AP,core,47.5486,47.6792,45.6485,46.9588,1.1366,MRAD-CLIP,44.6910,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mvtec,87.7918,87.7881,86.9741,87.5180,0.4710,AdaptCLIP,86.1173,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mvtec,87.7918,87.7881,86.9741,87.5180,0.4710,AnomalyVFM (released),88.5735,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mvtec,87.7918,87.7881,86.9741,87.5180,0.4710,MRAD-TF,63.5535,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mvtec,87.7918,87.7881,86.9741,87.5180,0.4710,MRAD-FT,87.0789,2,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mvtec,87.7918,87.7881,86.9741,87.5180,0.4710,MRAD-CLIP,86.7735,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,visa,89.7559,91.0566,90.0372,90.2832,0.6844,AdaptCLIP,88.7737,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,visa,89.7559,91.0566,90.0372,90.2832,0.6844,AnomalyVFM (released),89.9284,2,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,visa,89.7559,91.0566,90.0372,90.2832,0.6844,MRAD-TF,70.8245,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,visa,89.7559,91.0566,90.0372,90.2832,0.6844,MRAD-FT,90.1145,1,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,visa,89.7559,91.0566,90.0372,90.2832,0.6844,MRAD-CLIP,89.5756,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mpdd,89.6449,90.0447,90.8090,90.1662,0.5915,AdaptCLIP,88.9795,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mpdd,89.6449,90.0447,90.8090,90.1662,0.5915,AnomalyVFM (released),90.4058,1,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mpdd,89.6449,90.0447,90.8090,90.1662,0.5915,MRAD-TF,76.1398,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mpdd,89.6449,90.0447,90.8090,90.1662,0.5915,MRAD-FT,92.0666,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,mpdd,89.6449,90.0447,90.8090,90.1662,0.5915,MRAD-CLIP,90.8413,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,btad,57.6588,57.0652,54.0698,56.2646,1.9238,AdaptCLIP,72.4064,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,btad,57.6588,57.0652,54.0698,56.2646,1.9238,AnomalyVFM (released),60.4028,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,btad,57.6588,57.0652,54.0698,56.2646,1.9238,MRAD-TF,36.8183,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,btad,57.6588,57.0652,54.0698,56.2646,1.9238,MRAD-FT,76.1853,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,btad,57.6588,57.0652,54.0698,56.2646,1.9238,MRAD-CLIP,72.5316,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,97.7104,97.6970,97.7154,97.7076,0.0095,AdaptCLIP,93.4514,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,97.7104,97.6970,97.7154,97.7076,0.0095,AnomalyVFM (released),97.7243,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,97.7104,97.6970,97.7154,97.7076,0.0095,MRAD-TF,74.6209,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,97.7104,97.6970,97.7154,97.7076,0.0095,MRAD-FT,93.5320,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,97.7104,97.6970,97.7154,97.7076,0.0095,MRAD-CLIP,94.5812,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,ksdd2,94.4438,95.2265,95.4071,95.0258,0.5120,AdaptCLIP,96.9639,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,ksdd2,94.4438,95.2265,95.4071,95.0258,0.5120,AnomalyVFM (released),95.8537,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,ksdd2,94.4438,95.2265,95.4071,95.0258,0.5120,MRAD-TF,87.3637,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,ksdd2,94.4438,95.2265,95.4071,95.0258,0.5120,MRAD-FT,96.6836,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,ksdd2,94.4438,95.2265,95.4071,95.0258,0.5120,MRAD-CLIP,95.6758,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,core,86.1676,86.4797,85.8354,86.1609,0.3222,AdaptCLIP,87.7820,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,core,86.1676,86.4797,85.8354,86.1609,0.3222,AnomalyVFM (released),87.1481,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,core,86.1676,86.4797,85.8354,86.1609,0.3222,MRAD-TF,68.2201,3,True
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,core,86.1676,86.4797,85.8354,86.1609,0.3222,MRAD-FT,89.2768,0,False
+zero-shot,0,AnomalyVFM-Ref,AUPRO@30,core,86.1676,86.4797,85.8354,86.1609,0.3222,MRAD-CLIP,88.3299,0,False
+few-shot,1,AnomalyVFM-Ref,I-AUROC,mvtec,96.5982,95.3510,94.5366,95.4953,1.0384,AdaptCLIP,94.9139,2,False
+few-shot,1,AnomalyVFM-Ref,I-AUROC,mvtec,96.5982,95.3510,94.5366,95.4953,1.0384,SubspaceAD,95.3641,1,False
+few-shot,1,AnomalyVFM-Ref,I-AUROC,visa,93.9099,94.0103,93.4177,93.7793,0.3172,AdaptCLIP,90.1667,3,True
+few-shot,1,AnomalyVFM-Ref,I-AUROC,visa,93.9099,94.0103,93.4177,93.7793,0.3172,SubspaceAD,92.7441,3,True
+few-shot,1,AnomalyVFM-Ref,I-AUROC,mpdd,87.4525,84.1685,84.4946,85.3719,1.8092,AdaptCLIP,83.4830,3,True
+few-shot,1,AnomalyVFM-Ref,I-AUROC,mpdd,87.4525,84.1685,84.4946,85.3719,1.8092,SubspaceAD,71.6090,3,True
+few-shot,1,AnomalyVFM-Ref,I-AUROC,btad,93.8642,93.4782,92.2487,93.1970,0.8437,AdaptCLIP,94.7065,0,False
+few-shot,1,AnomalyVFM-Ref,I-AUROC,btad,93.8642,93.4782,92.2487,93.1970,0.8437,SubspaceAD,97.5674,0,False
+few-shot,1,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.6717,99.5045,99.5069,99.5611,0.0958,AdaptCLIP,97.8857,3,True
+few-shot,1,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.6717,99.5045,99.5069,99.5611,0.0958,SubspaceAD,99.6058,1,False
+few-shot,1,AnomalyVFM-Ref,I-AUROC,ksdd2,97.3695,96.5819,96.6802,96.8772,0.4292,AdaptCLIP,98.0134,0,False
+few-shot,1,AnomalyVFM-Ref,I-AUROC,ksdd2,97.3695,96.5819,96.6802,96.8772,0.4292,SubspaceAD,94.7593,3,True
+few-shot,1,AnomalyVFM-Ref,I-AUROC,core,94.8110,93.8491,93.4808,94.0470,0.6868,AdaptCLIP,93.1948,3,True
+few-shot,1,AnomalyVFM-Ref,I-AUROC,core,94.8110,93.8491,93.4808,94.0470,0.6868,SubspaceAD,91.9416,3,True
+few-shot,1,AnomalyVFM-Ref,P-AUROC,mvtec,93.3822,93.5743,93.4742,93.4769,0.0961,AdaptCLIP,94.3760,0,False
+few-shot,1,AnomalyVFM-Ref,P-AUROC,mvtec,93.3822,93.5743,93.4742,93.4769,0.0961,SubspaceAD,97.4717,0,False
+few-shot,1,AnomalyVFM-Ref,P-AUROC,visa,96.8858,97.0124,97.0009,96.9664,0.0700,AdaptCLIP,97.1170,0,False
+few-shot,1,AnomalyVFM-Ref,P-AUROC,visa,96.8858,97.0124,97.0009,96.9664,0.0700,SubspaceAD,98.1969,0,False
+few-shot,1,AnomalyVFM-Ref,P-AUROC,mpdd,97.7675,98.0847,97.8820,97.9114,0.1606,AdaptCLIP,97.3649,3,True
+few-shot,1,AnomalyVFM-Ref,P-AUROC,mpdd,97.7675,98.0847,97.8820,97.9114,0.1606,SubspaceAD,97.7699,2,False
+few-shot,1,AnomalyVFM-Ref,P-AUROC,btad,92.3634,92.4023,92.3910,92.3855,0.0200,AdaptCLIP,96.8757,0,False
+few-shot,1,AnomalyVFM-Ref,P-AUROC,btad,92.3634,92.4023,92.3910,92.3855,0.0200,SubspaceAD,98.5111,0,False
+few-shot,1,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.5357,99.4990,99.5153,99.5167,0.0184,AdaptCLIP,97.6007,3,True
+few-shot,1,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.5357,99.4990,99.5153,99.5167,0.0184,SubspaceAD,99.1497,3,True
+few-shot,1,AnomalyVFM-Ref,P-AUROC,ksdd2,99.3724,99.5186,99.5028,99.4646,0.0802,AdaptCLIP,98.5476,3,True
+few-shot,1,AnomalyVFM-Ref,P-AUROC,ksdd2,99.3724,99.5186,99.5028,99.4646,0.0802,SubspaceAD,99.3428,3,True
+few-shot,1,AnomalyVFM-Ref,P-AUROC,core,96.5512,96.6819,96.6277,96.6203,0.0657,AdaptCLIP,96.9803,0,False
+few-shot,1,AnomalyVFM-Ref,P-AUROC,core,96.5512,96.6819,96.6277,96.6203,0.0657,SubspaceAD,98.4070,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,mvtec,53.9448,52.1539,50.7018,52.2668,1.6245,AdaptCLIP,54.4500,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,mvtec,53.9448,52.1539,50.7018,52.2668,1.6245,SubspaceAD,58.3080,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,visa,29.9927,29.5235,28.4320,29.3161,0.8008,AdaptCLIP,37.4655,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,visa,29.9927,29.5235,28.4320,29.3161,0.8008,SubspaceAD,36.6803,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,mpdd,41.0809,42.2485,41.2366,41.5220,0.6339,AdaptCLIP,33.3558,3,True
+few-shot,1,AnomalyVFM-Ref,P-AP,mpdd,41.0809,42.2485,41.2366,41.5220,0.6339,SubspaceAD,34.6773,3,True
+few-shot,1,AnomalyVFM-Ref,P-AP,btad,41.5419,43.3747,40.1696,41.6954,1.6081,AdaptCLIP,61.3018,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,btad,41.5419,43.3747,40.1696,41.6954,1.6081,SubspaceAD,69.0779,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,dtd_synthetic,79.7048,77.6240,78.4833,78.6040,1.0456,AdaptCLIP,76.1861,3,True
+few-shot,1,AnomalyVFM-Ref,P-AP,dtd_synthetic,79.7048,77.6240,78.4833,78.6040,1.0456,SubspaceAD,82.3681,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,ksdd2,71.1644,71.3685,69.6798,70.7376,0.9217,AdaptCLIP,70.4513,2,False
+few-shot,1,AnomalyVFM-Ref,P-AP,ksdd2,71.1644,71.3685,69.6798,70.7376,0.9217,SubspaceAD,53.2616,3,True
+few-shot,1,AnomalyVFM-Ref,P-AP,core,52.9049,52.7155,51.4505,52.3570,0.7907,AdaptCLIP,55.5351,0,False
+few-shot,1,AnomalyVFM-Ref,P-AP,core,52.9049,52.7155,51.4505,52.3570,0.7907,SubspaceAD,55.7289,0,False
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,mvtec,90.7175,90.7964,90.5832,90.6990,0.1078,AdaptCLIP,89.5360,3,True
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,mvtec,90.7175,90.7964,90.5832,90.6990,0.1078,SubspaceAD,94.4895,0,False
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,visa,92.2140,93.1362,92.5486,92.6329,0.4668,AdaptCLIP,91.7589,3,True
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,visa,92.2140,93.1362,92.5486,92.6329,0.4668,SubspaceAD,95.7710,0,False
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,mpdd,93.0068,93.4823,93.8010,93.4300,0.3997,AdaptCLIP,92.9645,3,True
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,mpdd,93.0068,93.4823,93.8010,93.4300,0.3997,SubspaceAD,94.2731,0,False
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,btad,67.4831,68.0112,67.7332,67.7425,0.2642,AdaptCLIP,75.1731,0,False
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,btad,67.4831,68.0112,67.7332,67.7425,0.2642,SubspaceAD,88.9373,0,False
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,98.0560,98.0308,98.0801,98.0556,0.0246,AdaptCLIP,93.7606,3,True
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,98.0560,98.0308,98.0801,98.0556,0.0246,SubspaceAD,97.8635,3,True
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,ksdd2,96.8905,97.4720,97.6287,97.3304,0.3890,AdaptCLIP,96.0290,3,True
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,ksdd2,96.8905,97.4720,97.6287,97.3304,0.3890,SubspaceAD,98.2542,0,False
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,core,89.7280,90.1548,90.0625,89.9817,0.2246,AdaptCLIP,89.8703,2,False
+few-shot,1,AnomalyVFM-Ref,AUPRO@30,core,89.7280,90.1548,90.0625,89.9817,0.2246,SubspaceAD,94.9314,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,mvtec,97.1917,96.8757,96.5320,96.8664,0.3300,AdaptCLIP,94.9139,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,mvtec,97.1917,96.8757,96.5320,96.8664,0.3300,SubspaceAD,95.3641,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,visa,94.9459,94.9849,94.3895,94.7734,0.3331,AdaptCLIP,90.1667,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,visa,94.9459,94.9849,94.3895,94.7734,0.3331,SubspaceAD,92.7441,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,mpdd,84.8424,83.7875,83.3101,83.9800,0.7841,AdaptCLIP,83.4830,2,False
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,mpdd,84.8424,83.7875,83.3101,83.9800,0.7841,SubspaceAD,71.6090,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,btad,95.6242,95.2939,95.0520,95.3234,0.2872,AdaptCLIP,94.7065,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,btad,95.6242,95.2939,95.0520,95.3234,0.2872,SubspaceAD,97.5674,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,dtd_synthetic,99.6611,99.6318,99.6406,99.6445,0.0151,AdaptCLIP,97.8857,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,dtd_synthetic,99.6611,99.6318,99.6406,99.6445,0.0151,SubspaceAD,99.6058,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,ksdd2,97.1073,96.7097,96.8839,96.9003,0.1993,AdaptCLIP,98.0134,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,ksdd2,97.1073,96.7097,96.8839,96.9003,0.1993,SubspaceAD,94.7593,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,core,94.8955,94.5472,94.3014,94.5813,0.2985,AdaptCLIP,93.1948,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,I-AUROC,core,94.8955,94.5472,94.3014,94.5813,0.2985,SubspaceAD,91.9416,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,mvtec,93.3822,93.5743,93.4742,93.4769,0.0961,AdaptCLIP,94.3760,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,mvtec,93.3822,93.5743,93.4742,93.4769,0.0961,SubspaceAD,97.4717,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,visa,96.8858,97.0124,97.0009,96.9664,0.0700,AdaptCLIP,97.1170,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,visa,96.8858,97.0124,97.0009,96.9664,0.0700,SubspaceAD,98.1969,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,mpdd,97.7675,98.0847,97.8820,97.9114,0.1606,AdaptCLIP,97.3649,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,mpdd,97.7675,98.0847,97.8820,97.9114,0.1606,SubspaceAD,97.7699,2,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,btad,92.3634,92.4023,92.3910,92.3855,0.0200,AdaptCLIP,96.8757,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,btad,92.3634,92.4023,92.3910,92.3855,0.0200,SubspaceAD,98.5111,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,dtd_synthetic,99.5357,99.4990,99.5153,99.5167,0.0184,AdaptCLIP,97.6007,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,dtd_synthetic,99.5357,99.4990,99.5153,99.5167,0.0184,SubspaceAD,99.1497,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,ksdd2,99.3724,99.5186,99.5028,99.4646,0.0802,AdaptCLIP,98.5476,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,ksdd2,99.3724,99.5186,99.5028,99.4646,0.0802,SubspaceAD,99.3428,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,core,96.5512,96.6819,96.6277,96.6203,0.0657,AdaptCLIP,96.9803,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AUROC,core,96.5512,96.6819,96.6277,96.6203,0.0657,SubspaceAD,98.4070,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,mvtec,53.9448,52.1539,50.7018,52.2668,1.6245,AdaptCLIP,54.4500,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,mvtec,53.9448,52.1539,50.7018,52.2668,1.6245,SubspaceAD,58.3080,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,visa,29.9927,29.5235,28.4320,29.3161,0.8008,AdaptCLIP,37.4655,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,visa,29.9927,29.5235,28.4320,29.3161,0.8008,SubspaceAD,36.6803,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,mpdd,41.0809,42.2485,41.2366,41.5220,0.6339,AdaptCLIP,33.3558,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,mpdd,41.0809,42.2485,41.2366,41.5220,0.6339,SubspaceAD,34.6773,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,btad,41.5419,43.3747,40.1696,41.6954,1.6081,AdaptCLIP,61.3018,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,btad,41.5419,43.3747,40.1696,41.6954,1.6081,SubspaceAD,69.0779,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,dtd_synthetic,79.7048,77.6240,78.4833,78.6040,1.0456,AdaptCLIP,76.1861,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,dtd_synthetic,79.7048,77.6240,78.4833,78.6040,1.0456,SubspaceAD,82.3681,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,ksdd2,71.1644,71.3685,69.6798,70.7376,0.9217,AdaptCLIP,70.4513,2,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,ksdd2,71.1644,71.3685,69.6798,70.7376,0.9217,SubspaceAD,53.2616,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,core,52.9049,52.7155,51.4505,52.3570,0.7907,AdaptCLIP,55.5351,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,P-AP,core,52.9049,52.7155,51.4505,52.3570,0.7907,SubspaceAD,55.7289,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,mvtec,90.7175,90.7964,90.5832,90.6990,0.1078,AdaptCLIP,89.5360,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,mvtec,90.7175,90.7964,90.5832,90.6990,0.1078,SubspaceAD,94.4895,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,visa,92.2140,93.1362,92.5486,92.6329,0.4668,AdaptCLIP,91.7589,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,visa,92.2140,93.1362,92.5486,92.6329,0.4668,SubspaceAD,95.7710,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,mpdd,93.0068,93.4823,93.8010,93.4300,0.3997,AdaptCLIP,92.9645,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,mpdd,93.0068,93.4823,93.8010,93.4300,0.3997,SubspaceAD,94.2731,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,btad,67.4831,68.0112,67.7332,67.7425,0.2642,AdaptCLIP,75.1731,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,btad,67.4831,68.0112,67.7332,67.7425,0.2642,SubspaceAD,88.9373,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,dtd_synthetic,98.0560,98.0308,98.0801,98.0556,0.0246,AdaptCLIP,93.7606,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,dtd_synthetic,98.0560,98.0308,98.0801,98.0556,0.0246,SubspaceAD,97.8635,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,ksdd2,96.8905,97.4720,97.6287,97.3304,0.3890,AdaptCLIP,96.0290,3,True
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,ksdd2,96.8905,97.4720,97.6287,97.3304,0.3890,SubspaceAD,98.2542,0,False
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,core,89.7280,90.1548,90.0625,89.9817,0.2246,AdaptCLIP,89.8703,2,False
+few-shot,1,AnomalyVFM-Ref + add-on,AUPRO@30,core,89.7280,90.1548,90.0625,89.9817,0.2246,SubspaceAD,94.9314,0,False
+few-shot,2,AnomalyVFM-Ref,I-AUROC,mvtec,96.7301,95.5124,95.0256,95.7560,0.8780,AdaptCLIP,95.8573,1,False
+few-shot,2,AnomalyVFM-Ref,I-AUROC,mvtec,96.7301,95.5124,95.0256,95.7560,0.8780,SubspaceAD,96.8408,0,False
+few-shot,2,AnomalyVFM-Ref,I-AUROC,visa,94.2549,94.4856,93.9904,94.2436,0.2478,AdaptCLIP,91.8950,3,True
+few-shot,2,AnomalyVFM-Ref,I-AUROC,visa,94.2549,94.4856,93.9904,94.2436,0.2478,SubspaceAD,94.2821,1,False
+few-shot,2,AnomalyVFM-Ref,I-AUROC,mpdd,89.4891,85.9508,86.8928,87.4442,1.8325,AdaptCLIP,84.9583,3,True
+few-shot,2,AnomalyVFM-Ref,I-AUROC,mpdd,89.4891,85.9508,86.8928,87.4442,1.8325,SubspaceAD,75.7511,3,True
+few-shot,2,AnomalyVFM-Ref,I-AUROC,btad,94.5154,94.0002,92.9986,93.8381,0.7713,AdaptCLIP,94.8291,0,False
+few-shot,2,AnomalyVFM-Ref,I-AUROC,btad,94.5154,94.0002,92.9986,93.8381,0.7713,SubspaceAD,97.5990,0,False
+few-shot,2,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.7528,99.6179,99.6234,99.6647,0.0764,AdaptCLIP,98.1618,3,True
+few-shot,2,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.7528,99.6179,99.6234,99.6647,0.0764,SubspaceAD,99.6657,1,False
+few-shot,2,AnomalyVFM-Ref,I-AUROC,ksdd2,97.4897,96.7526,96.7463,96.9962,0.4274,AdaptCLIP,98.0554,0,False
+few-shot,2,AnomalyVFM-Ref,I-AUROC,ksdd2,97.4897,96.7526,96.7463,96.9962,0.4274,SubspaceAD,94.8431,3,True
+few-shot,2,AnomalyVFM-Ref,I-AUROC,core,95.3720,94.3866,94.2128,94.6571,0.6252,AdaptCLIP,93.9595,3,True
+few-shot,2,AnomalyVFM-Ref,I-AUROC,core,95.3720,94.3866,94.2128,94.6571,0.6252,SubspaceAD,93.1636,3,True
+few-shot,2,AnomalyVFM-Ref,P-AUROC,mvtec,93.4279,93.6301,93.5311,93.5297,0.1011,AdaptCLIP,94.6254,0,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,mvtec,93.4279,93.6301,93.5311,93.5297,0.1011,SubspaceAD,97.7108,0,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,visa,96.9776,97.1037,97.0928,97.0580,0.0699,AdaptCLIP,97.3756,0,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,visa,96.9776,97.1037,97.0928,97.0580,0.0699,SubspaceAD,98.3817,0,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,mpdd,97.9583,98.2533,98.0634,98.0917,0.1495,AdaptCLIP,97.5593,3,True
+few-shot,2,AnomalyVFM-Ref,P-AUROC,mpdd,97.9583,98.2533,98.0634,98.0917,0.1495,SubspaceAD,98.0973,1,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,btad,92.4748,92.5197,92.5071,92.5005,0.0231,AdaptCLIP,97.0001,0,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,btad,92.4748,92.5197,92.5071,92.5005,0.0231,SubspaceAD,98.5221,0,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.5378,99.5009,99.5170,99.5186,0.0185,AdaptCLIP,97.8454,3,True
+few-shot,2,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.5378,99.5009,99.5170,99.5186,0.0185,SubspaceAD,99.2003,3,True
+few-shot,2,AnomalyVFM-Ref,P-AUROC,ksdd2,99.3890,99.5325,99.5138,99.4785,0.0780,AdaptCLIP,98.7086,3,True
+few-shot,2,AnomalyVFM-Ref,P-AUROC,ksdd2,99.3890,99.5325,99.5138,99.4785,0.0780,SubspaceAD,99.4499,2,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,core,96.6276,96.7567,96.7042,96.6962,0.0649,AdaptCLIP,97.1857,0,False
+few-shot,2,AnomalyVFM-Ref,P-AUROC,core,96.6276,96.7567,96.7042,96.6962,0.0649,SubspaceAD,98.5603,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,mvtec,54.0899,52.2285,50.8122,52.3769,1.6439,AdaptCLIP,55.6327,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,mvtec,54.0899,52.2285,50.8122,52.3769,1.6439,SubspaceAD,60.2405,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,visa,30.2512,29.7296,28.6018,29.5275,0.8430,AdaptCLIP,39.5293,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,visa,30.2512,29.7296,28.6018,29.5275,0.8430,SubspaceAD,39.4541,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,mpdd,42.1610,43.4255,42.4471,42.6779,0.6631,AdaptCLIP,34.8288,3,True
+few-shot,2,AnomalyVFM-Ref,P-AP,mpdd,42.1610,43.4255,42.4471,42.6779,0.6631,SubspaceAD,37.8106,3,True
+few-shot,2,AnomalyVFM-Ref,P-AP,btad,41.6323,43.4709,40.2232,41.7755,1.6285,AdaptCLIP,61.6789,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,btad,41.6323,43.4709,40.2232,41.7755,1.6285,SubspaceAD,69.2878,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,dtd_synthetic,79.6827,77.4820,78.3182,78.4943,1.1109,AdaptCLIP,77.0467,3,True
+few-shot,2,AnomalyVFM-Ref,P-AP,dtd_synthetic,79.6827,77.4820,78.3182,78.4943,1.1109,SubspaceAD,82.3108,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,ksdd2,71.4386,71.6358,69.9685,71.0143,0.9111,AdaptCLIP,70.6191,2,False
+few-shot,2,AnomalyVFM-Ref,P-AP,ksdd2,71.4386,71.6358,69.9685,71.0143,0.9111,SubspaceAD,53.8474,3,True
+few-shot,2,AnomalyVFM-Ref,P-AP,core,53.2093,52.9954,51.7285,52.6444,0.8003,AdaptCLIP,56.5559,0,False
+few-shot,2,AnomalyVFM-Ref,P-AP,core,53.2093,52.9954,51.7285,52.6444,0.8003,SubspaceAD,57.1585,0,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,mvtec,90.8774,90.9662,90.7688,90.8708,0.0989,AdaptCLIP,90.0941,3,True
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,mvtec,90.8774,90.9662,90.7688,90.8708,0.0989,SubspaceAD,94.8485,0,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,visa,92.3515,93.2984,92.7330,92.7943,0.4764,AdaptCLIP,92.4681,2,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,visa,92.3515,93.2984,92.7330,92.7943,0.4764,SubspaceAD,96.3007,0,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,mpdd,93.6580,94.0775,94.4244,94.0533,0.3838,AdaptCLIP,93.5560,3,True
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,mpdd,93.6580,94.0775,94.4244,94.0533,0.3838,SubspaceAD,95.2035,0,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,btad,67.8227,68.3518,68.1001,68.0915,0.2647,AdaptCLIP,75.7639,0,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,btad,67.8227,68.3518,68.1001,68.0915,0.2647,SubspaceAD,88.8000,0,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,98.0682,98.0408,98.0945,98.0678,0.0269,AdaptCLIP,94.1210,3,True
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,98.0682,98.0408,98.0945,98.0678,0.0269,SubspaceAD,98.0164,3,True
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,ksdd2,96.9203,97.5110,97.6519,97.3611,0.3881,AdaptCLIP,96.3591,3,True
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,ksdd2,96.9203,97.5110,97.6519,97.3611,0.3881,SubspaceAD,98.3667,0,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,core,89.9497,90.3743,90.2954,90.2065,0.2258,AdaptCLIP,90.3937,0,False
+few-shot,2,AnomalyVFM-Ref,AUPRO@30,core,89.9497,90.3743,90.2954,90.2065,0.2258,SubspaceAD,95.2560,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,mvtec,98.0156,97.7923,97.5580,97.7886,0.2289,AdaptCLIP,95.8573,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,mvtec,98.0156,97.7923,97.5580,97.7886,0.2289,SubspaceAD,96.8408,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,visa,96.0067,96.0945,95.6960,95.9324,0.2094,AdaptCLIP,91.8950,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,visa,96.0067,96.0945,95.6960,95.9324,0.2094,SubspaceAD,94.2821,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,mpdd,87.5150,87.2524,86.7451,87.1709,0.3914,AdaptCLIP,84.9583,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,mpdd,87.5150,87.2524,86.7451,87.1709,0.3914,SubspaceAD,75.7511,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,btad,96.4460,96.0831,95.9799,96.1697,0.2449,AdaptCLIP,94.8291,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,btad,96.4460,96.0831,95.9799,96.1697,0.2449,SubspaceAD,97.5990,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,dtd_synthetic,99.7107,99.6855,99.6797,99.6920,0.0165,AdaptCLIP,98.1618,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,dtd_synthetic,99.7107,99.6855,99.6797,99.6920,0.0165,SubspaceAD,99.6657,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,ksdd2,97.3910,97.0260,97.1453,97.1874,0.1861,AdaptCLIP,98.0554,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,ksdd2,97.3910,97.0260,97.1453,97.1874,0.1861,SubspaceAD,94.8431,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,core,95.8475,95.6556,95.4673,95.6568,0.1901,AdaptCLIP,93.9595,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,I-AUROC,core,95.8475,95.6556,95.4673,95.6568,0.1901,SubspaceAD,93.1636,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,mvtec,93.4279,93.6301,93.5311,93.5297,0.1011,AdaptCLIP,94.6254,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,mvtec,93.4279,93.6301,93.5311,93.5297,0.1011,SubspaceAD,97.7108,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,visa,96.9776,97.1037,97.0928,97.0580,0.0699,AdaptCLIP,97.3756,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,visa,96.9776,97.1037,97.0928,97.0580,0.0699,SubspaceAD,98.3817,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,mpdd,97.9583,98.2533,98.0634,98.0917,0.1495,AdaptCLIP,97.5593,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,mpdd,97.9583,98.2533,98.0634,98.0917,0.1495,SubspaceAD,98.0973,1,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,btad,92.4748,92.5197,92.5071,92.5005,0.0231,AdaptCLIP,97.0001,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,btad,92.4748,92.5197,92.5071,92.5005,0.0231,SubspaceAD,98.5221,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,dtd_synthetic,99.5378,99.5009,99.5170,99.5186,0.0185,AdaptCLIP,97.8454,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,dtd_synthetic,99.5378,99.5009,99.5170,99.5186,0.0185,SubspaceAD,99.2003,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,ksdd2,99.3890,99.5325,99.5138,99.4785,0.0780,AdaptCLIP,98.7086,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,ksdd2,99.3890,99.5325,99.5138,99.4785,0.0780,SubspaceAD,99.4499,2,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,core,96.6276,96.7567,96.7042,96.6962,0.0649,AdaptCLIP,97.1857,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AUROC,core,96.6276,96.7567,96.7042,96.6962,0.0649,SubspaceAD,98.5603,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,mvtec,54.0899,52.2285,50.8122,52.3769,1.6439,AdaptCLIP,55.6327,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,mvtec,54.0899,52.2285,50.8122,52.3769,1.6439,SubspaceAD,60.2405,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,visa,30.2512,29.7296,28.6018,29.5275,0.8430,AdaptCLIP,39.5293,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,visa,30.2512,29.7296,28.6018,29.5275,0.8430,SubspaceAD,39.4541,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,mpdd,42.1610,43.4255,42.4471,42.6779,0.6631,AdaptCLIP,34.8288,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,mpdd,42.1610,43.4255,42.4471,42.6779,0.6631,SubspaceAD,37.8106,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,btad,41.6323,43.4709,40.2232,41.7755,1.6285,AdaptCLIP,61.6789,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,btad,41.6323,43.4709,40.2232,41.7755,1.6285,SubspaceAD,69.2878,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,dtd_synthetic,79.6827,77.4820,78.3182,78.4943,1.1109,AdaptCLIP,77.0467,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,dtd_synthetic,79.6827,77.4820,78.3182,78.4943,1.1109,SubspaceAD,82.3108,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,ksdd2,71.4386,71.6358,69.9685,71.0143,0.9111,AdaptCLIP,70.6191,2,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,ksdd2,71.4386,71.6358,69.9685,71.0143,0.9111,SubspaceAD,53.8474,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,core,53.2093,52.9954,51.7285,52.6444,0.8003,AdaptCLIP,56.5559,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,P-AP,core,53.2093,52.9954,51.7285,52.6444,0.8003,SubspaceAD,57.1585,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,mvtec,90.8774,90.9662,90.7688,90.8708,0.0989,AdaptCLIP,90.0941,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,mvtec,90.8774,90.9662,90.7688,90.8708,0.0989,SubspaceAD,94.8485,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,visa,92.3515,93.2984,92.7330,92.7943,0.4764,AdaptCLIP,92.4681,2,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,visa,92.3515,93.2984,92.7330,92.7943,0.4764,SubspaceAD,96.3007,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,mpdd,93.6580,94.0775,94.4244,94.0533,0.3838,AdaptCLIP,93.5560,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,mpdd,93.6580,94.0775,94.4244,94.0533,0.3838,SubspaceAD,95.2035,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,btad,67.8227,68.3518,68.1001,68.0915,0.2647,AdaptCLIP,75.7639,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,btad,67.8227,68.3518,68.1001,68.0915,0.2647,SubspaceAD,88.8000,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,dtd_synthetic,98.0682,98.0408,98.0945,98.0678,0.0269,AdaptCLIP,94.1210,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,dtd_synthetic,98.0682,98.0408,98.0945,98.0678,0.0269,SubspaceAD,98.0164,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,ksdd2,96.9203,97.5110,97.6519,97.3611,0.3881,AdaptCLIP,96.3591,3,True
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,ksdd2,96.9203,97.5110,97.6519,97.3611,0.3881,SubspaceAD,98.3667,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,core,89.9497,90.3743,90.2954,90.2065,0.2258,AdaptCLIP,90.3937,0,False
+few-shot,2,AnomalyVFM-Ref + add-on,AUPRO@30,core,89.9497,90.3743,90.2954,90.2065,0.2258,SubspaceAD,95.2560,0,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,mvtec,96.9736,95.7982,95.5414,96.1044,0.7636,AdaptCLIP,96.9018,1,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,mvtec,96.9736,95.7982,95.5414,96.1044,0.7636,SubspaceAD,98.1428,0,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,visa,94.5219,94.8099,94.3893,94.5737,0.2151,AdaptCLIP,92.8278,3,True
+few-shot,4,AnomalyVFM-Ref,I-AUROC,visa,94.5219,94.8099,94.3893,94.5737,0.2151,SubspaceAD,95.1674,0,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,mpdd,89.9888,86.4278,87.4984,87.9717,1.8271,AdaptCLIP,87.6405,1,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,mpdd,89.9888,86.4278,87.4984,87.9717,1.8271,SubspaceAD,81.6149,3,True
+few-shot,4,AnomalyVFM-Ref,I-AUROC,btad,94.6957,94.2149,93.3092,94.0733,0.7040,AdaptCLIP,94.8410,0,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,btad,94.6957,94.2149,93.3092,94.0733,0.7040,SubspaceAD,97.5491,0,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.7991,99.6675,99.6730,99.7132,0.0744,AdaptCLIP,98.3871,3,True
+few-shot,4,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.7991,99.6675,99.6730,99.7132,0.0744,SubspaceAD,99.6934,1,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,ksdd2,97.6049,96.9341,96.8385,97.1258,0.4176,AdaptCLIP,98.0181,0,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,ksdd2,97.6049,96.9341,96.8385,97.1258,0.4176,SubspaceAD,94.5180,3,True
+few-shot,4,AnomalyVFM-Ref,I-AUROC,core,95.5973,94.6421,94.5416,94.9270,0.5827,AdaptCLIP,94.7694,1,False
+few-shot,4,AnomalyVFM-Ref,I-AUROC,core,95.5973,94.6421,94.5416,94.9270,0.5827,SubspaceAD,94.4476,3,True
+few-shot,4,AnomalyVFM-Ref,P-AUROC,mvtec,93.5056,93.7026,93.6191,93.6091,0.0989,AdaptCLIP,94.9339,0,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,mvtec,93.5056,93.7026,93.6191,93.6091,0.0989,SubspaceAD,97.9120,0,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,visa,97.0385,97.1637,97.1543,97.1189,0.0697,AdaptCLIP,97.5211,0,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,visa,97.0385,97.1637,97.1543,97.1189,0.0697,SubspaceAD,98.4630,0,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,mpdd,98.1091,98.3952,98.2288,98.2444,0.1437,AdaptCLIP,97.8646,3,True
+few-shot,4,AnomalyVFM-Ref,P-AUROC,mpdd,98.1091,98.3952,98.2288,98.2444,0.1437,SubspaceAD,98.3665,1,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,btad,92.5799,92.6200,92.6234,92.6078,0.0242,AdaptCLIP,97.1048,0,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,btad,92.5799,92.6200,92.6234,92.6078,0.0242,SubspaceAD,98.5487,0,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.5364,99.4983,99.5145,99.5164,0.0191,AdaptCLIP,98.0316,3,True
+few-shot,4,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.5364,99.4983,99.5145,99.5164,0.0191,SubspaceAD,99.2172,3,True
+few-shot,4,AnomalyVFM-Ref,P-AUROC,ksdd2,99.3984,99.5425,99.5210,99.4873,0.0777,AdaptCLIP,98.7640,3,True
+few-shot,4,AnomalyVFM-Ref,P-AUROC,ksdd2,99.3984,99.5425,99.5210,99.4873,0.0777,SubspaceAD,99.4743,2,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,core,96.6947,96.8204,96.7769,96.7640,0.0638,AdaptCLIP,97.3700,0,False
+few-shot,4,AnomalyVFM-Ref,P-AUROC,core,96.6947,96.8204,96.7769,96.7640,0.0638,SubspaceAD,98.6636,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,mvtec,54.4489,52.5063,51.1575,52.7042,1.6546,AdaptCLIP,57.6355,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,mvtec,54.4489,52.5063,51.1575,52.7042,1.6546,SubspaceAD,61.8117,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,visa,30.3914,29.8724,28.7383,29.6674,0.8454,AdaptCLIP,40.7176,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,visa,30.3914,29.8724,28.7383,29.6674,0.8454,SubspaceAD,41.0591,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,mpdd,43.1369,44.6114,43.4100,43.7194,0.7845,AdaptCLIP,37.2044,3,True
+few-shot,4,AnomalyVFM-Ref,P-AP,mpdd,43.1369,44.6114,43.4100,43.7194,0.7845,SubspaceAD,41.5240,3,True
+few-shot,4,AnomalyVFM-Ref,P-AP,btad,42.5283,44.4340,41.0631,42.6751,1.6902,AdaptCLIP,63.0315,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,btad,42.5283,44.4340,41.0631,42.6751,1.6902,SubspaceAD,69.9804,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,dtd_synthetic,79.6063,77.2606,78.0890,78.3187,1.1896,AdaptCLIP,77.9842,2,False
+few-shot,4,AnomalyVFM-Ref,P-AP,dtd_synthetic,79.6063,77.2606,78.0890,78.3187,1.1896,SubspaceAD,82.5554,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,ksdd2,72.1229,72.4511,71.0003,71.8581,0.7608,AdaptCLIP,70.9782,3,True
+few-shot,4,AnomalyVFM-Ref,P-AP,ksdd2,72.1229,72.4511,71.0003,71.8581,0.7608,SubspaceAD,53.1948,3,True
+few-shot,4,AnomalyVFM-Ref,P-AP,core,53.7058,53.5226,52.2430,53.1572,0.7969,AdaptCLIP,57.9252,0,False
+few-shot,4,AnomalyVFM-Ref,P-AP,core,53.7058,53.5226,52.2430,53.1572,0.7969,SubspaceAD,58.3542,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,mvtec,90.9998,91.0868,90.9283,91.0050,0.0794,AdaptCLIP,90.8801,3,True
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,mvtec,90.9998,91.0868,90.9283,91.0050,0.0794,SubspaceAD,95.2227,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,visa,92.4318,93.3741,92.8251,92.8770,0.4733,AdaptCLIP,92.9181,1,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,visa,92.4318,93.3741,92.8251,92.8770,0.4733,SubspaceAD,96.4815,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,mpdd,94.0059,94.4477,94.8122,94.4219,0.4038,AdaptCLIP,94.3062,2,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,mpdd,94.0059,94.4477,94.8122,94.4219,0.4038,SubspaceAD,95.9907,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,btad,68.0481,68.5573,68.3264,68.3106,0.2549,AdaptCLIP,76.3169,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,btad,68.0481,68.5573,68.3264,68.3106,0.2549,SubspaceAD,88.6602,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,98.0716,98.0414,98.0970,98.0700,0.0279,AdaptCLIP,94.6247,3,True
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,98.0716,98.0414,98.0970,98.0700,0.0279,SubspaceAD,98.1273,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,ksdd2,97.0504,97.6217,97.7408,97.4710,0.3691,AdaptCLIP,96.4893,3,True
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,ksdd2,97.0504,97.6217,97.7408,97.4710,0.3691,SubspaceAD,98.2932,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,core,90.1013,90.5215,90.4550,90.3592,0.2259,AdaptCLIP,90.9225,0,False
+few-shot,4,AnomalyVFM-Ref,AUPRO@30,core,90.1013,90.5215,90.4550,90.3592,0.2259,SubspaceAD,95.4626,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,mvtec,98.8805,98.7067,98.5771,98.7214,0.1522,AdaptCLIP,96.9018,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,mvtec,98.8805,98.7067,98.5771,98.7214,0.1522,SubspaceAD,98.1428,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,visa,96.3503,96.5082,96.1443,96.3343,0.1825,AdaptCLIP,92.8278,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,visa,96.3503,96.5082,96.1443,96.3343,0.1825,SubspaceAD,95.1674,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,mpdd,90.1726,89.3113,89.3311,89.6050,0.4917,AdaptCLIP,87.6405,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,mpdd,90.1726,89.3113,89.3311,89.6050,0.4917,SubspaceAD,81.6149,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,btad,96.9551,96.4477,96.4314,96.6114,0.2978,AdaptCLIP,94.8410,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,btad,96.9551,96.4477,96.4314,96.6114,0.2978,SubspaceAD,97.5491,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,dtd_synthetic,99.7663,99.7238,99.7247,99.7382,0.0243,AdaptCLIP,98.3871,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,dtd_synthetic,99.7663,99.7238,99.7247,99.7382,0.0243,SubspaceAD,99.6934,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,ksdd2,97.3426,96.9439,97.1100,97.1322,0.2002,AdaptCLIP,98.0181,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,ksdd2,97.3426,96.9439,97.1100,97.1322,0.2002,SubspaceAD,94.5180,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,core,96.5779,96.2736,96.2198,96.3571,0.1931,AdaptCLIP,94.7694,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,I-AUROC,core,96.5779,96.2736,96.2198,96.3571,0.1931,SubspaceAD,94.4476,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,mvtec,93.5056,93.7026,93.6191,93.6091,0.0989,AdaptCLIP,94.9339,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,mvtec,93.5056,93.7026,93.6191,93.6091,0.0989,SubspaceAD,97.9120,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,visa,97.0385,97.1637,97.1543,97.1189,0.0697,AdaptCLIP,97.5211,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,visa,97.0385,97.1637,97.1543,97.1189,0.0697,SubspaceAD,98.4630,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,mpdd,98.1091,98.3952,98.2288,98.2444,0.1437,AdaptCLIP,97.8646,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,mpdd,98.1091,98.3952,98.2288,98.2444,0.1437,SubspaceAD,98.3665,1,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,btad,92.5799,92.6200,92.6234,92.6078,0.0242,AdaptCLIP,97.1048,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,btad,92.5799,92.6200,92.6234,92.6078,0.0242,SubspaceAD,98.5487,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,dtd_synthetic,99.5364,99.4983,99.5145,99.5164,0.0191,AdaptCLIP,98.0316,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,dtd_synthetic,99.5364,99.4983,99.5145,99.5164,0.0191,SubspaceAD,99.2172,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,ksdd2,99.3984,99.5425,99.5210,99.4873,0.0777,AdaptCLIP,98.7640,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,ksdd2,99.3984,99.5425,99.5210,99.4873,0.0777,SubspaceAD,99.4743,2,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,core,96.6947,96.8204,96.7769,96.7640,0.0638,AdaptCLIP,97.3700,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AUROC,core,96.6947,96.8204,96.7769,96.7640,0.0638,SubspaceAD,98.6636,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,mvtec,54.4489,52.5063,51.1575,52.7042,1.6546,AdaptCLIP,57.6355,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,mvtec,54.4489,52.5063,51.1575,52.7042,1.6546,SubspaceAD,61.8117,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,visa,30.3914,29.8724,28.7383,29.6674,0.8454,AdaptCLIP,40.7176,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,visa,30.3914,29.8724,28.7383,29.6674,0.8454,SubspaceAD,41.0591,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,mpdd,43.1369,44.6114,43.4100,43.7194,0.7845,AdaptCLIP,37.2044,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,mpdd,43.1369,44.6114,43.4100,43.7194,0.7845,SubspaceAD,41.5240,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,btad,42.5283,44.4340,41.0631,42.6751,1.6902,AdaptCLIP,63.0315,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,btad,42.5283,44.4340,41.0631,42.6751,1.6902,SubspaceAD,69.9804,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,dtd_synthetic,79.6063,77.2606,78.0890,78.3187,1.1896,AdaptCLIP,77.9842,2,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,dtd_synthetic,79.6063,77.2606,78.0890,78.3187,1.1896,SubspaceAD,82.5554,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,ksdd2,72.1229,72.4511,71.0003,71.8581,0.7608,AdaptCLIP,70.9782,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,ksdd2,72.1229,72.4511,71.0003,71.8581,0.7608,SubspaceAD,53.1948,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,core,53.7058,53.5226,52.2430,53.1572,0.7969,AdaptCLIP,57.9252,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,P-AP,core,53.7058,53.5226,52.2430,53.1572,0.7969,SubspaceAD,58.3542,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,mvtec,90.9998,91.0868,90.9283,91.0050,0.0794,AdaptCLIP,90.8801,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,mvtec,90.9998,91.0868,90.9283,91.0050,0.0794,SubspaceAD,95.2227,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,visa,92.4318,93.3741,92.8251,92.8770,0.4733,AdaptCLIP,92.9181,1,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,visa,92.4318,93.3741,92.8251,92.8770,0.4733,SubspaceAD,96.4815,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,mpdd,94.0059,94.4477,94.8122,94.4219,0.4038,AdaptCLIP,94.3062,2,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,mpdd,94.0059,94.4477,94.8122,94.4219,0.4038,SubspaceAD,95.9907,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,btad,68.0481,68.5573,68.3264,68.3106,0.2549,AdaptCLIP,76.3169,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,btad,68.0481,68.5573,68.3264,68.3106,0.2549,SubspaceAD,88.6602,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,dtd_synthetic,98.0716,98.0414,98.0970,98.0700,0.0279,AdaptCLIP,94.6247,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,dtd_synthetic,98.0716,98.0414,98.0970,98.0700,0.0279,SubspaceAD,98.1273,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,ksdd2,97.0504,97.6217,97.7408,97.4710,0.3691,AdaptCLIP,96.4893,3,True
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,ksdd2,97.0504,97.6217,97.7408,97.4710,0.3691,SubspaceAD,98.2932,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,core,90.1013,90.5215,90.4550,90.3592,0.2259,AdaptCLIP,90.9225,0,False
+few-shot,4,AnomalyVFM-Ref + add-on,AUPRO@30,core,90.1013,90.5215,90.4550,90.3592,0.2259,SubspaceAD,95.4626,0,False
+transductive,8,AnomalyVFM-Ref,I-AUROC,mvtec,96.7452,95.5136,94.4206,95.5598,1.1630,SubspaceAD (batch),96.5495,1,False
+transductive,8,AnomalyVFM-Ref,I-AUROC,visa,94.6961,94.6337,94.3568,94.5622,0.1806,SubspaceAD (batch),94.0800,3,True
+transductive,8,AnomalyVFM-Ref,I-AUROC,mpdd,89.7316,84.5712,88.3544,87.5524,2.6721,SubspaceAD (batch),62.2501,3,True
+transductive,8,AnomalyVFM-Ref,I-AUROC,btad,93.7930,93.3045,91.9616,93.0197,0.9483,SubspaceAD (batch),94.7748,0,False
+transductive,8,AnomalyVFM-Ref,I-AUROC,dtd_synthetic,99.7246,99.3753,99.7014,99.6004,0.1953,SubspaceAD (batch),98.7245,3,True
+transductive,8,AnomalyVFM-Ref,I-AUROC,ksdd2,97.6113,96.9280,97.2524,97.2639,0.3418,SubspaceAD (batch),95.4901,3,True
+transductive,8,AnomalyVFM-Ref,I-AUROC,core,95.3837,94.0544,94.3412,94.5931,0.6995,SubspaceAD (batch),90.3115,3,True
+transductive,8,AnomalyVFM-Ref,P-AUROC,mvtec,93.2729,93.1890,93.2024,93.2214,0.0450,SubspaceAD (batch),95.8416,0,False
+transductive,8,AnomalyVFM-Ref,P-AUROC,visa,97.0578,97.2060,97.1540,97.1393,0.0752,SubspaceAD (batch),98.4599,0,False
+transductive,8,AnomalyVFM-Ref,P-AUROC,mpdd,98.1040,98.3659,98.0608,98.1769,0.1651,SubspaceAD (batch),97.2460,3,True
+transductive,8,AnomalyVFM-Ref,P-AUROC,btad,92.5801,92.6244,92.7063,92.6369,0.0640,SubspaceAD (batch),98.3422,0,False
+transductive,8,AnomalyVFM-Ref,P-AUROC,dtd_synthetic,99.5386,99.4864,99.5226,99.5158,0.0267,SubspaceAD (batch),99.0587,3,True
+transductive,8,AnomalyVFM-Ref,P-AUROC,ksdd2,99.3893,99.5275,99.5012,99.4727,0.0734,SubspaceAD (batch),99.6819,0,False
+transductive,8,AnomalyVFM-Ref,P-AUROC,core,96.6571,96.7332,96.6912,96.6938,0.0381,SubspaceAD (batch),98.1050,0,False
+transductive,8,AnomalyVFM-Ref,P-AP,mvtec,53.6407,51.2103,49.4825,51.4445,2.0890,SubspaceAD (batch),52.4938,1,False
+transductive,8,AnomalyVFM-Ref,P-AP,visa,30.1088,29.4722,28.0569,29.2126,1.0503,SubspaceAD (batch),39.0134,0,False
+transductive,8,AnomalyVFM-Ref,P-AP,mpdd,43.6047,44.8523,43.2365,43.8978,0.8468,SubspaceAD (batch),27.9398,3,True
+transductive,8,AnomalyVFM-Ref,P-AP,btad,42.3413,44.3111,41.4897,42.7140,1.4472,SubspaceAD (batch),67.5064,0,False
+transductive,8,AnomalyVFM-Ref,P-AP,dtd_synthetic,79.2948,76.8073,77.6123,77.9048,1.2693,SubspaceAD (batch),76.3734,3,True
+transductive,8,AnomalyVFM-Ref,P-AP,ksdd2,71.5746,71.7386,70.6173,71.3102,0.6056,SubspaceAD (batch),60.9102,3,True
+transductive,8,AnomalyVFM-Ref,P-AP,core,53.4275,53.0653,51.7492,52.7473,0.8832,SubspaceAD (batch),54.0395,0,False
+transductive,8,AnomalyVFM-Ref,AUPRO@30,mvtec,90.7918,90.3830,90.2223,90.4657,0.2936,SubspaceAD (batch),93.5176,0,False
+transductive,8,AnomalyVFM-Ref,AUPRO@30,visa,92.6573,93.5482,93.0216,93.0757,0.4479,SubspaceAD (batch),96.3871,0,False
+transductive,8,AnomalyVFM-Ref,AUPRO@30,mpdd,93.8076,93.9749,93.9351,93.9058,0.0874,SubspaceAD (batch),93.1445,3,True
+transductive,8,AnomalyVFM-Ref,AUPRO@30,btad,67.6647,68.0240,67.6159,67.7682,0.2229,SubspaceAD (batch),91.4336,0,False
+transductive,8,AnomalyVFM-Ref,AUPRO@30,dtd_synthetic,98.0641,97.9490,98.1077,98.0403,0.0820,SubspaceAD (batch),97.6779,3,True
+transductive,8,AnomalyVFM-Ref,AUPRO@30,ksdd2,97.2273,97.7112,97.7523,97.5636,0.2919,SubspaceAD (batch),98.9481,0,False
+transductive,8,AnomalyVFM-Ref,AUPRO@30,core,90.0355,90.2650,90.1092,90.1366,0.1172,SubspaceAD (batch),95.1848,0,False
+transductive,8,AnomalyVFM-Ref + add-on,I-AUROC,mvtec,97.8153,96.9969,96.0028,96.9383,0.9076,SubspaceAD (batch),96.5495,2,False
+transductive,8,AnomalyVFM-Ref + add-on,I-AUROC,visa,95.9288,96.0385,95.6777,95.8817,0.1850,SubspaceAD (batch),94.0800,3,True
+transductive,8,AnomalyVFM-Ref + add-on,I-AUROC,mpdd,87.9598,82.8510,83.4725,84.7611,2.7875,SubspaceAD (batch),62.2501,3,True
+transductive,8,AnomalyVFM-Ref + add-on,I-AUROC,btad,95.7778,95.3051,94.7374,95.2734,0.5210,SubspaceAD (batch),94.7748,2,False
+transductive,8,AnomalyVFM-Ref + add-on,I-AUROC,dtd_synthetic,99.7308,99.5964,99.7807,99.7027,0.0953,SubspaceAD (batch),98.7245,3,True
+transductive,8,AnomalyVFM-Ref + add-on,I-AUROC,ksdd2,98.0161,97.4324,97.8107,97.7530,0.2961,SubspaceAD (batch),95.4901,3,True
+transductive,8,AnomalyVFM-Ref + add-on,I-AUROC,core,95.8714,94.7034,94.5803,95.0517,0.7126,SubspaceAD (batch),90.3115,3,True
+transductive,8,AnomalyVFM-Ref + add-on,P-AUROC,mvtec,93.2729,93.1890,93.2024,93.2214,0.0450,SubspaceAD (batch),95.8416,0,False
+transductive,8,AnomalyVFM-Ref + add-on,P-AUROC,visa,97.0578,97.2060,97.1540,97.1393,0.0752,SubspaceAD (batch),98.4599,0,False
+transductive,8,AnomalyVFM-Ref + add-on,P-AUROC,mpdd,98.1040,98.3659,98.0608,98.1769,0.1651,SubspaceAD (batch),97.2460,3,True
+transductive,8,AnomalyVFM-Ref + add-on,P-AUROC,btad,92.5801,92.6244,92.7063,92.6369,0.0640,SubspaceAD (batch),98.3422,0,False
+transductive,8,AnomalyVFM-Ref + add-on,P-AUROC,dtd_synthetic,99.5386,99.4864,99.5226,99.5158,0.0267,SubspaceAD (batch),99.0587,3,True
+transductive,8,AnomalyVFM-Ref + add-on,P-AUROC,ksdd2,99.3893,99.5275,99.5012,99.4727,0.0734,SubspaceAD (batch),99.6819,0,False
+transductive,8,AnomalyVFM-Ref + add-on,P-AUROC,core,96.6571,96.7332,96.6912,96.6938,0.0381,SubspaceAD (batch),98.1050,0,False
+transductive,8,AnomalyVFM-Ref + add-on,P-AP,mvtec,53.6407,51.2103,49.4825,51.4445,2.0890,SubspaceAD (batch),52.4938,1,False
+transductive,8,AnomalyVFM-Ref + add-on,P-AP,visa,30.1088,29.4722,28.0569,29.2126,1.0503,SubspaceAD (batch),39.0134,0,False
+transductive,8,AnomalyVFM-Ref + add-on,P-AP,mpdd,43.6047,44.8523,43.2365,43.8978,0.8468,SubspaceAD (batch),27.9398,3,True
+transductive,8,AnomalyVFM-Ref + add-on,P-AP,btad,42.3413,44.3111,41.4897,42.7140,1.4472,SubspaceAD (batch),67.5064,0,False
+transductive,8,AnomalyVFM-Ref + add-on,P-AP,dtd_synthetic,79.2948,76.8073,77.6123,77.9048,1.2693,SubspaceAD (batch),76.3734,3,True
+transductive,8,AnomalyVFM-Ref + add-on,P-AP,ksdd2,71.5746,71.7386,70.6173,71.3102,0.6056,SubspaceAD (batch),60.9102,3,True
+transductive,8,AnomalyVFM-Ref + add-on,P-AP,core,53.4275,53.0653,51.7492,52.7473,0.8832,SubspaceAD (batch),54.0395,0,False
+transductive,8,AnomalyVFM-Ref + add-on,AUPRO@30,mvtec,90.7918,90.3830,90.2223,90.4657,0.2936,SubspaceAD (batch),93.5176,0,False
+transductive,8,AnomalyVFM-Ref + add-on,AUPRO@30,visa,92.6573,93.5482,93.0216,93.0757,0.4479,SubspaceAD (batch),96.3871,0,False
+transductive,8,AnomalyVFM-Ref + add-on,AUPRO@30,mpdd,93.8076,93.9749,93.9351,93.9058,0.0874,SubspaceAD (batch),93.1445,3,True
+transductive,8,AnomalyVFM-Ref + add-on,AUPRO@30,btad,67.6647,68.0240,67.6159,67.7682,0.2229,SubspaceAD (batch),91.4336,0,False
+transductive,8,AnomalyVFM-Ref + add-on,AUPRO@30,dtd_synthetic,98.0641,97.9490,98.1077,98.0403,0.0820,SubspaceAD (batch),97.6779,3,True
+transductive,8,AnomalyVFM-Ref + add-on,AUPRO@30,ksdd2,97.2273,97.7112,97.7523,97.5636,0.2919,SubspaceAD (batch),98.9481,0,False
+transductive,8,AnomalyVFM-Ref + add-on,AUPRO@30,core,90.0355,90.2650,90.1092,90.1366,0.1172,SubspaceAD (batch),95.1848,0,False

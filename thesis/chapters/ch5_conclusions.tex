@@ -20,12 +20,13 @@ draw the conclusions of the first term (\secref{sec:concl}), state the limitatio
         by pixel AUROC and AUPRO there, and MRAD's heads lead on the medical image-level sets. In the few-shot setting
         SubspaceAD gives the best maps but is weak at image level on MPDD, whose metal parts appear in varied
         positions.
-  \item \textbf{One model can serve $k = 0$ and $k \ge 1$.} \OurModel{} with the residual add-on keeps AnomalyVFM's
-        zero-shot strength and improves with every good photo: the mean image AUROC on the six core industrial sets
+  \item \textbf{One model can serve $k = 0$ and $k \ge 1$.} \OurModel{} with the residual add-on works without
+        good photos and improves with every good photo: the mean image AUROC on the six core industrial sets
         is \val{I-AUROC|zs|V1|Industrial, core (6)}, \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)},
         \val{I-AUROC|fs2|V1 + add-on|Industrial, core (6)} and \val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\%
-        for $k = 0, 1, 2, 4$: the highest group mean of the compared methods at every $k$ (not every
-        per-dataset difference is significant, \secref{sec:results}).
+        for $k = 0, 1, 2, 4$. With good photos this is the highest group mean of the compared methods, and it holds in
+        all three training runs, although not every per-dataset difference is significant (\secref{sec:results}).
+        Without good photos only one of the three runs reaches AnomalyVFM (\secref{sec:seeds}).
   \item \textbf{The training improves the maps and the add-on improves the image score.} With one good photo the trained
         compare block raises AUPRO on the core industrial sets from \val{ABM|vfm|AUPRO@30|k0} (AnomalyVFM) to
         \val{ABM|ref|AUPRO@30|k1}\,\%. The image score improves only when the add-on gives the comparison enough weight.
@@ -39,15 +40,25 @@ draw the conclusions of the first term (\secref{sec:concl}), state the limitatio
 \label{sec:limits}
 
 \begin{itemize}
-  \item \textbf{One training run of our model.} \OurModel{} was trained once (one seed). Its few-shot results are
-        averaged over three draws of good photos, but the spread between training runs is not measured; for a variant
-        of MRAD's fine-tuned head that our team trained with three seeds, image AUROC differed by several points
-        between seeds on some datasets.
-  \item \textbf{Maps.} \OurModel{}'s anomaly maps remain behind SubspaceAD's in the few-shot setting.
+  \item \textbf{Variation between training runs.} The benchmark tables show one training run of \OurModel{}, which is the
+        best of three at image level. The mean of the three runs is 0.2 to 0.3 points lower with good photos and
+        1.15 points lower without them (\secref{sec:seeds}). On the extended and medical sets only one run was measured,
+        so small differences there should not be trusted.
+  \item \textbf{Our training does not improve the image score.} The add-on reaches the same image AUROC on the original
+        AnomalyVFM (\secref{sec:ablation}). A likely reason is that in training the good photo is a changed copy of the
+        photo itself or its clean twin, while at test time it shows another part.
+  \item \textbf{Maps.} \OurModel{}'s anomaly maps remain behind SubspaceAD's in the few-shot setting. With one good photo
+        the mean AUPRO on the core industrial sets is \val{AUPRO@30|fs1|V1|Industrial, core (6)}\,\% against
+        \val{AUPRO@30|fs1|SubspaceAD|Industrial, core (6)}\,\%.
+  \item \textbf{One good photo can mislead the add-on.} If the good parts of a product differ in pose or print, a single
+        photo does not show everything that is normal, and good parts get high scores. On MVTec AD \emph{capsule} the image AUROC
+        falls from \val{CLS|k0|capsule} to \val{CLS|k1|capsule}\,\% with one photo and recovers with four.
+  \item \textbf{Missing or moved parts.} Nearest-patch comparison finds a good match for every patch that is present, so
+        it can miss a part that is absent or in the wrong place.
   \item \textbf{Scope of the reproductions.} SubspaceAD was re-implemented by our team; AnomalyVFM's paper
         configuration could not be reproduced exactly, because the paper's synthetic images are not among the
         released files.
-  \item \textbf{Compute.} All work ran on free cloud GPUs, which limited the number of training runs and seeds.
+  \item \textbf{Compute.} All work ran on free cloud GPUs, which limited the number of training runs.
 \end{itemize}
 
 \section{Second-Term Plan}

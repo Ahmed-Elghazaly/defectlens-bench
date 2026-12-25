@@ -1,0 +1,28 @@
+{
+ "eval_code_commit": "1ef343d2683c7c39e26ca117161147bdf0e8be02",
+ "smoke": false,
+ "arms": {
+  "ref-s14": {
+   "train": {
+    "seed": 14
+   },
+   "label": "V1s14",
+   "zt": true
+  }
+ },
+ "results": {
+  "ref-s14": {
+   "rows": 1029,
+   "weights_sha256": "4060dc92b4d3909200e76b9301951cbee804e7aa7839dd73573db70be4a069b8",
+   "train_min": 159.5,
+   "score_min": 134.3
+  }
+ },
+ "addon": {
+  "signal": "block18_top1",
+  "lam": 4.0,
+  "zt_signal": "mid_top1",
+  "lam_zt": 4.0
+ },
+ "wall_min": 334.0
+}

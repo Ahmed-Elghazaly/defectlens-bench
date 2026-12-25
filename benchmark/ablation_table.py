@@ -9,7 +9,7 @@ rows with other weights or references come from the ablation runs (benchmark/kag
 A row that changes the residual map uses the weight EXP-S1's rule picks for it on MVTec AD + VisA (enhancements/outputs/
 enhance/s1/decision.json), so no row is handicapped by another row's weight; the original AnomalyVFM's weight is chosen
 by the same rule on its own standard-draw scores of MVTec AD + VisA (it has no development draws).
-Check: the full model's row must equal benchmark/results/enhance/per_class.csv.
+Check: every model's row with the add-on must equal the one in its run's own per_class.csv.
 The second file holds the model without the add-on, whose changes also change the maps: image AUROC and three map
 metrics at k = 0, 1, 2, 4 (mean of the six sets), from the runs' per_class.csv, and in how many of the 49 classes each
 value is above the original AnomalyVFM's (above_k*).
@@ -97,14 +97,14 @@ def as_row(group: str, row: str, run: str, signal: str | None, lam: float | None
             **{k: f"{v:.4f}" for k, v in means.items()}, **{f"{d}_k{k}": f"{v:.4f}" for (d, k), v in t.items()}}
 
 
-def check_full(t: dict) -> None:
-    """The full model's row must be the benchmark's own."""
-    with open(ROOT / "benchmark/results/enhance/per_class.csv", newline="") as fh:
-        rows = [r for r in csv.DictReader(fh) if r["variant"] == "V1+addon-standard-draws"]
+def check_rows(t: dict, folder: str, variant: str) -> None:
+    """The add-on row computed here from a run's raw files must be the run's own (per_class.csv)."""
+    with open(ROOT / "benchmark/results" / folder / "per_class.csv", newline="") as fh:
+        rows = [r for r in csv.DictReader(fh) if r["variant"] == variant]
     for (ds, k), v in t.items():
         want = np.mean([float(r["I-AUROC"]) for r in rows if r["dataset"] == ds and r["shots"] == str(k)])
-        if abs(want - v) > 1e-5:
-            raise RuntimeError(f"{ds} k = {k}: {v} here, {want} in the benchmark")
+        if not abs(want - v) <= 1e-5:  # also stops at NaN (no such rows)
+            raise RuntimeError(f"{folder} {ds} k = {k}: {v} here, {want} in per_class.csv")
 
 
 def map_rows(rows: list[dict], run: str, label: str, original: dict | None = None) -> list[dict]:
@@ -154,7 +154,9 @@ def main() -> None:
                            table(run, signal, lam if signal else 0.0)))
 
     add("model", "full model", "ref")
-    check_full(table(ref, SIGNAL, LAM))
+    for name, label in MAP_RUNS.items():
+        if runs[name] is not None and not name.startswith("vfm"):  # the two without a compare block: their own weight
+            check_rows(table(runs[name], SIGNAL, LAM), RUNS[name], f"{label}+addon-standard-draws")
     add("model", "without the add-on", "ref", None)
     for name, label in (("vfm", "original AnomalyVFM + add-on"), ("vfm-code", "our AnomalyVFM retrain + add-on")):
         add("model", label, name, SIGNAL, "choose")

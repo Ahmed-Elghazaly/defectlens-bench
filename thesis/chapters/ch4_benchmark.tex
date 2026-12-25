@@ -8,7 +8,8 @@ In \chapref{ch:methods} we explained the four reproduced methods and \OurModel{}
 our runs of the four methods reproduce their papers (\secref{sec:repro}), then describe the unified benchmark
 (\secref{sec:benchmark}) and its statistics (\secref{sec:stats}), and present the results in the three settings
 (\secref{sec:results}). We then summarise our enhancement experiments (\secref{sec:experiments}), measure what each
-part of \OurModel{} contributes (\secref{sec:ablation}), report findings that matter for any comparison of these methods (\secref{sec:findings}), and describe the tools and
+part of \OurModel{} contributes (\secref{sec:ablation}) and how much its results vary between training runs
+(\secref{sec:seeds}), report findings that matter for any comparison of these methods (\secref{sec:findings}), and describe the tools and
 resources we used (\secref{sec:tools}). Numbers taken from a paper are marked ``reported''.
 
 \section{Reproducing the Four Methods}
@@ -107,7 +108,8 @@ both methods are scored on the same resample, and the 2.5th and 97.5th percentil
 95\,\% confidence interval. A difference is called \emph{significant} only when its interval excludes zero. For
 few-shot results the three draw seeds share one image resample, so the tested difference is the one the tables show
 (the mean over seeds); the interval covers image sampling only, while the variation between draws is the table's
-standard deviation. Pixel AUROC is tested in the same way.
+standard deviation. The variation between training runs of our model is measured separately (\secref{sec:seeds}).
+Pixel AUROC is tested in the same way.
 
 In every I-AUROC table, a \best{} marks the best cell of a row when it is significantly above every other method's cell
 in that row (variants of the same method do not block it). \tabref{tab:bootcounts} counts the comparisons.
@@ -159,7 +161,9 @@ in that row (variants of the same method do not block it). \tabref{tab:bootcount
         \val{I-AUROC|zs|AdaptCLIP|Industrial, core (6)}\,\% for AdaptCLIP and
         \val{I-AUROC|zs|MRAD-CLIP|Industrial, core (6)}\,\% for MRAD-CLIP). The gap is largest on MPDD and VisA.
         The two AnomalyVFM-based models differ by less than one point on every dataset (significantly only on VisA,
-        HeadCT, Br35H and Liver CT, in both directions).
+        HeadCT, Br35H and Liver CT, in both directions). \OurModel{}'s result depends on the training run, however: two
+        other runs reach only \val{SEED|zero-shot|0|none|I-AUROC|core|s13} and
+        \val{SEED|zero-shot|0|none|I-AUROC|core|s14}\,\% (\secref{sec:seeds}).
   \item \textbf{Image level, medical.} MRAD's trained heads are best on BrainMRI and Br35H (from its recorded runs),
         and on Liver CT all methods stay near 60--65\,\%: no method detects liver tumours reliably at image level.
   \item \textbf{Pixel level.} MRAD-FT has the highest industrial mean
@@ -447,7 +451,8 @@ the model were fixed before these runs and were not changed afterwards.
   \footnotesize
   \caption[Ablation study, maps and compare block]{The compare block without the add-on: means of the six core
            industrial sets (percent). The two models without a compare block cannot use good photos, so their
-           $k = 0$ values hold for every $k$.}
+           $k = 0$ values hold for every $k$. The original AnomalyVFM was scored again for this study, so its values
+           can differ from \tabref{tab:zs} in the second decimal.}
   \label{tab:ablationmaps}
   {\setlength{\tabcolsep}{3pt}\input{tables/ablation_maps}}
 \end{table}
@@ -456,7 +461,8 @@ the model were fixed before these runs and were not changed afterwards.
 AnomalyVFM. This gives the same image AUROC as our full model: averaged over $k = 1, 2, 4$,
 \val{ABB|vfm|add-on|mean|changed}\,\% against \val{ABB|vfm|add-on|mean|full}\,\% (difference
 \val{ABB|vfm|add-on|mean}, 95\,\% interval \val{ABB|vfm|add-on|mean|ci}). The gain at image level therefore comes from
-the add-on, and our training does not improve the image score further. The trained compare block improves the maps.
+the add-on, and our training does not improve the image score further. Two other training runs of our model are even
+slightly below this combination (\secref{sec:seeds}). The trained compare block improves the maps.
 With one good photo it raises the pixel AP from \val{ABM|vfm|P-AP|k0}\,\% (original AnomalyVFM) to
 \val{ABM|ref|P-AP|k1}\,\% and AUPRO from \val{ABM|vfm|AUPRO@30|k0} to \val{ABM|ref|AUPRO@30|k1}\,\%, and AUPRO is higher
 in \val{ABM|ref|AUPRO@30|above|k1} of the 49 classes. Without a good photo, its maps are slightly weaker than those of
@@ -476,6 +482,56 @@ classes strongly: MVTec AD \emph{capsule} falls from \val{CLS|k0|capsule}\,\% wi
 \val{CLS|k1|bracket white}\,\%. A likely reason is that good parts of these classes differ in pose or print, so a single
 photo does not show everything that is normal, and the add-on scores the difference as a defect. With four good photos
 \emph{capsule} recovers to \val{CLS|k4|capsule}\,\% and \emph{bracket white} to \val{CLS|k4|bracket white}\,\%.
+
+\section{Variation between Training Runs}
+\label{sec:seeds}
+
+Training contains random choices: the start values of the new weights, the order of the synthetic photos, and which of
+them get a good photo and how it is changed. The results of \OurModel{} in \secref{sec:results} come from one training
+run (seed 12). To see how much they depend on it, we trained the model twice more with the same recipe and the same
+6{,}400 synthetic photos (seeds 13 and 14) and scored the new models on the six core industrial sets. The settings of
+the add-on stayed the same. \tabref{tab:seeds} compares the means and \tabref{tab:seedsets} the datasets.
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption[Three training runs of \OurModel{}]{Three training runs of \OurModel{}: means of the six core industrial sets
+           (percent). Image AUROC with good photos and in the transductive setting: with the add-on, next to the best other method
+           of the setting. AUPRO and pixel AP: next to AnomalyVFM, whose maps do not use good photos.}
+  \label{tab:seeds}
+  \input{tables/seeds}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption[Three training runs per dataset]{Image AUROC of \OurModel{} with the add-on (percent): mean $\pm$ SD over
+           the three training runs. $^\dagger$: all three runs are above both AdaptCLIP and SubspaceAD.}
+  \label{tab:seedsets}
+  \input{tables/seeds_sets}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{The few-shot lead holds in every run.} With the add-on, all three runs are above AdaptCLIP and
+        SubspaceAD in the mean at every $k$. By dataset this holds on MVTec AD, VisA and DTD-Synthetic at every $k$ and
+        on MPDD from $k = 2$. On DTD-Synthetic the lead over SubspaceAD is below 0.1 points and has no practical
+        meaning.
+  \item \textbf{The run in our tables is the best of the three at image level.} The mean of the three runs is
+        \val{SEED|few-shot|1|add-on|I-AUROC|core|mean}, \val{SEED|few-shot|2|add-on|I-AUROC|core|mean} and
+        \val{SEED|few-shot|4|add-on|I-AUROC|core|mean}\,\% for $k = 1, 2, 4$, which is 0.2 to 0.3 points lower than
+        seed 12.
+  \item \textbf{Without good photos the runs differ more.} Seed 12 is level with AnomalyVFM, and the other two are 1.4
+        and 2.0 points below it. The largest drop is on MPDD (\val{SEED|zero-shot|0|none|I-AUROC|mpdd|s12},
+        \val{SEED|zero-shot|0|none|I-AUROC|mpdd|s13} and \val{SEED|zero-shot|0|none|I-AUROC|mpdd|s14}\,\%). We did not
+        train AnomalyVFM itself with other seeds, so we do not know whether it varies as much.
+  \item \textbf{The add-on makes the result steadier.} At $k = 1$ the SD over the three runs falls from
+        \val{SEED|few-shot|1|none|I-AUROC|core|sd} points without the add-on to
+        \val{SEED|few-shot|1|add-on|I-AUROC|core|sd} with it.
+  \item \textbf{The better maps hold in every run.} With good photos, all three runs are above AnomalyVFM in AUPRO and
+        pixel AP. Without good photos, all three are slightly below it.
+  \item \textbf{Transductive setting.} All three runs are above SubspaceAD's batch mode in the mean, but on MVTec AD and
+        BTAD only two of the three are.
+\end{itemize}
 
 \section{Findings for Any Comparison}
 \label{sec:findings}
@@ -520,7 +576,7 @@ Our runs reproduce AdaptCLIP, AnomalyVFM and SubspaceAD closely and MRAD with ga
 the unified benchmark no method wins everywhere: AnomalyVFM leads zero-shot image detection, MRAD-FT and
 SubspaceAD give the best maps in their settings, and \OurModel{} with the residual add-on has the best image-level
 mean with good photos and in the transductive setting on industrial data. Its lead over both few-shot methods is
-significant on MVTec AD and VisA at every $k$ and on MPDD from $k = 2$. The ablation study shows that this image-level
-gain comes from the add-on, while our training improves the maps. The findings show that several published metrics
+significant on MVTec AD and VisA at every $k$ and on MPDD from $k = 2$, and it holds there in all three training runs.
+The ablation study shows that this image-level gain comes from the add-on, while our training improves the maps. The findings show that several published metrics
 cannot be compared across papers without care.
 The next chapter concludes the report and plans the second term.

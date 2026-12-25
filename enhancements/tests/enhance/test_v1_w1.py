@@ -236,6 +236,12 @@ def test_training_moves_the_head_beyond_v1s_bound(rehearsal):
     assert len(log) == steps and all(math.isfinite(float(r["loss"])) for r in log) and "head_w" in log[0]
 
 
+def sigmoid(x):
+    """Scores are compared as the stored 32-bit probabilities: turning one back into a logit loses 2e-4 near 8."""
+    np = pytest.importorskip("numpy")
+    return 1 / (1 + np.exp(-x))
+
+
 @needs_torch
 def test_k0_equals_v1s_score_and_photos_add_exactly_the_head(rehearsal):
     np = pytest.importorskip("numpy")
@@ -248,14 +254,12 @@ def test_k0_equals_v1s_score_and_photos_add_exactly_the_head(rehearsal):
         assert keys == ["0|", "1|42", "2|42", "4|42", "1|43", "2|43", "4|43"]
         for j, key in enumerate(keys):
             v1_prob = theirs["scores"][:, cols[f"base|{key}"]].astype(np.float64)
-            v1_logit = np.log(v1_prob / (1 - v1_prob))
             parts = ours["parts"][:, j, :].astype(np.float64)
-            assert np.allclose(parts[:, 0] + parts[:, 1], v1_logit, atol=1e-4), key  # V1's own logit, from the pack
+            assert np.allclose(sigmoid(parts[:, :2].sum(axis=1)), v1_prob, atol=1e-6), key  # V1's own, from the pack
             if key == "0|":
                 assert np.allclose(ours["prob"][:, j], v1_prob, atol=1e-6) and np.all(parts[:, 2] == 0)
             else:
-                logit = np.log(ours["prob"][:, j] / (1 - ours["prob"][:, j]))
-                assert np.allclose(logit, v1_logit + parts[:, 2], atol=1e-4), key
+                assert np.allclose(ours["prob"][:, j], sigmoid(parts.sum(axis=1)), atol=1e-6), key
                 assert np.any(parts[:, 2] != 0)
 
 
@@ -380,14 +384,12 @@ def test_w1b_k0_is_v1_and_photos_add_exactly_the_head(rehearsal_b):
         cols = {str(s): j for j, s in enumerate(theirs["settings"])}
         for j, key in enumerate(str(s) for s in ours["settings"]):
             v1_prob = theirs["scores"][:, cols[f"base|{key}"]].astype(np.float64)
-            v1_logit = np.log(v1_prob / (1 - v1_prob))
             parts = ours["parts"][:, j, :].astype(np.float64)
-            assert np.allclose(parts[:, 0] + parts[:, 1], v1_logit, atol=1e-4), key  # frozen V1 = the pack's V1
+            assert np.allclose(sigmoid(parts[:, :2].sum(axis=1)), v1_prob, atol=1e-6), key  # frozen V1 = the pack's
             if key == "0|":
                 assert np.allclose(ours["prob"][:, j], v1_prob, atol=1e-6) and np.all(parts[:, 2] == 0)
             else:
-                logit = np.log(ours["prob"][:, j] / (1 - ours["prob"][:, j]))
-                assert np.allclose(logit, v1_logit + parts[:, 2], atol=1e-4), key
+                assert np.allclose(ours["prob"][:, j], sigmoid(parts.sum(axis=1)), atol=1e-6), key
 
 
 def test_w1b_notebooks_read_v1s_weights_and_change_only_train():

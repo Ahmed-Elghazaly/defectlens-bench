@@ -28,3 +28,4 @@ enhancements/experiments/enhance/t0_fusion/main.py,2026-12-11,"first docstring l
 benchmark/canonical_masks/canonical_masks/MASKS_MANIFEST.json,2026-12-14,"liver_ct/liver_ct entry added from benchmark/kaggle/liver_prep/run_v1 (same resize rule; Liver CT scored with masks from evaluator 1.3.0, DECISIONS 2026-12-14)"
 enhancements/experiments/enhance/v1_goodphoto/w1/heldout_select.py,2026-12-25,"new file: EXP-S1, the add-on settings chosen again on MVTec AD and VisA only"
 enhancements/outputs/enhance/s1/decision.json,2026-12-25,"new file: the output of EXP-S1 (heldout_select.py)"
+enhancements/tests/enhance/test_v1_w1.py,2026-12-26,"two tests compare probabilities instead of logits recovered from 32-bit probabilities, whose rounding (2e-4 at a logit of 8) exceeds the tolerance"
