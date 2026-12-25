@@ -207,7 +207,8 @@ def test_silent_arm_rows_carry_the_k0_maps(tmp_path):
     assert [r["variant"] for r in rows] == ["AnomalyVFM-k0"] + ["AnomalyVFM+addon-standard-draws"] * 2
     for r in rows[1:]:
         assert all(r[m] == rows[0][m] or (r[m] != r[m] and rows[0][m] != rows[0][m]) for m in PIXEL_METRICS)
-    fused = raw["parts"][:, 1, 0].astype(np.float64) + enh.LAM_U * raw["feats"][:, 1, 0].astype(np.float64)
+    fused = raw["parts"][:, 1, 0].astype(np.float64)
+    fused += enh.LAM * raw["feats"][:, 1, list(raw["feat_names"]).index(enh.SIGNAL)].astype(np.float64)
     assert abs(rows[1]["I-AUROC"] - 100 * roc_auc_score(raw["labels"], fused)) < 1e-9
     assert list(slim["maps_keys"]) == ["0|"] and slim["maps"].shape[0] == 1 and "zt_maps" not in slim
 

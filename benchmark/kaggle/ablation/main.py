@@ -415,7 +415,7 @@ def main() -> None:
         (OUT / "RUN.json").write_text(json.dumps({
             "eval_code_commit": man["commit"], "smoke": SMOKE, "arms": {a: ARMS[a] for a in summary},
             "results": summary,
-            "addon": {"signal": enh.SIGNAL, "lam_u": enh.LAM_U, "lam_loo": enh.LAM_LOO, "lam_zt": enh.LAM_ZT},
+            "addon": {"signal": enh.SIGNAL, "lam": enh.LAM, "zt_signal": enh.ZT_SIGNAL, "lam_zt": enh.LAM_ZT},
             "wall_min": round((time.time() - T0) / 60, 1)}, indent=1))
     status.data["ok"] = True
     status.phase("done")

@@ -65,19 +65,20 @@ def test_only_keeps_the_requested_datasets_and_refuses_missing_ones():
         common.only(prep, {"liver_ct", "visa"})
 
 
-def test_frozen_add_on_settings_equal_the_decisions():
-    cal = json.loads((OUTPUTS / "v1f" / "full" / "decision.json").read_text())["signals"][enh.SIGNAL]
-    assert (cal["U"]["lam_dev"], cal["C_loo"]["lam_dev"]) == (enh.LAM_U, enh.LAM_LOO)
-    zt = json.loads((OUTPUTS / "v1j" / "decision.json").read_text())
-    assert zt["primary"] == enh.ZT_SIGNAL and zt["promoted"] is True
-    assert zt["signals"][enh.ZT_SIGNAL]["lam_dev"] == enh.LAM_ZT
+def test_add_on_settings_equal_the_held_out_decision():
+    d = json.loads((OUTPUTS / "s1" / "decision.json").read_text())
+    assert d["selection_sets"] == ["mvtec_ad", "visa"]
+    few, zt = d["few_shot"], d["transductive"]
+    assert few["signal"] == enh.SIGNAL
+    assert [(few[k]["form"], few[k]["lam"]) for k in ("k1", "k24")] == [("U", enh.LAM)] * 2  # one rule for every k
+    assert (zt["signal"], zt["lam"], zt["m"]) == (enh.ZT_SIGNAL, enh.LAM_ZT, enh.ZT_K)
 
 
 def test_pinned_values_equal_w1_and_cal_analyse():
     w1 = _load(V1 / "w1" / "w1.py", "bench_w1_pins")
     ca = _load(V1 / "w1" / "cal_analyse.py", "bench_ca_pins")
     assert enh.V1_WEIGHTS_SHA256 == w1.V1_WEIGHTS_SHA256
-    assert enh.MU_MIN == ca.MU_MIN and enh.SIGNAL == ca.PRIMARY
+    assert enh.MU_MIN == ca.MU_MIN
     assert enh.SIGNAL in w1.feature_names(enh.FLAG) and enh.ZT_SIGNAL in w1.zt_names()
     assert enh.CHUNK % 8 == 0 and max(w1.ZT_K) == enh.ZT_K
 
@@ -202,7 +203,7 @@ def _raw_class(rng, n=12, with_draws=True):
 
     keys = ["0|", "1|10", "2|10"] if with_draws else ["0|"]
     labels = np.r_[np.zeros(n // 2, np.uint8), np.ones(n // 2, np.uint8)]
-    names = ["block12_top1", "x"]
+    names = ["block12_top1", "block18_top1"]
     return {
         "keys": np.array(keys), "prob": rng.random((n, len(keys))),
         "parts": rng.normal(size=(n, len(keys), 3)).astype(np.float32) + labels[:, None, None],
@@ -211,7 +212,7 @@ def _raw_class(rng, n=12, with_draws=True):
         "mu": np.array([1.5] if with_draws else [], dtype=np.float64), "self_max": np.array(0.0),
         "order": np.arange(n), "zt_parts": rng.normal(size=(n, 2)).astype(np.float32) + labels[:, None],
         "zt_feats": rng.normal(size=(n, 3)).astype(np.float32), "feat_names": np.array(names),
-        "zt_names": np.array(["b12_top1", "y", "z"]), "zt_k": np.array(8),
+        "zt_names": np.array(["b12_top1", "mid_top1", "z"]), "zt_k": np.array(8),
         "zt_maps": rng.random((n, 8, 8)).astype(np.float32),
         "maps": rng.random((len(keys), n, 8, 8)).astype(np.float32),
         "ids": np.array([f"test/{'ko' if y else 'ok'}/{i:04d}.png" for i, y in enumerate(labels)]), "labels": labels,
@@ -238,7 +239,7 @@ def test_enhance_class_rows_addon_rows_take_v1s_pixel_values_and_reason(tmp_path
         assert b["reason"] == a["reason"]
         assert all(b[m] == a[m] or (b[m] != b[m] and a[m] != a[m]) for m in em_pixel_metrics())
     zl = raw["zt_parts"].sum(1).astype(np.float64)
-    fused = zl + em.LAM_ZT * raw["zt_feats"][:, 0].astype(np.float64)
+    fused = zl + em.LAM_ZT * raw["zt_feats"][:, list(raw["zt_names"]).index(em.ZT_SIGNAL)].astype(np.float64)
     assert abs(by[("V1+addon-transductive-k8", 0)]["I-AUROC"] - 100 * roc_auc_score(raw["labels"], fused)) < 1e-9
     assert list(slim["maps_keys"]) == (["0|", "1|10", "2|10"] if with_draws else ["0|"])
 

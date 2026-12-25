@@ -44,8 +44,11 @@ CHUNK = 96  # test photos per pass (v1_class)
 V1_VIEWS = (0, 90, 180, 270)  # = w1.RIGHT: V1's test views of each good photo
 FLAG = "rawhead"  # w1's 6 residual features: top-1 % mean and max of the final layer, block 12 and block 18
 V1_WEIGHTS_SHA256 = "e2a1817622a695fc95d747f6da0153e7d3ffcd593a5a53f5db450685c8244fea"  # = w1.V1_WEIGHTS_SHA256
-SIGNAL, LAM_U, LAM_LOO = "block12_top1", 0.5, 0.25  # v1f decision.json: signals.block12_top1.{U, C_loo}.lam_dev
-ZT_SIGNAL, LAM_ZT = "b12_top1", 0.5  # v1j decision.json: primary, signals.b12_top1.lam_dev
+# the add-on: image logit + LAM x SIGNAL at every k; chosen on MVTec AD + VisA only (EXP-S1, outputs/enhance/s1/
+# decision.json). Until 2026-12-25: block12_top1, 0.5 at k = 1, 0.25 / its leave-one-out mean at k >= 2; transductive
+# b12_top1, 0.5 (chosen on MPDD + VisA)
+SIGNAL, LAM = "block18_top1", 4.0
+ZT_SIGNAL, LAM_ZT = "mid_top1", 4.0
 MU_MIN = 1e-6  # = cal_analyse.MU_MIN: a mean at or below this cannot divide
 SELF_MAX = 1e-2  # reading check: a good photo against its own bank (recorded run: 0.0003)
 SOURCE = "enhancements"
@@ -262,7 +265,6 @@ def class_rows(raw, job: dict, store, testsets, compact_root: Path, keep_seed=KE
     keys = [str(k) for k in raw["keys"]]
     names, has_zt = [str(x) for x in raw["feat_names"]], "zt_parts" in raw
     map_keys = [str(k) for k in raw["map_keys"]] if "map_keys" in raw else keys
-    mu = dict(zip([str(x) for x in raw["mu_keys"]], [float(x) for x in raw["mu"]], strict=True))
     rows = []
 
     def maps16(maps):  # (N, m, m) float32 -> (N, 256, 256) float16, scale exponent
@@ -296,12 +298,9 @@ def class_rows(raw, job: dict, store, testsets, compact_root: Path, keep_seed=KE
             continue
         base = emit("v1", k, seed, logit, raw["maps"][map_keys.index(key)],
                     "V1 run v3, the standard draw's good photos") if key in map_keys else k0
-        s = raw["feats"][:, col, names.index(SIGNAL)].astype(np.float64)
-        if k == 1:
-            fused, how = logit + LAM_U * s, f"+ {LAM_U} x {SIGNAL} (plain)"
-        else:
-            fused, how = logit + LAM_LOO * s / mu[f"{seed}|{k}"], f"+ {LAM_LOO} x {SIGNAL} / its leave-one-out mean"
-        emit("addon", k, seed, fused, None, f"V1's logit {how}; pixel metrics = V1's (same maps)", pixel_from=base)
+        fused = logit + LAM * raw["feats"][:, col, names.index(SIGNAL)].astype(np.float64)
+        emit("addon", k, seed, fused, None, f"V1's logit + {LAM} x {SIGNAL}; pixel metrics = V1's (same maps)",
+             pixel_from=base)
     if has_zt:
         zt_k, znames = int(raw["zt_k"]), [str(x) for x in raw["zt_names"]]
         zt_logit = raw["zt_parts"][:, 0] + raw["zt_parts"][:, 1]
@@ -423,7 +422,7 @@ def main() -> None:
         "eval_code_commit": man["commit"], "rows": len(rows), "classes": len(jobs),
         "non_canonical_rows": sum(r["testset"] != "canonical" for r in rows),
         "mask_sources": sorted({r["mask_source"] for r in rows}), "v1_weights_sha256": V1_WEIGHTS_SHA256,
-        "frozen": {"signal": SIGNAL, "lam_u": LAM_U, "lam_loo": LAM_LOO, "zt_signal": ZT_SIGNAL, "lam_zt": LAM_ZT,
+        "frozen": {"signal": SIGNAL, "lam": LAM, "zt_signal": ZT_SIGNAL, "lam_zt": LAM_ZT,
                    "zt_k": ZT_K, "seeds": SEEDS, "k": KS},
         "wall_min": round((time.time() - T0) / 60, 1)}, indent=1))
     status.data["ok"] = True  # Status starts False; set only when every step finished
