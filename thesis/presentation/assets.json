@@ -26,24 +26,14 @@
   "h": 417
  },
  "ref": {
-  "url": "/_blob/3bdeaa7a16465db300c7f169a34bdf81",
+  "url": "/_blob/9abe41b4bdfbb4f8c5776f0a102aa6bc",
   "w": 2273,
-  "h": 570
+  "h": 575
  },
  "pipeline": {
   "url": "/_blob/8b83b912585604a267f218b931dafd8d",
   "w": 1752,
   "h": 400
- },
- "mrad_btad": {
-  "url": "/_blob/957d285c0497a94830198a2cd9215e41",
-  "w": 1521,
-  "h": 576
- },
- "mrad_ksdd2": {
-  "url": "/_blob/7dd17e76435d14212bb85ae94fff7270",
-  "w": 1206,
-  "h": 594
  },
  "zeroshot_groups": {
   "url": "/_blob/f1410df4a13c074fee7fb0ee9c75776a",
@@ -51,18 +41,33 @@
   "h": 659
  },
  "fewshot_curve": {
-  "url": "/_blob/6147c3e44cea77f1eac7cb668333753c",
+  "url": "/_blob/6e017b8099e059815761a13ff033d2a6",
   "w": 2250,
   "h": 780
  },
  "transductive": {
-  "url": "/_blob/9c7efa0f421f26490f477754540c91c5",
+  "url": "/_blob/3a75202019ef7d72f53f6412a4571036",
   "w": 2121,
   "h": 1012
  },
  "bootstrap_forest": {
-  "url": "/_blob/dbd3583b7557e31c0f681f9acf0c9dd3",
+  "url": "/_blob/ff61ae018f33d2e9995d765f030e71c1",
   "w": 2309,
   "h": 749
+ },
+ "slide_grid": {
+  "url": "/_blob/38f69ce3b4dd293757c409d25b629e6d",
+  "w": 2079,
+  "h": 1064
+ },
+ "slide_fail": {
+  "url": "/_blob/df41339df92e3afb09c1add2acb0f839",
+  "w": 2079,
+  "h": 747
+ },
+ "slide_compare": {
+  "url": "/_blob/39fb7ec7578d47f5dd85dfd43912e802",
+  "w": 2079,
+  "h": 1089
  }
 }

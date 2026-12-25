@@ -223,6 +223,7 @@
   cost_cap_usd: 0
   stop_rule: "stop if photo ids do not match between score files"
   label: "confirmatory for the add-on's settings on the report sets (the model's design itself was developed while looking at MPDD, VisA, MVTec AD and BTAD: stated)"
+  result: "2026-12-25: block18_top1, lambda 4 at every k; transductive mid_top1, lambda 4, 8 references (outputs/enhance/s1/decision.json; DECISIONS 2026-12-25)"
 - id: EXP-A1-original-plus-residual
   unit: "supervisor comment 4.12"
   hypothesis: "The residual add-on gives the original AnomalyVFM (no compare block, no retraining by us) most of V1 + add-on's few-shot image score; the rest is what our training contributes"
@@ -236,6 +237,7 @@
   cost_cap_usd: 0
   stop_rule: "stop if the k = 0 rows differ from the P7 rows of the same checkpoint by more than 0.1 image AUROC on a dataset"
   label: confirmatory
+  result: "2026-12-25: the claim is NOT supported. Core mean I-AUROC k = 1/2/4: V1 + add-on 94.90/95.85/96.58, original AnomalyVFM + add-on (lambda 4 by the same rule) 94.98/95.78/96.50; difference over k +0.02, 95% interval [-0.07, +0.10]. The training improves the maps: AUPRO 87.15 -> 89.73 at k = 1 (benchmark/ABLATION*.csv; k = 0 within 0.07 of P7)"
 - id: EXP-A2-ablations
   unit: "supervisor comment 4.12"
   hypothesis: "Each design choice of V1 contributes: 4 right-angle views of a reference, MAD normalisation of the residual, 30% training photos without a reference"
@@ -262,3 +264,4 @@
   cost_cap_usd: 0
   stop_rule: "stop if a training loss is not finite"
   label: confirmatory
+  result: "2026-12-26: few-shot lead of V1 + add-on over AdaptCLIP and SubspaceAD stable (3/3 seeds) in the core mean at every k, on MVTec AD, VisA and DTD-Synthetic at every k and on MPDD at k = 2, 4; zero-shot level with AnomalyVFM only for seed 12 (94.33; 92.90 and 92.30 for seeds 13, 14; AnomalyVFM 94.26); AUPRO and P-AP with references above AnomalyVFM for all three (benchmark/SEEDS.csv)"

@@ -275,7 +275,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
         ("Without good photos", "With k = 0 the compare block is skipped, so the same model also works zero-shot.")], 3, "card small")}""", "s3")
 
     add("compare", f"""{head("3.6 Our Model: Compare Block on Real Images")}
-<div class="figbox">{img("slide_compare", 590, alt="Test image, reference image, nearest reference patches, residual, normalised residual and final maps for three products")}</div>
+<div class="figbox">{img("slide_compare", 555, alt="Test image, reference image, nearest reference patches, residual, normalised residual and final maps for three products")}</div>
 {bullets(["The residual is high where the test image has something the reference image does not have",
           f"Missing transistor: the residual is high in the whole image ({v('CB|s_rest|transistor')}, against {v('CB|s_normal_photos|transistor')} on normal images); the normalisation removes most of it"])}""", "s3")
 
@@ -309,9 +309,19 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 {bullets([f"{n_pairs} paired comparisons of image AUROC between the methods; {n_sig} are significant",
           "The intervals reflect test-image sampling only; the spread over the three few-shot draws is reported as a standard deviation"])}""", "s4")
 
+    def seed(regime: str, k: int, col: str) -> str:
+        """Core mean of image AUROC of one training run; with good photos: with the add-on."""
+        return v(f"SEED|{regime}|{k}|{'none' if regime == 'zero-shot' else 'add-on'}|I-AUROC|core|{col}")
+
+    for k in mr.SHOTS:  # the sentence on the few-shot slide
+        rivals = max(vf(f"I-AUROC|fs{k}|{m}|{CORE}") for m in ("AdaptCLIP", "SubspaceAD"))
+        if min(float(seed("few-shot", k, c)) for c in ("s12", "s13", "s14")) <= rivals:
+            raise ValueError(f"k = {k}: not every training run is above both other methods")
+
     add("zeroshot", f"""{head("4.4 Zero-Shot Results")}
 <div class="figbox">{img("zeroshot_groups", 500, alt="Zero-shot group means of image and pixel AUROC for each method")}</div>
 {bullets([f"Image AUROC, 6 core industrial sets: AnomalyVFM {pct(v(f'I-AUROC|zs|AnomalyVFM (released)|{CORE}'))}, {MODEL} (k = 0) {pct(v(f'I-AUROC|zs|V1|{CORE}'))}, AdaptCLIP {pct(v(f'I-AUROC|zs|AdaptCLIP|{CORE}'))}, MRAD-CLIP {pct(v(f'I-AUROC|zs|MRAD-CLIP|{CORE}'))}",
+          f"Two other training runs of {MODEL} (seeds 13 and 14) reach {pct(seed('zero-shot', 0, 's13'))} and {pct(seed('zero-shot', 0, 's14'))}",
           f"Pixel AUROC: MRAD-FT is best on the industrial sets ({pct(v(f'P-AUROC|zs|MRAD-FT|{CORE}'))}), {MODEL} on the medical sets ({pct(v('P-AUROC|zs|V1|Medical, pixel-level (7)'))})"])}""", "s4")
 
     add("fewshot", f"""{head("4.5 Few-Shot Results")}
@@ -331,7 +341,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
               if others else "AdaptCLIP has the highest mean on KolektorSDD2")
     add("forest", f"""{head("4.5 Few-Shot Results (cont’d)")}
 <div class="figbox">{img("bootstrap_forest", 500, alt="Paired differences in image AUROC with 95 percent bootstrap intervals")}</div>
-{bullets([first, second])}""", "s4")
+{bullets([first, second, f"Three training runs of {MODEL} + add-on, k = 1: {seed('few-shot', 1, 's12')}, {seed('few-shot', 1, 's13')} and {pct(seed('few-shot', 1, 's14'))} on the 6 core industrial sets; all three are above both other methods at every k"])}""", "s4")
 
     sm = mr.seed_means(mr.load_rows())
     td_rows = mr.table(sm, mr.TRANSDUCTIVE, "I-AUROC", 0, None, tuple(mr.DATASETS))
@@ -354,7 +364,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
           f"With test images as references the score is lower than without references on {join(worse)}"])}""", "s4")
 
     add("maps", f"""{head("4.7 Example Anomaly Maps")}
-<div class="figbox">{img("slide_grid", 640, alt="Anomaly maps of AdaptCLIP, SubspaceAD, AnomalyVFM and our model on three products")}</div>
+<div class="figbox">{img("slide_grid", 610, alt="Anomaly maps of AdaptCLIP, SubspaceAD, AnomalyVFM and our model on three products")}</div>
 <p class="cap">One typical defective image per product, chosen by a fixed rule (median pixel AP of {MODEL}). Red: scores that are rare on normal images. Blue: ground truth. Number: pixel AP (%).</p>""", "s4")
 
     add("mapsfail", f"""{head("4.7 Example Anomaly Maps: Failures")}
@@ -410,7 +420,7 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
     # 5 Conclusions and plan
     best = f"""<table class="tbl">
 <tr><th style="width:18%">Setting</th><th style="width:41%">Image level (is it defective?)</th><th style="width:41%">Pixel level (where is it?)</th></tr>
-<tr><td><b>Zero-shot</b></td><td>AnomalyVFM and {MODEL}, tied ({pct(v(f"I-AUROC|zs|AnomalyVFM (released)|{CORE}"))} / {pct(v(f"I-AUROC|zs|V1|{CORE}"))}); MRAD on the medical sets</td><td>MRAD-FT on the industrial sets ({pct(v(f"P-AUROC|zs|MRAD-FT|{CORE}"))}); {MODEL} on the medical sets ({pct(v("P-AUROC|zs|V1|Medical, pixel-level (7)"))})</td></tr>
+<tr><td><b>Zero-shot</b></td><td>AnomalyVFM ({pct(v(f"I-AUROC|zs|AnomalyVFM (released)|{CORE}"))}); {MODEL} reaches it in one of three training runs; MRAD on the medical sets</td><td>MRAD-FT on the industrial sets ({pct(v(f"P-AUROC|zs|MRAD-FT|{CORE}"))}); {MODEL} on the medical sets ({pct(v("P-AUROC|zs|V1|Medical, pixel-level (7)"))})</td></tr>
 <tr><td><b>Few-shot</b></td><td>{MODEL} + add-on ({pct(v(f"I-AUROC|fs1|V1 + add-on|{CORE}"))} at k = 1)</td><td>SubspaceAD ({pct(v(f"P-AUROC|fs1|SubspaceAD|{CORE}"))} at k = 1)</td></tr>
 <tr><td><b>Transductive</b></td><td>{MODEL} + add-on ({pct(v(f"I-AUROC|td|V1 + add-on (8 test images)|{CORE}"))})</td><td>SubspaceAD on the industrial sets ({pct(v(f"P-AUROC|td|SubspaceAD (batch)|{CORE}"))})</td></tr>
 </table>"""
@@ -418,12 +428,16 @@ def build() -> tuple[list[tuple[str, str, str]], dict[str, str]]:
 {best}
 <p class="cap">Means of the 6 core industrial sets unless stated otherwise. Image AUROC in the middle column, pixel AUROC in the right column.</p>""", "s5")
 
-    liver = {k: float(x) for k, x in VALUES.items() if k.startswith("I-AUROC|") and k.endswith("|Liver CT (BMAD)")}
-    best_liver = max(liver.values())
+    runs = {k: vf(f"SEED|{g}|{k}|{m}|I-AUROC|core|s12") - vf(f"SEED|{g}|{k}|{m}|I-AUROC|core|mean")
+            for g, k, m in (("zero-shot", 0, "none"), *(("few-shot", k, "add-on") for k in mr.SHOTS))}
+    few = [f"{runs[k]:.1f}" for k in mr.SHOTS]
     add("limits", f"""{head("5.2 Limitations")}
-{cards([("One training run", f"{MODEL} was trained once; the variation between training runs is not measured."),
-        ("Anomaly maps", f"In the few-shot setting, {MODEL}’s maps remain below SubspaceAD’s."),
-        ("Medical images", f"On Liver CT no method exceeds {best_liver:.2f} % image AUROC.")], 3)}""", "s5")
+{cards([("Training runs", f"The tables show one training run, the best of three. The mean of the three is {min(few)} to {max(few)} points lower with good photos and {runs[0]:.2f} points lower without."),
+        ("Image score", "The gain at image level comes from the add-on. Our training improves the maps, not the image score."),
+        ("Anomaly maps", f"With one good photo, AUPRO is {pct(v(f'AUPRO@30|fs1|V1|{CORE}'))} against {pct(v(f'AUPRO@30|fs1|SubspaceAD|{CORE}'))} for SubspaceAD (6 core industrial sets)."),
+        ("One good photo", f"A single photo can mislead the add-on: on MVTec AD capsule, image AUROC falls from {v('CLS|k0|capsule')} to {pct(v('CLS|k1|capsule'))}."),
+        ("Training references", "In training, the good photo is a changed copy or the clean twin of the image. At test time it shows another part."),
+        ("Missing or moved parts", "Nearest-patch comparison can miss a part that is absent or in the wrong place.")], 3)}""", "s5")
 
     add("plan", f"""{head("5.3 Second-Term Plan")}
 {cards([("Text explanations", "Use a multimodal language model to describe the defect from the anomaly map and score."),

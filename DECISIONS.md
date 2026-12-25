@@ -252,3 +252,23 @@ Benchmark draws, I-AUROC, no add-on / earlier / new: core six 94.81 / 95.37 / 94
 Consequences: the claim "the add-on helps at every k" no longer holds outside the selection sets: it helps at k = 4 and
 not at k = 1. MPDD at k = 1 falls from 87.98 to 84.84. No second selection is allowed. All saved add-on rows were
 recomputed (benchmark/reapply_addon.py); tables, bootstrap, thesis and deck follow.
+
+## 2026-12-25 The add-on on the original AnomalyVFM (EXP-A1): our training gives no image-level gain
+Source: technical (finding; supervisor comment 4.12)   Supersedes: the reading that V1's training raises I-AUROC
+Context: V1 = AnomalyVFM retrained with a compare block; its learned image weights ended near 0.01.
+Evidence: benchmark/ABLATION.csv, ABLATION_MAPS.csv, ABLATION_BOOTSTRAP.csv. Core mean I-AUROC over k = 1, 2, 4: V1 + add-on
+95.77, original AnomalyVFM + add-on 95.76, difference +0.02 [-0.07, +0.10]. Maps at k = 1: AUPRO 87.15 -> 89.73 (higher in
+48 of 49 classes), P-AP 48.58 -> 52.90; at k = 0 V1's maps are slightly below (AUPRO 86.17).
+Decision: by the rule written before the run, no text claims an image-level gain from the training. Thesis and slides say:
+the add-on improves the image score, the training improves the maps.
+
+## 2026-12-26 Three training seeds of V1 (EXP-A3)
+Source: technical (finding; supervisor comment 4.3)   Supersedes: "V1 has one training seed" (2026-12-15 entry)
+Context: seeds 13 and 14 trained with V1's recipe on the same 6,400 synthetic photos, scored on the six core sets with the
+add-on settings chosen on seed 12 (Kaggle hamadacghcvg, 5.3 and 5.6 h).
+Evidence: benchmark/SEEDS.csv. Core mean I-AUROC, seeds 12 / 13 / 14: k = 0 94.33 / 92.90 / 92.30; with the add-on
+94.90 / 94.55 / 94.30 (k = 1), 95.85 / 95.66 / 95.47 (k = 2), 96.58 / 96.27 / 96.22 (k = 4).
+Consequences: the few-shot lead over AdaptCLIP and SubspaceAD is stable (all three seeds). "Keeps AnomalyVFM's zero-shot
+strength" is not: only seed 12 reaches it. Seed 12, the one in the benchmark tables, is the best of the three; the thesis
+says so and gives the three-seed means. Seed 12 stays in the tables: it was fixed before any result, and the other seeds
+have no runs on the extended and medical sets.

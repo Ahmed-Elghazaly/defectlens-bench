@@ -205,8 +205,12 @@ def draw_all(panels, ex: dict, pack_root: Path, trace_root: Path, figures: Path,
 
 
 def draw_slides(panels, ex: dict, pack_root: Path, trace_root: Path, out: Path, columns, red, blue) -> None:
-    """The same figures with three rows each, so that a slide can show them large enough."""
+    """The same figures with three rows each, so that a slide can show them large enough, in the slides' sans-serif."""
+    import matplotlib.pyplot as plt
+
     style()
+    plt.rcParams.update({"font.family": "sans-serif", "mathtext.fontset": "stixsans", "font.sans-serif":
+                         ["Inter", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"]})  # as in make_figures.py
     pack = Pack(pack_root)
     typical = {g["class"]: g for g in ex["grid"] if g["what"] == "typical"}
     grid(panels, pack, [typical[c] for c in ("hazelnut", "pcb1", "metal_plate")], columns, out / "slide_grid.pdf", red,

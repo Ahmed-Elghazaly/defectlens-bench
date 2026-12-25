@@ -1,6 +1,6 @@
 # STATE (resume point; rewrite each session, <= 60 lines)
 
-Updated 2026-12-14 (Mac). Owner 12-11: all reproduction + enhancement work in this one private repo; 12-13: one shared
+Updated 2026-12-26 (Mac). Owner 12-11: all reproduction + enhancement work in this one private repo; 12-13: one shared
 evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 
 ## Done (all committed and pushed; `python3 tools/check_provenance.py` passes)
@@ -35,23 +35,27 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   (undefined). Every row's scores give back its I-AUROC (the 9 Liver CT pairs refused before now pass).
 - Findings recorded: AUPRO resolution sensitivity (DECISIONS 12-14); SubspaceAD Liver CT angle sensitivity (+-1 point);
   V1 transductive is below V1 k = 0 on HeadCT / BrainMRI / Br35H (RESULTS.md transductive vs zero-shot tables).
-- Kaggle: quota now in the line below (hamadacghcvg 3.05 h measured 12-17). The SubspaceAD scores re-run ran on both
-  accounts (both left the queue together: ~2.7 h each; outputs byte-identical). Download tool for big outputs:
-  scratchpad/tools/kaggle_out.py (Kaggle CLI 2.2.5 re-fetches every file per call).
+- Kaggle: check the quota live (resets Saturdays 00:00 UTC). Big outputs: the CLI re-fetches every file per call.
 - OWNER 12-15 "do all of it" (audit follow-ups): ALL DONE. Re-score parity AnomalyVFM / AdaptCLIP (image exact;
   AdaptCLIP's "AP" = trapezoid AUPR); SubspaceAD parity 720/720 ranks + rows exact (results/subspacead_parity);
   MRAD-FT+ seeds 222/333 imported (results/mrad_seeds; spread up to ~10 points, DECISIONS); pixel-AUROC intervals
   (BOOTSTRAP_PIXEL.csv: 465 pairs, 362 significant; zero-shot + transductive); impossible group rows hidden.
-  Quota: hamadacghcvg 3.05 h left until 12-19 00:00 UTC (measured 12-17); nanonanite ~4.0 h (estimate).
-  OWNER 12-15 "yes, rerun it": DONE 12-17. subspacead_ownkey imported (540 rows = their score files; means moved <= 0.55);
-  bootstrap rerun (552 comparisons; index fix + test); RESULTS, thesis tables/figures and deck regenerated.
-  Open, owner's call: V1 extra training seeds (~7 GPU h each).
+  SubspaceAD own-key rerun DONE 12-17 (means moved <= 0.55; bootstrap 552 comparisons).
 - OWNER 12-15: THESIS (first-term B.Sc. graduation-project thesis, LaTeX) in thesis/: thesis/README.md holds every
   owner decision, the approved outline, the progress table (resume point) and where each fact comes from.
   12-15: tables/charts generated (data/make_tables.py, make_figures.py); Ch1-3, Ch5, front matter, Appendix A drafted
   and checked; full draft 62 pages with final numbers; Overleaf zip (thesis/thesis_overleaf.zip, git-ignored).
   12-17 DECK (owner: claude.ai Slides, ~20 min, simple, no notes): https://claude.ai/artifact/V84eRmvv4P89F9EyGXvj83
   (30 slides, thesis/presentation/make_deck.py). Owner's own Ch1 edits are uncommitted (theirs to commit).
-- OWNER DECIDES: 3 training seeds for V1 (each extra seed ~7 GPU h: ~2.5 h training + 4.7 h full eval).
+- OWNER 12-25 "do all runs and everything" (supervisor review + friend's response table). Branch runs/ablation-seeds.
+  DONE: EXP-S1 (add-on settings on MVTec AD + VisA only), EXP-A1 (add-on on the original AnomalyVFM: no image-level gain
+  from our training, better maps), one view vs four, EXP-A3 (seeds 13, 14: few-shot lead stable, zero-shot not), speed of
+  all methods but AdaptCLIP, map comparison, compare-block figure, contamination count, per-class tables.
+  RUNNING (nanonanite, started 12-25 17:53 / 19:05 UTC): abl-nomad, abl-nodrop (EXP-A2). TO START when a slot is free:
+  benchmark/kaggle/speed/adaptclip (quota resets 12-26 00:00 UTC).
+  THEN: import_ablation.py, ablation_table.py, ablation_bootstrap.py, speed_table.py, make_tables.py; paragraph on the
+  compare-block choices in Ch4; Overleaf zip; publish the deck (pictures uploaded, assets.json current; version
+  1797530636-77d6 on the site = our 12-17 files, no owner edits).
 ## Open / flagged for the owner
-- None open. (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
+- Asked 12-25, no answer yet: the friend's newer thesis .tex (59 comments done there); until then our version.
+- (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
