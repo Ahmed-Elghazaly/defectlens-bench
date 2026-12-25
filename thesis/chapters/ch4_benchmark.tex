@@ -370,13 +370,13 @@ central hole of BTAD class 01, although the reference shows the same hole.
 
 An inspection system must also be fast enough for the production line. \tabref{tab:cost} gives the time, the GPU
 memory and the number of parameters of each method on the same GPU (one NVIDIA T4), for the 83 test photos of MVTec AD
-\emph{bottle}, one photo at a time. The times are for the model only; reading a photo from disk adds about 40\,ms for
-every method.
+\emph{bottle}, one photo at a time. The times are for the model only; reading a photo from disk adds 40 to 46\,ms.
 
 \begin{table}[t]
   \centering
   \footnotesize
-  \caption[Cost of the methods at test time]{Cost at test time on one T4 GPU, batch size 1 (median of three passes).
+  \caption[Cost of the methods at test time]{Cost at test time on one T4 GPU, batch size 1 (median of three passes),
+           each method in its own software environment.
            GPU memory: the highest use while scoring. Reading the good photos is needed once per product.
            $^*$: the method's own code computes in 32-bit precision; the others use 16-bit precision, which is faster.}
   \label{tab:cost}
@@ -388,8 +388,9 @@ because the compare block is skipped. One good photo adds about 18\,ms and four 
 is compared with more reference patches. This is still less than SubspaceAD
 (\val{SPEED|model_ms|SubspaceAD|1}\,ms), whose backbone has more than twice as many parameters and which also needs more
 time to read the good photos (\val{SPEED|refs_s|SubspaceAD|4}\,s for four photos, against
-\val{SPEED|refs_s|AnomalyVFM-Ref|4}\,s), because it encodes 30 rotations of each. The times of MRAD and AdaptCLIP are
-those of their released code; in 16-bit precision they would be shorter.
+\val{SPEED|refs_s|AnomalyVFM-Ref|4}\,s), because it encodes 30 rotations of each. AdaptCLIP
+(\val{SPEED|model_ms|AdaptCLIP|1}\,ms with one good photo) and MRAD (\val{SPEED|model_ms|MRAD-FT|0}\,ms for MRAD-FT) are the
+slowest here, but their released code computes in 32-bit precision; in 16-bit precision they would be faster.
 
 \section{Enhancement Experiments}
 \label{sec:experiments}
@@ -460,7 +461,7 @@ the model were fixed before these runs and were not changed afterwards.
 \paragraph{What each part contributes.} The add-on needs no training, so it can also be added to the original
 AnomalyVFM. This gives the same image AUROC as our full model: averaged over $k = 1, 2, 4$,
 \val{ABB|vfm|add-on|mean|changed}\,\% against \val{ABB|vfm|add-on|mean|full}\,\% (difference
-\val{ABB|vfm|add-on|mean}, 95\,\% interval \val{ABB|vfm|add-on|mean|ci}). The gain at image level therefore comes from
+\val{ABB|vfm|add-on|mean} before rounding, 95\,\% interval \val{ABB|vfm|add-on|mean|ci}). The gain at image level therefore comes from
 the add-on, and our training does not improve the image score further. Two other training runs of our model are even
 slightly below this combination (\secref{sec:seeds}). The trained compare block improves the maps.
 With one good photo it raises the pixel AP from \val{ABM|vfm|P-AP|k0}\,\% (original AnomalyVFM) to

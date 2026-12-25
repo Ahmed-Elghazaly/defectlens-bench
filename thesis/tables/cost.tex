@@ -1,0 +1,16 @@
+\begin{tabular}{lcrrrrr}
+\toprule
+Method & $k$ & \makecell[r]{Parameters\\(M)} & \makecell[r]{Trained\\(M)} & \makecell[r]{Time per\\image (ms)} & \makecell[r]{GPU memory\\(GB)} & \makecell[r]{Reading the\\good photos (s)} \\
+\midrule
+AdaptCLIP$^*$ & 0 & 431 & 1.8 & 471 & 2.3 & -- \\
+AdaptCLIP$^*$ & 1 & 431 & 1.8 & 585 & 2.3 & 0.5 \\
+AdaptCLIP$^*$ & 4 & 431 & 1.8 & 583 & 2.4 & 2.1 \\
+MRAD-FT$^*$ & 0 & 432 & 2.8 & 565 & 2.2 & -- \\
+MRAD-CLIP$^*$ & 0 & 443 & 14.2 & 575 & 2.2 & -- \\
+SubspaceAD & 1 & 825 & 0 & 316 & 3.9 & 11.8 \\
+SubspaceAD & 4 & 825 & 0 & 317 & 3.9 & 49.3 \\
+AnomalyVFM, AnomalyVFM-Ref & 0 & 356 & 36.0 & 145 & 1.6 & -- \\
+AnomalyVFM-Ref + add-on & 1 & 356 & 36.0 & 163 & 1.7 & 0.7 \\
+AnomalyVFM-Ref + add-on & 4 & 356 & 36.0 & 208 & 2.1 & 3.0 \\
+\bottomrule
+\end{tabular}

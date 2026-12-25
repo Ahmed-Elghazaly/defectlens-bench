@@ -1,0 +1,33 @@
+{
+ "ok": true,
+ "phase": "done",
+ "phases": {
+  "inputs": {
+   "start_s": 3
+  },
+  "environment": {
+   "start_s": 73
+  },
+  "data": {
+   "start_s": 158
+  },
+  "AdaptCLIP": {
+   "start_s": 228
+  },
+  "done": {
+   "start_s": 915
+  }
+ },
+ "notes": [],
+ "eval_code_commit": "b393a2fbb3eebac0848a8890ff73464598fba32b",
+ "elapsed_s": 915,
+ "repo_commit": "7e082b85d7881de190f0bf27cf8a8d9d83d8bdf2",
+ "G1": {
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "torch": "2.7.1+cu126",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ }
+}

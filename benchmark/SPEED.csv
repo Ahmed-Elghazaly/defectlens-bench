@@ -1,4 +1,7 @@
 method,k,precision,params_m,trained_m,load_ms,model_ms,total_ms,refs_s,memory_mb,peak_gb,score_max_diff,gpu,torch
+"AdaptCLIP, k = 0",0,fp32,430.5195,1.7633,46.2521,470.5395,516.7915,,,2.2946,3.65e-06,Tesla T4,2.7.1+cu126
+"AdaptCLIP, k = 1",1,fp32,430.5195,1.7633,44.5882,585.0274,629.6156,0.4982,16.8376,2.3135,3.87e-05,Tesla T4,2.7.1+cu126
+"AdaptCLIP, k = 4",4,fp32,430.5195,1.7633,42.1310,583.0983,625.2293,2.0708,67.3505,2.3673,7.92e-06,Tesla T4,2.7.1+cu126
 "AnomalyVFM / AnomalyVFM-Ref, k = 0",0,fp16 autocast,355.8835,36.0023,40.3725,145.2708,185.6433,,,1.6408,0.00e+00,Tesla T4,2.10.0+cu128
 "AnomalyVFM-Ref + add-on, k = 1",1,fp16 autocast,355.8835,36.0023,40.5604,163.1727,203.7331,0.7291,75.4975,1.7173,0.00e+00,Tesla T4,2.10.0+cu128
 "AnomalyVFM-Ref + add-on, k = 4",4,fp16 autocast,355.8835,36.0023,40.3332,207.9998,248.3329,3.0140,301.9899,2.0937,0.00e+00,Tesla T4,2.10.0+cu128
