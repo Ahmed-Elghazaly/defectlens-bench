@@ -47,7 +47,7 @@ def main(out: Path) -> None:
     # the GPU runners' own code: for the CPU preflight (benchmark/kaggle/preflight) and the gap-filling runs
     # (gap_run.py)
     (data / "runners").mkdir()
-    for name in ("enhance", "subspacead", "mrad"):
+    for name in ("enhance", "subspacead", "mrad", "ablation"):
         shutil.copy(ROOT / f"benchmark/kaggle/{name}/main.py", data / "runners" / f"{name}_main.py")
     shutil.copy(ROOT / "benchmark/kaggle/gap/gap_run.py", data / "gap_run.py")
     (data / "gap").mkdir()  # the new gap runners' helpers, for the gap preflight (benchmark/kaggle/gap/preflight)

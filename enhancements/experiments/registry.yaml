@@ -208,3 +208,57 @@
   cost_cap_usd: 0 (Kaggle free GPU; ~0.7 h est.)
   stop_rule: "stop if V1's k = 0 order cannot be matched to zt_refs.csv, a SHA-256 pin fails, or a feature is not finite; smoke (first class per dataset) first"
   label: "exploratory (test sets used for development, owner rule 2026-12-09)"
+- id: EXP-S1-heldout-selection
+  unit: "owner 2026-12-25 'do all runs and everything'; supervisor comment 4.11"
+  hypothesis: "The add-on's settings (signal, form, weight) stay useful when they are chosen without the datasets they are reported on"
+  regime: "R-k and Z-T; no GPU: saved per-photo parts and residual features of V1 run v3"
+  splits:
+    select: "MVTec AD + VisA only, development draws 42-46 (EXP-V1e-w1b features, EXP-V1f-cal leave-one-out means; transductive: EXP-V1c-pack logits, EXP-V1j features)"
+    report: "MPDD, BTAD, DTD-Synthetic, KolektorSDD2, DAGM, Liver CT with the standard draws (seeds 10, 20, 30), never read for the choice; MVTec AD and VisA are shown and marked as selection sets"
+  config: "Few-shot candidates: 6 signals (final / block 12 / block 18 x top-1% mean / max); forms U = logit + lambda s, C = logit + lambda s / mu_loo (k >= 2 only); lambda 2^-4 ... 2^4. One signal for all k: per signal the best lambda of U at k = 1 and the best (form, lambda) over the mean of k = 2, 4; the signal with the highest mean over k = 1, 2, 4 wins. Transductive candidates: number of references 1, 2, 4, 8; 8 signals (adds the mid-layer mean); lambda 2^-4 ... 2^4. Ties: the smaller lambda, then the fewer references"
+  baseline: "V1 without the add-on; the settings used so far (block 12 top-1%, 0.5 at k = 1, 0.25 / mu_loo at k = 2, 4; 8 references, 0.5), chosen on MPDD + VisA"
+  primary_metric: "mean over the selection sets of the per-class-mean image AUROC, mean over draws, then over k"
+  decision_rule: "the selected settings replace the current ones in the benchmark and the thesis whatever they give on the report sets; no second selection"
+  seeds: "no training"
+  cost_cap_usd: 0
+  stop_rule: "stop if photo ids do not match between score files"
+  label: "confirmatory for the add-on's settings on the report sets (the model's design itself was developed while looking at MPDD, VisA, MVTec AD and BTAD: stated)"
+- id: EXP-A1-original-plus-residual
+  unit: "supervisor comment 4.12"
+  hypothesis: "The residual add-on gives the original AnomalyVFM (no compare block, no retraining by us) most of V1 + add-on's few-shot image score; the rest is what our training contributes"
+  regime: "R-k; evaluation only; benchmark protocol on the six core industrial sets"
+  splits: {select: "lambda per model on MVTec AD + VisA with EXP-S1's rule and signal", report: "all six; MPDD, BTAD, DTD-Synthetic, KolektorSDD2 not used for lambda"}
+  config: "benchmark/kaggle/ablation, arms vfm (authors' released RADIO checkpoint) and vfm-code (our retrain with the released code, seed 12 = V1's recipe, data order and seed without the compare block); V1's scoring code with the compare block at its zero start"
+  baseline: "V1 + add-on (saved benchmark run)"
+  primary_metric: "core mean of image AUROC at k = 1, 2, 4 (standard draws)"
+  decision_rule: "reported as measured; 'our training helps at image level' is claimed only if V1 + add-on beats vfm + add-on with a paired bootstrap 95% interval above 0 on the core mean, each with its own lambda"
+  seeds: "no training"
+  cost_cap_usd: 0
+  stop_rule: "stop if the k = 0 rows differ from the P7 rows of the same checkpoint by more than 0.1 image AUROC on a dataset"
+  label: confirmatory
+- id: EXP-A2-ablations
+  unit: "supervisor comment 4.12"
+  hypothesis: "Each design choice of V1 contributes: 4 right-angle views of a reference, MAD normalisation of the residual, 30% training photos without a reference"
+  regime: "benchmark protocol on the six core industrial sets"
+  splits: {train: "V1's 6,400 synthetic photos and clean twins", report: "six core sets, standard draws"}
+  config: "benchmark/kaggle/ablation, arms ref-rot1 (V1's weights, 1 view instead of 4 at test time), ref-nomad (retrained, z = the raw distance), ref-nodrop (retrained, every training photo has a reference); everything else as V1 run v3 (seed 12, 200 steps)"
+  baseline: "V1 (seed 12)"
+  primary_metric: "core mean of image AUROC and AUPRO at k = 0, 1, 2, 4"
+  decision_rule: "reported as measured, read against the spread of the training seeds (EXP-A3); no setting is changed because of it"
+  seeds: [12]
+  cost_cap_usd: 0
+  stop_rule: "stop if a training loss is not finite; the first step's loss must equal V1's (2.2560: the compare block starts at zero)"
+  label: confirmatory
+- id: EXP-A3-training-seeds
+  unit: "supervisor comment 4.3"
+  hypothesis: "V1's gains over the other methods are larger than its spread over training seeds"
+  regime: "benchmark protocol on the six core industrial sets: zero-shot, few-shot, transductive"
+  splits: {train: "V1's 6,400 synthetic photos", report: "six core sets, standard draws"}
+  config: "benchmark/kaggle/ablation, arms ref-s13 and ref-s14: V1 run v3's recipe with training seed 13 / 14, which changes the initial values, the order of the 6,400 photos, and which photos get a reference and how it is augmented. The 6,400 photos themselves are the same (other draws from the 94 GB synthetic set would need a new download)"
+  baseline: "V1 (seed 12)"
+  primary_metric: "mean and SD over seeds 12, 13, 14 of the dataset image AUROC, with the add-on settings of EXP-S1 (selected on seed 12) for every seed"
+  decision_rule: "a lead over another method is called stable only if all three seeds are above it"
+  seeds: [12, 13, 14]
+  cost_cap_usd: 0
+  stop_rule: "stop if a training loss is not finite"
+  label: confirmatory

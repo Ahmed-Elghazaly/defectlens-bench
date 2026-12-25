@@ -41,6 +41,7 @@ FULL = TMP / "full"  # worker output with every map, deleted once scored
 COMPACT = TMP / "compact"
 SEEDS, KS, ZT_K, KEEP_SEED = (10, 20, 30), (1, 2, 4), 8, 10
 CHUNK = 96  # test photos per pass (v1_class)
+V1_VIEWS = (0, 90, 180, 270)  # = w1.RIGHT: V1's test views of each good photo
 FLAG = "rawhead"  # w1's 6 residual features: top-1 % mean and max of the final layer, block 12 and block 18
 V1_WEIGHTS_SHA256 = "e2a1817622a695fc95d747f6da0153e7d3ffcd593a5a53f5db450685c8244fea"  # = w1.V1_WEIGHTS_SHA256
 SIGNAL, LAM_U, LAM_LOO = "block12_top1", 0.5, 0.25  # v1f decision.json: signals.block12_top1.{U, C_loo}.lam_dev
@@ -80,7 +81,7 @@ def single(hits: list, what: str):
 
 # ================================================================ GPU worker (runs in the locked venv)
 def v1_class(w1, v1, parts, paths: list, refs4: dict, spec: dict, device, seeds=SEEDS, ks=KS, zt_k=ZT_K,
-             chunk: int = CHUNK) -> dict:
+             chunk: int = CHUNK, zt: bool = True, pixel_ks: tuple | None = None) -> dict:
     """Everything this run measures on one class, with V1's and W1's own functions.
 
     parts: (model, decoder, predictor, compare, head (zero: silent), transform); paths: the test photos (canonical
@@ -90,7 +91,10 @@ def v1_class(w1, v1, parts, paths: list, refs4: dict, spec: dict, device, seeds=
     Returns numpy arrays: keys ['0|', 'k|seed', ...]; prob (N, S); parts (N, S, 3) logits [predictor, compare, head];
     feats (N, S, 6) residual features (w1.feature_names(FLAG)); maps (S, N, m, m) float32; mu_keys / mu: 'seed|k' ->
     leave-one-out mean of SIGNAL (k >= 2); self_max; order (N,) k = 0 most normal first; zt_parts (N, 2); zt_maps
-    (N, m, m); zt_feats (N, 8) (w1.zt_names()); feat_names, zt_names, zt_k."""
+    (N, m, m); zt_feats (N, 8) (w1.zt_names()); feat_names, zt_names, zt_k; mu_all (len(mu_keys), 6) =
+    the leave-one-out mean of every feature.
+    For the ablation runner (benchmark/kaggle/ablation) only: zt=False leaves out the transductive setting (no zt_*
+    keys); pixel_ks limits the k whose maps are computed (None: all; map_keys names the settings that maps holds)."""
     import numpy as np
     import torch
 
@@ -103,7 +107,7 @@ def v1_class(w1, v1, parts, paths: list, refs4: dict, spec: dict, device, seeds=
     for s in plan["draws"]:
         if len(refs4[s]) < max(plan["k"]):
             raise RuntimeError(f"seed {s}: {len(refs4[s])} references, {max(plan['k'])} needed")
-    if n < zt_k + 1:
+    if zt and n < zt_k + 1:
         raise RuntimeError(f"{n} test photos, {zt_k + 1} needed for the transductive setting")
     saved = (v1.pick_references, w1.PIXEL_K, w1.PIXEL_DRAW)
 
@@ -115,17 +119,18 @@ def v1_class(w1, v1, parts, paths: list, refs4: dict, spec: dict, device, seeds=
         return rec, lambda: [h.remove() for h in rec.handles]
 
     v1.pick_references = pick
-    w1.PIXEL_K, w1.PIXEL_DRAW = (0, *plan["k"]), AnyDraw()
+    w1.PIXEL_K, w1.PIXEL_DRAW = (0, *plan["k"]) if pixel_ks is None else tuple(pixel_ks), AnyDraw()
     rec, release = recorder(w1.TAP_BLOCKS)
     out: dict = {}
     try:
         for start in range(0, n, chunk):
             keys, prob, lparts, feats, maps = w1.class_eval(v1, parts, rec, paths[start:start + chunk], Path("unused"),
                                                             spec, device, plan, FLAG)
-            m = np.stack([torch.cat(maps[key]).numpy() for key in keys]).astype(np.float32)
+            with_map = [key for key in keys if key in maps]
+            m = np.stack([torch.cat(maps[key]).numpy() for key in with_map]).astype(np.float32)
             for name, arr in (("prob", prob), ("parts", lparts), ("feats", feats), ("maps", m)):
                 out.setdefault(name, []).append(arr)
-            out["keys"] = keys
+            out["keys"], out["map_keys"] = keys, with_map
         cal = w1.calib_class(v1, model, tf, rec, Path("unused"), plan, device, FLAG, "benchmark")
     finally:
         v1.pick_references, w1.PIXEL_K, w1.PIXEL_DRAW = saved
@@ -139,17 +144,26 @@ def v1_class(w1, v1, parts, paths: list, refs4: dict, spec: dict, device, seeds=
     self_max = max((abs(r[f]) for r in cal if r["kind"] == "self" for f in names), default=0.0)  # 0: no good photo
     if self_max > SELF_MAX:
         raise RuntimeError(f"a good photo against its own bank gives {self_max} (> {SELF_MAX})")
-    mu = {}
+    mu, mu_all = {}, []
     for s in plan["draws"]:
         for k in plan["k"]:
             if k >= 2:
-                vals = [r[SIGNAL] for r in cal if r["kind"] == "loo" and int(r["draw"]) == s and int(r["k"]) == k]
+                loo = [r for r in cal if r["kind"] == "loo" and int(r["draw"]) == s and int(r["k"]) == k]
+                vals = [r[SIGNAL] for r in loo]
+                mu_all.append([float(np.mean([r[f] for r in loo])) for f in names])
                 mu[f"{s}|{k}"] = float(np.mean(vals))
                 if len(vals) != k or not mu[f"{s}|{k}"] > MU_MIN:
                     raise RuntimeError(f"seed {s}, k {k}: leave-one-out mean {mu[f'{s}|{k}']} from {len(vals)} rows")
 
-    # transductive: the pack run's zt (V1 with the most normal-looking test photos as good photos), then W1's zt_class
     order = [int(j) for j in np.argsort(prob[:, keys.index("0|")], kind="stable")]
+    few_shot = {"keys": np.asarray(keys), "map_keys": np.asarray(out["map_keys"]), "prob": prob, "parts": lparts,
+                "feats": feats, "maps": maps, "mu_keys": np.asarray(list(mu)), "mu": np.asarray(list(mu.values())),
+                "mu_all": np.asarray(mu_all, dtype=np.float64).reshape(len(mu), len(names)),
+                "self_max": np.float64(self_max), "order": np.asarray(order), "feat_names": np.asarray(names)}
+    if not zt:
+        return few_shot
+
+    # transductive: the pack run's zt (V1 with the most normal-looking test photos as good photos), then W1's zt_class
     top = order[:zt_k + 1]
     rec, release = recorder(w1.TAP_BLOCKS)
     try:
@@ -179,11 +193,8 @@ def v1_class(w1, v1, parts, paths: list, refs4: dict, spec: dict, device, seeds=
         release()
     if zkeys != [f"zt|{zt_k}|"] or not np.isfinite(zfeats).all():
         raise RuntimeError(f"zt_class returned {zkeys} or a non-finite feature")
-    return {"keys": np.asarray(keys), "prob": prob, "parts": lparts, "feats": feats, "maps": maps,
-            "mu_keys": np.asarray(list(mu)), "mu": np.asarray(list(mu.values())), "self_max": np.float64(self_max),
-            "order": np.asarray(order), "zt_parts": zt_parts, "zt_maps": np.stack(zt_maps).astype(np.float32),
-            "zt_feats": zfeats[:, 0, :], "feat_names": np.asarray(names), "zt_names": np.asarray(w1.zt_names()),
-            "zt_k": np.int64(zt_k)}
+    return {**few_shot, "zt_parts": zt_parts, "zt_maps": np.stack(zt_maps).astype(np.float32),
+            "zt_feats": zfeats[:, 0, :], "zt_names": np.asarray(w1.zt_names()), "zt_k": np.int64(zt_k)}
 
 
 def build_v1(w1_path: Path, v1_path: Path, v1_weights: Path, tree: Path, device):
@@ -236,7 +247,10 @@ def worker(gpu: int, jobs_path: Path, w1_path: Path, v1_path: Path, v1_weights: 
 def class_rows(raw, job: dict, store, testsets, compact_root: Path, keep_seed=KEEP_SEED) -> tuple[list[dict], dict]:
     """The rows of one class (shared evaluator, canonical masks) and the slim arrays kept in the output.
 
-    raw: v1_class's arrays (np.load result or dict); job: the class's job (loader, cls, ds, c, ids, labels)."""
+    raw: v1_class's arrays (np.load result or dict); job: the class's job (loader, cls, ds, c, ids, labels). Without
+    zt_* arrays there are no transductive rows. A setting without its own map (map_keys; only the ablation runner's
+    models whose compare block is silent, so every map equals the k = 0 map) gives the add-on row alone, with the
+    k = 0 row's pixel metrics."""
     import numpy as np
     import torch
     import torch.nn.functional as F
@@ -246,9 +260,9 @@ def class_rows(raw, job: dict, store, testsets, compact_root: Path, keep_seed=KE
     from defectlens_bench.eval.score import score_file
 
     keys = [str(k) for k in raw["keys"]]
-    names, znames = [str(x) for x in raw["feat_names"]], [str(x) for x in raw["zt_names"]]
+    names, has_zt = [str(x) for x in raw["feat_names"]], "zt_parts" in raw
+    map_keys = [str(k) for k in raw["map_keys"]] if "map_keys" in raw else keys
     mu = dict(zip([str(x) for x in raw["mu_keys"]], [float(x) for x in raw["mu"]], strict=True))
-    zt_k = int(raw["zt_k"])
     rows = []
 
     def maps16(maps):  # (N, m, m) float32 -> (N, 256, 256) float16, scale exponent
@@ -277,26 +291,32 @@ def class_rows(raw, job: dict, store, testsets, compact_root: Path, keep_seed=KE
         k, seed = int(key.split("|")[0]), key.split("|")[1]
         logit = raw["parts"][:, col, 0].astype(np.float64) + raw["parts"][:, col, 1].astype(np.float64)
         if k == 0:
-            emit("k0", 0, "0", logit, raw["maps"][col], "V1 run v3, no good photo (its zero-shot path)")
+            k0 = emit("k0", 0, "0", logit, raw["maps"][map_keys.index(key)],
+                      "V1 run v3, no good photo (its zero-shot path)")
             continue
-        base = emit("v1", k, seed, logit, raw["maps"][col], "V1 run v3, the standard draw's good photos")
+        base = emit("v1", k, seed, logit, raw["maps"][map_keys.index(key)],
+                    "V1 run v3, the standard draw's good photos") if key in map_keys else k0
         s = raw["feats"][:, col, names.index(SIGNAL)].astype(np.float64)
         if k == 1:
             fused, how = logit + LAM_U * s, f"+ {LAM_U} x {SIGNAL} (plain)"
         else:
             fused, how = logit + LAM_LOO * s / mu[f"{seed}|{k}"], f"+ {LAM_LOO} x {SIGNAL} / its leave-one-out mean"
         emit("addon", k, seed, fused, None, f"V1's logit {how}; pixel metrics = V1's (same maps)", pixel_from=base)
-    zt_logit = raw["zt_parts"][:, 0] + raw["zt_parts"][:, 1]
-    base = emit("zt", 0, "0", zt_logit, raw["zt_maps"],
-                f"V1 run v3, the class's {zt_k} most normal-looking test photos at k = 0 as good photos "
-                "(photo excluded)")
-    emit("zt_addon", 0, "0", zt_logit + LAM_ZT * raw["zt_feats"][:, znames.index(ZT_SIGNAL)].astype(np.float64), None,
-         f"V1 transductive logit + {LAM_ZT} x {ZT_SIGNAL}; pixel metrics = V1's (same maps)", pixel_from=base)
-    keep = [j for j, key in enumerate(keys) if key == "0|" or key.endswith(f"|{keep_seed}")]
-    slim = {f: raw[f] for f in ("keys", "prob", "parts", "feats", "mu_keys", "mu", "self_max", "order", "zt_parts",
-                                "zt_feats", "feat_names", "zt_names", "zt_k", "zt_maps")}
+    if has_zt:
+        zt_k, znames = int(raw["zt_k"]), [str(x) for x in raw["zt_names"]]
+        zt_logit = raw["zt_parts"][:, 0] + raw["zt_parts"][:, 1]
+        base = emit("zt", 0, "0", zt_logit, raw["zt_maps"],
+                    f"V1 run v3, the class's {zt_k} most normal-looking test photos at k = 0 as good photos "
+                    "(photo excluded)")
+        emit("zt_addon", 0, "0", zt_logit + LAM_ZT * raw["zt_feats"][:, znames.index(ZT_SIGNAL)].astype(np.float64),
+             None, f"V1 transductive logit + {LAM_ZT} x {ZT_SIGNAL}; pixel metrics = V1's (same maps)",
+             pixel_from=base)
+    keep = [j for j, key in enumerate(map_keys) if key == "0|" or key.endswith(f"|{keep_seed}")]
+    fields = ("keys", "prob", "parts", "feats", "mu_keys", "mu", "self_max", "order", "feat_names",
+              *(f for f in ("mu_all", "zt_parts", "zt_feats", "zt_names", "zt_k", "zt_maps") if f in raw))
+    slim = {f: raw[f] for f in fields}
     slim.update(ids=np.asarray(job["ids"]), labels=np.asarray(job["labels"], dtype=np.uint8),
-                maps_keys=np.asarray([keys[j] for j in keep]), maps=raw["maps"][keep])
+                maps_keys=np.asarray([map_keys[j] for j in keep]), maps=raw["maps"][keep])
     return rows, slim
 
 
