@@ -6,6 +6,8 @@ files, "order"), so counting the defective ones among the first 8 needs no new r
 Columns: test photos and defective ones of the class; refs = 8; defective_refs = defective photos among the first 8;
 worst_photo = the most defective references any single test photo gets (the replacement rule included);
 first_defective_rank = position (1 = most normal) of the first defective photo in the ranking.
+comparison_auroc = image AUROC (%) of the add-on's residual alone (distance to the 8 references), k0_auroc = of the
+model without references, both_auroc = of the transductive model + add-on: a weak comparison pulls the sum down.
 Classes with defective test photos only (some medical sets) have 8 of 8 by construction.
 Usage: PYTHONPATH=src python benchmark/contamination.py [--staging DIR]
 """
@@ -22,7 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ("enhance/kaggle_v1", "enhance_zeroshot/kaggle_v1", "enhance_liver/kaggle_v2")
 REFS = 8  # = benchmark/kaggle/enhance/main.py ZT_K
 FIELDS = ["dataset", "class", "test_photos", "defective", "refs", "defective_refs", "worst_photo",
-          "first_defective_rank"]
+          "first_defective_rank", "comparison_auroc", "k0_auroc", "both_auroc"]
+SIGNAL, LAM = "mid_top1", 4.0  # = benchmark/kaggle/enhance/main.py ZT_SIGNAL, LAM_ZT (EXP-S1)
 
 
 def count(order: np.ndarray, labels: np.ndarray, refs: int = REFS) -> dict:
@@ -38,6 +41,18 @@ def count(order: np.ndarray, labels: np.ndarray, refs: int = REFS) -> dict:
             "first_defective_rank": ranks[0] if ranks else ""}
 
 
+def aurocs(z) -> dict:
+    """The three image AUROCs of one raw file ("" when the class has no normal or no defective photo)."""
+    from sklearn.metrics import roc_auc_score
+
+    y = z["labels"]
+    r = z["zt_feats"][:, [str(n) for n in z["zt_names"]].index(SIGNAL)].astype(np.float64)
+    k0 = z["parts"][:, [str(k) for k in z["keys"]].index("0|")].astype(np.float64).sum(axis=1)
+    both = z["zt_parts"][:, 0] + z["zt_parts"][:, 1] + LAM * r
+    return {name: f"{100 * roc_auc_score(y, x):.12g}" if y.any() and not y.all() else ""
+            for name, x in (("comparison_auroc", r), ("k0_auroc", k0), ("both_auroc", both))}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--staging", type=Path, default=ROOT.parent / "defectlens-bench-artifacts")
@@ -50,7 +65,7 @@ def main() -> None:
         for f in files:
             ds, c = f.stem.split("__", 1)
             with np.load(f, allow_pickle=False) as z:
-                rows.append({"dataset": ds, "class": c, **count(z["order"], z["labels"])})
+                rows.append({"dataset": ds, "class": c, **count(z["order"], z["labels"]), **aurocs(z)})
     with open(ROOT / "benchmark/CONTAMINATION.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
         w.writeheader()

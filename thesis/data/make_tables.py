@@ -186,7 +186,8 @@ def md_table(path: Path, heading: str) -> list[list[str]]:
 
 
 def tex_text(s: str) -> str:
-    for a, b in (("≥", "$\\geq$"), ("→", "$\\rightarrow$"), ("±", "$\\pm$"), ("−", "$-$"), ("%", "\\%")):
+    for a, b in (("≥", "$\\geq$"), ("λ", "$\\lambda$"), ("→", "$\\rightarrow$"), ("±", "$\\pm$"), ("−", "$-$"),
+                 ("%", "\\%")):
         s = s.replace(a, b)
     return re.sub(r"\*\*(.*?)\*\*", r"\\textbf{\1}", s)
 
@@ -233,10 +234,12 @@ EXPERIMENTS = [
      "No variant reached its target; refined masks came closest"),
     ("EXP-V1c-pack", "Test-time augmentation (12 views, two image sizes)", "Failed",
      "No gain; using test images as references was kept as the transductive setting"),
-    ("EXP-V1f-cal", "Residual add-on with leave-one-out calibration", "Passed",
-     f"The add-on lifts {MODEL} from 93.74 to 94.46; calibration adds +0.13 at k ≥ 2"),
+    ("EXP-V1f-cal", "First residual add-on (layer 12, λ = 0.5), MPDD, VisA, MVTec AD and BTAD", "Passed",
+     f"The add-on lifts {MODEL} from 93.74 to 94.46 (mean of the four datasets and of k = 1, 2, 4)"),
     ("EXP-V1j-zt-addon", "Residual add-on with transductive references", "Passed",
      "+0.46 points (95 % CI +0.07 to +0.77)"),
+    ("EXP-S1-heldout-selection", "Add-on settings chosen again on MVTec AD and VisA only (layer 18, λ = 4)", "Adopted",
+     "97.02 on these two datasets, against 96.39 with the first settings"),
 ]
 
 
@@ -255,7 +258,7 @@ def experiments() -> None:
     out = [f"\\begin{{tabularx}}{{\\textwidth}}{{@{{}}{left}X{left}p{{1.6cm}}{left}X@{{}}}}",
            "\\toprule", "Experiment & Outcome & Result (image AUROC) \\\\", "\\midrule"]
     for _, name, outcome, result in EXPERIMENTS:
-        res = re.sub(r"\bk = (\d)", r"$k = \1$", tex_text(result)).replace("k $\\geq$ 2", "$k \\geq 2$")
+        res = re.sub(r"\bk = (\d(?:, \d)*)", r"$k = \1$", tex_text(result)).replace("k $\\geq$ 2", "$k \\geq 2$")
         out.append(f"{tex_text(name)} & {outcome} & {res} \\\\")
     out += ["\\bottomrule", "\\end{tabularx}", ""]
     (OUT / "experiments.tex").write_text("\n".join(out))
@@ -395,11 +398,14 @@ def per_class() -> None:
 
 
 def contamination() -> None:
-    """contamination.tex: per dataset, the defective photos among the 8 transductive references of each class."""
+    """contamination.tex: per dataset, the defective photos among the 8 transductive references of each class, and how
+    well the distance to these references alone finds the defective photos."""
     rows = read_csv(ROOT / "benchmark" / "CONTAMINATION.csv")
-    out = ["\\begin{tabular}{lrrl}", "\\toprule",
-           "Dataset & \\makecell[r]{Defective share of\\\\the test photos (\\%)} & "
-           "\\makecell[r]{Defective photos\\\\among the references} & Classes affected \\\\", "\\midrule"]
+    out = ["\\begin{tabular}{lrrrrr}", "\\toprule",
+           " & & & \\multicolumn{3}{c}{Image AUROC (\\%)} \\\\", "\\cmidrule(lr){4-6}",
+           "Dataset & \\makecell[r]{Defective test\\\\photos (\\%)} & \\makecell[r]{Defective photos\\\\"
+           "among references} & \\makecell[r]{No\\\\reference} & \\makecell[r]{Residual\\\\alone} & "
+           "\\makecell[r]{Transductive\\\\+ add-on} \\\\", "\\midrule"]
     only_bad = []
     for ds, spec in mr.DATASETS.items():
         mine = [r for r in rows if r["dataset"] == ds]
@@ -407,9 +413,9 @@ def contamination() -> None:
         if bad == n:
             only_bad.append(spec.name)
             continue
-        hit = [f"{r['class'].replace('_', ' ')} ({r['defective_refs']})" for r in mine if r["defective_refs"] != "0"]
+        means = [statistics.mean(float(r[c]) for r in mine) for c in ("k0_auroc", "comparison_auroc", "both_auroc")]
         out.append(f"{spec.name} & {100 * bad / n:.0f} & {sum(int(r['defective_refs']) for r in mine)} of "
-                   f"{sum(int(r['refs']) for r in mine)} & {', '.join(hit) or '--'} \\\\")
+                   f"{sum(int(r['refs']) for r in mine)} & " + " & ".join(f"{v:.2f}" for v in means) + " \\\\")
     out += ["\\bottomrule", "\\end{tabular}", ""]
     (OUT / "contamination.tex").write_text("\n".join(out))
     if len(only_bad) != 6:

@@ -263,10 +263,15 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
         \val{I-AUROC|td|SubspaceAD (batch)|Industrial, core (6)}\,\% for SubspaceAD's batch mode, which fails on
         MPDD (\val{I-AUROC|td|SubspaceAD (batch)|MPDD}\,\%).
   \item \textbf{Where it hurts.} On KolektorSDD and on the three brain-imaging sets (HeadCT, BrainMRI, Br35H) the
-        transductive result is \emph{below} the same model with no reference at all (\figref{fig:td}). The brain
-        sets have as many or more defective than normal test photos (\tabref{tab:datasets}), so a likely reason is
-        that defective photos end up among the references; this does not explain KolektorSDD, which has few defective
-        photos.
+        transductive result is \emph{below} the same model with no reference at all (\figref{fig:td}). Defective
+        photos among the references are not the cause: \tabref{tab:contamination} shows that all 8 references of
+        these four sets are normal. The comparison itself is weak there. The residual to the 8 references, used alone,
+        ranks the photos much worse than the model without references, so adding it with a fixed weight lowers the
+        result. A likely reason is that normal photos of these sets differ from each other almost as much as they
+        differ from defective ones: brain scans show different patients and slices.
+  \item \textbf{Defective references.} On the industrial sets a few references are defective, mostly on MVTec AD
+        \emph{transistor} (4 of 8), MPDD \emph{bracket brown} (4 of 8) and VisA \emph{pcb1} (3 of 8). The result
+        still improves on these datasets as a whole.
   \item \textbf{Maps.} SubspaceAD's batch maps are better on the industrial sets (core pixel AUROC
         \val{P-AUROC|td|SubspaceAD (batch)|Industrial, core (6)}\,\% against
         \val{P-AUROC|td|V1 (8 test images)|Industrial, core (6)}\,\%) but much worse on the medical ones
@@ -274,6 +279,24 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
         \val{P-AUROC|td|V1 (8 test images)|Medical, pixel-level (7)}\,\%), where every test photo is defective and the
         PCA likely learns the defects as part of ``normal''.
 \end{itemize}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \caption[Quality of the transductive references]{The 8 transductive references per product: how many are defective,
+           and how well the add-on's residual to them finds the defective photos when it is used alone. The six medical
+           sets with only defective test photos are left out, since all their references are defective.}
+  \label{tab:contamination}
+  \input{tables/contamination}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/brain_references.pdf}
+  \caption[Transductive references on BrainMRI]{A defective BrainMRI photo and the 8 test photos that \OurModel{}
+           takes as its references. All 8 are normal, but they show different patients and slices.}
+  \label{fig:brainrefs}
+\end{figure}
 
 \subsection{What the Maps Look Like}
 

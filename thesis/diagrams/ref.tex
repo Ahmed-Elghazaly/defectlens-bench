@@ -8,9 +8,10 @@
   \node[trained] (cmp) at (8.0,0) {\textbf{compare block}: nearest $r^*$, $s$, $z$;\\correction $c = \mathrm{MLP}([q-r^*; z])$};
   \node[trained] (dec) at (13.3,0) {decoder reads $q + c$;\\image head adds $w\cdot z$};
   \node[outp] (v1) at (16.6,0) {map +\\logit $\ell$};
-  \node[free] (add) at (8.0,-1.8) {\textbf{add-on}: block-12 residual against the good\\photos, mean of the worst 1\,\% of patches $\rightarrow r$};
-  \node[outp] (fin) at (16.6,-1.8) {score $= \ell + \lambda r$};
+  \node[free] (add) at (8.0,-1.8) {\textbf{add-on}: layer-18 residual against the good\\photos, mean of the worst 1\,\% of patches $\rightarrow r$};
+  \node[outp] (fin) at (16.6,-1.8) {score $= \ell + \lambda r$\\($\lambda = 4$)};
   \draw[arr] (g) -- (e1); \draw[arr] (e1) -- (bank); \draw[arr] (bank) -- (cmp);
   \draw[arr] (t) -- (e2); \draw[arr] (e2) -- node[lbl, above]{$q$} (cmp); \draw[arr] (cmp) -- (dec); \draw[arr] (dec) -- (v1);
-  \draw[arr] (e2.south) |- (add.west); \draw[arr] (add) -- (fin); \draw[arr] (v1) -- (fin);
+  \draw[arr] (e2.south) |- node[lbl, pos=0.75, above]{layer 18} (add.west);
+  \draw[arr] (bank.east) -| node[lbl, pos=0.25, above]{layer 18} ([xshift=-4mm]add.north east); \draw[arr] (add) -- (fin); \draw[arr] (v1) -- (fin);
 \end{tikzpicture}

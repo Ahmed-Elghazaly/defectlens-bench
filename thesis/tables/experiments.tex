@@ -7,7 +7,8 @@ Compare block (AnomalyVFM-Ref), MPDD and VisA & Passed & $k = 1$: MPDD +2.51, Vi
 Compare block, MVTec AD and BTAD & Failed & MVTec AD +0.17 points (target +1.0); BTAD $-$2.43 points against SubspaceAD \\
 Sharper zero-shot maps (more RADIO layers, an edge branch, refined masks, a Dice loss) & Failed & No variant reached its target; refined masks came closest \\
 Test-time augmentation (12 views, two image sizes) & Failed & No gain; using test images as references was kept as the transductive setting \\
-Residual add-on with leave-one-out calibration & Passed & The add-on lifts AnomalyVFM-Ref from 93.74 to 94.46; calibration adds +0.13 at $k \geq 2$ \\
+First residual add-on (layer 12, $\lambda$ = 0.5), MPDD, VisA, MVTec AD and BTAD & Passed & The add-on lifts AnomalyVFM-Ref from 93.74 to 94.46 (mean of the four datasets and of $k = 1, 2, 4$) \\
 Residual add-on with transductive references & Passed & +0.46 points (95 \% CI +0.07 to +0.77) \\
+Add-on settings chosen again on MVTec AD and VisA only (layer 18, $\lambda$ = 4) & Adopted & 97.02 on these two datasets, against 96.39 with the first settings \\
 \bottomrule
 \end{tabularx}

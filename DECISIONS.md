@@ -237,3 +237,18 @@ significantly best on MVTec AD, VisA, MPDD (and DAGM); SubspaceAD on BTAD and no
 Consequences: the run cost about 10 GPU-session hours of the friend's quota (more than the 171-min scores run);
 the thesis tables, figures and deck were regenerated from these files.
 
+## 2026-12-25 Add-on settings chosen again on MVTec AD + VisA only (EXP-S1)
+Source: owner ("do all runs and everything", after the supervisor's review, comment 4.11)   Supersedes: the add-on
+settings of EXP-V1f / EXP-V1j (chosen on MPDD + VisA after all four datasets had been looked at)
+Context: the add-on's layer, statistic and weight had been picked with test results of the reported datasets in view.
+Options: disclose only; or choose again by a rule written first, on two datasets, and report the others as untouched.
+Decision: the second. Rule in enhancements/experiments/registry.yaml (EXP-S1, committed before it was applied), applied
+once: image logit + 4.0 x block18_top1 at every k (no calibration); transductive + 4.0 x mid_top1 with 8 references.
+Evidence: enhancements/outputs/enhance/s1/decision.json. Selection sets 97.02 (earlier settings 96.39, no add-on 95.56).
+Benchmark draws, I-AUROC, no add-on / earlier / new: core six 94.81 / 95.37 / 94.90 (k = 1), 95.37 / 95.61 / 95.85
+(k = 2), 95.60 / 96.46 / 96.58 (k = 4); the four core sets outside the choice 94.59 / 95.07 / 94.31, 95.31 / 95.34 /
+95.27, 95.52 / 96.25 / 96.06. Transductive: core six 95.38 / 95.78 / 95.87; KolektorSDD 96.77 / 95.86 / 90.42, BrainMRI
+91.69 / 91.42 / 87.02 (worse).
+Consequences: the claim "the add-on helps at every k" no longer holds outside the selection sets: it helps at k = 4 and
+not at k = 1. MPDD at k = 1 falls from 87.98 to 84.84. No second selection is allowed. All saved add-on rows were
+recomputed (benchmark/reapply_addon.py); tables, bootstrap, thesis and deck follow.

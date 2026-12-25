@@ -17,11 +17,14 @@ Every row's scores, with the labels the evaluator used (canonical when the row s
 I-AUROC to 1e-5, or the row is left out and counted (proof each score file is the one that was scored).
 A pair is skipped (and listed with the reason) when either side lacks per-image scores or a canonical test set.
 Why: a difference in RESULTS.md is reported as real only if its interval excludes 0 (AGENTS.md section 2, rule 6).
-Usage: PYTHONPATH=src python benchmark/bootstrap_run.py
+Every pair has its own random generator (the same seed), so datasets can run as separate processes with equal results:
+Usage: PYTHONPATH=src python benchmark/bootstrap_run.py [--datasets mvtec,visa --out part1.csv]
+       PYTHONPATH=src python benchmark/bootstrap_run.py --merge part1.csv part2.csv ...
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import importlib.util
 import math
@@ -191,15 +194,51 @@ def column_rows(sm: dict, choosers: list, source: str, ds: str, shots: int, few_
     return choosers[rank](ds), mr.STANDARD_SEEDS if few_shot else (sorted(by_seed)[0],)
 
 
+def regime_list() -> list[tuple]:
+    """(regime, columns, shots, few-shot?, datasets) in the order of BOOTSTRAP.csv."""
+    return [("zero-shot", mr.ZERO_SHOT, 0, False, tuple(DATASETS)),
+            *[("few-shot", mr.FEW_SHOT, k, True, FEW_SHOT_DATASETS) for k in mr.SHOTS],
+            ("transductive", mr.TRANSDUCTIVE, 0, False, tuple(DATASETS))]
+
+
+def merge(parts: list[Path], out: Path) -> None:
+    """Join part files into BOOTSTRAP.csv's order; every dataset must come from exactly one part."""
+    rows, seen = [], {}
+    for p in parts:
+        with open(p, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if seen.setdefault(r["dataset"], p) != p:
+                    raise SystemExit(f"{r['dataset']} is in {seen[r['dataset']]} and {p}")
+                rows.append(r)
+    order = {(reg, str(k), ds): i for i, (reg, k, ds) in enumerate(
+        (reg, k, ds) for reg, _, k, _, dss in regime_list() for ds in dss)}
+    if set(seen) != set(DATASETS):
+        raise SystemExit(f"datasets missing from the parts: {sorted(set(DATASETS) - set(seen))}")
+    rows.sort(key=lambda r: order[(r["regime"], r["shots"], r["dataset"])])  # stable: the pair order is kept
+    with open(out, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+    print(f"{len(rows)} rows, {sum(not r['note'] for r in rows)} comparisons -> {out}")
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--datasets", default="", help="comma-separated; default all")
+    ap.add_argument("--out", type=Path, default=ROOT / "benchmark" / "BOOTSTRAP.csv")
+    ap.add_argument("--merge", type=Path, nargs="+", default=None)
+    a_ = ap.parse_args()
+    if a_.merge:
+        return merge(a_.merge, a_.out)
+    only = set(a_.datasets.split(",")) if a_.datasets else set(DATASETS)
+    if not only <= set(DATASETS) or (only != set(DATASETS) and a_.out == ap.get_default("out")):
+        raise SystemExit("unknown dataset, or a partial run without its own --out")
     rows = load_rows()
     sm = mr.seed_means(rows)
     scores = Scores(rows)
     out = []
-    regimes = [("zero-shot", mr.ZERO_SHOT, 0, False, tuple(DATASETS))]
-    regimes += [("few-shot", mr.FEW_SHOT, k, True, FEW_SHOT_DATASETS) for k in mr.SHOTS]
-    regimes += [("transductive", mr.TRANSDUCTIVE, 0, False, tuple(DATASETS))]
-    for regime, methods, shots, few_shot, datasets in regimes:
+    for regime, methods, shots, few_shot, datasets in regime_list():
+        datasets = [d for d in datasets if d in only]
         for ds in datasets:
             resolved = {}
             for col, source, choosers in methods:
@@ -231,13 +270,13 @@ def main() -> None:
                                                            "significant", "n_boot")}, "note": ""})
                 print(f"{regime:12} k={shots} {ds:13} {ca:28} vs {cb:28} {res['diff']:+.2f} "
                       f"[{res['lo']:+.2f}, {res['hi']:+.2f}]{' *' if res['significant'] else ''}", flush=True)
-    with open(ROOT / "benchmark" / "BOOTSTRAP.csv", "w", newline="") as fh:
+    with open(a_.out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()
         for r in out:
             w.writerow({k: (f"{v:.4f}" if isinstance(v, float) and not math.isnan(v) else v) for k, v in r.items()})
     done = sum(1 for r in out if not r["note"])
-    print(f"{done} comparisons, {len(out) - done} skipped -> benchmark/BOOTSTRAP.csv")
+    print(f"{done} comparisons, {len(out) - done} skipped -> {a_.out}")
     if scores.mismatch:  # such rows were left out of every pair (their pairs are in the skipped list)
         print(f"{len(scores.mismatch)} rows whose scores do not give back their I-AUROC, e.g. {scores.mismatch[:3]}")
 

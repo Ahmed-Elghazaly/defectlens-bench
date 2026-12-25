@@ -8,8 +8,8 @@
 Experiments that try to raise the numbers of the reproduced methods with concrete changes inside the models. The main
 line is **V1**: AnomalyVFM, which normally looks at one photo, is given a small compare block (trained on the
 synthetic defect pictures and their clean twins) so it can also read k = 0-16 normal "good photos" of the product.
-On top of V1: a training-free **add-on** (a nearest-match residual between the photo and the good photos, block 12 of
-RADIO), and a **transductive** setting (no real good photo: the test set's most normal-looking photos, by V1's own
+On top of V1: a training-free **add-on** (a nearest-match residual between the photo and the good photos, block 18 of
+RADIO; block 12 until EXP-S1, 2026-12-25), and a **transductive** setting (no real good photo: the test set's most normal-looking photos, by V1's own
 zero-shot score, serve as good photos). Every experiment has a registry entry written before it ran.
 
 ## 2. What we ran (labels as recorded: all exploratory, test sets used for development by owner rule 2026-12-09)
@@ -28,6 +28,7 @@ zero-shot score, serve as good photos). Every experiment has a registry entry wr
 | EXP-V1g-scorers | other training-free normality scorers instead of nearest match | none beats nearest match after fusion |
 | EXP-V1h-extra-scores | two more scores on top (LocalSubspaceAD, SubspaceAD's PCA residual) | promoted by the rule, small (+0.15 / +0.04) |
 | EXP-V1j-zt-addon | the add-on in the transductive track | **promoted**: +0.46 (95 % CI +0.07 to +0.77), held-out pair +0.67 |
+| EXP-S1-heldout-selection | the add-on's layer, statistic, weight and calibration chosen again, on MVTec AD + VisA only (draws 42-46), so that the other datasets are untouched by the choice | adopted (2026-12-25): block 18, top 1 %, weight 4, no calibration; 97.02 on the two selection sets against 96.39 with the earlier settings and 95.56 without the add-on. On the four core sets outside the choice (benchmark draws) the add-on gives −0.28 / −0.04 / +0.54 at k = 1 / 2 / 4 |
 
 Full design, every result and every failure with its cause: `docs/ENHANCE.md`; a plain-language guide to the chosen
 topics: `docs/enhancements_guide.md`.

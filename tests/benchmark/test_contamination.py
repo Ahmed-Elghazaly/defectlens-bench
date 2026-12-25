@@ -33,3 +33,21 @@ def test_no_defective_photo():
 def test_rejects_a_broken_ranking(order):
     with pytest.raises(ValueError):
         con.count(np.array(order), np.zeros(3), refs=1)
+
+
+def test_result_file_agrees_with_the_benchmark_rows():
+    """k0_auroc and both_auroc are the benchmark's own V1-k0 and transductive add-on rows."""
+    import csv
+
+    rows = {}
+    for f in ("enhance", "enhance_zeroshot", "enhance_liver"):
+        with open(ROOT / "benchmark/results" / f / "per_class.csv", newline="") as fh:
+            rows.update({(r["variant"], r["dataset"], r["class"]): r["I-AUROC"] for r in csv.DictReader(fh)
+                         if r["variant"] in ("V1-k0", "V1+addon-transductive-k8")})
+    with open(ROOT / "benchmark/CONTAMINATION.csv", newline="") as fh:
+        got = [r for r in csv.DictReader(fh) if r["k0_auroc"]]
+    assert len(got) == 64
+    for r in got:
+        assert float(r["k0_auroc"]) == pytest.approx(float(rows[("V1-k0", r["dataset"], r["class"])]), abs=1e-3)
+        want = float(rows[("V1+addon-transductive-k8", r["dataset"], r["class"])])
+        assert float(r["both_auroc"]) == pytest.approx(want, abs=1e-3)
