@@ -51,8 +51,8 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   DONE: EXP-S1 (add-on settings on MVTec AD + VisA only), EXP-A1 (add-on on the original AnomalyVFM: no image-level gain
   from our training, better maps), one view vs four, EXP-A3 (seeds 13, 14: few-shot lead stable, zero-shot not), speed of
   all methods but AdaptCLIP, map comparison, compare-block figure, contamination count, per-class tables.
-  RUNNING (nanonanite, started 12-25 17:53 / 19:05 UTC): abl-nomad, abl-nodrop (EXP-A2). TO START when a slot is free:
-  benchmark/kaggle/speed/adaptclip (quota resets 12-26 00:00 UTC).
+  Also DONE: retrain without MAD (the block then hardly uses the references), AdaptCLIP speed (SPEED.csv complete),
+  layout pass (69 pages). RUNNING: nanonanite abl-nodrop only (EXP-A2, since 12-25 19:05 UTC).
   THEN: import_ablation.py, ablation_table.py, ablation_bootstrap.py, speed_table.py, make_tables.py; paragraph on the
   compare-block choices in Ch4; Overleaf zip; publish the deck (pictures uploaded, assets.json current; version
   1797530636-77d6 on the site = our 12-17 files, no owner edits).

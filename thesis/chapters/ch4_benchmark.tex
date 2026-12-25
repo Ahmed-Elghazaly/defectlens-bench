@@ -19,7 +19,7 @@ Before comparing methods we checked that we run each of them correctly. \tabref{
 numbers reported by each paper. These are the methods' own evaluation numbers, recorded when the runs were made; the
 benchmark (from \secref{sec:benchmark} on) then re-scores everything with one evaluator.
 
-\begin{table}[p]
+\begin{table}[tbp]
   \centering
   \footnotesize
   \caption[Reproduction of the four methods against their papers]{Reproduction of the four methods against their
@@ -68,7 +68,7 @@ benchmark (from \secref{sec:benchmark} on) then re-scores everything with one ev
 \figref{fig:pipeline} shows the benchmark. Each method runs with its own code; the benchmark only collects, for every
 test photo, the method's image score and anomaly map, and scores them all in one place.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \resizebox{\textwidth}{!}{\input{diagrams/pipeline}}
   \caption[The benchmark pipeline]{The benchmark pipeline. Every method's per-image scores and maps are scored by one evaluator against one
@@ -114,7 +114,7 @@ Pixel AUROC is tested in the same way.
 In every I-AUROC table, a \best{} marks the best cell of a row when it is significantly above every other method's cell
 in that row (variants of the same method do not block it). \tabref{tab:bootcounts} counts the comparisons.
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[Paired bootstrap comparisons of image AUROC]{Paired bootstrap comparisons of image AUROC between the methods of this report. ``Not computable'': pairs on
@@ -147,7 +147,7 @@ in that row (variants of the same method do not block it). \tabref{tab:bootcount
   \end{subtable}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/zeroshot_groups.pdf}
   \caption[Zero-shot group means]{Zero-shot group means (from \tabref{tab:zs}): image AUROC (left two panels) and pixel AUROC (right two).}
@@ -198,7 +198,7 @@ $k$, including $k = 0$ from the zero-shot table.
   \end{subtable}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fewshot_curve.pdf}
   \caption[Few-shot results against the number of good photos]{Mean image and pixel AUROC on the six core industrial datasets against the number of good photos $k$
@@ -238,7 +238,7 @@ $k$, including $k = 0$ from the zero-shot table.
         \val{P-AUROC|fs1|V1|Industrial, core (6)}\,\% for \OurModel{}).
 \end{itemize}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/bootstrap_forest.pdf}
   \caption[Paired bootstrap differences, few-shot]{Paired differences in image AUROC between \OurModel{} with the add-on and each rival, with 95\,\% bootstrap
@@ -253,7 +253,7 @@ $k$, including $k = 0$ from the zero-shot table.
 \tabref{tab:td} and \figref{fig:td} compare the transductive methods: SubspaceAD fitted on the whole unlabelled test
 batch, and \OurModel{} using the 8 test photos it finds most normal as good photos.
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[Transductive image AUROC]{Transductive image AUROC (percent). Bold: highest of the row; \best: significantly above the other method;
@@ -262,7 +262,7 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
   \input{tables/bench_iauroc_transductive}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/transductive.pdf}
   \caption[Transductive references against no reference]{Image AUROC per dataset: \OurModel{} without good photos (hollow), with the add-on and 8 test photos as
@@ -296,7 +296,7 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
         PCA likely learns the defects as part of ``normal''.
 \end{itemize}
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[Quality of the transductive references]{The 8 transductive references per product: how many are defective,
@@ -306,7 +306,7 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
   \input{tables/contamination}
 \end{table}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/brain_references.pdf}
   \caption[Transductive references on BrainMRI]{A defective BrainMRI photo and the 8 test photos that \OurModel{}
@@ -334,7 +334,7 @@ has the same meaning for every method: it shows how rare a score is on normal ph
   \label{fig:grid}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/comparison_fail.pdf}
   \caption[Failures of \OurModel{}]{Two failures of \OurModel{} (same layout as \figref{fig:grid}). Top: a small hole
@@ -343,7 +343,7 @@ has the same meaning for every method: it shows how rare a score is on normal ph
   \label{fig:fail}
 \end{figure}
 
-\begin{figure}[t]
+\begin{figure}[htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/shots_progress.pdf}
   \caption[Maps with 0, 1 and 4 good photos]{Maps of \OurModel{} with $k = 0$, 1 and 4 good photos, next to SubspaceAD
@@ -372,7 +372,7 @@ An inspection system must also be fast enough for the production line. \tabref{t
 memory and the number of parameters of each method on the same GPU (one NVIDIA T4), for the 83 test photos of MVTec AD
 \emph{bottle}, one photo at a time. The times are for the model only; reading a photo from disk adds 40 to 46\,ms.
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[Cost of the methods at test time]{Cost at test time on one T4 GPU, batch size 1 (median of three passes),
@@ -400,7 +400,7 @@ averaged over five draws of good photos (seeds 42 to 46, not the benchmark's dra
 the main experiments, including those that failed. Its numbers come from these experiments, not from the
 benchmark.
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[The main enhancement experiments]{The main enhancement experiments and their outcomes, in the order
@@ -438,7 +438,7 @@ benchmark's protocol: the six core industrial sets, the standard draws and the s
 \tabref{tab:ablationmaps} the variants of the compare block without the add-on, including their maps. The settings of
 the model were fixed before these runs and were not changed afterwards.
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[Ablation study, image AUROC]{Ablation study: image AUROC (percent), mean over the standard draws. The right
@@ -447,7 +447,7 @@ the model were fixed before these runs and were not changed afterwards.
   \input{tables/ablation}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[Ablation study, maps and compare block]{The compare block without the add-on: means of the six core
@@ -508,7 +508,7 @@ run (seed 12). To see how much they depend on it, we trained the model twice mor
 6{,}400 synthetic photos (seeds 13 and 14) and scored the new models on the six core industrial sets. The settings of
 the add-on stayed the same. \tabref{tab:seeds} compares the means and \tabref{tab:seedsets} the datasets.
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[Three training runs of \OurModel{}]{Three training runs of \OurModel{}: means of the six core industrial sets
@@ -518,7 +518,7 @@ the add-on stayed the same. \tabref{tab:seeds} compares the means and \tabref{ta
   \input{tables/seeds}
 \end{table}
 
-\begin{table}[t]
+\begin{table}[htbp]
   \centering
   \footnotesize
   \caption[Three training runs per dataset]{Image AUROC of \OurModel{} with the add-on (percent): mean $\pm$ SD over

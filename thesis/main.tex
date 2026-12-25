@@ -29,6 +29,10 @@
 \usepackage{rotating}
 \usepackage{makecell,multirow}
 \usepackage[section]{placeins}  % figures and tables stay in their section
+\renewcommand{\topfraction}{0.9}  % larger figures may share a page with text,
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}  % and a page without text must be well filled
 \renewcommand{\cellalign}{cc}
 \renewcommand{\theadalign}{cc}
 
