@@ -30,3 +30,15 @@ def test_overlay_keeps_the_photo_where_the_map_is_zero():
     rgb = np.full((4, 4, 3), 0.5, dtype=np.float32)
     out = lay.overlay(rgb, np.zeros((4, 4)), (0.8, 0.1, 0.1))
     assert np.allclose(out, 0.35 + 0.65 * 0.5)
+
+
+def test_rarity_marks_the_share_of_normal_pixels():
+    import sys
+
+    sys.path.insert(0, str(ROOT / "thesis/data"))
+    pytest.importorskip("sklearn")
+    import make_photo_figures as mp
+
+    normal = np.arange(10000, dtype=np.float32)  # share of normal pixels >= v is 1 - v / 10000
+    got = mp.rarity(np.array([0.0, 9000.0, 9900.0, 9990.0, 20000.0], dtype=np.float32), normal)
+    assert np.allclose(got, [0.0, 0.0, 0.5, 1.0, 1.0], atol=1e-6)

@@ -1,8 +1,8 @@
 """Page layout of the photo figures (called by make_photo_figures.py, which chooses, scales and checks the maps).
 
 Every panel is square: the evaluator compares maps and masks after resizing the whole photo to 256 x 256 px, so the
-photos are shown the same way. Red over the grey photo = the map (scaled per class, see make_photo_figures.py); blue
-outline = the ground-truth mask; the number under a map = its pixel AP (%) on that photo.
+photos are shown the same way. Red over the grey photo = the map (as rarity on normal photos, see
+make_photo_figures.py); blue outline = the ground-truth mask; the number under a map = its pixel AP (%) on that photo.
 """
 
 from __future__ import annotations
@@ -82,13 +82,13 @@ def grid(panels, pack: Pack, rows: list[dict], columns: list[tuple[str, int]], o
             heat, ap, mask = panels.get(method, ds, c, k, image)
             ax.imshow(overlay(rgb, heat, red), interpolation="lanczos")
             ax.contour(mask, levels=[0.5], colors=[blue], linewidths=0.6)
-            ax.set_xlabel(f"{100 * ap:.1f}", fontsize=7, color=INK, labelpad=1.5)
+            ax.set_xlabel(f"{100 * ap:.1f}", fontsize=8, color=INK, labelpad=1.5)
         axes[r][1].contour(mask, levels=[0.5], colors=[blue], linewidths=0.8)
         text = NAMES[ds] + (f"\n{LABEL.get(c, c)}" if LABEL.get(c, c) else "")
-        axes[r][0].set_ylabel(text, fontsize=7, color=INK, labelpad=3)
+        axes[r][0].set_ylabel(text, fontsize=8, color=INK, labelpad=3)
     heads = ["Reference\nimage", "Test image\nand mask", *(HEAD[m] for m in columns)]
     for ax, head in zip(axes[0], heads, strict=True):
-        ax.set_title(head, fontsize=6.6, color=INK, pad=3)
+        ax.set_title(head, fontsize=7.1, color=INK, pad=3)
     fig.subplots_adjust(left=0.065, right=0.998, top=1 - 0.33 / fig.get_figheight(), bottom=0.13 / fig.get_figheight(),
                         wspace=0.04, hspace=0.17)
     fig.savefig(out, dpi=300)
@@ -149,11 +149,11 @@ def compare_block(panels, pack: Pack, rows: list[dict], trace_root: Path, out: P
                 ax.imshow(np.clip(shown[j], 0, 1), extent=(-0.5, SIDE - 0.5, SIDE - 0.5, -0.5), interpolation="lanczos")
             if j not in (1, 2):
                 ax.contour(mask, levels=[0.5], colors=[blue], linewidths=0.6)
-            ax.set_xlabel(under[j], fontsize=7, color=INK, labelpad=1.5)
+            ax.set_xlabel(under[j], fontsize=8, color=INK, labelpad=1.5)
         text = NAMES[ds] + f"\n{LABEL.get(c, c)}"
-        axes[r][0].set_ylabel(text, fontsize=7, color=INK, labelpad=3)
+        axes[r][0].set_ylabel(text, fontsize=8, color=INK, labelpad=3)
     for ax, head in zip(axes[0], heads, strict=True):
-        ax.set_title(head, fontsize=6.6, color=INK, pad=3)
+        ax.set_title(head, fontsize=7.1, color=INK, pad=3)
     fig.subplots_adjust(left=0.055, right=0.998, top=1 - 0.33 / fig.get_figheight(), bottom=0.13 / fig.get_figheight(),
                         wspace=0.04, hspace=0.17)
     fig.savefig(out, dpi=300)
@@ -170,15 +170,25 @@ def brain_case(pack: Pack, ex: dict, out: Path) -> None:
     for j, (ax, name) in enumerate(zip(axes, names, strict=True)):
         bare(ax)
         ax.imshow(pack.test(b["dataset"], b["class"], name), interpolation="lanczos")
-        ax.set_title("Test image" if j == 0 else f"Ref. {j}", fontsize=6.6, color=INK, pad=3)
-        ax.set_xlabel("defective" if j == 0 or b["references"][j - 1]["defective"] else "normal", fontsize=6.6,
+        ax.set_title("Test image" if j == 0 else f"Ref. {j}", fontsize=7.6, color=INK, pad=3)
+        ax.set_xlabel("defective" if j == 0 or b["references"][j - 1]["defective"] else "normal", fontsize=7.6,
                       color=INK, labelpad=1.5)
     fig.subplots_adjust(left=0.002, right=0.998, top=0.86, bottom=0.14, wspace=0.05)
     fig.savefig(out, dpi=300)
     plt.close(fig)
 
 
+def style() -> None:
+    """The thesis charts' serif text (make_figures.py)."""
+    import matplotlib.pyplot as plt
+
+    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "Nimbus Roman", "Times",
+                                                                "DejaVu Serif"],
+                         "mathtext.fontset": "stix", "pdf.fonttype": 42})
+
+
 def draw_all(panels, ex: dict, pack_root: Path, trace_root: Path, figures: Path, columns, red, blue) -> None:
+    style()
     pack = Pack(pack_root)
     typical = [g for g in ex["grid"] if g["what"] == "typical"]
     main = [g for g in typical if g["class"] != "transistor"]

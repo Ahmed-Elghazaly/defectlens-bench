@@ -207,7 +207,13 @@ $k$, including $k = 0$ from the zero-shot table.
         (\valsd{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% at $k = 1$,
         \valsd{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% at $k = 4$). It is significantly better than both
         rivals on MVTec AD and VisA at every $k$, and on MPDD at $k = 2$ and $k = 4$. MVTec AD and VisA are the two
-        datasets on which the add-on's settings were chosen (\secref{sec:addon}). Against AdaptCLIP on MVTec AD with
+        datasets on which the add-on's settings were chosen (\secref{sec:addon}). On the other four core datasets
+        the model still has the highest mean at every $k$: \val{I-AUROC|fs1|V1 + add-on|Core without MVTec AD, VisA (4)},
+        \val{I-AUROC|fs2|V1 + add-on|Core without MVTec AD, VisA (4)} and
+        \val{I-AUROC|fs4|V1 + add-on|Core without MVTec AD, VisA (4)}\,\% for $k = 1, 2, 4$, against
+        \val{I-AUROC|fs1|AdaptCLIP|Core without MVTec AD, VisA (4)},
+        \val{I-AUROC|fs2|AdaptCLIP|Core without MVTec AD, VisA (4)} and
+        \val{I-AUROC|fs4|AdaptCLIP|Core without MVTec AD, VisA (4)}\,\% for AdaptCLIP. Against AdaptCLIP on MVTec AD with
         one good photo, for example, the difference
         is \boot{fs1|V1 + add-on|AdaptCLIP|mvtec} points with 95\,\% interval
         \ci{fs1|V1 + add-on|AdaptCLIP|mvtec}. \figref{fig:forest} shows all these intervals.
@@ -270,8 +276,9 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
         photos among the references are not the cause: \tabref{tab:contamination} shows that all 8 references of
         these four sets are normal. The comparison itself is weak there. The residual to the 8 references, used alone,
         ranks the photos much worse than the model without references, so adding it with a fixed weight lowers the
-        result. A likely reason is that normal photos of these sets differ from each other almost as much as they
-        differ from defective ones: brain scans show different patients and slices.
+        result. \figref{fig:brainrefs} shows a likely reason for the brain scans: the 8 photos that look most normal
+        to the model are alike. Three of them are copies of one scan, which the dataset contains several times, so they may not
+        cover the slices and contrasts of the other normal scans. For KolektorSDD the reason remains open.
   \item \textbf{Defective references.} On the industrial sets a few references are defective, mostly on MVTec AD
         \emph{transistor} (4 of 8), MPDD \emph{bracket brown} (4 of 8) and VisA \emph{pcb1} (3 of 8). The result
         still improves on these datasets as a whole.
@@ -297,25 +304,59 @@ batch, and \OurModel{} using the 8 test photos it finds most normal as good phot
   \centering
   \includegraphics[width=\textwidth]{figures/brain_references.pdf}
   \caption[Transductive references on BrainMRI]{A defective BrainMRI photo and the 8 test photos that \OurModel{}
-           takes as its references. All 8 are normal, but they show different patients and slices.}
+           takes as its references. All 8 are normal, but references 1, 3 and 4 are copies of the same scan.}
   \label{fig:brainrefs}
 \end{figure}
 
 \subsection{What the Maps Look Like}
+\label{sec:maps}
 
-\figref{fig:qual} shows anomaly maps from our MRAD-CLIP reproduction run on BTAD and KolektorSDD2, with the
-ground-truth defect outlined in green. The maps light up on the defects but also on normal structure (the ring edges
-of BTAD product 03, the texture of product 02), which is why pixel-level scores trail image-level ones.
+\figref{fig:grid} compares the methods' maps on one photo of five datasets. The photos were not picked by eye: in each
+product class we took the defective photo on which \OurModel{} with one good photo has its median pixel AP. The colour
+has the same meaning for every method: it shows how rare a score is on normal photos of the same product.
+\figref{fig:fail} shows two failures of \OurModel{}, picked by the same rule at the 5th percentile, and
+\figref{fig:progress} shows what more good photos change.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{figures/comparison_grid.pdf}
+  \caption[Anomaly maps of the methods on five datasets]{Anomaly maps on one photo of five datasets. Red: scores
+           reached by fewer than 10\,\% of the pixels of normal photos of the product; full red: by fewer than
+           0.1\,\%. Blue: ground-truth outline. Below each map: its pixel AP (\%) on this photo. Few-shot methods
+           use the reference image on the left.}
+  \label{fig:grid}
+\end{figure}
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/mrad_clip_btad.png}\\[4pt]
-  \includegraphics[width=0.8\textwidth]{figures/mrad_clip_ksdd2.png}
-  \caption[Anomaly maps of our MRAD-CLIP reproduction]{Anomaly maps of our MRAD-CLIP reproduction run (zero-shot) on
-           BTAD (top, one photo per product) and KolektorSDD2 (bottom); green: ground-truth outline; $s$: image
-           score. Pictures made by our team from our own run.}
-  \label{fig:qual}
+  \includegraphics[width=\textwidth]{figures/comparison_fail.pdf}
+  \caption[Failures of \OurModel{}]{Two failures of \OurModel{} (same layout as \figref{fig:grid}). Top: a small hole
+           defect on a bracket; every method marks normal parts of the bracket instead. Bottom: the defect on the
+           outer ring is found with a reference, but the normal pattern in the centre scores as high.}
+  \label{fig:fail}
 \end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/shots_progress.pdf}
+  \caption[Maps with 0, 1 and 4 good photos]{Maps of \OurModel{} with $k = 0$, 1 and 4 good photos, next to SubspaceAD
+           with $k = 1$ and 4 (same colours as in \figref{fig:grid}). In the top row the transistor is missing.}
+  \label{fig:progress}
+\end{figure}
+
+\paragraph{What a good photo changes.} Without a reference, \OurModel{} marks the scratch on the hazelnut only weakly and
+misses the closed sensor caps of the circuit board. With one good photo it marks both, and the pixel AP rises on all
+five photos of \figref{fig:grid} and all three of \figref{fig:progress}. Going from one to four good photos changes
+the maps only a little.
+
+\paragraph{Why our maps are weaker.} \OurModel{} localises defects less precisely than SubspaceAD. With one good photo
+its AUPRO on BTAD is \val{AUPRO@30|fs1|V1|BTAD}\,\% against \val{AUPRO@30|fs1|SubspaceAD|BTAD}\,\%, and its pixel AP on
+VisA is \val{P-AP|fs1|V1|VisA}\,\% against \val{P-AP|fs1|SubspaceAD|VisA}\,\%. The figures suggest two reasons. First,
+SubspaceAD scores every patch directly by its distance to the reference, so a large defect is marked as a whole. In
+\OurModel{} the comparison only corrects the tokens that a decoder reads, and this decoder was trained on synthetic
+defects, few of which may cover a whole part: on the rusty plate the comparison itself is high over the whole plate (\figref{fig:compareblock}), but the
+final map marks only a part of it. Second, the decoder keeps marking some normal parts that look unusual, such as the
+central hole of BTAD class 01, although the reference shows the same hole.
 
 \section{Enhancement Experiments}
 \label{sec:experiments}

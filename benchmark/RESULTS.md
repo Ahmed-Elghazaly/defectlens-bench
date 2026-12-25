@@ -50,6 +50,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 99.28 ± 0.13 | 99.99 ± 0.01 | 100.00 ± 0.00 ◆ | 100.00 ± 0.00 |
 | Liver CT (BMAD) § | 58.61 ± 0.40 | 64.32 ± 2.95 ◆ | 61.22 ± 0.49 | 61.20 ± 3.04 |
 | **Industrial, core (6)** | 93.19 ± 0.76 | 91.94 ± 0.77 | 94.81 ± 0.08 | 94.90 ± 0.31 |
+| **Core without MVTec AD, VisA (4)** | 93.52 ± 0.68 | 90.89 ± 0.90 | 94.59 ± 0.11 | 94.31 ± 0.53 |
 | **Few-shot sets (8)** | 89.63 ± 0.63 | 89.49 ± 0.66 | 91.26 ± 0.09 | 91.32 ± 0.52 |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -65,6 +66,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 99.40 ± 0.05 | 99.99 ± 0.01 | 100.00 ± 0.00 ◆ | 100.00 ± 0.00 |
 | Liver CT (BMAD) § | 59.98 ± 2.49 | 69.46 ± 5.18 ◆ | 61.54 ± 0.51 | 64.28 ± 1.36 |
 | **Industrial, core (6)** | 93.96 ± 0.50 | 93.16 ± 0.98 | 95.37 ± 0.07 | 95.85 ± 0.54 |
+| **Core without MVTec AD, VisA (4)** | 94.00 ± 0.43 | 91.96 ± 1.17 | 95.31 ± 0.07 | 95.27 ± 0.61 |
 | **Few-shot sets (8)** | 90.39 ± 0.69 | 91.05 ± 0.09 | 91.72 ± 0.06 | 92.42 ± 0.28 |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -80,6 +82,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 99.44 ± 0.06 | 99.99 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 |
 | Liver CT (BMAD) § | 63.38 ± 4.37 | 71.71 ± 5.06 ◆ | 62.07 ± 0.77 | 66.69 ± 1.59 |
 | **Industrial, core (6)** | 94.77 ± 0.48 | 94.45 ± 0.84 | 95.60 ± 0.24 | 96.58 ± 0.76 |
+| **Core without MVTec AD, VisA (4)** | 94.72 ± 0.56 | 93.34 ± 1.40 | 95.52 ± 0.32 | 96.06 ± 1.07 |
 | **Few-shot sets (8)** | 91.43 ± 0.77 | 92.30 ± 0.85 | 91.96 ± 0.11 | 93.27 ± 0.69 |
 
 ### Transductive (unlabelled test images used)
@@ -105,6 +108,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | TN3K § | – | – | – |
 | Liver CT (BMAD) § | 58.04 | 59.93 | 65.13 ◆ |
 | **Industrial, core (6)** | 90.31 | 95.38 | 95.87 |
+| **Core without MVTec AD, VisA (4)** | 87.81 | 95.22 | 95.37 |
 | **Industrial (8)** | 89.95 | 96.13 | 95.71 |
 | **Few-shot sets (8)** | 87.33 | 91.53 | 92.55 |
 | **Medical, image-level (4)** | 68.84 | 84.91 | 84.02 |
@@ -164,6 +168,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 96.93 ± 0.47 | 99.85 ± 0.18 | 99.99 ± 0.00 | 99.98 ± 0.01 |
 | Liver CT (BMAD) § | 52.96 ± 2.21 | 57.67 ± 9.78 | 50.41 ± 0.83 | 53.15 ± 5.04 |
 | **Industrial, core (6)** | 93.37 ± 0.75 | 88.74 ± 0.68 | 94.79 ± 0.16 | 94.40 ± 0.41 |
+| **Core without MVTec AD, VisA (4)** | 92.61 ± 0.86 | 85.60 ± 1.09 | 93.84 ± 0.27 | 93.25 ± 0.34 |
 | **Few-shot sets (8)** | 88.77 ± 0.83 | 86.24 ± 0.74 | 89.89 ± 0.17 | 89.94 ± 0.94 |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -179,6 +184,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 97.27 ± 0.20 | 99.85 ± 0.16 | 100.00 ± 0.00 | 99.99 ± 0.00 |
 | Liver CT (BMAD) § | 55.69 ± 3.94 | 61.41 ± 11.74 | 50.93 ± 0.24 | 55.70 ± 3.04 |
 | **Industrial, core (6)** | 94.01 ± 0.65 | 89.65 ± 0.99 | 95.33 ± 0.06 | 95.20 ± 0.58 |
+| **Core without MVTec AD, VisA (4)** | 93.15 ± 0.78 | 86.38 ± 1.52 | 94.59 ± 0.10 | 94.07 ± 0.78 |
 | **Few-shot sets (8)** | 89.62 ± 0.94 | 87.40 ± 0.74 | 90.37 ± 0.07 | 90.86 ± 0.79 |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -194,6 +200,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 97.39 ± 0.18 | 99.94 ± 0.04 | 99.99 ± 0.00 | 99.98 ± 0.00 |
 | Liver CT (BMAD) § | 59.17 ± 5.28 | 63.48 ± 11.39 | 51.29 ± 0.20 | 58.11 ± 2.48 |
 | **Industrial, core (6)** | 94.80 ± 0.72 | 90.56 ± 1.27 | 95.46 ± 0.29 | 95.73 ± 0.93 |
+| **Core without MVTec AD, VisA (4)** | 94.04 ± 0.95 | 87.37 ± 2.04 | 94.72 ± 0.40 | 94.73 ± 1.31 |
 | **Few-shot sets (8)** | 90.67 ± 1.03 | 88.34 ± 1.39 | 90.50 ± 0.20 | 91.56 ± 1.01 |
 
 ### Transductive (unlabelled test images used)
@@ -219,6 +226,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | TN3K § | – | – | – |
 | Liver CT (BMAD) § | 48.97 | 48.39 | 55.08 |
 | **Industrial, core (6)** | 89.22 | 95.46 | 95.96 |
+| **Core without MVTec AD, VisA (4)** | 85.65 | 94.71 | 95.24 |
 | **Industrial (8)** | 81.91 | 94.98 | 92.84 |
 | **Few-shot sets (8)** | 84.45 | 90.14 | 91.36 |
 | **Medical, image-level (4)** | 64.05 | 81.45 | 78.52 |
@@ -265,6 +273,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 95.78 ± 0.12 | 97.64 ± 0.04 | 99.58 ± 0.00 | 99.58 ± 0.00 |
 | Liver CT (BMAD) § | 97.07 ± 0.69 | 98.22 ± 0.92 | 97.15 ± 0.23 | 97.15 ± 0.23 |
 | **Industrial, core (6)** | 96.98 ± 0.07 | 98.41 ± 0.04 | 96.55 ± 0.02 | 96.55 ± 0.02 |
+| **Core without MVTec AD, VisA (4)** | 97.60 ± 0.10 | 98.69 ± 0.05 | 97.26 ± 0.05 | 97.26 ± 0.05 |
 | **Few-shot sets (8)** | 96.84 ± 0.12 | 98.29 ± 0.12 | 97.01 ± 0.04 | 97.01 ± 0.04 |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -280,6 +289,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 96.04 ± 0.05 | 97.84 ± 0.07 | 99.60 ± 0.00 | 99.60 ± 0.00 |
 | Liver CT (BMAD) § | 97.17 ± 0.29 | 98.25 ± 0.36 | 97.35 ± 0.12 | 97.35 ± 0.12 |
 | **Industrial, core (6)** | 97.19 ± 0.02 | 98.56 ± 0.02 | 96.63 ± 0.03 | 96.63 ± 0.03 |
+| **Core without MVTec AD, VisA (4)** | 97.78 ± 0.02 | 98.82 ± 0.02 | 97.34 ± 0.05 | 97.34 ± 0.05 |
 | **Few-shot sets (8)** | 97.04 ± 0.02 | 98.43 ± 0.04 | 97.09 ± 0.04 | 97.09 ± 0.04 |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -295,6 +305,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 96.18 ± 0.05 | 98.03 ± 0.04 | 99.62 ± 0.00 | 99.62 ± 0.00 |
 | Liver CT (BMAD) § | 97.29 ± 0.17 | 98.12 ± 0.07 | 97.37 ± 0.19 | 97.37 ± 0.19 |
 | **Industrial, core (6)** | 97.37 ± 0.06 | 98.66 ± 0.03 | 96.69 ± 0.02 | 96.69 ± 0.02 |
+| **Core without MVTec AD, VisA (4)** | 97.94 ± 0.06 | 98.90 ± 0.07 | 97.41 ± 0.03 | 97.41 ± 0.03 |
 | **Few-shot sets (8)** | 97.21 ± 0.03 | 98.52 ± 0.02 | 97.14 ± 0.04 | 97.14 ± 0.04 |
 
 ### Transductive (unlabelled test images used)
@@ -320,6 +331,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | TN3K § | 74.68 | 88.81 ◆ | 88.81 |
 | Liver CT (BMAD) § | 97.16 | 96.99 | 96.99 |
 | **Industrial, core (6)** | 98.11 | 96.66 | 96.66 |
+| **Core without MVTec AD, VisA (4)** | 98.58 | 97.40 | 97.40 |
 | **Industrial (8)** | 98.16 | 97.26 | 97.26 |
 | **Few-shot sets (8)** | 97.94 | 97.07 | 97.07 |
 | **Medical, pixel-level (7)** | 79.95 | 90.61 | 90.61 |
@@ -379,6 +391,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 65.38 ± 0.13 | 73.69 ± 0.26 | 74.71 ± 0.21 | 74.71 ± 0.21 |
 | Liver CT (BMAD) § | 7.57 ± 2.33 | 17.89 ± 6.78 | 8.74 ± 0.17 | 8.74 ± 0.17 |
 | **Industrial, core (6)** | 55.54 ± 0.65 | 55.73 ± 0.43 | 52.90 ± 0.29 | 52.90 ± 0.29 |
+| **Core without MVTec AD, VisA (4)** | 60.32 ± 1.17 | 59.85 ± 1.20 | 58.37 ± 0.50 | 58.37 ± 0.50 |
 | **Few-shot sets (8)** | 50.77 ± 0.65 | 53.24 ± 0.57 | 50.11 ± 0.25 | 50.11 ± 0.25 |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -394,6 +407,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 66.50 ± 0.30 | 73.96 ± 0.36 | 75.49 ± 0.26 | 75.49 ± 0.26 |
 | Liver CT (BMAD) § | 8.68 ± 2.90 | 18.64 ± 4.59 | 9.24 ± 0.67 | 9.24 ± 0.67 |
 | **Industrial, core (6)** | 56.56 ± 0.28 | 57.16 ± 0.59 | 53.21 ± 0.18 | 53.21 ± 0.18 |
+| **Core without MVTec AD, VisA (4)** | 61.04 ± 0.36 | 60.81 ± 1.13 | 58.73 ± 0.31 | 58.73 ± 0.31 |
 | **Few-shot sets (8)** | 51.81 ± 0.32 | 54.44 ± 0.27 | 50.50 ± 0.24 | 50.50 ± 0.24 |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -409,6 +423,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 67.10 ± 0.14 | 74.21 ± 0.20 | 75.41 ± 0.63 | 75.41 ± 0.63 |
 | Liver CT (BMAD) § | 9.92 ± 3.03 | 18.15 ± 1.53 | 9.28 ± 0.23 | 9.28 ± 0.23 |
 | **Industrial, core (6)** | 57.93 ± 0.43 | 58.35 ± 1.10 | 53.71 ± 0.18 | 53.71 ± 0.18 |
+| **Core without MVTec AD, VisA (4)** | 62.30 ± 0.26 | 61.81 ± 1.86 | 59.35 ± 0.29 | 59.35 ± 0.29 |
 | **Few-shot sets (8)** | 53.07 ± 0.29 | 55.31 ± 0.75 | 50.87 ± 0.24 | 50.87 ± 0.24 |
 
 ### Transductive (unlabelled test images used)
@@ -434,6 +449,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | TN3K § | 27.36 | 55.72 | 55.72 |
 | Liver CT (BMAD) § | 6.72 | 8.72 | 8.72 |
 | **Industrial, core (6)** | 54.04 | 53.43 | 53.43 |
+| **Core without MVTec AD, VisA (4)** | 58.18 | 59.20 | 59.20 |
 | **Industrial (8)** | 48.21 | 49.76 | 49.76 |
 | **Few-shot sets (8)** | 48.41 | 50.53 | 50.53 |
 | **Medical, pixel-level (7)** | 25.54 | 53.88 | 53.88 |
@@ -480,6 +496,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 91.56 ± 0.09 | 95.67 ± 0.08 | 99.20 ± 0.01 | 99.20 ± 0.01 |
 | Liver CT (BMAD) § | 88.61 ± 2.21 | 96.49 ± 0.72 | 93.18 ± 0.57 | 93.18 ± 0.57 |
 | **Industrial, core (6)** | 89.87 ± 0.22 | 94.93 ± 0.21 | 89.73 ± 0.13 | 89.73 ± 0.13 |
+| **Core without MVTec AD, VisA (4)** | 89.48 ± 0.25 | 94.83 ± 0.26 | 88.86 ± 0.19 | 88.86 ± 0.19 |
 | **Few-shot sets (8)** | 89.92 ± 0.45 | 95.22 ± 0.15 | 91.34 ± 0.16 | 91.34 ± 0.16 |
 
 ### Few-shot, k = 2 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -495,6 +512,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 92.17 ± 0.08 | 95.92 ± 0.10 | 99.24 ± 0.01 | 99.24 ± 0.01 |
 | Liver CT (BMAD) § | 91.56 ± 1.94 | 97.01 ± 0.37 | 93.62 ± 0.08 | 93.62 ± 0.08 |
 | **Industrial, core (6)** | 90.39 ± 0.11 | 95.26 ± 0.21 | 89.95 ± 0.14 | 89.95 ± 0.14 |
+| **Core without MVTec AD, VisA (4)** | 89.95 ± 0.10 | 95.10 ± 0.24 | 89.12 ± 0.21 | 89.12 ± 0.21 |
 | **Few-shot sets (8)** | 90.76 ± 0.25 | 95.56 ± 0.11 | 91.57 ± 0.11 | 91.57 ± 0.11 |
 
 ### Few-shot, k = 4 (standard draws, mean ± SD over seeds 10, 20, 30)
@@ -510,6 +528,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | DAGM 2007 § | 92.50 ± 0.03 | 96.16 ± 0.09 | 99.26 ± 0.01 | 99.26 ± 0.01 |
 | Liver CT (BMAD) § | 92.04 ± 1.27 | 97.01 ± 0.09 | 93.68 ± 0.07 | 93.68 ± 0.07 |
 | **Industrial, core (6)** | 90.92 ± 0.08 | 95.46 ± 0.14 | 90.10 ± 0.10 | 90.10 ± 0.10 |
+| **Core without MVTec AD, VisA (4)** | 90.43 ± 0.07 | 95.27 ± 0.26 | 89.29 ± 0.17 | 89.29 ± 0.17 |
 | **Few-shot sets (8)** | 91.26 ± 0.18 | 95.74 ± 0.13 | 91.69 ± 0.09 | 91.69 ± 0.09 |
 
 ### Transductive (unlabelled test images used)
@@ -535,6 +554,7 @@ Evaluator 1.3.1 (rows may carry older versions where scoring is unchanged; see s
 | TN3K § | 56.57 | 81.18 | 81.18 |
 | Liver CT (BMAD) § | 95.74 | 92.88 | 92.88 |
 | **Industrial, core (6)** | 95.18 | 90.04 | 90.04 |
+| **Core without MVTec AD, VisA (4)** | 95.30 | 89.19 | 89.19 |
 | **Industrial (8)** | 95.09 | 91.28 | 91.28 |
 | **Few-shot sets (8)** | 95.32 | 91.55 | 91.55 |
 | **Medical, pixel-level (7)** | 52.74 | 84.45 | 84.45 |

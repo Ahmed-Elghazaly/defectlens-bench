@@ -18,6 +18,7 @@ Rules:
   - a cell whose test images or labels differ from the canonical test set is marked ‡ and left out of group means;
   - group rows: the mean over the group's datasets, given only when the method has a canonical value on every one
     of them (else "– (n/N)"); for few-shot, the group mean is taken per seed, then mean +- SD over the seeds;
+    "Core without MVTec AD, VisA" leaves out the two datasets the add-on's settings were chosen on (EXP-S1);
   - I-AUROC tables (and the zero-shot / transductive P-AUROC tables, from BOOTSTRAP_PIXEL.csv): a row's best
     canonical cell is marked ◆ when benchmark/BOOTSTRAP.csv (bootstrap_run.py) shows
     it above every canonical cell of the other methods in the row with a paired 95 % interval excluding 0, and the
@@ -62,7 +63,11 @@ EXTENDED = {"ksdd": "the 399 whole images (papers: 340 strips)", "dagm": "a team
             "tn3k": "AUPRO depends on the scoring resolution (README section 2)"}
 CORE_INDUSTRIAL = tuple(d for d in INDUSTRIAL if d not in EXTENDED)
 CORE_FEW_SHOT = tuple(d for d in FEW_SHOT_DATASETS if d not in EXTENDED)
-GROUPS = {f"Industrial, core ({len(CORE_INDUSTRIAL)})": CORE_INDUSTRIAL, f"Industrial ({len(INDUSTRIAL)})": INDUSTRIAL,
+TUNED = ("mvtec", "visa")  # the add-on's settings were chosen on these two (EXP-S1, 2026-12-25)
+UNTUNED = tuple(d for d in CORE_FEW_SHOT if d not in TUNED)
+UNTUNED_NAME = f"Core without MVTec AD, VisA ({len(UNTUNED)})"
+GROUPS = {f"Industrial, core ({len(CORE_INDUSTRIAL)})": CORE_INDUSTRIAL, UNTUNED_NAME: UNTUNED,
+          f"Industrial ({len(INDUSTRIAL)})": INDUSTRIAL,
           f"Few-shot sets, core ({len(CORE_FEW_SHOT)})": CORE_FEW_SHOT,
           f"Few-shot sets ({len(FEW_SHOT_DATASETS)})": FEW_SHOT_DATASETS,
           f"Medical, image-level ({len(MED_IMAGE)})": MED_IMAGE, f"Medical, pixel-level ({len(MED_PIXEL)})": MED_PIXEL}
@@ -216,6 +221,8 @@ def table(sm: dict, methods: list, metric: str, shots: int, seeds: tuple[str, ..
     shown: list[set] = []
     for g, members in GROUPS.items():
         if not set(members) <= set(datasets) or set(members) in shown:  # only whole groups, each set of sets once
+            continue
+        if g == UNTUNED_NAME and regime == "zero-shot":  # no add-on without references: nothing was chosen
             continue
         if not all(defines(metric, d) for d in members):  # a member can never have this metric: never complete
             continue

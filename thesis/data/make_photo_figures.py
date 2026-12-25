@@ -6,12 +6,14 @@ Figures (thesis/figures/):
   shots_progress.pdf    our model at k = 0, 1, 4 next to SubspaceAD at k = 1, 4
   compare_block.pdf     what the compare block sees on the typical photos (traces of the ablation notebook "views")
   brain_references.pdf  a defective BrainMRI photo and its 8 transductive references
-How a map is drawn: the photo in grey, the map as red on top (more red = higher score). Scores of different methods have
-different ranges, so each method's maps of a class are scaled once for the whole class, never per photo: 0 = the median
-over the class's normal test photos, 1 = the 99.5th percentile over all its test photos. The number under a map is its
-pixel AP on that photo against the 256 px mask; the blue outline is the mask.
+How a map is drawn: the photo in grey, the map as red on top. Scores of different methods have different ranges and
+shapes, so the red shows how rare a score is for the same method on the class's normal test photos: no red = at least
+10 % of the normal pixels score as high, full red = at most 0.1 % do (logarithmic in between). So red has the same
+meaning for every method. The number under a map is its pixel AP on that photo against the 256 px mask;
+blue outline = the mask.
 Check before drawing: the pixel AUROC of every map file used here must equal the benchmark's row of that class (1e-3
-points). SubspaceAD's saved maps come from the run with AdaptCLIP's rotation key (R-standard-draws); its rows are used.
+points). SubspaceAD's saved maps come from its earlier run (R-standard-draws: other random rotation angles than the
+benchmark's few-shot column, R-standard-draws-ownkey, whose maps were not kept); they are checked against that run.
 Photos: STAGING/thesis/figure_pack (benchmark/kaggle/figure_pack; dataset photos are not in git).
 Usage: PYTHONPATH=src python thesis/data/make_photo_figures.py [--check]
 """
@@ -86,8 +88,16 @@ def bench_rows() -> dict:
     return out
 
 
+def rarity(m: np.ndarray, normal: np.ndarray) -> np.ndarray:
+    """m: one map; normal: the sorted scores of all pixels of the class's normal photos -> 0 where at least 10 % of
+    them are >= the score, 1 where at most 0.1 % are, linear in the logarithm of that share in between."""
+    share = 1.0 - np.searchsorted(normal, m, side="left") / len(normal)
+    return np.clip((-np.log10(np.maximum(share, 1e-9)) - 1.0) / 2.0, 0.0, 1.0)
+
+
 class Panels:
-    """The maps of the chosen photos, scaled per class; every map file is checked once against its benchmark row."""
+    """The maps of the chosen photos, as rarity on normal photos; every map file is checked once against its
+    benchmark row."""
 
     def __init__(self, wanted: dict[tuple[str, str], list[str]]):
         """wanted: (dataset, class) -> the photos to keep (whole classes would not fit in memory)."""
@@ -95,7 +105,7 @@ class Panels:
         self.wanted = wanted
 
     def load(self, method: str, ds: str, c: str, k: int) -> dict:
-        """{photo id: (map in [0, 1], pixel AP, mask)} of one map file."""
+        """{photo id: (rarity map in [0, 1], pixel AP, mask)} of one map file."""
         key = (method, ds, c, k)
         if key not in self.cache:
             maps, ids, labels, src, variant = class_maps(*key)
@@ -104,14 +114,12 @@ class Panels:
             row = self.rows.get((src, variant, ds, c, k, "10" if "10" in seeds else next(iter(seeds), "")))
             self.report.append((*key, variant, pixel_metrics(maps, masks)["P-AUROC"] if row else math.nan,
                                 float(row["P-AUROC"]) if row else math.nan))
-            lo = float(np.median(maps[np.asarray(labels) == 0].astype(np.float32)))
-            hi = float(np.percentile(maps.astype(np.float32), 99.5))
+            normal = np.sort(maps[np.asarray(labels) == 0].astype(np.float32), axis=None)
             self.cache[key] = {}
             for image in self.wanted[(ds, c)]:
                 i = ids.index(norm_id(image, ds))
                 m = maps[i].astype(np.float32)
-                self.cache[key][image] = (np.clip((m - lo) / (hi - lo), 0, 1), pe.average_precision(m, masks[i]),
-                                          masks[i])
+                self.cache[key][image] = (rarity(m, normal), pe.average_precision(m, masks[i]), masks[i])
         return self.cache[key]
 
     def get(self, method: str, ds: str, c: str, k: int, image: str):
