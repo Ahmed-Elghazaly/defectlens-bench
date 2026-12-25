@@ -1,0 +1,26 @@
+{
+ "eval_code_commit": "b393a2fbb3eebac0848a8890ff73464598fba32b",
+ "smoke": false,
+ "arms": {
+  "ref-nomad": {
+   "train": {},
+   "label": "V1nomad",
+   "raw_distance": true
+  }
+ },
+ "results": {
+  "ref-nomad": {
+   "rows": 931,
+   "weights_sha256": "4e224065969439ce948a3cdf3309232c547cda14fe9555d278b7eb3b7615cd44",
+   "train_min": 156.1,
+   "score_min": 70.5
+  }
+ },
+ "addon": {
+  "signal": "block18_top1",
+  "lam": 4.0,
+  "zt_signal": "mid_top1",
+  "lam_zt": 4.0
+ },
+ "wall_min": 265.2
+}
