@@ -226,28 +226,54 @@ with $W_1$ of size $1025\to256$ and $W_2$ of size $256\to1024$. $W_2$, $w_1$ and
 start of training the block changes nothing and the model is AnomalyVFM's architecture; it uses the comparison only
 as far as training finds it useful. With $k = 0$ the block is skipped.
 
+\figref{fig:compareblock} shows these steps on five real photos with one good photo. The nearest reference patches
+rebuild the test photo from normal patches only, so the residual is high where the photo has something the reference
+does not have: in the scratch of the hazelnut the mean of $s$ is \val{CB|s_defect|hazelnut}, against
+\val{CB|s_rest|hazelnut} in the rest of the photo. The normalised residual $z$ removes the weak background. The
+transistor row shows the limit of this step. The component is missing, and $s$ is high in the whole photo (about
+\val{CB|s_rest|transistor}, against \val{CB|s_normal_photos|transistor} on normal photos of the class). Because $z$ is
+relative to the photo's own median, most of this signal disappears.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{figures/compare_block.pdf}
+  \caption[The compare block on real photos]{The compare block on five real photos with one reference image. Third
+           column: every patch of the test photo replaced by its nearest patch among the four rotations of the
+           reference. Red in the $s$ and $z$ maps: from 0 (white) to the photo's highest value, written below. Red in
+           the final maps: scores that are rare on normal photos (as in \figref{fig:grid}); AP: pixel AP (\%) on this
+           photo. Blue: ground-truth outline.}
+  \label{fig:compareblock}
+\end{figure}
+
 \paragraph{Training.} We retrained AnomalyVFM's released recipe from the start (new adapters, decoder and image head on
 the frozen RADIO), with the compare block added, on the same 6{,}400 synthetic samples, in the same order, with the
 same loss and seed. The same recipe without the block (our AnomalyVFM retrain, \secref{sec:repro}) reproduces the
 released model, so differences come from the block and the good photos. The good photo of a defective training image is its clean twin (the same
 generated picture before the defect was painted); the good photo of a normal image is the image itself. In both cases
-it is randomly rotated, cropped (70--100\,\% of the area), recoloured and blurred, so it never matches pixel for
-pixel, like a real, different good photo. In 30\,\% of the samples no good photo is given, so that $k = 0$ keeps
-working. Trained: the compare block, the DoRA adapters, the decoder and the image head. Frozen: RADIO's original
+it is randomly rotated, cropped (70--100\,\% of the area), recoloured and blurred, so that it never matches pixel for
+pixel. This is still easier than the real task, where the good photo shows another part: natural differences between
+two good parts never occur in training. The augmentations only narrow this gap. In 30\,\% of the samples no good photo
+is given, so that $k = 0$ keeps working. Trained: the compare block, the DoRA adapters, the decoder and the image head. Frozen: RADIO's original
 weights. Training took 200 steps of 32 samples (153 minutes on two T4 GPUs).
 
 \subsection{The residual add-on}
 \label{sec:addon}
 
 On MPDD and VisA the compare block helped, but on MVTec AD and BTAD it gained too little
-(\secref{sec:experiments}). The cause was measured in the trained weights: $w_1$
-and $w_2$ ended training at 0.0093 and 0.0076, so the photo comparison moved the image score by only a small fraction
-of a logit. The block had mostly sharpened the maps, which the image score never reads.
+(\secref{sec:experiments}). We measured two causes. First, $w_1$ and $w_2$ ended training at 0.0093 and 0.0076, so
+the photo comparison moved the image score by only a small fraction of a logit. The block had mostly sharpened the
+maps, which the image score never reads. Second, $z$ is a weaker image-level signal than $s$, because it hides changes
+of the whole photo. With one good photo, the mean of the highest 1\,\% of $s$ alone separates the defective photos of
+\emph{bottle}, \emph{hazelnut} and \emph{transistor} with an image AUROC of \val{CB|auroc_s|bottle},
+\val{CB|auroc_s|hazelnut} and \val{CB|auroc_s|transistor}\,\%; the same statistic of $z$ reaches
+\val{CB|auroc_z|bottle}, \val{CB|auroc_z|hazelnut} and \val{CB|auroc_z|transistor}\,\%. On seven of the nine classes we
+examined, $s$ was better.
 
 The \textbf{residual add-on} fixes this without training. While the encoder runs, it also records the tokens of a
 middle layer (layer 18 of 24), which keeps more local detail than the last layer. For each test patch it computes the
-residual $\rho_i = 1 - \max_{u}\cos(u_i, u)$ against all good-photo views, summarises the photo by the mean of its
-worst 1\,\% of patches (23 of 2{,}304), and adds this to the image logit with a fixed weight:
+raw residual, without the normalisation, $\rho_i = 1 - \max_{u}\cos(u_i, u)$ against all good-photo views, summarises
+the photo by the mean of its worst 1\,\% of patches (23 of 2{,}304), and adds this to the image logit with a fixed
+weight:
 \begin{equation}
   r = \mathrm{mean}_{\text{top 1\,\%}}(\rho), \qquad \text{score} = \ell + \lambda\, r, \qquad \lambda = 4,
   \label{eq:addon}

@@ -298,10 +298,10 @@ ABLATION_ROWS = [  # (heading, [(group, row of benchmark/ABLATION.csv, text in t
         ("compare block", "no median / MAD normalisation", "residual map without the median/MAD normalisation"),
         ("compare block", "every training photo with a reference", "always a reference in training (no dropout)")]),
     ("Residual map of the add-on", [
-        ("add-on map", "block 18, top 1% mean (used)", "block 18, mean of the top 1\\,\\% (used)"),
-        ("add-on map", "block 18, maximum", "block 18, maximum"),
-        ("add-on map", "block 12, top 1% mean", "block 12, mean of the top 1\\,\\%"),
-        ("add-on map", "block 12, maximum", "block 12, maximum"),
+        ("add-on map", "block 18, top 1% mean (used)", "layer 18, mean of the top 1\\,\\% (used)"),
+        ("add-on map", "layer 18, maximum", "layer 18, maximum"),
+        ("add-on map", "block 12, top 1% mean", "layer 12, mean of the top 1\\,\\%"),
+        ("add-on map", "layer 12, maximum", "layer 12, maximum"),
         ("add-on map", "final layer, top 1% mean", "last layer, mean of the top 1\\,\\%"),
         ("add-on map", "final layer, maximum", "last layer, maximum")]),
     ("Weight of the add-on", [
@@ -488,6 +488,10 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
     s1 = json.loads((ROOT / "enhancements/outputs/enhance/s1/decision.json").read_text())["transductive"]
     for m, v in s1["best_per_m"].items():  # EXP-S1: MVTec AD + VisA, m transductive references, add-on included
         put(f"S1|m|{m}", f"{v:.2f}")
+    for r in read_csv(ROOT / "benchmark" / "COMPARE_BLOCK.csv"):  # the compare-block figure and its paragraph
+        for key, digits in (("s_defect", 2), ("s_rest", 2), ("s_normal_photos", 2), ("auroc_s", 1), ("auroc_z", 1)):
+            if r[key]:
+                put(f"CB|{key}|{r['class'].replace('_', ' ')}", f"{float(r[key]):.{digits}f}")
     (OUT / "values.tex").write_text("\n".join(defs) + "\n")
 
 

@@ -55,3 +55,29 @@ def test_weight_rule_prefers_an_informative_signal_and_the_smallest_tie():
 def test_runner_and_table_use_the_same_add_on():
     text = (ROOT / "benchmark/kaggle/enhance/main.py").read_text()
     assert f'SIGNAL, LAM = "{tab.SIGNAL}", {tab.LAM}' in text
+
+
+def rows_of(label: str, few: bool, value=lambda ds, k: 90.0) -> list[dict]:
+    out = []
+    for ds, n in tab.N_CLASSES.items():
+        for c in range(n):
+            for k, seed in [(0, 0), *((k, s) for k in tab.KS for s in tab.SEEDS if few)]:
+                name = f"{label}-k0" if k == 0 else f"{label}-standard-draws"
+                out.append({"variant": name, "shots": str(k), "seed": str(seed), "dataset": ds, "class": str(c),
+                            "I-AUROC": str(value(ds, k)), "AUPRO@30": "50"})
+    return out
+
+
+def test_map_rows_weigh_every_dataset_the_same():
+    got = tab.map_rows(rows_of("V1x", True, lambda ds, k: 60.0 + k if ds == "ksdd2" else 90.0 + k), "x", "V1x")
+    assert [r["metric"] for r in got] == ["I-AUROC", "AUPRO@30"]
+    assert float(got[0]["k0"]) == pytest.approx(85.0) and float(got[0]["k4"]) == pytest.approx(89.0)
+
+
+def test_map_rows_of_a_model_without_a_compare_block_stop_at_k0():
+    assert set(tab.map_rows(rows_of("AnomalyVFM", False), "vfm", "AnomalyVFM")[0]) == {"run", "metric", "k0"}
+
+
+def test_map_rows_refuse_a_missing_class():
+    with pytest.raises(RuntimeError, match="rows"):
+        tab.map_rows(rows_of("V1x", True)[:-1], "x", "V1x")

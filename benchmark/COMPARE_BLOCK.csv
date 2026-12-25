@@ -1,0 +1,15 @@
+kind,dataset,class,id,n_images,s_defect,s_rest,s_normal_photos,auroc_s,auroc_z
+class,btad,01,,70,,,,96.8902,98.2507
+photo,btad,01,/01/test/ko/0029.bmp,1,0.3114,0.0534,0.0270,,
+class,mpdd,bracket_white,,60,,,,59.4444,69.5556
+class,mpdd,metal_plate,,97,,,,100.0000,99.9458
+photo,mpdd,metal_plate,/metal_plate/test/total_rust/007.png,1,0.3250,0.1061,0.0985,,
+class,mvtec,bottle,,83,,,,99.8413,83.6508
+class,mvtec,hazelnut,,110,,,,96.6786,74.4286
+photo,mvtec,hazelnut,/hazelnut/test/cut/014.png,1,0.3732,0.1033,0.0828,,
+class,mvtec,metal_nut,,115,,,,100.0000,95.7967
+class,mvtec,transistor,,100,,,,94.9167,69.7917
+photo,mvtec,transistor,/transistor/test/misplaced/002.png,1,0.2912,0.2645,0.0799,,
+class,visa,capsules,,160,,,,98.8667,98.8167
+class,visa,pcb1,,200,,,,90.5400,85.6400
+photo,visa,pcb1,/pcb1/test/bad/045.JPG,1,0.2768,0.0733,0.0600,,

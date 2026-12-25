@@ -27,8 +27,12 @@ STATUS_FIELDS = ["source", "variant", "dataset", "shots", "seeds", "image_metric
 
 
 def load_rows() -> list[dict]:
+    """Every run's rows; the ablation arms (import_ablation.py) are variants of one method with their own table
+    (ablation_table.py), not benchmark entries."""
     rows = []
     for f in sorted((ROOT / "benchmark/results").glob("*/per_class.csv")):
+        if f.parent.name.startswith("ablation_"):
+            continue
         with open(f, newline="") as fh:
             rows += [{**r, "_run": f.parent.name} for r in csv.DictReader(fh)]
     check_unique(rows)

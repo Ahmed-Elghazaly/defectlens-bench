@@ -40,3 +40,13 @@ def test_a_setting_scored_twice_is_refused():
 
 def test_the_current_results_have_one_row_per_setting():
     build_table.check_unique(build_table.load_rows())
+
+
+def test_ablation_arms_stay_out_of_the_benchmark_tables(tmp_path, monkeypatch):
+    fields = ["source", "variant", "dataset", "class", "shots", "seed"]
+    for name in ("enhance", "ablation_ref-rot1"):
+        folder = tmp_path / "benchmark/results" / name
+        folder.mkdir(parents=True)
+        (folder / "per_class.csv").write_text(",".join(fields) + f"\nenhancements,{name},mvtec,bottle,1,10\n")
+    monkeypatch.setattr(build_table, "ROOT", tmp_path)
+    assert [r["variant"] for r in build_table.load_rows()] == ["enhance"]

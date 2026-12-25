@@ -10,7 +10,9 @@ A row that changes the residual map uses the weight EXP-S1's rule picks for it o
 enhance/s1/decision.json), so no row is handicapped by another row's weight; the original AnomalyVFM's weight is chosen
 by the same rule on its own standard-draw scores of MVTec AD + VisA (it has no development draws).
 Check: the full model's row must equal benchmark/results/enhance/per_class.csv.
-Usage: PYTHONPATH=src python benchmark/ablation_table.py [--staging DIR]   -> benchmark/ABLATION.csv
+The second file holds the model without the add-on, whose changes also change the maps: image AUROC and AUPRO@30 at
+k = 0, 1, 2, 4 (mean of the six sets), from the runs' per_class.csv.
+Usage: PYTHONPATH=src python benchmark/ablation_table.py [--staging DIR]   -> benchmark/ABLATION.csv, ABLATION_MAPS.csv
 """
 
 from __future__ import annotations
@@ -34,6 +36,9 @@ SIGNAL, LAM = "block18_top1", 4.0  # the add-on (EXP-S1; = benchmark/kaggle/enha
 RUNS = {"ref": "enhance", "vfm": "ablation_vfm", "vfm-code": "ablation_vfm-code", "rot1": "ablation_ref-rot1",
         "nomad": "ablation_ref-nomad", "nodrop": "ablation_ref-nodrop", "s13": "ablation_ref-s13",
         "s14": "ablation_ref-s14"}
+MAP_RUNS = {"ref": "V1", "rot1": "V1rot1", "nomad": "V1nomad", "nodrop": "V1nodrop", "s13": "V1s13", "s14": "V1s14",
+            "vfm-code": "AnomalyVFMcode", "vfm": "AnomalyVFM"}  # the variants' first part in per_class.csv
+MAP_FIELDS = ["run", "metric", "k0", "k1", "k2", "k4"]
 FIELDS = ["group", "row", "run", "signal", "lam", *(f"core_k{k}" for k in KS), *(f"unseen_k{k}" for k in KS),
           *(f"{d}_k{k}" for d in CORE for k in KS)]
 
@@ -49,7 +54,7 @@ def load_run(staging: Path, name: str) -> dict | None:
         ds, c = f.stem.split("__", 1)
         if ds in CORE:
             with np.load(f, allow_pickle=False) as z:
-                out[(ds, c)] = {k: z[k] for k in ("keys", "parts", "feats", "feat_names", "labels")}
+                out[(ds, c)] = {k: z[k] for k in ("ids", "keys", "parts", "feats", "feat_names", "labels")}
     got = {d: sum(k[0] == d for k in out) for d in CORE}
     if got != N_CLASSES:
         raise RuntimeError(f"{name}: classes {got}, {N_CLASSES} expected")
@@ -98,6 +103,26 @@ def check_full(t: dict) -> None:
         want = np.mean([float(r["I-AUROC"]) for r in rows if r["dataset"] == ds and r["shots"] == str(k)])
         if abs(want - v) > 1e-5:
             raise RuntimeError(f"{ds} k = {k}: {v} here, {want} in the benchmark")
+
+
+def map_rows(rows: list[dict], run: str, label: str) -> list[dict]:
+    """Core means of the model without the add-on. The two models without a compare block have k = 0 only: their maps
+    and logits do not depend on the references."""
+    out = []
+    for metric in ("I-AUROC", "AUPRO@30"):
+        line = {"run": run, "metric": metric}
+        for k in (0, *KS):
+            name = f"{label}-k0" if k == 0 else f"{label}-standard-draws"
+            mine = [r for r in rows if (r["variant"], r["shots"]) == (name, str(k)) and r["dataset"] in CORE]
+            if k and not mine and label.startswith("AnomalyVFM"):
+                continue
+            want = sum(N_CLASSES.values()) * (len(SEEDS) if k else 1)
+            if len(mine) != want:
+                raise RuntimeError(f"{run} {name} k = {k}: {len(mine)} rows, {want} expected")
+            per_set = [np.mean([float(r[metric]) for r in mine if r["dataset"] == d]) for d in CORE]
+            line[f"k{k}"] = f"{np.mean(per_set):.4f}"
+        out.append(line)
+    return out
 
 
 def main() -> None:
@@ -153,6 +178,19 @@ def main() -> None:
         w = csv.DictWriter(fh, FIELDS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+    maps = []
+    for name, label in MAP_RUNS.items():
+        f = ROOT / "benchmark/results" / RUNS[name] / "per_class.csv"
+        if f.is_file():
+            with open(f, newline="") as fh:
+                maps += map_rows(list(csv.DictReader(fh)), name, label)
+    with open(ROOT / "benchmark" / "ABLATION_MAPS.csv", "w", newline="") as fh:
+        w = csv.DictWriter(fh, MAP_FIELDS, lineterminator="\n")
+        w.writeheader()
+        w.writerows(maps)
+    for r in maps:
+        print(f"{r['run']:9s} {r['metric']:9s}" + " ".join(f"{float(r[k]):6.2f}" if r.get(k) else "    --"
+                                                           for k in MAP_FIELDS[2:]))
     for r in rows:
         print(f"{r['group'][:26]:26s} {r['row'][:40]:40s} {str(r['lam']):8s}"
               + " ".join(f"{float(r[f'core_k{k}']):6.2f}" for k in KS) + "  |"
