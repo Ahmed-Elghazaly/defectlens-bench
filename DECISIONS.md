@@ -283,3 +283,12 @@ the zero-shot level seems to follow the seed, not the block. T4, one image: Ref 
 MRAD-FT 565 and AdaptCLIP 585 (both 32-bit in their released code).
 Consequences: no setting is changed (rule of EXP-A2). Thesis (70 pages), Overleaf zip and the online deck (34 slides,
 version 1798241888-9242) carry all results.
+
+## 2026-12-26 Private sharing with the team
+Source: owner   Supersedes: the Hugging Face address in the 2026-12-11 entry
+Context: the team needs one place to reach every result, notebook and dataset of the project.
+Decision: Hugging Face organization DefectDetectionMainOrg holds defectlens-bench-artifacts (moved, same content, old address
+redirects), adaptclip-repro (moved) and kaggle-backup-project (project part of the Kaggle backup, 9,225 files, 24.17 GB). The
+Kaggle group defectdetectiongroup has view access to the 64 project notebooks and 5 datasets of nanonanite.
+Consequences: rows in ledgers/ARTIFACTS.csv keep the address used at upload time; it still resolves. New notebooks and
+datasets have to be shared with the group one by one. All of it stays private.

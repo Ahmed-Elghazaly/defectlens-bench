@@ -36,7 +36,7 @@ dataset description and (next) one shared evaluator. Owner: Ahmed Tamer. Contrib
 ## 4. Big files
 Git holds code, configs, notebooks without outputs, result tables and documents under 10 MB. Bigger or binary run
 artifacts (score maps, checkpoints, memory banks, heatmap images, executed notebooks, parquet, decks, paper PDFs) go to
-the private Hugging Face dataset repo `NanoPhotonic/defectlens-bench-artifacts`; each one has a row in
+the private Hugging Face dataset repo `DefectDetectionMainOrg/defectlens-bench-artifacts`; each one has a row in
 `ledgers/ARTIFACTS.csv` (repo path it belongs to, HF path, SHA-256, bytes, source). Tokens come only from environment
 variables or the local Hugging Face login, never from chat or files.
 

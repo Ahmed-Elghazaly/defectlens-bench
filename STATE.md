@@ -23,7 +23,7 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
    docs/team_README.md = the team's README. No tests (code is notebooks).
 6. enhancements/: 287 passed + 3 skipped with score files fetched; docs/ENHANCE.md and READMEs with research
    references trimmed (owner 12-11).
-7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private NanoPhotonic/defectlens-bench-artifacts: all 975
+7. GitHub private Ahmed-Elghazaly/defectlens-bench (main). HF private DefectDetectionMainOrg/defectlens-bench-artifacts (moved from NanoPhotonic 12-26; old address redirects): all 975
    ledger files verified by SHA-256 on the Hub 12-14 (tools/upload_artifacts.py --verify-all).
 
 ## Status (2026-12-15; owner: "keep going", "make it perfect"; benchmark COMPLETE apart from the items below)

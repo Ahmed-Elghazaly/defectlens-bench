@@ -36,7 +36,7 @@ folder map, how to run, differences and gaps, changes made at import.
 
 ## Big files
 Weights, arrays, archives, office files, PDFs, large images and executed notebooks (over 2 MB because of their outputs)
-are in the private Hugging Face dataset `NanoPhotonic/defectlens-bench-artifacts` at the same path as in this repo;
+are in the private Hugging Face dataset `DefectDetectionMainOrg/defectlens-bench-artifacts` at the same path as in this repo;
 git keeps a code-only copy of each such notebook (`*.stripped.ipynb`). Fetch them (needs read access and
 `huggingface_hub`), checked by SHA-256 on arrival:
 
