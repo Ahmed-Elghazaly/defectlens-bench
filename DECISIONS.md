@@ -289,6 +289,7 @@ Source: owner   Supersedes: the Hugging Face address in the 2026-12-11 entry
 Context: the team needs one place to reach every result, notebook and dataset of the project.
 Decision: Hugging Face organization DefectDetectionMainOrg holds defectlens-bench-artifacts (moved, same content, old address
 redirects), adaptclip-repro (moved) and kaggle-backup-project (project part of the Kaggle backup, 9,225 files, 24.17 GB). The
-Kaggle group defectdetectiongroup has view access to the 64 project notebooks and 5 datasets of nanonanite.
+Kaggle group defectdetectiongroup has view access to the 64 project notebooks and 5 datasets of nanonanite,
+and to 21 notebooks and 3 datasets of hamadacghcvg.
 Consequences: rows in ledgers/ARTIFACTS.csv keep the address used at upload time; it still resolves. New notebooks and
 datasets have to be shared with the group one by one. All of it stays private.
