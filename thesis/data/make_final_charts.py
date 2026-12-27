@@ -240,7 +240,7 @@ def build_fig_4_10(out_path: Path) -> None:
         ("few-shot", "1", "AnomalyVFM-Ref + add-on"),
         ("few-shot", "2", "AnomalyVFM-Ref + add-on"),
         ("few-shot", "4", "AnomalyVFM-Ref + add-on"),
-        ("transductive", "0", "AnomalyVFM-Ref + add-on"),
+        ("transductive", "8", "AnomalyVFM-Ref + add-on"),
     ]
     s12 = [s_core(*k, "s12") for k in keys]
     s13 = [s_core(*k, "s13") for k in keys]
