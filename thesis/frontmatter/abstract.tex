@@ -1,28 +1,27 @@
-% Abstract: key numbers come from tables/values.tex (generated from the benchmark files).
+% Abstract: concise 4-part structure (problem -> what we did -> 3 key figures -> honest limitations).
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-Automatic visual inspection must find rare and varied defects, often for products with no defective examples to train
-on. Recent anomaly detectors built on vision foundation models promise to do this with no normal photo of the product
-(zero-shot) or with a handful of them (few-shot). Their published results come from different evaluation code, test lists
-and metric definitions, so they cannot be compared directly.
+When a new product enters production, inspectors rarely have defective samples to train a classifier and often hold at
+most a few verified reference images. Published zero- and few-shot anomaly detectors built on vision foundation models
+cannot be compared directly because papers differ in evaluation code, scoring resolutions, test splits and reference
+draws. We reproduced four recent detectors---AdaptCLIP, AnomalyVFM, MRAD and SubspaceAD---and scored all of them under
+one standardised 18-dataset, 14-metric benchmark with paired bootstrap confidence intervals, using industrial datasets as
+the primary test and medical datasets to evaluate cross-domain transfer.
 
-In this first-term project we reproduced four recent methods, AdaptCLIP, AnomalyVFM, MRAD and SubspaceAD, and scored all
-of them with one shared evaluator on 18 industrial and medical datasets, with the same test lists, the same good photos
-and bootstrap confidence intervals. No method wins everywhere. On the industrial datasets without good photos,
-AnomalyVFM is best at telling defective photos from normal ones and MRAD's fine-tuned head is best at locating the
-defects; with good photos, SubspaceAD gives the best anomaly maps.
+We then extended AnomalyVFM into \OurModel{}, adding a learned compare block for spatial maps and a training-free
+layer-18 residual add-on for image scoring, with add-on settings re-selected by a pre-registered rule on MVTec AD and
+VisA alone. Across the six core industrial datasets, \OurModel{} with the add-on reaches a mean image AUROC of
+\val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% with one reference image and
+\val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% with four, staying ahead of AdaptCLIP and SubspaceAD across all
+three training seeds. Controlled ablations show no statistically established image-level gain over attaching the same
+residual add-on to the unmodified AnomalyVFM checkpoint, while our compare-block training improves pixel localisation. The main limitations are that
+SubspaceAD still localises defects better---leading \OurModel{} by 21.45 percentage points in BTAD one-shot AUPRO---that
+a single reference image can mislead the add-on on products with wide pose or print variation, and that zero-shot parity
+with AnomalyVFM holds on only one of three training seeds. In the second term we will strengthen localisation and
+structural defect detection, test strictly fresh datasets, calibrate pass/fail thresholds, add map-grounded text
+explanations and deliver a tested inspection application.
 
-We then extended AnomalyVFM into \OurModel{}, one model that also reads good photos of the product: a trained compare
-block uses them for the anomaly maps, and a training-free residual add-on uses them for the image score. With a single
-good photo it reaches a mean image AUROC of \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% on six core industrial
-datasets, against \val{I-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\% for AdaptCLIP and
-\val{I-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\% for SubspaceAD, and it stays ahead of both in all three training
-runs. An ablation study shows that the add-on gives the same image AUROC on the original AnomalyVFM, and that our training
-improves the maps. The main limitations are that SubspaceAD's maps remain better, and that a single
-good photo can mislead the add-on on products whose good parts differ from each other. In the second term we will add explanations in words, new test sets, calibrated pass/fail decisions and a demonstration
-application.
-
-\vspace{1em}
-\noindent\textbf{Keywords:} anomaly detection, visual inspection, zero-shot, few-shot, vision foundation models,
-benchmark.
+\vspace{0.8em}
+\noindent\textbf{Keywords:} visual anomaly detection, zero-shot, few-shot, transductive inference, vision foundation
+models, unified benchmark.
