@@ -25,7 +25,7 @@ Image = pytest.importorskip("PIL.Image")
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "experiments/enhance/v1_goodphoto/train_eval/main.py"
 T0_MAIN = ROOT / "experiments/enhance/t0_fusion/main.py"
-REPRO = Path.home() / "Downloads/AnomalyVFM-Repro"
+REPRO = Path(__file__).resolve().parents[3] / "methods/anomalyvfm"  # the AnomalyVFM reproduction, same files
 UPSTREAM = REPRO / "third_party/AnomalyVFM"
 FULLMETRICS = REPRO / "src/anomalyvfm_repro/fullmetrics.py"
 SPEC = {"image_size": 32, "feat": 64, "grid": 4, "map": 8, "mean_kernel": 3, "micro": 2, "accum": 2, "steps": 2,
@@ -96,7 +96,7 @@ def test_pins_equal_t0_and_bundle():
     assert v1.BUNDLE_PINS[t0.SPOTDIFF_REL] == t0.SPOTDIFF_SHA256 and v1.SPOTDIFF_REL == t0.SPOTDIFF_REL
 
 
-@pytest.mark.skipif(not REPRO.exists(), reason="owner's AnomalyVFM-Repro folder not on this machine")
+@pytest.mark.skipif(not REPRO.exists(), reason="owner's AnomalyVFM reproduction not in this checkout")
 def test_bundle_pins_match_owner_files():
     for rel, want in v1.BUNDLE_PINS.items():
         local = REPRO / rel.removeprefix("repo/")

@@ -15,7 +15,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "experiments/enhance/v1_goodphoto/fetch_twins/main.py"
-REPRO = Path.home() / "Downloads/AnomalyVFM-Repro"
+REPRO = Path(__file__).resolve().parents[3] / "methods/anomalyvfm"  # the AnomalyVFM reproduction, same files
 
 
 @pytest.fixture(scope="module")
@@ -93,7 +93,7 @@ def test_check_bundle_rejects_any_disagreement(ft, tmp_path, monkeypatch, which)
         ft.check_bundle(tmp_path)
 
 
-@pytest.mark.skipif(not REPRO.exists(), reason="owner's AnomalyVFM-Repro folder not on this machine")
+@pytest.mark.skipif(not REPRO.exists(), reason="owner's AnomalyVFM reproduction not in this checkout")
 def test_pins_match_the_owner_files(ft):
     local = {"repo/src/anomalyvfm_repro/zipfetch.py": REPRO / "src/anomalyvfm_repro/zipfetch.py",
              "repo/reference/synthetic_zip_index.csv": REPRO / "reference/synthetic_zip_index.csv",
@@ -103,7 +103,7 @@ def test_pins_match_the_owner_files(ft):
         assert ft.sha256_file(path) == ft.PINNED[rel], rel
 
 
-@pytest.mark.skipif(not REPRO.exists(), reason="owner's AnomalyVFM-Repro folder not on this machine")
+@pytest.mark.skipif(not REPRO.exists(), reason="owner's AnomalyVFM reproduction not in this checkout")
 def test_real_twin_list_matches_pin_and_size_estimate(ft):
     samples = (REPRO / "outputs/S5-replay-mac/code_config_samples.txt").read_text().split()
     twins = ft.derive_twins(samples)

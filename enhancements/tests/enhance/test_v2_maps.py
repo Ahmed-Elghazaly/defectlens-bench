@@ -22,7 +22,7 @@ pytest.importorskip("torchvision")
 Image = pytest.importorskip("PIL.Image")
 
 ROOT = Path(__file__).resolve().parents[2]
-REPRO = Path.home() / "Downloads/AnomalyVFM-Repro"
+REPRO = Path(__file__).resolve().parents[3] / "methods/anomalyvfm"  # the AnomalyVFM reproduction, same files
 UPSTREAM = REPRO / "third_party/AnomalyVFM"
 FULLMETRICS = REPRO / "src/anomalyvfm_repro/fullmetrics.py"
 SPEC = {"image_size": 32, "feat": 64, "grid": 4, "map": 8, "mean_kernel": 3, "micro": 2, "accum": 2, "steps": 2,

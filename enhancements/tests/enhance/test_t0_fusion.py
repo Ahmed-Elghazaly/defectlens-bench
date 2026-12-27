@@ -31,7 +31,7 @@ sys.modules["t0_main"] = t0  # dataclasses look the module up while the class is
 SPEC.loader.exec_module(t0)
 
 # The owner's shared evaluator, the very file the Kaggle run loads from the code bundle (SHA-256 pinned in main.py).
-FULLMETRICS = Path.home() / "Downloads/AnomalyVFM-Repro/src/anomalyvfm_repro/fullmetrics.py"
+FULLMETRICS = Path(__file__).resolve().parents[3] / "methods/anomalyvfm/src/anomalyvfm_repro/fullmetrics.py"
 
 
 def test_mode_is_a_known_value():

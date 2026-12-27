@@ -25,8 +25,8 @@ pytest.importorskip("sklearn")
 pd = pytest.importorskip("pandas")
 
 ROOT = Path(__file__).resolve().parents[2]
-FULLMETRICS = Path.home() / "Downloads/AnomalyVFM-Repro/src/anomalyvfm_repro/fullmetrics.py"
-ADAPTCLIP = Path.home() / "Downloads/AdaptCLIP-Repro/outputs"
+FULLMETRICS = Path(__file__).resolve().parents[3] / "methods/anomalyvfm/src/anomalyvfm_repro/fullmetrics.py"
+ADAPTCLIP = Path(__file__).resolve().parents[3] / "methods/adaptclip/outputs"
 
 
 def _load(rel: str, name: str):
