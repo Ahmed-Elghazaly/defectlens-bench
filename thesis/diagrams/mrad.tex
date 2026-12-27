@@ -3,7 +3,7 @@
   \node[data] (aux) at (0,1.4) {auxiliary dataset\\(e.g.\ VisA) + masks};
   \node[frozen] (e1) at (3.0,1.4) {CLIP image\\encoder};
   \node[free] (mem) at (9.0,1.4) {memory: image features and region prototypes\\(keys $K$) with normal / anomalous labels $V$};
-  \node[data] (q) at (0,-0.4) {test photo};
+  \node[data] (q) at (0,-0.4) {query image};
   \node[frozen] (e2) at (3.0,-0.4) {CLIP image\\encoder};
   \node[free] (ret) at (9.0,-0.4) {retrieval $Y = \mathrm{softmax}(QK^\top/\tau)\,V$\\{\footnotesize MRAD-FT: learned $W_q, W_k$}};
   \node[outp] (o) at (9.0,-2.1) {score $Y^a_{\mathrm{cls}}$ + mean of the top 1\,\% of the map $Y^a_{\mathrm{seg}}$};

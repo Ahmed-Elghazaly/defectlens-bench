@@ -1,0 +1,67 @@
+% Term-2 Gantt chart with dependencies — aligned 1:1 with Chapter 5 Table 5.2, proposed 14-week schedule.
+\begin{tikzpicture}[xscale=0.72, yscale=0.72, >=Stealth]
+  % Grid header: Weeks 1..14
+  \fill[dlblue!10] (0, 0.5) rectangle (14, 1.3);
+  \foreach \w in {1,...,14} {
+    \draw[dlgray!25] (\w-1, -6.5) -- (\w-1, 1.3);
+    \node[font=\scriptsize\bfseries, text=dlblue] at (\w-0.5, 0.9) {W\w};
+  }
+  \draw[dlgray!40] (14, -6.5) -- (14, 1.3);
+  \draw[dlgray!50, thick] (0, 0.5) -- (14, 0.5);
+  \node[font=\scriptsize\bfseries, anchor=east, text=dlblue] at (-0.25, 0.9) {Planned Task (Proposed Role Allocation)};
+
+  % Helper styles
+  \tikzset{
+    gval/.style={fill=dlorange!85, draw=dlorange, rounded corners=2pt},
+    gcore/.style={fill=dlblue!85, draw=dlblue, rounded corners=2pt},
+    gext/.style={fill=dlgreen!80, draw=dlgreen, rounded corners=2pt},
+    gdep/.style={->, thick, dlgray, dashed, rounded corners=2pt},
+    gtask/.style={font=\scriptsize, anchor=east},
+    glbl/.style={font=\tiny\bfseries, text=white},
+  }
+
+  % Row 1
+  \node[gtask] at (-0.25, -0.2) {Localisation \& Multi-View Training (A.\ Tamer, Anwar)};
+  \filldraw[gval] (0.05, -0.55) rectangle (4.95, 0.15);
+  \node[glbl] at (2.5, -0.2) {W1--W5};
+
+  % Row 2
+  \node[gtask] at (-0.25, -1.3) {Structural Defects (Anwar, A.\ Tamer)};
+  \filldraw[gval] (2.05, -1.65) rectangle (6.95, -0.95);
+  \node[glbl] at (4.5, -1.3) {W3--W7};
+
+  % Row 3
+  \node[gtask] at (-0.25, -2.4) {Fresh Benchmarks \& Ref.\ Robustness (A.\ Ayman, Ezz)};
+  \filldraw[gcore] (3.05, -2.75) rectangle (7.95, -2.05);
+  \node[glbl] at (5.5, -2.4) {W4--W8};
+
+  % Row 4
+  \node[gtask] at (-0.25, -3.5) {Calibrated Pass/Fail Decisions (Bassel)};
+  \filldraw[gcore] (5.05, -3.85) rectangle (9.95, -3.15);
+  \node[glbl] at (7.5, -3.5) {W6--W10};
+
+  % Row 5
+  \node[gtask] at (-0.25, -4.6) {Grounded Explanations on MMAD (Anwar, Bassel)};
+  \filldraw[gext] (7.05, -4.95) rectangle (11.95, -4.25);
+  \node[glbl] at (9.5, -4.6) {W8--W12};
+
+  % Row 6
+  \node[gtask] at (-0.25, -5.7) {Inspection Demo \& Final Defense (All Team)};
+  \filldraw[gext] (9.05, -6.05) rectangle (13.95, -5.35);
+  \node[glbl] at (11.5, -5.7) {W10--W14};
+
+  % Dependency arrows (dashed)
+  \draw[gdep] (2.5, -0.55) |- (2.05, -1.3);
+  \draw[gdep] (4.95, -0.55) |- (3.05, -2.4);
+  \draw[gdep] (5.5, -2.75) |- (5.05, -3.5);
+  \draw[gdep] (7.5, -3.85) |- (7.05, -4.6);
+  \draw[gdep] (9.5, -4.95) |- (9.05, -5.7);
+
+  % Cleanly spaced legend
+  \filldraw[gval] (-4.6, -7.25) rectangle (-4.1, -6.92);
+  \node[font=\scriptsize, anchor=west] at (-3.9, -7.08) {Localisation \& Structural Core};
+  \filldraw[gcore] (2.4, -7.25) rectangle (2.9, -6.92);
+  \node[font=\scriptsize, anchor=west] at (3.1, -7.08) {Fresh Benchmarks \& Calibration};
+  \filldraw[gext] (9.4, -7.25) rectangle (9.9, -6.92);
+  \node[font=\scriptsize, anchor=west] at (10.1, -7.08) {Grounded MLLM \& Demo};
+\end{tikzpicture}

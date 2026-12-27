@@ -1,17 +1,39 @@
-% AnomalyVFM-Ref (ours): AnomalyVFM that also reads good photos, plus the training-free residual add-on.
+% AnomalyVFM-Ref (ours): AnomalyVFM extended with a learned compare block + training-free layer-18 add-on (EXP-S1).
+% Both query and reference layer-18 paths explicitly connect into the residual add-on.
 \begin{tikzpicture}
-  \node[data] (g) at (0,1.7) {$k$ good photos\\$\times$ 4 rotations};
-  \node[frozen] (e1) at (3.2,1.7) {RADIO ViT-L/16\\+ adapters};
-  \node[free] (bank) at (8.0,1.7) {bank $\mathcal{B}$ of\\reference tokens};
-  \node[data] (t) at (0,0) {test photo};
-  \node[frozen] (e2) at (3.2,0) {RADIO ViT-L/16\\+ adapters};
-  \node[trained] (cmp) at (8.0,0) {\textbf{compare block}: nearest $r^*$, $s$, $z$;\\correction $c = \mathrm{MLP}([q-r^*; z])$};
-  \node[trained] (dec) at (13.3,0) {decoder reads $q + c$;\\image head adds $w\cdot z$};
-  \node[outp] (v1) at (16.6,0) {map +\\logit $\ell$};
-  \node[free] (add) at (8.0,-1.8) {\textbf{add-on}: layer-18 residual against the good\\photos, mean of the worst 1\,\% of patches $\rightarrow r$};
-  \node[outp] (fin) at (16.6,-1.8) {score $= \ell + \lambda r$\\($\lambda = 4$)};
-  \draw[arr] (g) -- (e1); \draw[arr] (e1) -- (bank); \draw[arr] (bank) -- (cmp);
-  \draw[arr] (t) -- (e2); \draw[arr] (e2) -- node[lbl, above]{$q$} (cmp); \draw[arr] (cmp) -- (dec); \draw[arr] (dec) -- (v1);
-  \draw[arr] (e2.south) |- node[lbl, pos=0.75, above]{layer 18} (add.west);
-  \draw[arr] (bank.east) -| node[lbl, pos=0.25, above]{layer 18} ([xshift=-4mm]add.north east); \draw[arr] (add) -- (fin); \draw[arr] (v1) -- (fin);
+  \node[data] (g) at (0,2.55) {$k$ reference images $\mathcal{R}_k$\\(or $m{=}8$ candidates) $\times$ 4 rot.};
+  \node[frozen, minimum width=3.5cm, minimum height=1.25cm] (e1) at (4.45,2.55) {RADIOv2.5 ViT-L/16\\(base weights frozen)};
+  \node[trained, minimum width=3.5cm, minimum height=3.8mm, font=\scriptsize, anchor=south] at (e1.north) {rank-64 DoRA adapters};
+  \node[free] (bank) at (10.15,2.55) {reference bank $\mathcal{B}$\\(final + layer-18 tokens)};
+
+  \node[data] (t) at (0,0) {query image $x$};
+  \node[frozen, minimum width=3.5cm, minimum height=1.25cm] (e2) at (4.45,0) {RADIOv2.5 ViT-L/16\\(base weights frozen)};
+  \node[trained, minimum width=3.5cm, minimum height=3.8mm, font=\scriptsize, anchor=south] at (e2.north) {rank-64 DoRA adapters};
+  \node[trained] (cmp) at (10.15,0) {\textbf{compare block}: nearest $r_i^*$, $s_i$, $z_i$;\\$c_i = \mathrm{MLP}([q_i - r_i^*;\; z_i])$};
+  \node[trained] (dec) at (16.3,0) {decoder reads $q_i + c_i$;\\head adds $w_1, w_2$ on $z$};
+  \node[outp] (v1) at (20.2,0) {map $M(x)$\\+ logit $\ell$};
+
+  \node[free] (add) at (10.15,-2.55) {\textbf{residual add-on (score-only, no training)}:\\layer-18 cosine residual $\rho_i$ vs.\ $\mathcal{B}_{18}$, top-1\,\% mean $\rightarrow r$};
+  \node[outp] (fin) at (20.2,-2.55) {final score $\ell + \lambda r$\\($\lambda = 4$, $k \ge 1$)};
+
+  % Reference & query main paths
+  \draw[arr] (g) -- (e1);
+  \draw[arr] (e1) -- (bank);
+  \draw[arr] (bank) -- node[lbl, right, xshift=2pt]{final $\mathcal{B}$} (cmp);
+  \draw[arr] (t) -- (e2);
+  \draw[arr] (e2) -- node[lbl, above, yshift=2pt]{final $q_i$} (cmp);
+  \draw[arr] (cmp) -- (dec);
+  \draw[arr] (dec) -- (v1);
+
+  % Both layer-18 paths into add-on (cleanly routed outside boxes, zero label collisions)
+  \draw[arr] (e2.south) |- (add.west);
+  \node[lbl, anchor=north east] at (4.35,-1.25) {query layer-18};
+  \draw[arr] (bank.east) -| (13.65,-1.40) -| ([xshift=-6mm]add.north east);
+  \node[lbl, anchor=west] at (13.85,1.45) {ref.\ layer-18 $\mathcal{B}_{18}$};
+
+  \draw[arr] (add.east) -- node[lbl, above, yshift=2pt]{$r$} (fin.west);
+  \draw[arr] (v1) -- node[lbl, right, xshift=2pt]{$\ell$ (maps unchanged)} (fin);
+
+  % k=0 bypass note positioned cleanly below with generous gap
+  \node[font=\scriptsize\itshape, text=dlgray, anchor=west] at (0,-3.55) {At $k = 0$: compare block and residual add-on are bypassed ($c_i = 0$, final score $= h$); transductive mode uses mid-layers 9--15 ($m = 8$, $\lambda = 4$).};
 \end{tikzpicture}
