@@ -46,6 +46,20 @@ python3 tools/fetch_artifacts.py methods/mrad/results/3_improvements/checkpoints
 
 `python3 tools/fetch_artifacts.py --all` fetches everything (about 11.0 GB, 3,014 files).
 
+## Where everything is stored
+| Place | What is there |
+|---|---|
+| this repo (GitHub) | all code, notebook sources, result tables, thesis source |
+| Hugging Face `DefectDetectionMainOrg/defectlens-bench-artifacts` | big files, same paths as here (ledger: `ledgers/ARTIFACTS.csv`) |
+| Hugging Face `DefectDetectionMainOrg/project-archive` | full git history of the two earlier reproduction repos (`old_repos/*.bundle`, restore with `git clone NAME.bundle`), leftover run files (`bench_big_files/`, `kaggle_run_outputs/`), files of the team's Comparison folder that are not in this repo, dated thesis PDF and Overleaf zip |
+| Hugging Face `DefectDetectionMainOrg/kaggle-backup-project` | outputs of the Kaggle notebooks up to 2026-12-09 |
+| Hugging Face `DefectDetectionMainOrg/adaptclip-repro` | AdaptCLIP weights of the reproduction |
+| Kaggle group `defectdetectiongroup` | view access to the project notebooks and datasets |
+
+The local folder `../defectlens-bench-artifacts` is a copy of the first Hugging Face dataset; the scripts in `benchmark/` and
+`thesis/data/` read it. To get it back: `hf download DefectDetectionMainOrg/defectlens-bench-artifacts --repo-type dataset
+--local-dir ../defectlens-bench-artifacts`, then copy `bench_big_files/` of `project-archive` over it.
+
 ## How to run each part
 Each method keeps its own pinned environment ([uv](https://docs.astral.sh/uv/)); run inside its folder:
 

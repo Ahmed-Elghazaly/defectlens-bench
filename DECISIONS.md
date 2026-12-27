@@ -293,3 +293,13 @@ Kaggle group defectdetectiongroup has view access to the 64 project notebooks an
 and to 21 notebooks and 3 datasets of hamadacghcvg.
 Consequences: rows in ledgers/ARTIFACTS.csv keep the address used at upload time; it still resolves. New notebooks and
 datasets have to be shared with the group one by one. All of it stays private.
+
+## 2026-12-27 Local cleanup; private archive
+Source: owner   Supersedes: none
+Context: the owner's Mac ran out of space; it has no Time Machine backup.
+Evidence: every tracked file of the two earlier reproduction repos (471 and 8,508 files) is in this repo or on Hugging Face by
+content hash; their git bundles restore with identical objects. 880 files that existed only on the Mac or on Kaggle were
+uploaded to DefectDetectionMainOrg/project-archive and verified by hash. Method environments rebuilt from the lock files.
+Decision: deleted the local folders AnomalyVFM-Repro and AdaptCLIP-Repro, the Python environments and the uv cache. Kept
+../defectlens-bench-artifacts, because the thesis figures and several tables read it.
+Consequences: tests read the reproduction files from methods/. The two repos stay on GitHub.

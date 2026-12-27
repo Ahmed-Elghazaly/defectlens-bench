@@ -29,3 +29,8 @@ benchmark/canonical_masks/canonical_masks/MASKS_MANIFEST.json,2026-12-14,"liver_
 enhancements/experiments/enhance/v1_goodphoto/w1/heldout_select.py,2026-12-25,"new file: EXP-S1, the add-on settings chosen again on MVTec AD and VisA only"
 enhancements/outputs/enhance/s1/decision.json,2026-12-25,"new file: the output of EXP-S1 (heldout_select.py)"
 enhancements/tests/enhance/test_v1_w1.py,2026-12-26,"two tests compare probabilities instead of logits recovered from 32-bit probabilities, whose rounding (2e-4 at a logit of 8) exceeds the tolerance"
+enhancements/tests/enhance/test_t0_fusion.py,2026-12-27,"reads the reproduction files from methods/ in this repo; the old local folders AnomalyVFM-Repro and AdaptCLIP-Repro were deleted"
+enhancements/tests/enhance/test_t0b_gated.py,2026-12-27,"reads the reproduction files from methods/ in this repo; the old local folders AnomalyVFM-Repro and AdaptCLIP-Repro were deleted"
+enhancements/tests/enhance/test_v1_fetch_twins.py,2026-12-27,"reads the reproduction files from methods/ in this repo; the old local folders AnomalyVFM-Repro and AdaptCLIP-Repro were deleted"
+enhancements/tests/enhance/test_v1_train_eval.py,2026-12-27,"reads the reproduction files from methods/ in this repo; the old local folders AnomalyVFM-Repro and AdaptCLIP-Repro were deleted"
+enhancements/tests/enhance/test_v2_maps.py,2026-12-27,"reads the reproduction files from methods/ in this repo; the old local folders AnomalyVFM-Repro and AdaptCLIP-Repro were deleted"
