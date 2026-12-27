@@ -293,3 +293,21 @@ Kaggle group defectdetectiongroup has view access to the 64 project notebooks an
 and to 21 notebooks and 3 datasets of hamadacghcvg.
 Consequences: rows in ledgers/ARTIFACTS.csv keep the address used at upload time; it still resolves. New notebooks and
 datasets have to be shared with the group one by one. All of it stays private.
+
+## 2026-12-27 Final first-term thesis and Black White Green presentation delivery (thesis/final-delivery)
+Source: team final approval   Supersedes: 70-page draft and 34-slide claude.ai web deck as the current submission
+Context: after completing all supervisor review revisions and independent verification, the approved first-term
+deliverables consist of an 83-page compiled thesis (`DefectLens_Thesis_Revised.pdf`), a self-contained Overleaf source
+archive (`DefectLens_Thesis_Source.zip`), and a 39-slide Black White Green PowerPoint deck with speaker notes
+(`DefectLens_Black_White_Green.pptx` and `.pdf`).
+Decision: publish the LaTeX sources, verified tables, diagrams, supplementary 9-metric dataset, safeguarded build
+helpers, and portable PowerPoint generator (`thesis/presentation/build_bwg_deck.py`) on a dedicated branch
+`thesis/final-delivery` branched from `runs/ablation-seeds` (`216ed53a`). Keep `main` and `runs/ablation-seeds`
+untouched; keep the legacy web deck (`thesis/presentation/make_deck.py`) for historical provenance. Register the four
+approved binary deliverables plus their 4-file `SHA256SUMS.txt` in `ledgers/ARTIFACTS.csv` under
+`thesis/final-delivery/` targeting private `DefectDetectionMainOrg/defectlens-bench-artifacts`, and ship an
+allowlisted 3-commit publisher (`tools/publish_final_delivery_hf.py`). Third-party presentation templates, dataset
+images, and internal supervisor/audit files stay out of the public GitHub repository.
+Consequences: authorized team members fetch only the final binaries via `python tools/fetch_artifacts.py thesis/final-delivery/`.
+Because `Ahmed03Ayman` currently has `READ` role in `DefectDetectionMainOrg`, the `uploaded` column stays empty in
+`ledgers/ARTIFACTS.csv` until a `WRITE`/`ADMIN` member executes `tools/publish_final_delivery_hf.py`.

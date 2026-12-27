@@ -1,7 +1,7 @@
 # STATE (resume point; rewrite each session, <= 60 lines)
 
-Updated 2026-12-26 (Mac). Owner 12-11: all reproduction + enhancement work in this one private repo; 12-13: one shared
-evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
+Updated 2026-12-27 (branch thesis/final-delivery). Owner 12-11: all reproduction + enhancement work in one repo;
+12-13: one shared evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
 
 ## Done (all committed and pushed; `python3 tools/check_provenance.py` passes)
 1. Inventory: ledgers/SOURCES.csv. Tools (root tests: README.md table, 256 passed):
@@ -47,12 +47,12 @@ evaluator, every method re-scored. Decisions: DECISIONS.md. Rules: AGENTS.md.
   and checked; full draft 62 pages with final numbers; Overleaf zip (thesis/thesis_overleaf.zip, git-ignored).
   12-17 DECK (owner: claude.ai Slides, ~20 min, simple, no notes): https://claude.ai/artifact/V84eRmvv4P89F9EyGXvj83
   (34 slides, thesis/presentation/make_deck.py). Owner's own Ch1 edits are uncommitted (theirs to commit).
-- OWNER 12-25 "do all runs and everything" (supervisor review + friend's response table). Branch runs/ablation-seeds.
-  ALL RUNS DONE and imported: EXP-S1, A1, A2, A3, speed of every method, map comparison, compare-block figure,
-  contamination count, per-class tables (results: registry `result:` lines, DECISIONS 12-25 / 12-26). Thesis 70 pages with
-  every result, thesis/thesis_overleaf.zip rebuilt 12-26 (compiles alone); online deck republished (34 slides, version
-  1798241888-9242). Main messages: the add-on gives the image-level gain (also on the original AnomalyVFM), our training
-  gives better maps, few-shot lead stable over 3 seeds, zero-shot level depends on the seed (12 is the best).
+- OWNER 12-25 "do all runs and everything" (runs/ablation-seeds): EXP-S1, A1, A2, A3, speed, map comparison,
+  compare-block figure, contamination count, per-class tables imported (DECISIONS 12-25/26).
+- FINAL DELIVERY 12-27 (branch thesis/final-delivery from 216ed53a): integrated approved 83-page LaTeX thesis,
+  supplementary 9-metric table, safeguarded legacy generators, and 39-slide Black White Green PowerPoint builder
+  (thesis/presentation/build_bwg_deck.py). Registered 5 final binaries in ledgers/ARTIFACTS.csv under
+  thesis/final-delivery/ (uploaded="" pending WRITE/ADMIN push via tools/publish_final_delivery_hf.py).
 ## Open / flagged for the owner
-- Asked 12-25, no answer yet: the friend's newer thesis .tex (59 comments done there); until then our version.
-- (KSDD2 two copies: settled by the protocol, README section 3. Colab notebooks: links only.)
+- Hugging Face upload of thesis/final-delivery/ (5 files, 3 additive commits) requires WRITE/ADMIN access on
+  DefectDetectionMainOrg (Ahmed03Ayman currently holds READ). Run tools/publish_final_delivery_hf.py once granted.
