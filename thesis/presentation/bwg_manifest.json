@@ -1,0 +1,275 @@
+[
+  {
+    "slide": 1,
+    "id": "s01_cover",
+    "title": "Towards Reliable Zero- and Few-Shot Defect Detection Using Vision Foundation Models",
+    "kind": "cover",
+    "visible_words": 54
+  },
+  {
+    "slide": 2,
+    "id": "s02_agenda",
+    "title": "Presentation Roadmap",
+    "kind": "agenda",
+    "visible_words": 74
+  },
+  {
+    "slide": 3,
+    "id": "s03_problem",
+    "title": "Defects Are Rare and Varied\u2014Models Must Learn Normal Parts",
+    "kind": "fig_strip_points",
+    "visible_words": 55
+  },
+  {
+    "slide": 4,
+    "id": "s04_settings",
+    "title": "Three Inspection Settings Defined on the Same Real Query",
+    "kind": "fig_takeaway",
+    "visible_words": 53
+  },
+  {
+    "slide": 5,
+    "id": "s05_motivation_rqs",
+    "title": "Factory Changeovers Need Reliable Zero- and Few-Shot Benchmarks",
+    "kind": "lead_and_numbered",
+    "visible_words": 104
+  },
+  {
+    "slide": 6,
+    "id": "s06_contributions",
+    "title": "Four Quantified First-Term Contributions",
+    "kind": "open_metrics_2x2",
+    "visible_words": 81
+  },
+  {
+    "slide": 7,
+    "id": "s07_related_work",
+    "title": "Four Detector Families Leave a Single-Model Zero-to-Few-Shot Gap",
+    "kind": "clean_table",
+    "visible_words": 98
+  },
+  {
+    "slide": 8,
+    "id": "s08_metrics",
+    "title": "Evaluation Metrics Illustrated on One Real Multi-Region Defect",
+    "kind": "fig_left_points_right",
+    "visible_words": 51
+  },
+  {
+    "slide": 9,
+    "id": "s09_datasets",
+    "title": "18 Public Benchmarks: 8 Industrial + 10 Medical Stress Tests",
+    "kind": "two_figures_strip",
+    "visible_words": 36
+  },
+  {
+    "slide": 10,
+    "id": "s10_methods_overview",
+    "title": "Four Reproduced Methods Span Three Foundation Backbones",
+    "kind": "clean_table",
+    "visible_words": 93
+  },
+  {
+    "slide": 11,
+    "id": "s11_baselines_clip",
+    "title": "CLIP Baselines: One Core Idea and Real Input \u2192 Output Each",
+    "kind": "baseline_pair_io",
+    "visible_words": 90
+  },
+  {
+    "slide": 12,
+    "id": "s12_baselines_vfm",
+    "title": "Vision-Only Baselines: Synthetic Training vs. Training-Free PCA",
+    "kind": "baseline_pair_io",
+    "visible_words": 84
+  },
+  {
+    "slide": 13,
+    "id": "s13_our_model",
+    "title": "AnomalyVFM-Ref at a Glance",
+    "kind": "fig_takeaway",
+    "visible_words": 66
+  },
+  {
+    "slide": 14,
+    "id": "s14_compare_trace",
+    "title": "Real CompareBlock Trace: Local Contrast vs. Whole-Image Shifts",
+    "kind": "fig_full_caption",
+    "visible_words": 52
+  },
+  {
+    "slide": 15,
+    "id": "s15_addon_plain",
+    "title": "Plain-Language Intuition Behind the Training-Free Score Add-On",
+    "kind": "two_open_columns",
+    "visible_words": 94
+  },
+  {
+    "slide": 16,
+    "id": "s16_reproduction",
+    "title": "MRAD-FT on VisA has the largest reproduction gap (\u22123.33 pp)",
+    "kind": "clean_table",
+    "visible_words": 107
+  },
+  {
+    "slide": 17,
+    "id": "s17_protocol",
+    "title": "Identical Predictions Shift 3.5\u201317.6 pp Under Different Protocols",
+    "kind": "fig_takeaway",
+    "visible_words": 57
+  },
+  {
+    "slide": 18,
+    "id": "s18_bootstrap",
+    "title": "Paired Stratified Bootstrap Tests Test-Image Sampling Uncertainty",
+    "kind": "fig_takeaway",
+    "visible_words": 65
+  },
+  {
+    "slide": 19,
+    "id": "s19_zeroshot",
+    "title": "Zero-Shot: Rankings Invert Across Domains and Metrics",
+    "kind": "fig_takeaway",
+    "visible_words": 64
+  },
+  {
+    "slide": 20,
+    "id": "s20_fewshot",
+    "title": "Few-Shot: Ref + Add-On Leads Images; SubspaceAD Maps",
+    "kind": "fig_takeaway",
+    "visible_words": 80
+  },
+  {
+    "slide": 21,
+    "id": "s21_fewshot_nuance",
+    "title": "Exposure Tiers & Single-Shot Pose Risk (Primary Seed 12)",
+    "kind": "clean_table",
+    "visible_words": 157
+  },
+  {
+    "slide": 22,
+    "id": "s22_shots_progress",
+    "title": "Few-Shot Map Progression: Biggest Gain Comes at k = 1",
+    "kind": "fig_full_caption",
+    "visible_words": 53
+  },
+  {
+    "slide": 23,
+    "id": "s23_transductive",
+    "title": "Transductive m = 8 Lifts Industry (+1.54 pp) & Liver CT, Hurts Brain",
+    "kind": "fig_takeaway",
+    "visible_words": 65
+  },
+  {
+    "slide": 24,
+    "id": "s24_contamination",
+    "title": "Contamination Audit: All 8 Brain & KSDD References Are Normal",
+    "kind": "top_bottom_figures",
+    "visible_words": 49
+  },
+  {
+    "slide": 25,
+    "id": "s25_qual_grid_1",
+    "title": "Five-Dataset Map Comparison (1/2): MVTec, VisA & MPDD",
+    "kind": "fig_full_caption",
+    "visible_words": 43
+  },
+  {
+    "slide": 26,
+    "id": "s26_qual_grid_2",
+    "title": "Five-Dataset Map Comparison (2/2): BTAD & BMAD Liver CT",
+    "kind": "fig_full_caption",
+    "visible_words": 46
+  },
+  {
+    "slide": 27,
+    "id": "s27_qual_fail",
+    "title": "Localisation Failures on MPDD and BTAD",
+    "kind": "fig_takeaway",
+    "visible_words": 63
+  },
+  {
+    "slide": 28,
+    "id": "s28_history",
+    "title": "Enhancement Path: Key Lesson From Each Development Step",
+    "kind": "clean_table",
+    "visible_words": 98
+  },
+  {
+    "slide": 29,
+    "id": "s29_ablation",
+    "title": "Ablations: Add-On Drives Image Gain; Ref k = 1 Lifts Maps",
+    "kind": "fig_takeaway",
+    "visible_words": 84
+  },
+  {
+    "slide": 30,
+    "id": "s30_seeds",
+    "title": "Three Training Seeds: 3/3 Few-Shot & Batch, 1/3 at k = 0",
+    "kind": "fig_takeaway",
+    "visible_words": 81
+  },
+  {
+    "slide": 31,
+    "id": "s31_pitfalls",
+    "title": "Reproduced Protocol Pitfalls: Mask Loss & AUPRO Shift",
+    "kind": "fig_takeaway",
+    "visible_words": 58
+  },
+  {
+    "slide": 32,
+    "id": "s32_cost",
+    "title": "Single-T4 Profiling: Ref + Add-On Runs in 163\u2013208 ms",
+    "kind": "clean_table",
+    "visible_words": 128
+  },
+  {
+    "slide": 33,
+    "id": "s33_conclusions",
+    "title": "Conclusions: Direct Answers to the Research Questions",
+    "kind": "clean_table",
+    "visible_words": 159
+  },
+  {
+    "slide": 34,
+    "id": "s34_limits_1",
+    "title": "Live Limitations (1/2): Exposure, Seed Spread, and Map Gaps",
+    "kind": "three_open_columns",
+    "visible_words": 118
+  },
+  {
+    "slide": 35,
+    "id": "s35_limits_2",
+    "title": "Live Limitations (2/2): Pose, Structural Blind Spots & Parity",
+    "kind": "clean_table",
+    "visible_words": 130
+  },
+  {
+    "slide": 36,
+    "id": "s36_gantt",
+    "title": "Second-Term Plan: 14-Week Ordered Roadmap",
+    "kind": "fig_full_caption",
+    "visible_words": 26
+  },
+  {
+    "slide": 37,
+    "id": "s37_term2_wps",
+    "title": "Second-Term Planned Tasks & Proposed Success Targets",
+    "kind": "clean_table",
+    "visible_words": 134
+  },
+  {
+    "slide": 38,
+    "id": "s38_references",
+    "title": "Key References",
+    "kind": "references",
+    "visible_words": 82
+  },
+  {
+    "slide": 39,
+    "id": "s39_closing",
+    "title": "Thank You",
+    "kind": "closing",
+    "visible_words": 18
+  }
+]
