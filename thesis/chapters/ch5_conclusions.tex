@@ -4,90 +4,164 @@
 
 \section{Introduction}
 
-In \chapref{ch:bench} we measured the four reproduced methods and \OurModel{} in one benchmark. In this chapter we
-draw the conclusions of the first term (\secref{sec:concl}), state the limitations of our work
-(\secref{sec:limits}), and set out the plan for the second term (\secref{sec:plan}).
+In \chapref{ch:bench} we evaluated the four reproduced methods and \OurModel{} under one benchmark, decomposed each
+component via controlled ablations, measured multi-seed spread and profiled single-GPU test-time cost. Here we answer
+our three research questions directly (\secref{sec:concl}), structure the study's live limitations (\secref{sec:limits})
+and set out a dependency-linked second-term plan (\secref{sec:plan}).
 
-\section{Conclusions}
+\section{Answers to the research questions}
 \label{sec:concl}
 
-\begin{enumerate}
-  \item \textbf{Published numbers need a common evaluator.} Re-scoring all methods with one evaluator, one set of test
-        lists and the same good photos changed what can be compared: metrics with the same name were computed
-        differently, AUPRO depended on the scoring resolution, and some datasets had been tested on different copies.
-  \item \textbf{No method wins everywhere.} In the zero-shot setting AnomalyVFM leads at image level on the core
-        industrial datasets (\val{I-AUROC|zs|AnomalyVFM (released)|Industrial, core (6)}\,\%), MRAD-FT localises best
-        by pixel AUROC and AUPRO there, and MRAD's heads lead on the medical image-level sets. In the few-shot setting
-        SubspaceAD gives the best maps but is weak at image level on MPDD, whose metal parts appear in varied
-        positions.
-  \item \textbf{One model can serve $k = 0$ and $k \ge 1$.} \OurModel{} with the residual add-on works without
-        good photos and improves with every good photo: the mean image AUROC on the six core industrial sets
-        is \val{I-AUROC|zs|V1|Industrial, core (6)}, \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)},
-        \val{I-AUROC|fs2|V1 + add-on|Industrial, core (6)} and \val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\%
-        for $k = 0, 1, 2, 4$. With good photos this is the highest group mean of the compared methods, and it holds in
-        all three training runs, although not every per-dataset difference is significant (\secref{sec:results}).
-        Without good photos only one of the three runs reaches AnomalyVFM (\secref{sec:seeds}).
-  \item \textbf{The training improves the maps and the add-on improves the image score.} With one good photo the trained
-        compare block raises AUPRO on the core industrial sets from \val{ABM|vfm|AUPRO@30|k0} (AnomalyVFM) to
-        \val{ABM|ref|AUPRO@30|k1}\,\%. It also raises the image score, but the add-on raises it further, and on the original
-        AnomalyVFM the add-on gives the same result. Once the add-on is used, our training therefore brings no
-        measurable gain at image level.
-  \item \textbf{Test photos as references help industrial sets and can hurt medical ones.} Using the test set's most
-        normal-looking photos raised image AUROC on most industrial sets but lowered it on KolektorSDD and on the brain scans of HeadCT, BrainMRI and Br35H.
-\end{enumerate}
+\begin{description}[style=nextline,itemsep=0pt,topsep=1pt,parsep=0pt]
+  \item[Detector rankings across datasets and metrics]
+        \textbf{No detector led across all datasets and metrics.} On the six core industrial datasets, the zero-shot
+        leaders differed between image-level detection and pixel-level localisation (\tabref{tab:zs},
+        \figref{fig:zsgroups}): released AnomalyVFM (94.26\,\%) and \OurModel{} seed~12 (94.33\,\%, 0.07\,pp apart;
+        3-seed mean 93.18\,\%) led industrial image detection, whereas MRAD-FT led industrial pixel localisation
+        (96.54\,\% P-AUROC, 89.28\,\% AUPRO@30). Across the four medical image sets, MRAD-FT led HeadCT
+        (96.99\,\%)$^\dagger$ and Liver CT (64.82\,\%)\,\best{} while MRAD-CLIP led BrainMRI
+        (97.25\,\%)$^\dagger$\,\best{} and Br35H (98.09\,\%)$^\dagger$\,\best{} (tying MRAD-FT at 89.20\,\% across the
+        4-set medical image mean), and \OurModel{} led the 7-set medical zero-shot P-AUROC mean (90.37 vs.\ 89.98\,\%
+        AnomalyVFM). In few-shot (\tabref{tab:fs}, \figref{fig:fscurve}), \OurModel{} + add-on led the 6-set industrial
+        image mean at every $k$, while SubspaceAD led pixel maps (BTAD $k = 1$ AUPRO@30 88.94 vs.\ 67.48\,\%, a
+        21.45\,pp gap; VisA $k = 4$ P-AP 41.06 vs.\ 30.39\,\%, 10.67\,pp) and won BTAD and Liver CT detection, and
+        AdaptCLIP led KolektorSDD2. Kvasir and TN3K AUPRO rankings remain sensitive to scoring resolution
+        (\secref{sec:findings}).
+  \item[From zero-shot to few-shot detection]
+        \textbf{The same checkpoint supports both settings.} With verified references, \OurModel{} with the selected
+        add-on (layer~18, $\lambda = 4$) led AdaptCLIP and SubspaceAD on mean image AUROC across the six core datasets
+        at each tested shot count for all three training seeds: primary seed~12 rose from 94.33\,\% ($k = 0$) to
+        $94.90 \pm 0.31\,\%$ ($k = 1$), $95.85 \pm 0.54\,\%$ ($k = 2$) and $96.58 \pm 0.76\,\%$ ($k = 4$), with 3-seed
+        means of 94.58 / 95.66 / 96.36\,\% and single-T4 inference in 163--208\,ms (\tabref{tab:cost}). Four
+        qualifications bound this result: (1)~comparing \OurModel{} against original AnomalyVFM with the same add-on
+        finds no statistically established image-level gain (mean over $k \in \{1,2,4\}$, 95.77 vs.\ 95.76\,\%, paired
+        difference $+0.02$\,pp, 95\,\% CI $[-0.07, +0.10]$\,pp; at $k = 1$, $-0.08$\,pp, CI $[-0.20, +0.02]$\,pp---neither
+        superiority nor equivalence), while \OurModel{} at $k = 1$ improves pixel localisation over released AnomalyVFM
+        at $k = 0$ (AUPRO@30 $87.15 \to 89.73\,\%$, higher in 48/49 classes; \tabref{tab:ablationmaps}); (2)~only one
+        seed (seed~12) matched the zero-shot baseline (seeds~13--14 reached 92.90 and 92.30\,\%); (3)~outside the two
+        selection datasets, the add-on helped at $k = 4$ (96.06 vs.\ 95.52\,\%) but hurt at fixed $k = 1$ (94.31 vs.\
+        94.59\,\%, lowering MPDD from 87.45\,\% without the add-on to 84.84\,\% with it). Separately, from zero-shot
+        to one-shot with the add-on, I-AUROC fell from 95.65\,\% to 81.11\,\% on MVTec~AD \texttt{capsule} (recovering
+        to 97.45\,\% at $k = 4$) and from 86.67\,\% to 75.89\,\% on MPDD \texttt{bracket\_white} (85.15\,\% at $k = 4$,
+        still 1.52\,pp below $k = 0$); and (4)~SubspaceAD produced stronger localisation maps on average.
+  \item[Using unlabelled test images as references]
+        \textbf{Selecting candidate references ($m = 8$) improved mean image AUROC on the six core industrial datasets
+        and on Liver CT, and reduced image AUROC on the three brain datasets and KolektorSDD.} On the six core
+        industrial sets (\tabref{tab:td}), \OurModel{} + add-on lifted I-AUROC from 94.33\,\% ($k = 0$) to 95.87\,\%
+        (3-seed mean 95.05\,\% vs.\ SubspaceAD batch 90.31\,\%, avoiding SubspaceAD's 62.25\,\% MPDD collapse) despite
+        24/392 defective industrial candidate slots, and lifted Liver CT ($60.58 \to 65.13\,\%$, residual alone
+        65.61\,\%). Conversely, it lowered I-AUROC on HeadCT ($94.70 \to 92.88\,\%$), BrainMRI ($93.56 \to 87.02\,\%$),
+        Br35H ($94.86 \to 91.04\,\%$) and KolektorSDD ($97.23 \to 90.42\,\%$). Complete pool auditing
+        (\tabref{tab:contamination}) rules out contamination: all 8 selected references on all four sets are normal (0
+        of 8 defective), whereas the mid-layer residual alone scores far worse (74.11--83.36\,\%) than the $k = 0$ head;
+        duplicate normal brain scans in the candidate pool (\figref{fig:tdrefs}, where \texttt{Ref.~1, 3, 4} repeat the
+        same T2 slice) offer a plausible factor on BrainMRI, while KolektorSDD's cause remains open. At pixel level,
+        SubspaceAD's batch PCA led industrial core sets (98.11 vs.\ 96.66\,\%) but dropped across the seven medical
+        pixel sets (79.95 vs.\ 90.61\,\%, and 77.08 vs.\ 89.55\,\% on the six lesion-only sets where all candidates are
+        defective).
+\end{description}
 
 \section{Limitations}
 \label{sec:limits}
 
-\begin{itemize}
-  \item \textbf{Variation between training runs.} The benchmark tables show one training run of \OurModel{}, which is the
-        best of three at image level. The mean of the three runs is 0.2 to 0.3 points lower with good photos and
-        1.15 points lower without them (\secref{sec:seeds}). On the extended and medical sets only one run was measured,
-        so small differences there should not be trusted.
-  \item \textbf{No image-level gain from our training once the add-on is used.} The add-on reaches the same image AUROC on the original
-        AnomalyVFM (\secref{sec:ablation}). A likely reason is that in training the good photo is a changed copy of the
-        photo itself or its clean twin, while at test time it shows another part.
-  \item \textbf{Maps.} \OurModel{}'s anomaly maps remain behind SubspaceAD's in the few-shot setting. With one good photo
-        the mean AUPRO on the core industrial sets is \val{AUPRO@30|fs1|V1|Industrial, core (6)}\,\% against
-        \val{AUPRO@30|fs1|SubspaceAD|Industrial, core (6)}\,\%.
-  \item \textbf{One good photo can mislead the add-on.} If the good parts of a product differ in pose or print, a single
-        photo does not show everything that is normal, and good parts get high scores. On MVTec AD \emph{capsule} the image AUROC
-        falls from \val{CLS|k0|capsule} to \val{CLS|k1|capsule}\,\% with one photo and recovers with four.
-  \item \textbf{Missing or moved parts.} Nearest-patch comparison finds a good match for every patch that is present, so
-        it can miss a part that is absent or in the wrong place.
-  \item \textbf{Scope of the reproductions.} SubspaceAD was re-implemented by our team; AnomalyVFM's paper
-        configuration could not be reproduced exactly, because the paper's synthetic images are not among the
-        released files.
-  \item \textbf{Compute.} All work ran on free cloud GPUs, which limited the number of training runs.
-\end{itemize}
+\tabref{tab:limitations} states every remaining Term-1 limitation, its measured effect on interpretation and its linked
+Term-2 mitigation, reflecting the completed selection, ablation, three-seed, profiling and transductive pool audits.
+
+\begin{table}[p]
+  \centering
+  \scriptsize
+  \caption[Structured live limitations, effects on interpretation, and Term-2 mitigations]{Live first-term limitations after completing pre-registered add-on selection, controlled ablations, three-seed training, contamination auditing and single-T4 profiling, with measured effects and linked Term-2 tasks (\secref{sec:plan}).}
+  \label{tab:limitations}
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{3.85cm}>{\raggedright\arraybackslash}p{4.05cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Limitation & Verified Evidence / Scope & Effect on Interpretation & Term-2 Mitigation \\
+    \midrule
+    \textbf{Historical exposure \& non-selection $k=1$ drop} & Final add-on selected on MVTec AD + VisA only, but MPDD/BTAD were inspected in earlier development; add-on lowers 4 non-selection sets at $k=1$ ($94.59 \to 94.31\,\%$). & Core 6-set results still carry historical design exposure; fixed $\lambda=4$ does not help at $k=1$ on every new product. & Evaluate strictly untouched benchmarks (Real-IAD, MVTec AD~2) with zero test-set tuning; test adaptive $k$-aware weighting (Fresh benchmarks and reference robustness). \\
+    \addlinespace[2.2pt]
+    \textbf{Training-seed spread \& untested medical seeds} & Benchmark tables report seed~12 (strongest of 3): 3-seed mean is 0.2--0.3\,pp lower at $k\ge 1$ and 1.15\,pp lower at $k=0$ (93.18\,\%); medical/extended sets ran seed~12 only. & Zero-shot parity with AnomalyVFM is not seed-stable (1/3); small differences on medical/extended sets remain single-seed. & Diagnose seed sensitivity in synthetic fine-tuning and report multi-seed summaries on new benchmarks (Localisation and multi-view training; Fresh benchmarks). \\
+    \addlinespace[2.2pt]
+    \textbf{Unproven image gain from retraining with add-on; weak maps} & Mean I-AUROC over $k \in \{1,2,4\}$ with the same add-on. Ref 95.77 vs.\ original 95.76\,\% ($+0.02$\,pp, CI $[-0.07, +0.10]$\,pp; $-0.08$\,pp at $k=1$). At $k=1$, Ref trails SubspaceAD by 21.45\,pp on BTAD AUPRO@30 and 6.69\,pp on VisA P-AP (10.67\,pp at $k=4$). & CI crossing zero establishes neither superiority nor equivalence; \OurModel{} ($k=1$) beats released AnomalyVFM ($k=0$) in 48/49 classes on AUPRO@30, yet still trails SubspaceAD's localisation precision. & Fuse multi-scale mid-layer residuals into a higher-resolution map head or hybrid RADIO/SubspaceAD branch (Localisation and multi-view training; Grounded explanations). \\
+    \addlinespace[2.2pt]
+    \textbf{Single-reference sensitivity \& training-twin gap} & At $k=1$, \texttt{capsule} drops $95.65 \to 81.11\,\%$ (97.45\,\% at $k=4$) and \texttt{bracket\_white} $86.67 \to 75.89\,\%$ (85.15\,\% at $k=4$, still $-1.52$\,pp below $k=0$); training used augmented 2D twins rather than distinct parts. & One reference cannot span pose/print diversity under $\lambda=4$, and twin-only training limits invariance to real 3D parallax/highlights. & Train with distinct multi-view normal pairs and add outlier-trimmed reference aggregation (Localisation and multi-view training; Fresh benchmarks). \\
+    \addlinespace[2.2pt]
+    \textbf{Position-free blind spot \& MAD suppression} & Nearest-patch matching ignores coordinates; on missing \texttt{transistor}, raw $s$ is high everywhere (0.291/0.265 vs.\ 0.080 normal), so MAD $z$ drops AUROC $94.92 \to 69.79\,\%$. & Absent, swapped or misplaced components can escape both coordinate-free patch matching and per-image MAD normalisation. & Add position-aware spatial comparison and raw-vs.-MAD gating; evaluate on MVTec LOCO (Structural defects). \\
+    \addlinespace[2.2pt]
+    \textbf{Missing brain $D_{\mathrm{train}}$, duplicate draws \& KSDD drop} & Brain sets lack $D_{\mathrm{train}}$; 16/531 industrial draws repeat an image; KolektorSDD transductive drops $97.23 \to 90.42\,\%$ despite 0/8 defective references (residual AUROC 74.11\,\%). & Few-shot medical evidence rests on Liver CT alone; nominal 2-shot lists can hold one unique image; KolektorSDD transductive drop remains unexplained. & Deduplicate reference draws, diagnose KolektorSDD residual failure and gate transductive add-on (Fresh benchmarks and reference robustness; Calibrated pass/fail decisions). \\
+    \addlinespace[2.2pt]
+    \textbf{Precision/runtime parity \& protocol bounds} & AdaptCLIP \& MRAD timed in FP32 vs.\ FP16 autocast for Ref/SubspaceAD; SubspaceAD is team re-implementation (saved maps from \texttt{R-standard-draws} vs.\ \texttt{ownkey} table); AnomalyVFM's 10k paper set is unreleased; \figref{fig:compareblock} disables $c=0$ via the $k=0$ bypass rather than a separate fixed-$k$ run. & FP32 timings overstate AdaptCLIP/MRAD latency relative to FP16; visual SubspaceAD maps come from an earlier rotation key; \figref{fig:compareblock} reflects the mathematically equivalent \texttt{bank=None} bypass (retrained no-block maps are in \tabref{tab:ablationmaps}). & Benchmark FP16-matched latency for all baselines, align final map keys and build tested live demo (Fresh benchmarks and reference robustness; Inspection demo). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\FloatBarrier
 
 \section{Second-Term Plan}
 \label{sec:plan}
 
-The second term turns the detector into a usable inspection tool and tests it more widely.
-\begin{enumerate}
-  \item \textbf{Explanations in words.} Multimodal large language models can describe a defect in text, as in
-        AnomalyGPT~\cite{gu2024anomalygpt}, and MMAD~\cite{jiang2025mmad} provides a benchmark for them in industrial
-        inspection. We will feed our anomaly map and score to such a model and check whether its explanation follows
-        the evidence.
-  \item \textbf{New test sets.} We will add Real-IAD~\cite{wang2024realiad} (large and multi-view), MVTec AD~2
-        \cite{heckler2026mvtecad2} (harder, more realistic scenes) and MVTec LOCO~\cite{bergmann2022loco} (logical
-        defects such as missing or misplaced parts) to the benchmark.
-  \item \textbf{Calibrated pass/fail decisions.} A factory needs a threshold, not a ranking. We will choose thresholds
-        with a statistical guarantee on the false-rejection rate, using conformal
-        prediction~\cite{angelopoulos2021conformal} on a few normal photos.
-  \item \textbf{Structural defects.} Nearest-patch comparison cannot see a part that is missing or moved, because every
-        remaining patch still has a good match. We will test comparisons that keep position, and evaluate on MVTec
-        LOCO.
-  \item \textbf{Robustness to poor reference photos.} We will measure how results change when good photos are
-        rotated, differently lit or slightly defective, and make the model robust to it.
-  \item \textbf{A demonstration application.} A simple application will take a test photo and optional good photos
-        and show the score, the map, the pass/fail decision and the explanation.
+Having completed the first-term selection, ablation, multi-seed, contamination and single-T4 profiling studies, the
+second term focuses directly on closing our remaining technical gaps---localisation quality, structural defects and
+reference robustness---before building calibrated decisions, grounded explanations and the final inspection
+application. \tabref{tab:term2plan} links all six planned tasks directly to the live limitations in
+\tabref{tab:limitations}, with proposed targets and proposed team-role assignments across 14 relative weeks;
+\figref{fig:gantt} shows the ordered schedule and dependencies.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption[Second-term execution plan linked to live limitations]{Dependency-ordered Term-2 plan (completed Term-1 studies removed from backlog). Acceptance thresholds are \emph{proposed targets} rather than achieved results; owners represent proposed team-role assignments over weeks W1--W14.}
+  \label{tab:term2plan}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.85cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.95cm}@{}}
+    \toprule
+    Planned Task & Method \& Issues Addressed & Datasets & Proposed Target / Acceptance & Proposed Owner (Weeks) \\
+    \midrule
+    \textbf{Localisation and multi-view training} & Multi-scale mid-layer residual fusion and training with distinct multi-view normal pairs instead of 2D twins alone; addresses training-seed variation, weak localisation and single-reference view sensitivity. & BTAD, VisA, MVTec AD & Close $\ge 50$\,\% of BTAD AUPRO@30 and VisA P-AP gap to SubspaceAD without losing $>0.5$\,pp I-AUROC; report 3-seed mean$\pm$SD. & Ahmed Tamer \& Anwar M.\ (W1--W5) \\
+    \addlinespace[1.5pt]
+    \textbf{Structural defects} & Add position-aware spatial consistency and raw-vs.-MAD gating; addresses missing or displaced parts and loss of spatial information under coordinate-free matching. & MVTec LOCO~\cite{bergmann2022loco}, MVTec AD (\texttt{transistor}) & Report baseline vs.\ spatial module on MVTec LOCO logical anomalies; lift \texttt{transistor} $k=1$ I-AUROC above 94\,\% without hurting texture sets. & Anwar M.\ \& Ahmed Tamer (W3--W7) \\
+    \addlinespace[1.5pt]
+    \textbf{Fresh benchmarks and reference robustness} & Untouched test evaluation, trimmed reference aggregation, KolektorSDD diagnosis, draw deduplication, FP16-matched timing and 10--50\,\% bad-reference stress tests; addresses prior exposure, reference pose, candidate/draw failures and protocol comparability. & Real-IAD~\cite{wang2024realiad}, MVTec AD~2~\cite{heckler2026mvtecad2}, KolektorSDD & Zero hyperparameter tuning on test splits; degrade $< 2$\,pp under 25\,\% corrupted references; diagnose KolektorSDD; matched FP16 timing table. & Ahmed Ayman \& Ezz Eldien (W4--W8) \\
+    \addlinespace[1.5pt]
+    \textbf{Calibrated pass/fail decisions} & Split conformal prediction~\cite{angelopoulos2021conformal} on normal calibration pools with exchangeability checks; addresses earlier exposure and limitations of available calibration or normal data. & MVTec AD, VisA, Real-IAD (normal cal.\ splits) & Empirical false-rejection rate within $\alpha \pm 2$\,pp at target $\alpha \in \{0.01, 0.05\}$ when exchangeability holds; explicit warning when violated. & Bassel Ali (W6--W10) \\
+    \addlinespace[1.5pt]
+    \textbf{Grounded explanations} & Feed calibrated score, thresholded map contour and reference crops to an MLLM (AnomalyGPT-style~\cite{gu2024anomalygpt}) and verify grounding against map evidence; addresses evidence from imperfect localisation maps. & MMAD~\cite{jiang2025mmad} & Measurable faithfulness check: explanation localisation and defect-type accuracy vs.\ ungrounded VLM baseline on MMAD. & Anwar M.\ \& Bassel Ali (W8--W12) \\
+    \addlinespace[1.5pt]
+    \textbf{Inspection demo} & Local/web inference application integrating detector, map overlay, optional conformal gate and grounded explanations; addresses comparable timing, evaluation constraints and live performance. & Live upload + curated test suite & Satisfy all six demonstration acceptance requirements listed below. & Whole team (W10--W14) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\FloatBarrier
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.58\textwidth}{!}{\input{diagrams/gantt_term2}}
+  \caption[Second-term ordered Gantt chart with dependencies]{Ordered 14-week second-term schedule showing planned deliverables and dashed dependency links from localisation and structural upgrades through fresh benchmarks and calibration to grounded explanations and the demo.}
+  \label{fig:gantt}
+\end{figure}
+
+\paragraph{Demonstration application requirements.} The Term-2 inspection demo will be tested against six concrete
+requirements:
+\begin{enumerate}[itemsep=0pt,topsep=0pt,parsep=0pt]
+  \item \textbf{Inputs and modes:} accept query $x$ in zero-shot ($k = 0$), few-shot ($k \in \{1, 2, 4, \dots\}$
+        verified references) or transductive mode ($m = 8$ eligible candidates excluding $x$: $\ge 9$ images in one
+        batch, or $\ge 8$ other candidates for a separate query).
+  \item \textbf{Deterministic outputs:} display score $a(x)$, map $M(x)$ overlaid on $x$ with colour bar, high-score
+        contour and optional map-grounded text explanation.
+  \item \textbf{Optional calibrated pass/fail gate:} show a pass/fail/review badge only with a user-supplied normal
+        calibration pool for conformal thresholding; otherwise label scores explicitly as uncalibrated rankings.
+  \item \textbf{Latency target:} steady-state single-query inference $\le 250$\,ms on one T4 GPU (met at
+        145--208\,ms in \tabref{tab:cost}; keep within budget after upgrades, excluding cached reference encoding).
+  \item \textbf{Invalid-reference guard:} reject unreadable files, mismatched modalities/dimensions and duplicate
+        references, and warn on high-variance or out-of-distribution pools via pairwise residual checks.
+  \item \textbf{Failure reporting:} surface clear errors and warnings for out-of-memory failures, fewer than $m = 8$
+        eligible candidates after excluding $x$ ($< 9$ in one batch) or poor reference consistency.
 \end{enumerate}
 
 \section{Conclusion}
 
-In the first term we reproduced four recent zero- and few-shot anomaly detectors, built a benchmark that scores them
-on equal terms, and extended AnomalyVFM into \OurModel{}, one model that works without good photos and improves with
-them. The second term will make its decisions calibrated and explainable, test it on harder data, and put it in a
-working application.
+In Term~1 we reproduced four zero- and few-shot detectors, built a unified 18-dataset benchmark with paired bootstrap
+intervals and single-T4 profiling, quantified five protocol pitfalls and extended AnomalyVFM into \OurModel{}.
+Pre-registered add-on selection, controlled ablations, three-seed training and transductive audits show
+where each gain arises: the training-free add-on drives stable few-shot image leads, \OurModel{} ($k = 1$) improves
+pixel maps over released AnomalyVFM ($k = 0$), and SubspaceAD leads few-shot localisation. Term~2 closes that
+localisation and structural gap, evaluates untouched benchmarks, adds conformal thresholds and grounded explanations,
+and delivers a tested inspection demo.
