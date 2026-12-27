@@ -6,111 +6,142 @@
 \label{sec:general}
 
 Visual inspection decides whether a manufactured part may be shipped. A scratch on a bottle neck, a bent pin on a
-transistor or a missing screw must be found before the part reaches a customer. Human inspectors are slow, get tired
-and do not always agree with each other, so factories increasingly use cameras and software for this task.
-
-The software problem is harder than it looks, because defects are \emph{rare} and \emph{varied}. A production line
-may make thousands of good parts for every defective one, and the next defect may look like nothing seen before.
-Collecting and labelling enough defective photos to train an ordinary classifier is therefore expensive, and often
-impossible for a new product. For this reason most work in the field treats inspection as \textbf{anomaly
-detection}: the system learns what \emph{normal} looks like and flags whatever deviates from it. For every test photo
-an anomaly detector gives two outputs:
-\begin{itemize}
-  \item an \textbf{anomaly score}, one number that says how likely the whole photo is to show a defect (used to accept
-        or reject the part); and
-  \item an \textbf{anomaly map}, one value per pixel that says \emph{where} the defect is (used to explain the decision
-        and to measure localisation).
-\end{itemize}
-
-Classical methods such as PatchCore~\cite{roth2022patchcore} and PaDiM~\cite{defard2020padim} need a few hundred
-normal photos of each product. Since 2023 a new family of methods has appeared that builds on \textbf{vision
-foundation models}: very large networks such as CLIP~\cite{radford2021clip}, DINOv2~\cite{oquab2023dinov2} and
-RADIO~\cite{ranzinger2024amradio,heinrich2024radiov25}, pre-trained on hundreds of millions of images. Their features
-are general enough that a detector can work on a product it has never been trained on, given no normal photo or only
-a handful of them. This report is about these methods.
-
-\section{Three Settings}
-\label{sec:settings}
-
-Throughout this report we compare methods in three settings, shown in \figref{fig:settings}. They differ only in what
-the method may see of the product under test.
+transistor or a missing screw must be found before the part reaches a customer. \figref{fig:realdefects} shows how
+these inspection problems vary across products and includes a medical example for comparison. Human inspectors are
+slow, get tired and do not always agree with each other, so factories increasingly use cameras and software for this
+task.
 
 \begin{figure}[t]
   \centering
-  \input{diagrams/settings}
-  \caption[The three settings of this report]{The three settings of this report. In every setting the method returns an anomaly score and an anomaly
-           map for each test photo; the settings differ only in what else it may see of the tested product.}
+  \includegraphics[width=\textwidth]{figures/fig_1_1_defects.pdf}
+  \caption[Representative normal and defective examples across datasets]{Representative normal and defective samples showing four industrial examples from three datasets plus one medical example (left to right: MVTec AD \texttt{bottle}, MVTec AD \texttt{transistor}, VisA \texttt{pcb1}, MPDD \texttt{bracket\_brown}, and BMAD \texttt{Liver CT}). Top row: normal controls. Middle row: defective test images with ground-truth pixel-mask contours (green) and zoom windows. Bottom row: magnified defect regions.}
+  \label{fig:realdefects}
+\end{figure}
+
+The software problem is harder than it looks, because defects are \emph{rare} and \emph{varied}. A production line may
+make thousands of good parts for every defective one, and the next defect may look like nothing seen before. Collecting
+and labelling enough defective images to train an ordinary classifier is therefore expensive, and often impossible for
+a new product. For this reason most work in the field treats inspection as \textbf{anomaly detection}: the system
+learns what \emph{normal} looks like and flags whatever deviates from it. For every query image $x$, an anomaly
+detector gives two outputs:
+\begin{itemize}
+  \item an \textbf{image-level anomaly score} $a(x) \in \mathbb{R}$, one number saying how likely the whole image is to
+        contain a defect (used to accept or reject the part); and
+  \item a \textbf{pixel-level anomaly map} $M(x) \in \mathbb{R}^{H \times W}$, one value per pixel saying \emph{where}
+        the defect is (used to explain the decision and measure localisation).
+\end{itemize}
+
+Classical methods such as PatchCore~\cite{roth2022patchcore} and PaDiM~\cite{defard2020padim} need a few hundred normal
+images of each product. Since 2023 a new family of methods has appeared that builds on \textbf{vision foundation
+models} (VFMs): very large networks such as CLIP~\cite{radford2021clip}, DINOv2~\cite{oquab2023dinov2} and
+RADIO~\cite{ranzinger2024amradio,heinrich2024radiov25}, pre-trained on hundreds of millions of images. Their features
+are general enough that a detector can work on a product it has never been trained on, given no normal image or only a
+handful of them. This report is about these methods.
+
+\section{Notation and Three Evaluation Settings}
+\label{sec:settings}
+
+To keep terminology and notation consistent across Chapters~\ref{ch:background}--\ref{ch:conclusions}, we define the
+data pools once here for a given product class (or medical modality): $D_{\mathrm{train}}$ is the pool of verified
+normal training images when a dataset provides a training split; $\mathcal{R}_k \subset D_{\mathrm{train}}$ is a set of
+$k$ \textbf{reference images}---verified normal images of the same class supplied at inference time (we reserve
+``reference images'' strictly for this role and ``normal'' for the ground-truth class); and $D_{\mathrm{test}}$ is the
+unlabelled test set of query images $x \in D_{\mathrm{test}}$, whose ground-truth image labels $y \in \{0, 1\}$ and
+binary masks $Y \in \{0, 1\}^{H \times W}$ are hidden from the model and used only for evaluation. In the transductive
+setting, the detector instead inspects $D_{\mathrm{test}} \setminus \{x\}$ or selects $m$ unverified \textbf{candidate
+reference images} from it ($m = 8$ for our model). Throughout, $a(x)$ denotes the scalar image score, $M(x)$ the pixel
+anomaly map, $s_i$ the compare-block nearest-patch cosine residual, and $\rho_i$ the intermediate-layer residual in
+\chapref{ch:methods}.
+
+We compare methods in three settings, illustrated on the same real query image in \figref{fig:settings}; they differ
+only in what the model may see of the product under test:
+\begin{description}[style=nextline]
+  \item[Zero-shot ($k = 0$)] The method sees only the query image $x$. It may have been trained beforehand on
+        \emph{other} data---another dataset (AdaptCLIP and MRAD train on MVTec AD to test on VisA and the other way
+        round) or synthetic images (AnomalyVFM)---but receives nothing from the tested product.
+  \item[Few-shot ($k = 1, 2, 4$)] The method also receives $k$ verified reference images
+        $\mathcal{R}_k \subset D_{\mathrm{train}}$ of the same product. Which reference images are drawn matters, so
+        every few-shot result is averaged over three fixed random draws (seeds 10, 20 and 30).
+  \item[Transductive ($m$ candidates or full batch)] No verified reference image is given, but the method may look at
+        the unlabelled test batch $D_{\mathrm{test}}$ at once. Most industrial test images are normal, so they can
+        stand in for reference images, though unknown defective images or low-diversity candidates in the batch can
+        degrade scoring.
+\end{description}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_1_2_settings.pdf}
+  \caption[Three evaluation settings illustrated on the same real query]{The three evaluation settings on the same defective query (\texttt{MVTec AD bottle/broken\_small/000}). Left (blue): inputs visible at inference time---query $x$ alone ($k = 0$), query plus $k$ verified reference images from \texttt{train/good} (seed~10), or query plus an unlabelled mixed test batch. Centre (orange): outputs $a(x)$ and $M(x)$. Right (grey): hidden ground-truth label $y$ and mask $Y$, used only for evaluation.}
   \label{fig:settings}
 \end{figure}
 
-\begin{description}[style=nextline]
-  \item[Zero-shot] The method sees only the test photo. It may have been trained, but only on \emph{other} data:
-        another dataset (AdaptCLIP and MRAD train on MVTec AD to test on VisA and the other way round) or synthetic
-        pictures (AnomalyVFM). Nothing of the tested product is used.
-  \item[Few-shot] The method also receives $k$ normal photos of the same product, which we call \emph{good photos}
-        (or reference images). We use $k = 1, 2, 4$, as most papers do. Which good photos are given matters, so every
-        few-shot result is the mean over three fixed random draws.
-  \item[Transductive] No good photo is given, but the method may look at all the \emph{unlabelled} test photos of
-        the product at once. Most of them are normal, so they can stand in for good photos, but some are defective
-        and nobody says which.
-\end{description}
-
-\section{Motivation and Scope}
+\section{Motivation, Research Questions and Scope}
 \label{sec:motivation}
 
-At the start of this project we wanted to know which recent method is best in each setting. The published tables do
-not answer this question. Each paper uses its own evaluation code, its own copy of the test images, its own image
-size and sometimes its own definition of a metric. We found concrete cases in our own runs (\chapref{ch:bench}):
-the metric that one paper calls ``AP'' is computed differently from the ``AP'' of another; the region-based metric
-AUPRO moves by about 17 points on two medical datasets when the anomaly maps are scored at a different resolution;
-and one dataset (KolektorSDD) is tested on whole images by some methods and on cut strips by others. Numbers from
-different papers can therefore differ for reasons that have nothing to do with the methods themselves.
+Consider a routine factory changeover: a line switches to a new bracket or circuit-board variant. On day one, engineers
+have no catalogue of defective parts and at most a few conforming first-article parts; waiting to collect hundreds of
+labelled samples delays inspection. Vision foundation models promise immediate zero-shot inspection on day one and
+steady improvement as $k = 1$ to $4$ verified reference images become available.
 
-The scope of this first term is:
-\begin{enumerate}
-  \item to \textbf{reproduce} four recent methods: AdaptCLIP~\cite{gao2026adaptclip} (AAAI~2026),
-        AnomalyVFM~\cite{fucka2026anomalyvfm} (CVPR~2026), MRAD~\cite{xu2026mrad} (ICLR~2026) and
-        SubspaceAD~\cite{lendering2026subspacead} (CVPR~2026);
-  \item to build \textbf{one benchmark} in which all of them are scored by the same code on the same 18 test datasets
-        (8 industrial, 10 medical), with the same few-shot good photos, and to test which differences are larger than
-        chance; and
-  \item to \textbf{improve} the strongest zero-shot model so that it can also use good photos, and to measure the
-        improvement inside the same benchmark.
-\end{enumerate}
-Training on the tested product itself (``full-shot'' methods), explaining defects in words and deploying a working
-system are outside this term's scope; \chapref{ch:conclusions} plans them for the second term.
+Yet published tables cannot tell an engineer which detector to deploy. Each paper uses its own evaluation code, test
+copies, scoring resolution and few-shot draws, without paired uncertainty (\secref{sec:notcomparable}). We therefore
+built one controlled benchmark to answer three research questions (answered in \secref{sec:concl}):
+\begin{description}[style=nextline]
+  \item[Detector rankings across datasets and metrics] Under a common evaluation protocol, how do zero-shot and
+        few-shot detector rankings vary across datasets and between image-level detection and pixel-level localisation?
+  \item[From zero-shot to few-shot detection] Can one checkpoint maintain zero-shot performance at $k = 0$ and improve
+        both detection and localisation as it receives $k \ge 1$ verified reference images?
+  \item[Using unlabelled test images as references] Without verified reference images, when does selecting candidate
+        references from an unlabelled test batch help or hurt compared with zero-shot inference?
+\end{description}
+
+The scope of this first term is: (1)~to \textbf{reproduce} four peer-reviewed 2026 methods---AdaptCLIP~\cite{gao2026adaptclip}
+(AAAI~2026), AnomalyVFM~\cite{fucka2026anomalyvfm} (CVPR~2026), MRAD~\cite{xu2026mrad} (ICLR~2026) and
+SubspaceAD~\cite{lendering2026subspacead} (CVPR~2026); (2)~to evaluate all four in \textbf{one benchmark} over 18
+public datasets (8 industrial as primary domain, 10 medical as cross-domain stress test) with shared draws and paired
+bootstrap intervals; and (3)~to \textbf{extend} the strongest zero-shot model into \OurModel{} so one checkpoint uses
+reference images, test every component via controlled ablations and multi-seed training, and measure single-GPU
+inference cost. Stronger localisation heads, structural-defect comparison, untouched external benchmarks, calibrated
+pass/fail thresholds, text explanations and a working inspection application are planned for the second term
+(\secref{sec:plan}).
 
 \section{Contributions}
 \label{sec:contributions}
 
 \begin{enumerate}
-  \item \textbf{Reproductions.} We ran AdaptCLIP, AnomalyVFM and MRAD from their official code, and SubspaceAD as
-        our own notebook implementation of the same mathematics, on free cloud GPUs, and compared the results with
-        the papers. Each comparison is recorded with its run and is summarised in
-        \secref{sec:repro}.
-  \item \textbf{A unified benchmark.} One evaluator computes 14 metrics, each tested against a reference
-        implementation. All methods are scored on fixed lists of test images and masks, with the same few-shot good
-        photos, and each comparison carries a paired bootstrap confidence interval.
-  \item \textbf{\OurModel{}, our enhanced model.} We added a small \emph{compare block} to AnomalyVFM so that one model
-        handles $k = 0$ to many good photos, and a training-free \emph{residual add-on} that makes the image score
-        use the comparison. With one good photo, \OurModel{} with the add-on reaches a mean image AUROC of
-        \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% on the six core industrial datasets, against
-        \val{I-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\% for AdaptCLIP and
-        \val{I-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\% for SubspaceAD. Its maps, however, stay behind
-        SubspaceAD's.
-  \item \textbf{Findings that matter for any comparison:} why some recorded metrics cannot be compared across
-        papers, how the scoring resolution changes AUPRO, and where using test photos as references helps and where
-        it hurts.
-  \item \textbf{An honest record of what failed.} Every enhancement experiment had a rule written before it ran.
-        All of them, failures included, are listed with their outcome in \secref{sec:experiments}.
+  \item \textbf{Audited reproductions.} We ran AdaptCLIP, AnomalyVFM and MRAD from their pinned official code, and
+        implemented SubspaceAD's mathematics in notebooks, recording exact differences against each paper
+        (\secref{sec:repro}).
+  \item \textbf{A unified 18-dataset, 14-metric benchmark with cost profiling.} One reference-tested evaluator (current
+        version~1.3.1; historical rows preserve versions~1.2.0--1.3.1 with identical metric definitions) scores all
+        methods on canonical test lists, shared reference draws (seeds 10, 20, 30), paired bootstrap 95\,\% confidence
+        intervals and controlled single-T4 inference timing (\secref{sec:benchmark}, \secref{sec:stats} and
+        \secref{sec:cost}).
+  \item \textbf{\OurModel{} with a training-free layer-18 residual add-on and controlled ablations.} We added a
+        zero-initialised compare block to AnomalyVFM so one checkpoint spans $k = 0$, $k \ge 1$ reference images and
+        $m = 8$ transductive candidates, paired with a training-free residual add-on whose settings were re-selected on
+        MVTec AD and VisA only. Across the six core industrial sets, \OurModel{} with the add-on reaches
+        \valsd{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% ($k = 1$) and
+        \valsd{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% ($k = 4$) I-AUROC---ahead of AdaptCLIP and SubspaceAD
+        across all three training seeds---while controlled ablations establish that the add-on provides the image-level
+        gain even on unmodified AnomalyVFM and our compare-block training improves pixel maps (\secref{sec:ablation}
+        and \secref{sec:seeds}).
+  \item \textbf{Quantified evaluation-protocol findings (\secref{sec:findings}):}
+        \begin{itemize}[itemsep=1pt,topsep=2pt]
+          \item AdaptCLIP's trapezoidal ``AP'' lies up to 3.5\,pp below exact sklearn AP on identical scores (MPDD \texttt{connector}).
+          \item Scoring identical maps at 256 vs.\ 518\,px shifts AdaptCLIP AUPRO@30 by $+17.1$\,pp (Kvasir) and $+17.6$\,pp (TN3K) with $<0.1$\,pp P-AUROC change, and shifts pooled MRAD-FT AUPRO@30 on 16 Kvasir images by $+7.17$\,pp ($-0.01$\,pp P-AUROC).
+          \item On identical 256\,px MVTec AD maps from our MRAD-FT run, MRAD's 200-step threshold grid scores 73.15\,\% PRO@30 versus 87.08\,\% exact AUPRO@30 ($+13.93$\,pp).
+          \item Bilinear resizing of KolektorSDD masks to 96\,px erases 2 of 52 defects, flipping both image labels from defective to normal.
+          \item With-replacement sampling repeats reference images in 16 of 531 industrial draw groups (16 of 540 including Liver CT), so a nominal 2-shot draw can contain only one distinct reference image.
+        \end{itemize}
 \end{enumerate}
 
 \section{Organisation of the Report}
 \label{sec:organisation}
 
-\chapref{ch:background} explains how anomaly detection is measured, reviews the main families of methods and the
-datasets, and shows why published numbers cannot simply be put side by side. \chapref{ch:methods} explains the four
-reproduced methods and our enhanced model: the idea, the key equations, and which parts are trained or frozen.
-\chapref{ch:bench} describes the reproductions, the benchmark and its statistics, the results in the three settings,
-our enhancement experiments, further findings and the tools we used. \chapref{ch:conclusions} concludes and sets out
-the plan for the second term. Appendix~\ref{app:tables} gives the full result tables.
+\chapref{ch:background} explains how anomaly detection is measured, reviews the main families of methods and the 18
+datasets, and shows why published numbers cannot simply be put side by side. \chapref{ch:methods} summarises the four
+reproduced methods and details \OurModel{}. \chapref{ch:bench} reports the reproductions, unified benchmark,
+three-setting results, enhancement history, controlled ablations, multi-seed spread, protocol findings and test-time
+cost. \chapref{ch:conclusions} answers the three research questions, structures live limitations and sets out the second-term plan.
+Appendix~\ref{app:tables} gives the full result tables and per-class MVTec AD and VisA breakdowns.
