@@ -1,4 +1,11 @@
-"""Write the presentation deck (claude.ai Slides artifact files) from the thesis's generated data.
+"""[LEGACY / SUPERSEDED] Earlier 34-slide claude.ai web presentation generator.
+
+NOTE: The approved final 39-slide Black White Green PowerPoint defense presentation is built by
+thesis/presentation/build_bwg_deck.py and distributed via thesis/final-delivery/ on the private
+Hugging Face dataset (see thesis/presentation/README.md). This script is retained for historical
+reproducibility of the earlier web deck only.
+
+Write the presentation deck (claude.ai Slides artifact files) from the thesis's generated data.
 
 Why: the slides must say exactly what the thesis says. Every benchmark number comes from thesis/tables/values.tex
 (generated with the thesis tables from the benchmark files), reproduction numbers from the method READMEs' section 3
