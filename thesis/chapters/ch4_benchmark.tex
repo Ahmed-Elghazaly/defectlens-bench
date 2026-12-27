@@ -4,121 +4,146 @@
 
 \section{Introduction}
 
-In \chapref{ch:methods} we explained the four reproduced methods and \OurModel{}. In this chapter we first check that
-our runs of the four methods reproduce their papers (\secref{sec:repro}), then describe the unified benchmark
-(\secref{sec:benchmark}) and its statistics (\secref{sec:stats}), and present the results in the three settings
-(\secref{sec:results}). We then summarise our enhancement experiments (\secref{sec:experiments}), measure what each
-part of \OurModel{} contributes (\secref{sec:ablation}) and how much its results vary between training runs
-(\secref{sec:seeds}), report findings that matter for any comparison of these methods (\secref{sec:findings}), and describe the tools and
-resources we used (\secref{sec:tools}). Numbers taken from a paper are marked ``reported''.
+In \chapref{ch:methods} we explained the four reproduced methods and \OurModel{}. Here we check that our runs
+reproduce each paper (\secref{sec:repro}), describe the unified benchmark (\secref{sec:benchmark}) and its statistical
+rules (\secref{sec:stats}), present quantitative and qualitative results across all three settings
+(\secref{sec:results}), review our enhancement history and exposure provenance (\secref{sec:experiments}), measure what
+each component contributes via controlled ablations (\secref{sec:ablation}) and across three training seeds
+(\secref{sec:seeds}), report five protocol findings (\secref{sec:findings}), and record controlled single-GPU test-time
+cost and resources (\secref{sec:cost}). Numbers taken from a paper are marked ``reported''.
 
 \section{Reproducing the Four Methods}
 \label{sec:repro}
 
-Before comparing methods we checked that we run each of them correctly. \tabref{tab:repro} compares our runs with the
-numbers reported by each paper. These are the methods' own evaluation numbers, recorded when the runs were made; the
-benchmark (from \secref{sec:benchmark} on) then re-scores everything with one evaluator.
+Before comparing methods under one evaluator, we checked each run under its own published evaluation code
+(\tabref{tab:repro}); from \secref{sec:benchmark} onward, the benchmark re-scores everything with one evaluator.
 
-\begin{table}[tbp]
+\begin{itemize}
+  \item \textbf{AdaptCLIP.} The authors' checkpoints match the paper within 0.2\,pp everywhere. Our own retraining
+        (seed~10) lands within 0.4\,pp on image AUROC except zero-shot MVTec AD ($-1.0$\,pp), with small bidirectional
+        pixel-AUPR shifts expected from single-seed GPU runs. Our benchmark uses our retrained model.
+  \item \textbf{AnomalyVFM.} Retraining with the released code recipe (DoRA rank~64, 1 decoder block, 200 steps on
+        28{,}203 FLUX pairs) matches the released checkpoint within 0.11\,pp on every MVTec AD and VisA mean. The
+        paper's text configuration (LoRA, 2 blocks, 500 steps) trails sharply at pixel level (MVTec AD P-AUROC
+        87.67 vs.\ 92.7\,\% reported), and paper Table~2 differs from the authors' released result files (MVTec AD
+        94.9 vs.\ 96.45\,\%). Our benchmark uses the verified released checkpoint.
+  \item \textbf{MRAD (audit of the VisA gap).} On MVTec AD, MRAD-FT matches the paper (92.42 vs.\ 92.3\,\%) while
+        MRAD-CLIP trails by $-1.67$\,pp (92.33 vs.\ 94.0\,\%). On reverse VisA, however, MRAD-FT falls $-3.33$\,pp
+        below the paper (82.17 vs.\ 85.5\,\%) while MRAD-CLIP is within $-0.85$\,pp (84.85 vs.\ 85.7\,\%).
+        \emph{Verified exclusions:} canonical VisA counts match exactly (2{,}162 images), the CLIP 336$\to$518\,px
+        backbone with \texttt{DPAM\_layer=24} passed an 8-image feature equivalence check (max diff $0.0$), MRAD-FT
+        P-AUROC matches the paper (95.88 vs.\ 95.9\,\%), and 3-seed FT+ with flip TTA remains at 82.55\,\%
+        ($-2.95$\,pp). \emph{Code differences and open causes:} pinned upstream code
+        (\texttt{CROVO1026/MRAD@1fedf0e6}) defaults to fusion weight $0.7$ rather than $0.5$ in the paper (raising
+        training-free MRAD-TF on VisA from 73.12 to 74.96\,\%, matching 75.0\,\% reported) and uses a constant learning
+        rate instead of cosine decay. Whether single-seed variance (seed~111, 1~epoch), the learning-rate schedule or
+        top-similarity masking quantiles ($0.80$ vs.\ $0.85$) explain the full $-3.33$\,pp FT gap remains open.
+  \item \textbf{SubspaceAD.} Our notebook re-implementation matches the official README within 0.05\,pp at $k = 4$ and
+        in batch mode; at $k = 1$, where reference choice dominates, our 5-seed mean is 1.26\,pp below the single-seed
+        README value on MVTec AD.
+\end{itemize}
+
+\section{The Unified Benchmark}
+\label{sec:benchmark}
+
+Each method runs in its own code; the benchmark collects each image's score and anomaly map and scores them all in one
+place. \figref{fig:protocol_diff} shows why this is necessary: changing only the scoring resolution or metric formula
+on identical saved predictions shifts reported accuracy by 3.5 to 17.6\,pp without touching a single model weight.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_4_2_protocol_diff.pdf}
+  \caption[Same predictions scored under two evaluation protocols]{Impact of protocol harmonisation on identical saved predictions and masks. (a)~AdaptCLIP scored at native $518\times518$ vs.\ unified $256\times256$ shifts AUPRO@30 by $+17.1$\,pp (Kvasir) and $+17.6$\,pp (TN3K) with $-0.1$\,pp P-AUROC change; on identical 256\,px MVTec AD maps from our MRAD-FT run (\texttt{stage1-models-ft-rerun}), MRAD's 200-step grid yields 73.15\,\% PRO@30 versus \val{AUPRO@30|zs|MRAD-FT|MVTec AD}\,\% exact AUPRO@30 ($+13.93$\,pp). (b)~Fixed inputs versus changed scoring rules.}
+  \label{fig:protocol_diff}
+\end{figure}
+
+\begin{table}[p]
   \centering
   \footnotesize
-  \caption[Reproduction of the four methods against their papers]{Reproduction of the four methods against their
-           papers (percent; each method's own evaluator, as recorded).}
+  \caption[Reproduction of the four methods against their papers]{Reproduction of the four methods against their papers (percent; each method's own evaluator, as recorded).}
   \label{tab:repro}
   \begin{subtable}{\textwidth}\centering
     \caption{AdaptCLIP, image AUROC / pixel AUPR, trained on one dataset and tested on the other.}
     \input{tables/repro_adaptclip}
   \end{subtable}\\[8pt]
   \begin{subtable}{\textwidth}\centering
-    \caption{AnomalyVFM (RADIO), zero-shot. ``Authors' result files'': the scores released with the code.}
+    \caption{AnomalyVFM (RADIO), zero-shot. ``Authors' result files'': scores released with the official repository.}
     \input{tables/repro_anomalyvfm}
   \end{subtable}\\[8pt]
   \begin{subtable}{\textwidth}\centering
-    \caption{MRAD, zero-shot (one training run, seed 111).}
+    \caption{MRAD, zero-shot (single training run, seed~111).}
     \input{tables/repro_mrad}
   \end{subtable}\\[8pt]
   \begin{subtable}{\textwidth}\centering
-    \caption{SubspaceAD, image AUROC; ours: mean $\pm$ SD over 5 seeds; official: the official README (one seed).}
+    \caption{SubspaceAD, image AUROC; ours: mean $\pm$ SD over 5 seeds (team notebook re-implementation); official: official README (1 seed).}
     \input{tables/repro_subspacead}
   \end{subtable}
 \end{table}
+\FloatBarrier
 
+Our harness locks five axes:
 \begin{itemize}
-  \item \textbf{AdaptCLIP.} The authors' released checkpoints reproduce the paper within 0.2 points in every row. Our
-        own retraining with the official recipe (one run, seed 10) lands within 0.4 points at image level, except the
-        VisA-trained model in zero-shot (1.0 point below), and differs on pixel AUPR in both directions. GPU training
-        is not bit-reproducible, so a single run can differ from another by this much. The benchmark uses our
-        retrained model.
-  \item \textbf{AnomalyVFM.} The released code is reproducible exactly: our retraining with it matches the released
-        checkpoint within 0.11 points on every MVTec AD and VisA mean. The paper's stated configuration on the
-        released data comes close at image level but falls far behind at pixel level (MVTec AD pixel AUROC 87.67
-        against 92.7 reported). The paper's Table~2 values also differ from the authors' own result files (MVTec AD
-        94.9 reported, 96.45 in the files), which the released checkpoint reproduces. The benchmark uses the released
-        checkpoint.
-  \item \textbf{MRAD.} MRAD-FT reproduces the paper on MVTec AD (92.42 against 92.3), but on VisA our runs are
-        lower (MRAD-FT 82.17 against 85.5; MRAD-CLIP 84.85 against 85.7), and MRAD-CLIP on MVTec AD is 1.7 points
-        lower. Each head was trained once.
-  \item \textbf{SubspaceAD.} Our implementation matches the official 4-shot and batch numbers within 0.05 points; the
-        gap is largest at 1-shot (1.26 points on MVTec AD), where the choice of the single good photo matters most.
+  \item \textbf{One verified evaluator (current version~1.3.1).} Computes all 14 metrics of \secref{sec:metrics} from
+        exact per-value counts, unit-tested against reference code (including exact continuous AUPRO@30). Historical
+        rows in \texttt{benchmark/summary.csv} keep their recorded \texttt{evaluator\_version} tags (versions
+        1.2.0--1.3.1, where 1.3.0 and 1.3.1 changed only non-numerical reason-column wording).
+  \item \textbf{One spatial format.} Every map $M(x)$ is resized to $256\times256$ (anti-aliased bilinear) and stored
+        in float16; masks $Y(x)$ use nearest neighbour; image scores $a(x)$ remain float64.
+  \item \textbf{One canonical test split and protocol flags.} Methods are scored on fixed test lists
+        (\tabref{tab:datasets}). Non-canonical splits (such as AdaptCLIP's 340-strip KolektorSDD run) are flagged
+        $^\ddagger$ and excluded from averages. Recorded image-only runs lacking saved maps carry $^\dagger$ (MRAD on
+        HeadCT, BrainMRI and Br35H). Five sets scored under non-standard conventions carry \S{} and are left out of
+        ``core'' means: KolektorSDD (399 whole images), DAGM~2007 (team split), Liver CT (masks) and Kvasir/TN3K for
+        AUPRO.
+  \item \textbf{One set of reference draws.} Few-shot runs ($k \in \{1, 2, 4\}$) share fixed reference lists
+        $\mathcal{R}_k \subset D_{\mathrm{train}}$ across seeds 10, 20 and 30 (from AdaptCLIP's recorded lists); sets
+        without $D_{\mathrm{train}}$ have no few-shot rows.
+  \item \textbf{Auxiliary training provenance and group means.} Each column is one fixed model except for the
+        cross-dataset swap: AdaptCLIP uses its MVTec-trained model everywhere except MVTec AD (VisA-trained), and MRAD
+        uses its VisA-trained memory/heads everywhere except VisA (MVTec-trained). Dataset scores are equal-weight
+        class means; group means average member datasets before rounding (averaging per draw first for few-shot, then
+        reporting mean $\pm$ SD across draws 10, 20, 30): \emph{Industrial, core (6)} = \{MVTec AD, VisA, MPDD, BTAD,
+        DTD-Synthetic, KolektorSDD2\}; \emph{Core excl.\ MVTec, VisA (4)} = \{MPDD, BTAD, DTD-Synthetic, KolektorSDD2\}
+        (the four core sets excluded from add-on selection); \emph{Strictly unexposed core (2)} =
+        \{DTD-Synthetic, KolektorSDD2\} (never inspected even in earlier development); \emph{Few-shot sets (8)} =
+        Industrial core (6) $\cup$ \{DAGM~2007\,\S, Liver CT\,\S\}; \emph{Medical, image-level (4)} = \{HeadCT,
+        BrainMRI, Br35H, Liver CT\,\S\}; and \emph{Medical, pixel-level (7)} = \{ISIC, CVC-ClinicDB, CVC-ColonDB,
+        Kvasir, Endo, TN3K, Liver CT\,\S\} (Kvasir, TN3K and Liver CT enter pixel AUROC/AP means, while Kvasir and
+        TN3K carry \S{} on AUPRO).
 \end{itemize}
 
-\section{The Unified Benchmark}
-\label{sec:benchmark}
-
-\figref{fig:pipeline} shows the benchmark. Each method runs with its own code; the benchmark only collects, for every
-test photo, the method's image score and anomaly map, and scores them all in one place.
-
-\begin{figure}[htbp]
-  \centering
-  \resizebox{\textwidth}{!}{\input{diagrams/pipeline}}
-  \caption[The benchmark pipeline]{The benchmark pipeline. Every method's per-image scores and maps are scored by one evaluator against one
-           set of test lists, labels and masks.}
-  \label{fig:pipeline}
-\end{figure}
-
-\paragraph{One evaluator.} The evaluator (version 1.3.1) computes the 14 metrics of \secref{sec:metrics}. Each metric
-is tested against a reference implementation. Where the methods' codes disagree, the evaluator follows one documented definition
-(for example, AUPRO is computed exactly on every distinct map value, not on a sampled threshold grid).
-
-\paragraph{One input format.} Every map is resized to $256\times256$ pixels (bilinear, anti-aliased when shrinking)
-and stored at 16-bit precision; masks are resized by nearest neighbour. Image scores are each method's own.
-
-\paragraph{One set of test data.} Every method is scored on one fixed list of test images, labels and masks per
-dataset (the counts of \tabref{tab:datasets}). Results on a different test set are marked and left out of averages (for example, AdaptCLIP's original KolektorSDD runs on 340 cut strips). Five sets are scored by
-the benchmark but not the way papers score them, so they are marked \S{} and left out of the ``core'' averages:
-KolektorSDD (the 399 whole images), DAGM (a team-made test split), Liver CT (scored with masks), and Kvasir and TN3K
-for AUPRO (see \secref{sec:findings}).
-
-\paragraph{One set of good photos.} Few-shot runs use the same \emph{standard draws} for every method: for $k = 1, 2,
-4$ and three seeds (10, 20, 30), fixed lists of normal training photos, taken from AdaptCLIP's recorded lists. Where
-no training split exists (HeadCT, BrainMRI, Br35H) no few-shot comparison is made.
-
-\paragraph{One model per column.} Each table column is one model. The only per-dataset choice is the cross-dataset
-protocol of \chapref{ch:methods}: AdaptCLIP's MVTec-trained model everywhere except on MVTec AD, where its
-VisA-trained model is used. A re-run with saved maps is preferred to a method's recorded image-only scores; cells
-filled from a recorded run are marked $^\dagger$.
-
-\section{Statistics}
+\section{Statistics and Significance Display Rule}
 \label{sec:stats}
 
-A difference between two methods on one dataset may be due to the particular test images. To measure this we use a
-\textbf{paired, stratified cluster bootstrap}~\cite{efron1994bootstrap}: the test images of each class are resampled
-with replacement ($B = 1000$ times), normal and defective images separately so that each class keeps its balance;
-both methods are scored on the same resample, and the 2.5th and 97.5th percentiles of the 1{,}000 differences give a
-95\,\% confidence interval. A difference is called \emph{significant} only when its interval excludes zero. For
-few-shot results the three draw seeds share one image resample, so the tested difference is the one the tables show
-(the mean over seeds); the interval covers image sampling only, while the variation between draws is the table's
-standard deviation. The variation between training runs of our model is measured separately (\secref{sec:seeds}).
-Pixel AUROC is tested in the same way.
+A difference between two methods on one dataset may reflect which test images were sampled. We therefore compute a
+\textbf{paired, stratified cluster bootstrap} ($B = 1{,}000$)~\cite{efron1994bootstrap}: within each class, normal and
+defective test images are resampled with replacement separately so class balance stays fixed, both models are scored on
+the same resample, and the 2.5th and 97.5th percentiles of the 1{,}000 paired differences form a 95\,\% confidence
+interval (CI). For few-shot results, all three draw seeds share each image resample so the interval tests the displayed
+3-draw mean. Pixel AUROC is tested identically via \texttt{BOOTSTRAP\_PIXEL.csv} (zero-shot and transductive).
 
-In every I-AUROC table, a \best{} marks the best cell of a row when it is significantly above every other method's cell
-in that row (variants of the same method do not block it). \tabref{tab:bootcounts} counts the comparisons.
+\paragraph{Three separate sources of uncertainty.} We keep three uncertainty axes distinct throughout this chapter:
+(1)~\textbf{test-image sampling uncertainty} (the 95\,\% paired bootstrap CI, conditional on fixed checkpoints and
+draws); (2)~\textbf{reference-draw spread} ($\pm$\,SD over standard draws 10, 20, 30 in the few-shot tables); and
+(3)~\textbf{training-seed spread} (measured directly for \OurModel{} across seeds 12, 13 and 14 on the six core sets
+in \secref{sec:seeds}; AdaptCLIP retrain, MRAD Stage-1 heads and the extended/medical sets remain single-seed).
 
-\begin{table}[htbp]
+\paragraph{Display rule for \best{} (cross-family significance, separate from all-variant leads).} Pairwise 95\,\% CI
+significance (\tabref{tab:bootcounts}: 432 computable pairs, 291 significant, excluding zero-shot MRAD-FT+ and
+MRAD-CLIP+ from the 696-row bootstrap ledger) is distinct from the table \best{} mark. In I-AUROC tables (and
+zero-shot / transductive P-AUROC tables), \best{} marks the highest canonical cell only when four checks hold together:
+(1)~canonical test-set parity, (2)~all required \emph{cross-family} rivals are present (same-family variants do not
+block the mark), (3)~every paired 95\,\% test-image bootstrap CI against required cross-family rivals excludes zero,
+\emph{and} (4)~the unrounded lead over every required cross-family rival is at least \textbf{0.10\,pp}. This cutoff
+prevents negligible ties such as DAGM~2007 (where \OurModel{} leads SubspaceAD by only 0.0120\,pp at $k = 1$ and
+0.0119\,pp at $k = 2$) from receiving \best{}. Crucially, \best{} denotes cross-family significance rather than a
+significant lead over every sibling variant: in \tabref{tab:zs}(a) Br35H marks MRAD-CLIP (98.09\,\%) because it exceeds
+every cross-family rival by $\ge 2.54$\,pp, even though same-family runner-up MRAD-FT scores 98.00\,\% (0.09\,pp lower).
+
+\begin{table}[H]
   \centering
   \footnotesize
-  \caption[Paired bootstrap comparisons of image AUROC]{Paired bootstrap comparisons of image AUROC between the methods of this report. ``Not computable'': pairs on
-           sets without normal test images, or without per-image scores on a canonical test set.}
+  \caption[Paired bootstrap comparisons of image AUROC]{Paired bootstrap comparisons of image AUROC across all included method and variant pairs under the selected add-on settings (excluding zero-shot MRAD-FT+ and MRAD-CLIP+ from the 696-row bootstrap ledger). ``Not computable'': lesion-only medical sets or missing canonical per-image score files.}
   \label{tab:bootcounts}
   \input{tables/bootstrap_counts}
 \end{table}
@@ -126,16 +151,14 @@ in that row (variants of the same method do not block it). \tabref{tab:bootcount
 \section{Results}
 \label{sec:results}
 
-\subsection{Zero-shot}
+\subsection{Zero-Shot (\texorpdfstring{$k = 0$}{k = 0})}
 
-\tabref{tab:zs} and \figref{fig:zsgroups} show the zero-shot results.
+\tabref{tab:zs} and \figref{fig:zsgroups} show how zero-shot rankings vary across datasets and metrics.
 
 \begin{table}[p]
   \centering
   \footnotesize
-  \caption[Zero-shot image and pixel AUROC]{Zero-shot results (percent). Bold: highest of the row; \best: significantly
-           above every other method; $^\dagger$: recorded run; \S: extended set (not in the core group). Medical sets
-           without normal test images have no image AUROC, and sets without masks no pixel AUROC.}
+  \caption[Zero-shot image and pixel AUROC]{Zero-shot results (percent). Bold: highest canonical value of the row; \best: significantly above every required cross-family rival (same-family variants do not block the mark; conditional test-image 95\,\% bootstrap CI excluding 0 and unrounded lead $\ge 0.10$\,pp); $^\dagger$: recorded run without saved maps; \S: extended set excluded from core means.}
   \label{tab:zs}
   \begin{subtable}{\textwidth}\centering
     \caption{Image AUROC.}
@@ -147,464 +170,475 @@ in that row (variants of the same method do not block it). \tabref{tab:bootcount
   \end{subtable}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/zeroshot_groups.pdf}
-  \caption[Zero-shot group means]{Zero-shot group means (from \tabref{tab:zs}): image AUROC (left two panels) and pixel AUROC (right two).}
+  \includegraphics[width=0.92\textwidth]{figures/zeroshot_per_dataset.pdf}
+  \caption[Per-dataset zero-shot image and pixel AUROC]{Per-dataset zero-shot performance from \tabref{tab:zs}: (a)~image AUROC and (b)~pixel AUROC across industrial (above dashed line) and medical (below) sets, showing sharp cross-domain and detection-vs.-localisation rank inversions.}
   \label{fig:zsgroups}
 \end{figure}
 
-\begin{itemize}
-  \item \textbf{Image level, industrial.} AnomalyVFM and \OurModel{} without good photos lead clearly
-        (\val{I-AUROC|zs|AnomalyVFM (released)|Industrial, core (6)} and
-        \val{I-AUROC|zs|V1|Industrial, core (6)}\,\% on the core group, against
-        \val{I-AUROC|zs|AdaptCLIP|Industrial, core (6)}\,\% for AdaptCLIP and
-        \val{I-AUROC|zs|MRAD-CLIP|Industrial, core (6)}\,\% for MRAD-CLIP). The gap is largest on MPDD and VisA.
-        The two AnomalyVFM-based models differ by less than one point on every dataset (significantly only on VisA,
-        HeadCT, Br35H and Liver CT, in both directions). \OurModel{}'s result depends on the training run, however: two
-        other runs reach only \val{SEED|zero-shot|0|none|I-AUROC|core|s13} and
-        \val{SEED|zero-shot|0|none|I-AUROC|core|s14}\,\% (\secref{sec:seeds}).
-  \item \textbf{Image level, medical.} MRAD's trained heads are best on BrainMRI and Br35H (from its recorded runs),
-        and on Liver CT all methods stay near 60--65\,\%: no method detects liver tumours reliably at image level.
-  \item \textbf{Pixel level.} MRAD-FT has the highest industrial mean
-        (\val{P-AUROC|zs|MRAD-FT|Industrial, core (6)}\,\%), while the AnomalyVFM-based models lead on the medical
-        pixel-level sets (\OurModel{}: \val{P-AUROC|zs|V1|Medical, pixel-level (7)}\,\%). So the best detector of
-        \emph{whether} a photo is defective is not the best at showing \emph{where}.
-  \item \textbf{MRAD's heads.} Training matters: the training-free head MRAD-TF is far below the trained ones
-        (\val{I-AUROC|zs|MRAD-TF|Industrial, core (6)}\,\% against
-        \val{I-AUROC|zs|MRAD-FT|Industrial, core (6)}\,\% for MRAD-FT).
-\end{itemize}
+\paragraph{Image level, industrial.} Released AnomalyVFM
+(\val{I-AUROC|zs|AnomalyVFM (released)|Industrial, core (6)}\,\%) and \OurModel{} ($k = 0$, seed~12,
+\val{I-AUROC|zs|V1|Industrial, core (6)}\,\%) sit closely matched at the top of the 6-set core (0.07\,pp apart,
+no claim of statistical separation), well ahead of AdaptCLIP
+(\val{I-AUROC|zs|AdaptCLIP|Industrial, core (6)}\,\%) and MRAD-CLIP
+(\val{I-AUROC|zs|MRAD-CLIP|Industrial, core (6)}\,\%). However, \OurModel{}'s zero-shot level depends on the
+training seed: seeds~13 and~14 reach only \val{SEED|zero-shot|0|none|I-AUROC|core|s13}\,\% and
+\val{SEED|zero-shot|0|none|I-AUROC|core|s14}\,\% (\secref{sec:seeds}).
 
-\FloatBarrier
-\subsection{Few-shot}
+\paragraph{Image level, medical.} Rankings invert: MRAD-FT leads HeadCT (96.99\,\%)$^\dagger$ (ahead of MRAD-CLIP
+at 96.65\,\%)$^\dagger$, while MRAD-CLIP leads BrainMRI (97.25\,\%)$^\dagger$\,\best{} and Br35H
+(98.09\,\%)$^\dagger$\,\best{} (followed closely by MRAD-FT at 96.98\,\% and 98.00\,\%)$^\dagger$---all
+recorded runs without saved maps, as the three brain sets lack pixel masks. On Liver CT, all methods remain
+near 60.58--64.82\,\%, with MRAD-FT (64.82\,\%)\,\best{} and MRAD-CLIP (64.81\,\%) virtually tied. Across the
+4-set medical image mean, MRAD-FT and MRAD-CLIP tie at 89.20\,\% (89.1991 vs.\ 89.2020\,\% unrounded), ahead
+of \OurModel{} (85.93\,\%), AdaptCLIP (85.89\,\%) and released AnomalyVFM (85.88\,\%).
 
-\tabref{tab:fs} gives image AUROC with one and four good photos, and \figref{fig:fscurve} the group means for every
-$k$, including $k = 0$ from the zero-shot table.
+\paragraph{Pixel level.} Rankings invert again: MRAD-FT leads the industrial core
+(\val{P-AUROC|zs|MRAD-FT|Industrial, core (6)}\,\% P-AUROC, \val{AUPRO@30|zs|MRAD-FT|Industrial, core (6)}\,\%
+AUPRO@30), whereas \OurModel{} leads the 7-set medical zero-shot pixel mean
+(\val{P-AUROC|zs|V1|Medical, pixel-level (7)}\,\% vs.\ 89.98\,\% for released AnomalyVFM). Training MRAD's
+projection head also matters greatly: MRAD-FT (89.20\,\%) exceeds training-free MRAD-TF (79.29\,\%) by
+9.91\,pp on core industrial image AUROC.
+
+\subsection{Few-Shot (\texorpdfstring{$k = 1, 2, 4$}{k = 1, 2, 4} Verified Reference Images)}
+
+\tabref{tab:fs} gives few-shot I-AUROC at $k = 1$ and $k = 4$ under the selected add-on
+(layer~18, $\lambda = 4$, uncalibrated), marking the two selection sets ($^\star$ MVTec AD, VisA),
+historically inspected sets ($^\circ$ MPDD, BTAD) and both non-selection and strictly unexposed summary rows;
+\figref{fig:fscurve} plots industrial scaling across $k \in \{0, 1, 2, 4\}$, and \figref{fig:forest} shows paired
+test-image bootstrap intervals.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fewshot_curve.pdf}
+  \caption[Few-shot image and pixel AUROC scaling against reference count $k$]{Six-dataset industrial core mean image AUROC (left) and pixel AUROC (right) vs.\ verified reference count $k \in \{0, 1, 2, 4\}$ with the selected add-on (error bars: SD across draws 10, 20, 30). Because the add-on modifies only $a(x)$, pixel-AUROC lines for \OurModel{} with and without add-on coincide below SubspaceAD.}
+  \label{fig:fscurve}
+\end{figure}
+
+\paragraph{Image-level scaling and selection scope.} \OurModel{} + add-on leads the 6-set core
+mean at every $k$: \valsd{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% ($k = 1$),
+\valsd{I-AUROC|fs2|V1 + add-on|Industrial, core (6)}\,\% ($k = 2$) and
+\valsd{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% ($k = 4$), beating AdaptCLIP and SubspaceAD across all
+three training seeds (\secref{sec:seeds}). It leads both rivals significantly on MVTec AD and VisA at
+every $k$ (e.g.\ MVTec AD vs.\ AdaptCLIP at $k = 1$: \boot{fs1|V1 + add-on|AdaptCLIP|mvtec}\,pp, CI
+\ci{fs1|V1 + add-on|AdaptCLIP|mvtec}) and on MPDD at $k = 4$ (\tabref{tab:fs}; without add-on, \OurModel{}
+leads MPDD at $k = 1, 2$). Separating the four non-selection core sets (MPDD, BTAD, DTD-Synthetic, KolektorSDD2)
+reveals a clear boundary: \OurModel{} + add-on still leads both rivals there at every $k$
+(\val{I-AUROC|fs1|V1 + add-on|Core without MVTec AD, VisA (4)} /
+\val{I-AUROC|fs2|V1 + add-on|Core without MVTec AD, VisA (4)} /
+\val{I-AUROC|fs4|V1 + add-on|Core without MVTec AD, VisA (4)}\,\%), \emph{but} the add-on beats
+\OurModel{} alone only at $k = 4$ (96.06 vs.\ 95.52\,\%) and lowers $k = 1$ from
+94.59 to 94.31\,\% because MPDD drops $87.45 \to 84.84\,\%$. On the two strictly unexposed core sets
+(DTD-Synthetic, KolektorSDD2), \OurModel{} scores 98.52 / 98.62 / 98.70\,\% without and 98.38 / 98.55 / 98.55\,\%
+with add-on ($k = 1, 2, 4$), ahead of AdaptCLIP (97.95 / 98.11 / 98.20\,\%) and SubspaceAD
+(97.18 / 97.25 / 97.11\,\%). SubspaceAD still wins BTAD (97.57\,\% at $k = 1$) and Liver~CT (64.32 / 71.71\,\%),
+while AdaptCLIP wins KolektorSDD2 (98.01 / 98.02\,\%).
 
 \begin{table}[p]
   \centering
   \footnotesize
-  \caption[Few-shot image AUROC, $k = 1$ and $k = 4$]{Few-shot image AUROC (percent), mean $\pm$ SD over the three
-           standard draws. Bold: highest of the row; \best: significantly above every other method; $^\dagger$: from
-           the recorded run; \S: extended set.}
+  \caption[Few-shot image AUROC ($k = 1, 4$)]{Few-shot image AUROC (percent, mean $\pm$ SD across standard draws 10, 20, 30) using the selected add-on settings (layer~18, $\lambda = 4$, no calibration). Bold: highest canonical value; \best: significantly above every required cross-family rival (conditional test-image 95\,\% bootstrap CI excluding 0 and unrounded lead $\ge 0.10$\,pp); \S: extended set. Exposure for \OurModel{} / add-on: $^\star$~pre-registered selection sets (MVTec AD, VisA); $^\circ$~historically inspected in earlier development (MPDD, BTAD); unmarked rows are strictly unexposed.}
   \label{tab:fs}
   \begin{subtable}{\textwidth}\centering
-    \caption{One good photo ($k = 1$).}
+    \caption{One verified reference image ($k = 1$).}
     \input{tables/bench_iauroc_fewshot_k1}
   \end{subtable}\\[6pt]
   \begin{subtable}{\textwidth}\centering
-    \caption{Four good photos ($k = 4$).}
+    \caption{Four verified reference images ($k = 4$).}
     \input{tables/bench_iauroc_fewshot_k4}
   \end{subtable}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/fewshot_curve.pdf}
-  \caption[Few-shot results against the number of good photos]{Mean image and pixel AUROC on the six core industrial datasets against the number of good photos $k$
-           (error bars: SD over the three draws). \OurModel{} and AdaptCLIP have a $k = 0$ point from the zero-shot
-           setting. The add-on changes only the image score, so in the pixel panel the two \OurModel{} lines coincide.}
-  \label{fig:fscurve}
-\end{figure}
-
-\begin{itemize}
-  \item \textbf{Image level.} \OurModel{} with the add-on has the highest core mean at every $k$
-        (\valsd{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% at $k = 1$,
-        \valsd{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% at $k = 4$). It is significantly better than both
-        rivals on MVTec AD and VisA at every $k$, and on MPDD at $k = 2$ and $k = 4$. MVTec AD and VisA are the two
-        datasets on which the add-on's settings were chosen (\secref{sec:addon}). On the other four core datasets
-        the model still has the highest mean at every $k$: \val{I-AUROC|fs1|V1 + add-on|Core without MVTec AD, VisA (4)},
-        \val{I-AUROC|fs2|V1 + add-on|Core without MVTec AD, VisA (4)} and
-        \val{I-AUROC|fs4|V1 + add-on|Core without MVTec AD, VisA (4)}\,\% for $k = 1, 2, 4$, against
-        \val{I-AUROC|fs1|AdaptCLIP|Core without MVTec AD, VisA (4)},
-        \val{I-AUROC|fs2|AdaptCLIP|Core without MVTec AD, VisA (4)} and
-        \val{I-AUROC|fs4|AdaptCLIP|Core without MVTec AD, VisA (4)}\,\% for AdaptCLIP. Against AdaptCLIP on MVTec AD with
-        one good photo, for example, the difference
-        is \boot{fs1|V1 + add-on|AdaptCLIP|mvtec} points with 95\,\% interval
-        \ci{fs1|V1 + add-on|AdaptCLIP|mvtec}. \figref{fig:forest} shows all these intervals.
-  \item \textbf{Where others win.} SubspaceAD has the highest value on BTAD (and on the extended Liver CT set) and
-        AdaptCLIP on KolektorSDD2. SubspaceAD is weak at
-        image level on MPDD (\valsd{I-AUROC|fs1|SubspaceAD|MPDD}\,\% at $k = 1$), whose metal parts appear in
-        different positions and lighting, so one photo does not describe ``normal'' well.
-  \item \textbf{The add-on helps with more good photos.} On the six core datasets it changes the mean of \OurModel{}
-        from \val{I-AUROC|fs1|V1|Industrial, core (6)} to \val{I-AUROC|fs1|V1 + add-on|Industrial, core (6)}\,\% at
-        $k = 1$ and from \val{I-AUROC|fs4|V1|Industrial, core (6)} to
-        \val{I-AUROC|fs4|V1 + add-on|Industrial, core (6)}\,\% at $k = 4$. On the four of them that took no part in
-        choosing its settings, the gain appears only at $k = 4$; with one good photo the add-on lowers the result on
-        MPDD (\secref{sec:ablation}).
-  \item \textbf{Pixel level.} SubspaceAD's maps are the best in the few-shot setting (core pixel AUROC
-        \val{P-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\% at $k = 1$, against
-        \val{P-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\% for AdaptCLIP and
-        \val{P-AUROC|fs1|V1|Industrial, core (6)}\,\% for \OurModel{}).
-\end{itemize}
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{figures/bootstrap_forest.pdf}
-  \caption[Paired bootstrap differences, few-shot]{Paired differences in image AUROC between \OurModel{} with the add-on and each rival, with 95\,\% bootstrap
-           intervals, on the core few-shot datasets. An interval that does not cross the zero line is a significant
-           difference.}
+  \includegraphics[width=0.94\textwidth]{figures/bootstrap_forest.pdf}
+  \caption[Paired test-image bootstrap differences in few-shot image AUROC]{Paired image-AUROC differences (pp) between \OurModel{} + add-on and AdaptCLIP (blue) or SubspaceAD (orange) on the six core sets ($k = 1$ left, $k = 4$ right), with conditional 95\,\% test-image bootstrap CIs. Markers ($^\star$, $^\circ$) match \tabref{tab:fs}.}
   \label{fig:forest}
 \end{figure}
 
-\FloatBarrier
-\subsection{Transductive}
+\paragraph{Revisiting $k = 2$ behaviour and single-reference sensitivity.} An earlier version of the
+add-on divided the residual by a leave-one-out normal mean $\mu_{\mathrm{loo}}$ at $k \ge 2$, which coincided
+with sharp seed-30 drops on categories where AdaptCLIP's with-replacement sampler drew the same reference twice
+(16 of 531 industrial groups). Replacing that add-on with the uncalibrated pre-registered settings (simultaneously changing
+layer $12 \to 18$, weight $\lambda = 4$, and removing LOO division) eliminated the $k = 2$ drop: on all five
+repeated seed-30 categories (\texttt{bracket\_white}, \texttt{connector}, \texttt{screw}, \texttt{metal\_nut},
+\texttt{tile}), exact $k = 2$ vs.\ $k = 1$ equality on duplicate draws follows directly from removing LOO
+division, and every core industrial dataset rises monotonically from $k = 1$ to $k = 2$ to $k = 4$ (except a
+$-0.05$\,pp fluctuation on KolektorSDD2, while on seed~20 \texttt{capsule} and \texttt{bracket\_white} still
+dip slightly from $k = 1$ to $k = 2$: $76.11 \to 74.67\,\%$ and $70.67 \to 68.89\,\%$). Moreover, the heavier
+fixed weight ($\lambda = 4$) introduces a clear $k = 1$ failure mode on classes whose normal parts vary in pose
+or print: MVTec AD \texttt{capsule} drops from \val{CLS|k0|capsule}\,\% ($k = 0$) to
+\val{CLS|k1|capsule}\,\% ($k = 1$) before recovering above $k = 0$ at $k = 4$ (\val{CLS|k4|capsule}\,\%),
+whereas MPDD \texttt{bracket\_white} drops from \val{CLS|k0|bracket white}\,\% ($k = 0$) to
+\val{CLS|k1|bracket white}\,\% ($k = 1$) and improves at $k = 4$ to \val{CLS|k4|bracket white}\,\%---still
+1.52\,pp below its $k = 0$ score. We therefore do not claim unconditional improvement at $k = 1$ (or full
+recovery on every class) as reference count grows.
 
-\tabref{tab:td} and \figref{fig:td} compare the transductive methods: SubspaceAD fitted on the whole unlabelled test
-batch, and \OurModel{} using the 8 test photos it finds most normal as good photos.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/shots_progress.pdf}
+  \caption[Few-shot map progression ($k = 0, 1, 4$) beside SubspaceAD]{Spatial anomaly maps of \OurModel{} at $k = 0, 1, 4$ beside SubspaceAD at $k = 1, 4$ on three identical queries (seed~10): MVTec AD \texttt{transistor/misplaced/002} (missing component), VisA \texttt{pcb1/bad/045.JPG} and MPDD \texttt{metal\_plate/total\_rust/007}. Display colours follow class-normal pixel rarity (scores reached by $<10\,\%$ to $<0.1\,\%$ of normal test pixels of that class; scaling is for visualisation only and separate from inference), with ground-truth contours in blue and per-image pixel AP (\%) below each panel. \emph{Rotation caveat:} SubspaceAD's saved maps come from the earlier \texttt{R-standard-draws} rotation run (verified within $\le 0.0001$\,pp against its per-class scores) rather than the headline benchmark's \texttt{R-standard-draws-ownkey} rotation key.}
+  \label{fig:fsmaps}
+\end{figure}
 
-\begin{table}[htbp]
+\paragraph{Few-shot pixel localisation gap.} SubspaceAD leads industrial few-shot maps across every pixel metric
+(\figref{fig:fscurve}; core P-AUROC \val{P-AUROC|fs1|SubspaceAD|Industrial, core (6)}\,\% vs.\
+\val{P-AUROC|fs1|AdaptCLIP|Industrial, core (6)}\,\% AdaptCLIP and \val{P-AUROC|fs1|V1|Industrial, core (6)}\,\%
+\OurModel{} at $k = 1$). On \textbf{BTAD AUPRO@30}, \OurModel{} trails SubspaceAD by $-21.45$\,pp at $k = 1$
+(67.48 vs.\ 88.94\,\%) and $-20.61$\,pp at $k = 4$ (68.05 vs.\ 88.66\,\%); on \textbf{VisA P-AP}, it trails by
+$-6.69$\,pp at $k = 1$ (29.99 vs.\ 36.68\,\%) and $-10.67$\,pp at $k = 4$ (30.39 vs.\ 41.06\,\%).
+\figref{fig:fsmaps} shows directly how adding reference images ($k = 0, 1, 4$) changes \OurModel{}'s spatial
+maps beside SubspaceAD ($k = 1, 4$) on three identical queries.
+
+\subsection{Transductive (\texorpdfstring{$m = 8$}{m = 8} Candidates or Full Unlabelled Test Batch)}
+
+\tabref{tab:td}, \tabref{tab:contamination} and Figures~\ref{fig:td}--\ref{fig:tdrefs} test when unlabelled test-batch
+candidates help or hurt relative to zero-shot inference, comparing SubspaceAD fitted on the full unlabelled test batch
+against \OurModel{} picking the $m = 8$ most normal-looking candidates from $D_{\mathrm{test}} \setminus \{x\}$ with
+the selected mid-layer add-on ($\lambda = 4$).
+
+\begin{table}[H]
   \centering
   \footnotesize
-  \caption[Transductive image AUROC]{Transductive image AUROC (percent). Bold: highest of the row; \best: significantly above the other method;
-           \S: extended set.}
+  \caption[Transductive image AUROC]{Transductive image AUROC (percent) using the selected mid-layer add-on (layers 9--15 top-1\,\% mean, $\lambda = 4$, $m = 8$). Bold: highest canonical value; \best: significantly above the rival family (conditional test-image 95\,\% bootstrap CI excluding 0 and unrounded lead $\ge 0.10$\,pp); \S: extended set; $^\star$/$^\circ$: exposure markers matching \tabref{tab:fs}.}
   \label{tab:td}
   \input{tables/bench_iauroc_transductive}
 \end{table}
 
-\begin{figure}[htbp]
+\paragraph{Where transductive references help.} On the six core industrial sets, \OurModel{} + add-on rises from
+\val{I-AUROC|zs|V1|Industrial, core (6)}\,\% ($k = 0$) to
+\val{I-AUROC|td|V1 + add-on (8 test images)|Industrial, core (6)}\,\% (MVTec AD $96.56 \to 97.82\,\%$, VisA
+$92.65 \to 95.93\,\%$, MPDD $86.26 \to 87.96\,\%$, BTAD $93.77 \to 95.78\,\%$), beating SubspaceAD's batch mode
+(90.31\,\%, collapsing to 62.25\,\% on MPDD) across all three training seeds (\secref{sec:seeds}). Among
+medical datasets, transductive selection also \emph{improves} Liver~CT ($60.58 \to 65.13\,\%$, with the
+residual alone scoring 65.61\,\%), confirming that transductive failure does not generalise uniformly across
+all medical modalities.
+
+\paragraph{Contamination is NOT the cause of brain or KolektorSDD declines (\tabref{tab:contamination}).}
+Auditing the saved rankings across all 70 classes (\texttt{CONTAMINATION.csv}, tracking both the top-8 class
+pool and the worst-query leave-self-out replacement when a query falls inside the top~8 and is replaced by
+rank~9) refutes the earlier contamination hypothesis for brain scans and KolektorSDD. Every single one of the
+8 selected references on \textbf{HeadCT} (first defective at rank~32), \textbf{BrainMRI} (rank~48),
+\textbf{Br35H} (rank~678), \textbf{KolektorSDD} (rank~263) and \textbf{Liver~CT} (rank~47) is
+\textbf{normal (0 of 8 defective, worst query 0 of 8)}. Instead, the mid-layer patch residual \emph{alone}
+ranks the three brain sets and KolektorSDD far worse than the $k = 0$ head---83.36 vs.\ 94.70\,\% (HeadCT),
+80.22 vs.\ 93.56\,\% (BrainMRI), 82.43 vs.\ 94.86\,\% (Br35H) and 74.11 vs.\ 97.23\,\% (KolektorSDD)---so
+adding $4 \times r$ drags the combined score down to 92.88, 87.02, 91.04 and 90.42\,\%. \figref{fig:tdrefs}
+displays the BrainMRI query \texttt{/yes/Y39.jpg} alongside its 8 ordered normal candidates: three of the
+eight (\texttt{Ref.~1}, \texttt{Ref.~3} and \texttt{Ref.~4}) are duplicate copies of the same scan in the
+public dataset, supporting low candidate diversity as a plausible factor on BrainMRI. For KolektorSDD, the
+underlying cause of the weak residual ranking (74.11\,\%) remains explicitly \textbf{open}.
+
+\begin{figure}[H]
   \centering
-  \includegraphics[width=\textwidth]{figures/transductive.pdf}
-  \caption[Transductive references against no reference]{Image AUROC per dataset: \OurModel{} without good photos (hollow), with the add-on and 8 test photos as
-           references (filled), and SubspaceAD fitted on all test photos (square).}
+  \includegraphics[width=0.95\textwidth]{figures/transductive.pdf}
+  \caption[Transductive reference selection compared against zero-shot]{Image AUROC per dataset comparing \OurModel{} at $k = 0$ (hollow), \OurModel{} + add-on with $m = 8$ test-batch candidates (filled) and SubspaceAD full-batch PCA (square).}
   \label{fig:td}
 \end{figure}
 
-\begin{itemize}
-  \item \textbf{Industrial.} Test photos as references help \OurModel{} most where real good photos help most:
-        on MPDD it rises from \val{I-AUROC|zs|V1|MPDD} to \val{I-AUROC|td|V1 + add-on (8 test images)|MPDD}\,\%,
-        on VisA from \val{I-AUROC|zs|V1|VisA} to \val{I-AUROC|td|V1 + add-on (8 test images)|VisA}\,\%. The core mean
-        is \val{I-AUROC|td|V1 + add-on (8 test images)|Industrial, core (6)}\,\%, against
-        \val{I-AUROC|td|SubspaceAD (batch)|Industrial, core (6)}\,\% for SubspaceAD's batch mode, which fails on
-        MPDD (\val{I-AUROC|td|SubspaceAD (batch)|MPDD}\,\%).
-  \item \textbf{Where it hurts.} On KolektorSDD and on the three brain-imaging sets (HeadCT, BrainMRI, Br35H) the
-        transductive result is \emph{below} the same model with no reference at all (\figref{fig:td}). Defective
-        photos among the references are not the cause: \tabref{tab:contamination} shows that all 8 references of
-        these four sets are normal. The comparison itself is weak there. The residual to the 8 references, used alone,
-        ranks the photos much worse than the model without references, so adding it with a fixed weight lowers the
-        result. \figref{fig:brainrefs} shows a likely reason for the brain scans: the 8 photos that look most normal
-        to the model are alike. Three of them are copies of one scan, which the dataset contains several times, so they may not
-        cover the slices and contrasts of the other normal scans. For KolektorSDD the reason remains open.
-  \item \textbf{Defective references.} On the industrial sets a few references are defective, mostly on MVTec AD
-        \emph{transistor} (4 of 8), MPDD \emph{bracket brown} (4 of 8) and VisA \emph{pcb1} (3 of 8). The result
-        still improves on these datasets as a whole.
-  \item \textbf{Maps.} SubspaceAD's batch maps are better on the industrial sets (core pixel AUROC
-        \val{P-AUROC|td|SubspaceAD (batch)|Industrial, core (6)}\,\% against
-        \val{P-AUROC|td|V1 (8 test images)|Industrial, core (6)}\,\%) but much worse on the medical ones
-        (\val{P-AUROC|td|SubspaceAD (batch)|Medical, pixel-level (7)}\,\% against
-        \val{P-AUROC|td|V1 (8 test images)|Medical, pixel-level (7)}\,\%), where every test photo is defective and the
-        PCA likely learns the defects as part of ``normal''.
-\end{itemize}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/brain_references.pdf}
+  \caption[Transductive candidate references on BrainMRI]{Defective BrainMRI query (\texttt{/yes/Y39.jpg}, left) and the 8 ordered transductive candidate references selected by \OurModel{} from $D_{\mathrm{test}} \setminus \{x\}$ (self excluded; first defective scan appears at rank~48). All 8 selected candidates are ground-truth \texttt{normal} (0 of 8 defective), yet \texttt{Ref.~1}, \texttt{Ref.~3} and \texttt{Ref.~4} are duplicate copies of the same T2-weighted brain slice present in the public dataset, reducing anatomical and contrast diversity.}
+  \label{fig:tdrefs}
+\end{figure}
 
-\begin{table}[htbp]
+\paragraph{Industrial contamination and pixel maps.} Among the 49 industrial core classes (392 top-8 slots), only
+24 slots across 10 classes are defective (24 of 480 across all 8 industrial sets, since DAGM and KolektorSDD
+have 0 defective slots)---concentrated in MVTec~AD \texttt{transistor} (4 of 8, worst query 4 of 8), MPDD
+\texttt{bracket\_brown} (4 of 8, worst query 5 of 8), VisA \texttt{pcb1} (3 of 8) and BTAD \texttt{02}
+(2 of 8, worst query 3 of 8)---yet industrial dataset means still improve overall. At pixel level,
+SubspaceAD's batch PCA leads industrial core sets (98.11 vs.\ 96.66\,\%) but drops across the seven medical
+pixel sets including Liver~CT (79.95 vs.\ 90.61\,\%) and to 77.08 vs.\ 89.55\,\% across the six lesion-only
+sets excluding Liver~CT, where all 8 candidates are defective by construction.
+
+\begin{table}[H]
   \centering
   \footnotesize
-  \caption[Quality of the transductive references]{The 8 transductive references per product: how many are defective,
-           and how well the add-on's residual to them finds the defective photos when it is used alone. The six medical
-           sets with only defective test photos are left out, since all their references are defective.}
+  \caption[Transductive reference contamination across 12 datasets]{Audit of the 8 transductive candidate references per class (\texttt{benchmark/CONTAMINATION.csv}): defective images among the top-8 class candidates ($d / 8C$, distinct from per-query leave-self-out replacement counts where a top-8 query is replaced by rank~9) alongside image AUROC (\%) with no reference, using the mid-layer residual alone, and combined. The six lesion-only medical sets (ISIC, CVC-ClinicDB, CVC-ColonDB, Kvasir, Endo, TN3K) have 8/8 defective candidates by construction.}
   \label{tab:contamination}
   \input{tables/contamination}
 \end{table}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{figures/brain_references.pdf}
-  \caption[Transductive references on BrainMRI]{A defective BrainMRI photo and the 8 test photos that \OurModel{}
-           takes as its references. All 8 are normal, but references 1, 3 and 4 are copies of the same scan.}
-  \label{fig:brainrefs}
-\end{figure}
-
-\FloatBarrier
-\subsection{What the Maps Look Like}
+\subsection{Qualitative Comparison and Localisation Diagnosis}
 \label{sec:maps}
 
-\figref{fig:grid} compares the methods' maps on one photo of five datasets. The photos were not picked by eye: in each
-product class we took the defective photo on which \OurModel{} with one good photo has its median pixel AP. The colour
-has the same meaning for every method: it shows how rare a score is on normal photos of the same product.
-\figref{fig:fail} shows two failures of \OurModel{}, picked by the same rule at the 5th percentile, and
-\figref{fig:progress} shows what more good photos change.
+\figref{fig:grid} compares all reproduced methods and \OurModel{} ($k = 0$ and $k = 1$) across five datasets---MVTec
+AD, VisA, MPDD, BTAD and BMAD Liver~CT---using the identical seed-10 reference image across one-shot columns. Queries
+were selected systematically rather than by eye: within each class, we chose the defective query at the \textbf{median
+pixel AP} of \OurModel{} ($k = 1$, seed~10), and at the \textbf{5th percentile} for the two failure cases in
+\figref{fig:fail}. This illustrative sampling avoids hand-picking flattering examples while keeping per-image scores
+directly traceable to the saved class arrays (all 52 full-class map files verified within $\le 0.0001$\,pp against
+benchmark per-class P-AUROC). To make map colours comparable across methods with different output scales, red encodes
+class-normal pixel rarity (scores reached by fewer than 10\,\% of normal test pixels of that product, saturating at
+fewer than 0.1\,\%); normal test pixels are used \emph{only} for display scaling and never enter inference.
 
 \begin{figure}[p]
   \centering
   \includegraphics[width=\textwidth]{figures/comparison_grid.pdf}
-  \caption[Anomaly maps of the methods on five datasets]{Anomaly maps on one photo of five datasets. Red: scores
-           reached by fewer than 10\,\% of the pixels of normal photos of the product; full red: by fewer than
-           0.1\,\%. Blue: ground-truth outline. Below each map: its pixel AP (\%) on this photo. Few-shot methods
-           use the reference image on the left.}
+  \caption[Matched five-dataset qualitative comparison across all methods]{Matched five-dataset comparison on median-AP queries (MVTec AD \texttt{hazelnut/cut/014}, VisA \texttt{pcb1/bad/045.JPG}, MPDD \texttt{metal\_plate/total\_rust/007}, BTAD \texttt{01/ko/0029.bmp} and BMAD \texttt{Liver CT 4\_452.png}). Columns show the shared seed-10 reference image, query with ground-truth outline (blue), AdaptCLIP ($k = 1$), SubspaceAD ($k = 1$, \texttt{R-standard-draws} map run), released AnomalyVFM ($k = 0$), and \OurModel{} at $k = 0$ and $k = 1$. Red encodes class-normal pixel rarity ($<10\,\%$ to $<0.1\,\%$, display scaling only); per-image pixel AP (\%) is printed beneath each map.}
   \label{fig:grid}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{figures/comparison_fail.pdf}
-  \caption[Failures of \OurModel{}]{Two failures of \OurModel{} (same layout as \figref{fig:grid}). Top: a small hole
-           defect on a bracket; every method marks normal parts of the bracket instead. Bottom: the defect on the
-           outer ring is found with a reference, but the normal pattern in the centre scores as high.}
+  \caption[Two localisation failure cases of \OurModel{}]{Two 5th-percentile failure cases of \OurModel{} (same columns, rarity scale and seed-10 references as \figref{fig:grid}). Top (\texttt{MPDD bracket\_black/hole/003}): a tiny rim hole under metallic lighting where every method responds mainly on normal bracket edges (0.6--6.8\,\% P-AP). Bottom (\texttt{BTAD 03/ko/0011.bmp}): with one reference image \OurModel{} begins highlighting the outer defect ($6.0 \to 13.2\,\%$ P-AP), yet its decoder still assigns comparable high scores to the normal central ring pattern, whereas SubspaceAD isolates the outer defect cleanly (86.1\,\% P-AP).}
   \label{fig:fail}
 \end{figure}
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=\textwidth]{figures/shots_progress.pdf}
-  \caption[Maps with 0, 1 and 4 good photos]{Maps of \OurModel{} with $k = 0$, 1 and 4 good photos, next to SubspaceAD
-           with $k = 1$ and 4 (same colours as in \figref{fig:grid}). In the top row the transistor is missing.}
-  \label{fig:progress}
-\end{figure}
+Three observations from Figures~\ref{fig:compareblock}, \ref{fig:fsmaps}, \ref{fig:grid} and~\ref{fig:fail} connect the
+visual evidence directly to our quantitative localisation gaps:
+\begin{enumerate}
+  \item \textbf{What one versus four reference images change.} Without a reference ($k = 0$), \OurModel{} marks the
+        hazelnut cut only weakly (73.6\,\% P-AP), misses the closed sensor caps on VisA \texttt{pcb1} (22.0\,\%),
+        under-covers the rusty MPDD metal plate (76.9\,\%) and activates heavily on the normal centre of BTAD
+        \texttt{01} (6.8\,\%). Adding one reference lifts per-image pixel AP on all five median queries in
+        \figref{fig:grid} ($73.6 \to 85.5$, $22.0 \to 43.8$, $76.9 \to 90.8$, $6.8 \to 30.4$, $30.2 \to 32.0\,\%$) and
+        on all three progression queries in \figref{fig:fsmaps} (including missing \texttt{transistor},
+        $57.6 \to 63.1\,\%$). Moving from $k = 1$ to $k = 4$ yields smaller incremental gains (\figref{fig:fsmaps}:
+        $63.1 \to 63.9$, $43.8 \to 49.0$, $90.8 \to 91.6\,\%$), leaving a substantial gap behind SubspaceAD ($81.4$,
+        $97.8$ and $98.8\,\%$ at $k = 4$).
+  \item \textbf{Decoder bias toward compact synthetic defects and persistent normal-structure activations.} SubspaceAD
+        scores every patch directly by its PCA distance, so large defects are covered uniformly and normal geometry is
+        suppressed. In \OurModel{}, the compare block only perturbs tokens entering a convolutional decoder trained on
+        compact synthetic boxes: on MPDD \texttt{metal\_plate}, raw residual $s$ is high over the whole rusty region
+        (\figref{fig:compareblock}, $0.325$ vs.\ $0.106$), yet the decoder suppresses portions of the full plate.
+        Conversely, the decoder keeps activating on unusual-looking normal structures---the central hole of BTAD
+        \texttt{01} (\figref{fig:grid}) and the central ring pattern of BTAD \texttt{03} (\figref{fig:fail}, bottom:
+        13.2 vs.\ 86.1\,\% P-AP for SubspaceAD)---matching our $-21.45$\,pp BTAD $k = 1$ AUPRO@30 deficit.
+  \item \textbf{Coarse patch resolution and metallic pose/edge difficulty.} On VisA \texttt{pcb1} (\figref{fig:grid}
+        and \figref{fig:fsmaps}), $48\times48$ patch grids and $5\times5$ mean smoothing blur responses across dense
+        adjacent components (43.8 vs.\ 96.4\,\% P-AP for SubspaceAD at $k = 1$), explaining the $-6.69$ to $-10.67$\,pp
+        VisA P-AP gap. On extreme small defects under metallic lighting such as \texttt{MPDD bracket\_black/hole/003}
+        (\figref{fig:fail}, top), pose and specular shifts overwhelm every method (all $\le 6.8\,\%$ P-AP).
+\end{enumerate}
 
-\paragraph{What a good photo changes.} Without a reference, \OurModel{} marks the scratch on the hazelnut only weakly and
-misses the closed sensor caps of the circuit board. With one good photo it marks both, and the pixel AP rises on all
-five photos of \figref{fig:grid} and all three of \figref{fig:progress}. Going from one to four good photos changes
-the maps only a little.
-
-\paragraph{Why our maps are weaker.} \OurModel{} localises defects less precisely than SubspaceAD. With one good photo
-its AUPRO on BTAD is \val{AUPRO@30|fs1|V1|BTAD}\,\% against \val{AUPRO@30|fs1|SubspaceAD|BTAD}\,\%, and its pixel AP on
-VisA is \val{P-AP|fs1|V1|VisA}\,\% against \val{P-AP|fs1|SubspaceAD|VisA}\,\%. The figures suggest two reasons. First,
-SubspaceAD scores every patch directly by its distance to the reference, so a large defect is marked as a whole. In
-\OurModel{} the comparison only corrects the tokens that a decoder reads, and this decoder was trained on synthetic
-defects, few of which may cover a whole part: on the rusty plate the comparison itself is high over the whole plate (\figref{fig:compareblock}), but the
-final map marks only a part of it. Second, the decoder keeps marking some normal parts that look unusual, such as the
-central hole of BTAD class 01, although the reference shows the same hole.
-
-\subsection{Cost at Test Time}
-\label{sec:cost}
-
-An inspection system must also be fast enough for the production line. \tabref{tab:cost} gives the time, the GPU
-memory and the number of parameters of each method on the same GPU (one NVIDIA T4), for the 83 test photos of MVTec AD
-\emph{bottle}, one photo at a time. The times are for the model only; reading a photo from disk adds 40 to 46\,ms.
-
-\begin{table}[htbp]
-  \centering
-  \footnotesize
-  \caption[Cost of the methods at test time]{Cost at test time on one T4 GPU, batch size 1 (median of three passes),
-           each method in its own software environment.
-           GPU memory: the highest use while scoring. Reading the good photos is needed once per product.
-           $^*$: the method's own code computes in 32-bit precision; the others use 16-bit precision, which is faster.}
-  \label{tab:cost}
-  \input{tables/cost}
-\end{table}
-
-\OurModel{} has the same cost as AnomalyVFM without good photos (\val{SPEED|model_ms|AnomalyVFM-Ref|0}\,ms per photo),
-because the compare block is skipped. One good photo adds about 18\,ms and four add about 63\,ms, since the test photo
-is compared with more reference patches. This is still less than SubspaceAD
-(\val{SPEED|model_ms|SubspaceAD|1}\,ms), whose backbone has more than twice as many parameters and which also needs more
-time to read the good photos (\val{SPEED|refs_s|SubspaceAD|4}\,s for four photos, against
-\val{SPEED|refs_s|AnomalyVFM-Ref|4}\,s), because it encodes 30 rotations of each. AdaptCLIP
-(\val{SPEED|model_ms|AdaptCLIP|1}\,ms with one good photo) and MRAD (\val{SPEED|model_ms|MRAD-FT|0}\,ms for MRAD-FT) are the
-slowest here, but their released code computes in 32-bit precision; in 16-bit precision they would be faster.
-
-\section{Enhancement Experiments}
+\section{Enhancement History and Dataset Exposure Provenance}
 \label{sec:experiments}
 
-\OurModel{} is the result of a series of experiments on MPDD, VisA, MVTec AD and BTAD; each few-shot result was
-averaged over five draws of good photos (seeds 42 to 46, not the benchmark's draws). \tabref{tab:experiments} lists
-the main experiments, including those that failed. Its numbers come from these experiments, not from the
-benchmark.
+\OurModel{} emerged from a sequence of development experiments on MPDD, VisA, MVTec AD and BTAD using five development
+reference draws (seeds 42--46, distinct from benchmark draws 10, 20, 30), followed by the pre-registered selection
+procedure on MVTec AD and VisA only (\tabref{tab:experiments}). In row~6, the $93.74 \to 94.46\,\%$
+entry (verified in \texttt{v1f/full/decision.json}) is the exploratory 4-set mean over MPDD, VisA, MVTec AD and BTAD
+across $k \in \{1, 2, 4\}$ on draws 42--46 comparing \OurModel{} without add-on against the first uncalibrated block-12
+add-on.
 
-\begin{table}[htbp]
+\begin{table}[H]
   \centering
   \footnotesize
-  \caption[The main enhancement experiments]{The main enhancement experiments and their outcomes, in the order
-           they ran (image AUROC points).}
+  \caption[Enhancement history (development draws 42--46)]{Chronological enhancement experiments and outcomes (image AUROC on development draws 42--46; exploratory prior to the pre-registered re-selection, distinct from the unified benchmark in \tabref{tab:fs}).}
   \label{tab:experiments}
   \input{tables/experiments}
 \end{table}
 
-The table shows how the final model came about:
-\begin{enumerate}
-  \item \textbf{Fixed mixing failed.} Adding AnomalyVFM's zero-shot score to SubspaceAD's 1-shot score helped on VisA
-        but lost 11.42 points on MPDD, where SubspaceAD is misled by the brackets' varied poses.
-  \item \textbf{Good photos inside the model helped on MPDD and VisA but not on MVTec AD and BTAD.} With one good
-        photo, \OurModel{} beat the better single model on MPDD (+2.51, 95\,\% interval +0.96 to +3.99) and VisA
-        (+1.08), but on MVTec AD it gained only +0.17 (the target was +1.0) and on BTAD it stayed below SubspaceAD.
-  \item \textbf{The cause led to the add-on.} The image weights of the compare block had stayed near 0.01
-        (\secref{sec:addon}). A first add-on, which added a layer-12 nearest-match residual to the image score with
-        $\lambda = 0.5$, raised the mean over the four datasets and $k = 1, 2, 4$ from 93.74 to 94.46.
-  \item \textbf{Sharper maps and test-time augmentation did not help.} More RADIO layers in the decoder input, an edge
-        branch, refined training masks or a Dice loss did not reach their targets, and extra views at test time gave no gain.
-  \item \textbf{The add-on also helps in the transductive setting:} +0.46 points (95\,\% interval +0.07 to +0.77)
-        over the transductive model without the add-on, averaged over MPDD, VisA, MVTec AD and BTAD.
-  \item \textbf{The final settings were chosen on two datasets only.} The first add-on had been designed with all four
-        datasets in view. We therefore chose its layer, statistic and weight again, by a rule fixed in advance, on
-        MVTec AD and VisA alone. The result is the add-on of \secref{sec:addon} (layer 18, $\lambda = 4$), which the
-        benchmark uses.
-\end{enumerate}
+\paragraph{Preserving full exposure history.} Although the pre-registered selection procedure chose the final add-on
+strictly on MVTec AD and VisA without opening any other dataset, different reference draws and re-selection do
+\emph{not} erase earlier development history. We therefore preserve three explicit exposure tiers across all tables:
+\textbf{pre-registered selection sets ($^\star$):} MVTec AD and VisA;
+\textbf{historically inspected during earlier development ($^\circ$):} MPDD and BTAD (used when designing the compare
+block and first add-on, untouched by the final selection); and
+\textbf{strictly unexposed (unmarked):} DTD-Synthetic, KolektorSDD, KolektorSDD2, DAGM~2007 and all 10 medical sets.
+As \tabref{tab:fs} shows, no second selection was performed even when the selected $\lambda = 4$ lowered MPDD at
+$k = 1$.
 
-\section{Ablation Study}
+\section{Controlled Ablation Study}
 \label{sec:ablation}
 
-An ablation study changes one part of the model at a time and keeps the rest. All results in this section use the
-benchmark's protocol: the six core industrial sets, the standard draws and the same evaluator.
-\tabref{tab:ablation} gives the image AUROC of \OurModel{} with the add-on and of its variants, and
-\tabref{tab:ablationmaps} the variants of the compare block without the add-on, including their maps. The settings of
-the model were fixed before these runs and were not changed afterwards.
+To answer the committee's core question---whether our compare-block retraining contributes at image level once the
+training-free add-on is attached, and what each architectural choice actually does---we ran a controlled ablation
+study comparing \OurModel{} against original AnomalyVFM with the same add-on and ablating each architectural and
+add-on component under the exact benchmark protocol (six core industrial sets, standard
+draws 10, 20, 30, identical evaluator; no setting was modified afterward). \tabref{tab:ablation} reports image AUROC
+with the add-on across both the six core sets and the four non-selection core sets; \tabref{tab:ablationmaps} reports
+the no-add-on models across image AUROC and all three map metrics; and \figref{fig:ablationseeds}(a) summarises the
+image-versus-map split.
 
-\begin{table}[htbp]
+\paragraph{Comparison with original AnomalyVFM using the same add-on.} Attaching the training-free layer-18 add-on
+($\lambda = 4$, chosen by the same selection rule) directly to unmodified released AnomalyVFM yields an average core
+I-AUROC over $k \in \{1, 2, 4\}$ of \val{ABB|vfm|add-on|mean|changed}\,\% versus
+\val{ABB|vfm|add-on|mean|full}\,\% for \OurModel{} + add-on---a paired difference of
+\textbf{\val{ABB|vfm|add-on|mean}\,pp} (95\,\% paired bootstrap CI \val{ABB|vfm|add-on|mean|ci}, including zero; at
+$k = 1$, $-0.08$\,pp with 95\,\% CI $[-0.20, +0.02]$\,pp; and $+0.03$\,pp, CI $[-0.06, +0.11]$, against our
+AnomalyVFM retrain + add-on). Thus, while the trained compare block raises image AUROC on its own (from
+\val{ABM|vfm|I-AUROC|k0} to \val{ABM|ref|I-AUROC|k4}\,\% at $k = 4$), \textbf{once the add-on is present, our
+retraining establishes neither a reliable image-level gain nor exact equivalence} (an interval crossing zero shows no
+proven separation, and seeds~13 and~14 fall slightly below unmodified AnomalyVFM + add-on). In pixel localisation,
+\OurModel{} at $k = 1$ outperforms released AnomalyVFM at $k = 0$ (AUPRO@30 \val{ABM|ref|AUPRO@30|k1} vs.\
+\val{ABM|vfm|AUPRO@30|k0}\,\%, higher in \textbf{\val{ABM|ref|AUPRO@30|above|k1} of 49 classes}; P-AP
+\val{ABM|ref|P-AP|k1} vs.\ \val{ABM|vfm|P-AP|k0}\,\%, higher in 44 of 49 classes). Because those two settings differ
+in both checkpoint and reference availability, this gain cannot be attributed to training alone: within \OurModel{},
+moving from $k = 0$ (\val{ABM|ref|AUPRO@30|k0}\,\%, slightly below released AnomalyVFM) to $k = 1$ raises AUPRO@30 by
+3.56\,pp.
+
+\begin{table}[H]
   \centering
   \footnotesize
-  \caption[Ablation study, image AUROC]{Ablation study: image AUROC (percent), mean over the standard draws. The right
-           half leaves out MVTec AD and VisA, on which the settings of the add-on were chosen.}
+  \renewcommand{\arraystretch}{1.05}
+  \caption[Controlled ablation study: image AUROC]{Controlled ablation study: image AUROC (percent, mean over standard draws 10, 20, 30). Right half excludes MVTec AD and VisA (the two selection sets). For original AnomalyVFM and our AnomalyVFM retrain (which have no development draws), $\lambda = 4$ was chosen by the same pre-registered selection rule on MVTec AD and VisA standard draws.}
   \label{tab:ablation}
   \input{tables/ablation}
 \end{table}
 
-\begin{table}[htbp]
+\paragraph{Component ablations: median/MAD normalisation.} Retraining without per-image MAD normalisation (feeding
+raw $s$ into the compare block) causes the block to barely use reference images: at $k = 1$, AUPRO@30 stays at
+\val{ABM|nomad|AUPRO@30|k1}\,\% (vs.\ \val{ABM|nomad|AUPRO@30|k0}\,\% at $k = 0$ and \val{ABM|ref|AUPRO@30|k1}\,\%
+with MAD), and no-add-on I-AUROC remains flat at 94.35--94.36\,\% from $k = 1$ to $k = 4$ (paired drop $-0.91$\,pp
+vs.\ full without add-on, CI $[-1.23, -0.63]$). With the add-on attached, image AUROC matches because the add-on uses
+its own raw layer-18 residual.
+
+\begin{table}[H]
   \centering
   \footnotesize
-  \caption[Ablation study, maps and compare block]{The compare block without the add-on: means of the six core
-           industrial sets (percent). The two models without a compare block cannot use good photos, so their
-           $k = 0$ values hold for every $k$. The original AnomalyVFM was scored again for this study, so its values
-           can differ from \tabref{tab:zs} in the second decimal.}
+  \renewcommand{\arraystretch}{1.08}
+  \caption[Controlled ablation study: maps and compare-block choices]{Compare-block ablations without the residual add-on: means across the six core industrial sets (percent). Models without a compare block cannot use reference images, so their $k = 0$ values apply at every $k$. Original AnomalyVFM was re-scored inside the ablation runner (matching \tabref{tab:zs} within 0.02\,pp).}
   \label{tab:ablationmaps}
   {\setlength{\tabcolsep}{3pt}\input{tables/ablation_maps}}
 \end{table}
 
-\paragraph{What each part contributes.} The add-on needs no training, so it can also be added to the original
-AnomalyVFM. This gives the same image AUROC as our full model: averaged over $k = 1, 2, 4$,
-\val{ABB|vfm|add-on|mean|changed}\,\% against \val{ABB|vfm|add-on|mean|full}\,\% (difference
-\val{ABB|vfm|add-on|mean} before rounding, 95\,\% interval \val{ABB|vfm|add-on|mean|ci}). Without the add-on, the
-trained compare block also raises the image AUROC, from \val{ABM|vfm|I-AUROC|k0} to \val{ABM|ref|I-AUROC|k4}\,\% at
-$k = 4$, but once the add-on is used our training brings no further gain at image level. Two other training runs of our model are even
-slightly below this combination (\secref{sec:seeds}). The trained compare block improves the maps.
-With one good photo it raises the pixel AP from \val{ABM|vfm|P-AP|k0}\,\% (original AnomalyVFM) to
-\val{ABM|ref|P-AP|k1}\,\% and AUPRO from \val{ABM|vfm|AUPRO@30|k0} to \val{ABM|ref|AUPRO@30|k1}\,\%, and AUPRO is higher
-in \val{ABM|ref|AUPRO@30|above|k1} of the 49 classes. Without a good photo, its maps are slightly weaker than those of
-AnomalyVFM (AUPRO \val{ABM|ref|AUPRO@30|k0}\,\%).
+\paragraph{Four rotations and 30\,\% reference drop.} Four rotations per reference gave a mean I-AUROC advantage over
+one view of 0.10\,pp without the add-on (95\,\% CI 0.05 to 0.15) and 0.06\,pp with it (95\,\% CI $-0.02$ to 0.13),
+driven mainly by VisA \texttt{pcb1} (\val{ROT|none|pcb1}\,pp without the add-on; \val{ROT|add-on|pcb1}\,pp with it, as
+boards rotate $180^\circ$). Training with a reference in 100\,\% of samples (removing the 30\,\% reference drop) keeps
+$k \ge 1$ within seed variation but weakens $k = 0$ maps (AUPRO@30 \val{ABM|nodrop|AUPRO@30|k0}\,\% vs.\
+\val{ABM|ref|AUPRO@30|k0}\,\% for seed~12 and 85.84--86.48\,\% across all three seeds).
 
-\paragraph{Choices inside the compare block.} The normalisation of the residual matters most. We retrained the model
-without it, so that the block reads the raw residual $s$ instead of $z$. This model hardly uses the good photos: with one
-photo its AUPRO is \val{ABM|nomad|AUPRO@30|k1}\,\%, close to its value without a photo
-(\val{ABM|nomad|AUPRO@30|k0}\,\%), while the full model rises from \val{ABM|ref|AUPRO@30|k0} to
-\val{ABM|ref|AUPRO@30|k1}\,\%. Its image AUROC without the add-on also stays the same from $k = 1$ to $k = 4$
-(\val{ABM|nomad|I-AUROC|k1} and \val{ABM|nomad|I-AUROC|k4}\,\%). A likely reason is that the level of $s$ differs from
-product to product, while $z$ has the same scale in every photo. With the add-on, the image score is the same with and
-without the normalisation, because the add-on reads its own raw residual.
+\paragraph{Add-on layer, statistic and weight sensitivity.} Across all six layer/statistic pairs, $k = 4$ core means
+stay tightly clustered (96.15--96.70\,\%). At $k = 1$, smaller weights ($\lambda = 1$: 95.38\,\%, $\lambda = 2$:
+95.23\,\%) and layer~12 (95.51\,\%) score higher on the six-set mean than the selected layer~18 $\lambda = 4$
+(94.90\,\%) because $\lambda = 4$ penalises MPDD more strongly at $k = 1$. Following our pre-registered selection
+discipline, we do not re-select on these test results.
 
-Four views of each good photo instead of one
-change little on average (\val{ABB|rot1|none|mean} points without the add-on, 95\,\% interval
-\val{ABB|rot1|none|mean|ci}). The one large gain without the add-on is
-on VisA \emph{pcb1} (\val{ROT|none|pcb1} points), whose boards are photographed in both orientations
-(\figref{fig:compareblock}). With the add-on the effect is mixed: \emph{pcb1} and
-MVTec AD \emph{screw} gain \val{ROT|add-on|pcb1} and \val{ROT|add-on|screw} points, and VisA \emph{pcb3} loses
-\val{ROT|add-on|pcb3}.
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_4_10_ablation_seeds.pdf}
+  \caption[Image detection, pixel localisation and three-seed spread]{(a)~On the six core sets, the paired image AUROC difference between \OurModel{} and original AnomalyVFM, both with the add-on, is $-0.08$\,pp at $k=1$ and $+0.02$\,pp averaged over $k \in \{1,2,4\}$ (95\,\% CI for the mean $[-0.07,+0.10]$\,pp). AUPRO@30 is 89.73\,\% for \OurModel{} at $k=1$ and 87.15\,\% for released AnomalyVFM at $k=0$ ($^*$original AnomalyVFM's score-only add-on uses $k=1$ for image scoring and leaves its $k=0$ pixel map unchanged). (b)~Training-seed spread across seeds 12, 13 and 14: all three seeds beat the strongest rival at $k \in \{1, 2, 4\}$ and in transductive mode, whereas zero-shot parity with AnomalyVFM holds only for seed~12.}
+  \label{fig:ablationseeds}
+\end{figure}
 
-Finally, we retrained the model with a good photo in every training sample, instead of leaving it
-out in 30\,\%. With good photos the results stay about the same, but without one the maps get weaker: AUPRO is
-\val{ABM|nodrop|AUPRO@30|k0}\,\%, against \val{ABM|ref|AUPRO@30|k0}\,\% for the full model and
-\val{ABM|s14|AUPRO@30|k0} to \val{ABM|s13|AUPRO@30|k0}\,\% over its three training runs. The samples without a good
-photo therefore seem to help the model when $k = 0$.
-
-\paragraph{Settings of the add-on.} The add-on works with every layer and with both statistics: at $k = 4$ all six
-combinations lie between \val{AB|add-on map|final layer, maximum|core_k4} and
-\val{AB|add-on map|block 12, maximum|core_k4}\,\%. The setting we use is not the best one in this table. At $k = 1$
-every other layer and statistic gives a higher mean, and so do the smaller weights, for example
-\val{AB|add-on weight|weight 1|core_k1}\,\% with $\lambda = 1$ against \val{AB|model|full model|core_k1}\,\% with
-$\lambda = 4$. We keep the setting that was chosen on MVTec AD and VisA, because choosing the best row here would mean
-choosing on the results we report.
-
-\paragraph{When one good photo misleads the add-on.} With one good photo, the add-on lowers the image AUROC of a few
-classes strongly: MVTec AD \emph{capsule} falls from \val{CLS|k0|capsule}\,\% without a good photo to
-\val{CLS|k1|capsule}\,\%, and MPDD \emph{bracket white} from \val{CLS|k0|bracket white} to
-\val{CLS|k1|bracket white}\,\%. A likely reason is that good parts of these classes differ in pose or print, so a single
-photo does not show everything that is normal, and the add-on scores the difference as a defect. With four good photos
-\emph{capsule} recovers to \val{CLS|k4|capsule}\,\% and \emph{bracket white} to \val{CLS|k4|bracket white}\,\%.
-
-\section{Variation between Training Runs}
+\section{Variation Between Training Runs}
 \label{sec:seeds}
 
-Training contains random choices: the start values of the new weights, the order of the synthetic photos, and which of
-them get a good photo and how it is changed. The results of \OurModel{} in \secref{sec:results} come from one training
-run (seed 12). To see how much they depend on it, we trained the model twice more with the same recipe and the same
-6{,}400 synthetic photos (seeds 13 and 14) and scored the new models on the six core industrial sets. The settings of
-the add-on stayed the same. \tabref{tab:seeds} compares the means and \tabref{tab:seedsets} the datasets.
+To measure training-seed variance beyond test-image bootstrap intervals, we trained \OurModel{} two more
+times using the exact same recipe and 6{,}400 synthetic samples with independent random seeds~13 and~14 (changing
+weight initialisation, sample order, reference-drop draws and reference augmentations), and evaluated all three
+checkpoints on the six core industrial sets with the fixed selected add-on (\tabref{tab:seeds},
+\tabref{tab:seedsets} and \figref{fig:ablationseeds}(b)).
 
-\begin{table}[htbp]
+\paragraph{Few-shot and transductive leads are 3-of-3 seed-stable.} Across all three training seeds, \OurModel{} +
+add-on exceeds both AdaptCLIP and SubspaceAD on the 6-set core I-AUROC mean at $k = 1$ (94.58 $\pm$ 0.30\,\%),
+$k = 2$ (95.66 $\pm$ 0.19\,\%) and $k = 4$ (96.36 $\pm$ 0.19\,\%), and exceeds SubspaceAD batch mode in
+transductive I-AUROC (95.05 $\pm$ 0.71 vs.\ 90.31\,\%). Per dataset, all three seeds beat both rivals on MVTec~AD,
+VisA and DTD-Synthetic at every $k$ and on MPDD from $k = 2$ (DTD-Synthetic margins over SubspaceAD remain
+$<0.1$\,pp). All three seeds also beat released AnomalyVFM ($k = 0$) in $k \ge 1$ AUPRO@30 (89.98 $\pm$ 0.22\,\% at
+$k = 1$) and P-AP (52.36 $\pm$ 0.79\,\%).
+
+\begin{table}[H]
   \centering
   \footnotesize
-  \caption[Three training runs of \OurModel{}]{Three training runs of \OurModel{}: means of the six core industrial sets
-           (percent). Image AUROC with good photos and in the transductive setting: with the add-on, next to the best other method
-           of the setting. AUPRO and pixel AP: next to AnomalyVFM, whose maps do not use good photos.}
+  \caption[Three training runs across regimes and metrics]{Three independent training seeds of \OurModel{} (12, 13, 14) on the six core industrial sets (percent). Few-shot and transductive I-AUROC rows include the fixed selected add-on; map metrics compare against released AnomalyVFM ($k = 0$).}
   \label{tab:seeds}
   \input{tables/seeds}
 \end{table}
 
-\begin{table}[htbp]
+\paragraph{Zero-shot parity is NOT seed-stable; seed~12 is the strongest run.} At $k = 0$, only seed~12 (94.33\,\%)
+matches released AnomalyVFM (94.26\,\%), while seeds~13 and~14 drop to 92.90\,\% and 92.30\,\% (3-seed mean
+93.18 $\pm$ 1.04\,\%, widest drop on MPDD: 86.26 / 81.82 / 81.83\,\%). Because all four seed-12 retrains
+(including AnomalyVFM without a compare block) reach 94.17--94.33\,\% at $k = 0$ (\tabref{tab:ablationmaps}),
+zero-shot spread appears driven by training seed rather than the compare block itself. The residual add-on also
+stabilises few-shot runs, cutting $k = 1$ training-seed SD from 0.69\,pp (no add-on) to 0.30\,pp (with add-on).
+
+\paragraph{Why seed~12 stays in the benchmark tables.} Seed~12 is 0.2--0.3\,pp above the 3-seed mean in few-shot
+and 1.15\,pp above it in zero-shot. We retain seed~12 in Tables~\ref{tab:zs}--\ref{tab:td} because it was fixed
+prior to any result and is the only seed evaluated across all 18 extended and medical datasets; multi-seed
+conclusions therefore apply strictly to the six core industrial datasets and are not extrapolated to untested
+medical or extended sets.
+
+\begin{table}[H]
   \centering
   \footnotesize
-  \caption[Three training runs per dataset]{Image AUROC of \OurModel{} with the add-on (percent): mean $\pm$ SD over
-           the three training runs. $^\dagger$: all three runs are above both AdaptCLIP and SubspaceAD.}
+  \caption[Per-dataset image AUROC across three training seeds]{Per-dataset image AUROC of \OurModel{} + add-on (percent): mean $\pm$ sample SD across training seeds 12, 13 and 14 (each averaged over standard draws 10, 20, 30). $^\dagger$: all three training seeds exceed both AdaptCLIP and SubspaceAD.}
   \label{tab:seedsets}
   \input{tables/seeds_sets}
 \end{table}
 
-\begin{itemize}
-  \item \textbf{The few-shot lead holds in every run.} With the add-on, all three runs are above AdaptCLIP and
-        SubspaceAD in the mean at every $k$. By dataset this holds on MVTec AD, VisA and DTD-Synthetic at every $k$ and
-        on MPDD from $k = 2$. On DTD-Synthetic the lead over SubspaceAD is below 0.1 points and has no practical
-        meaning.
-  \item \textbf{The run in our tables is the best of the three at image level.} The mean of the three runs is
-        \val{SEED|few-shot|1|add-on|I-AUROC|core|mean}, \val{SEED|few-shot|2|add-on|I-AUROC|core|mean} and
-        \val{SEED|few-shot|4|add-on|I-AUROC|core|mean}\,\% for $k = 1, 2, 4$, which is 0.2 to 0.3 points lower than
-        seed 12.
-  \item \textbf{Without good photos the runs differ more.} Seed 12 is level with AnomalyVFM, and the other two are 1.4
-        and 2.0 points below it. The largest drop is on MPDD (\val{SEED|zero-shot|0|none|I-AUROC|mpdd|s12},
-        \val{SEED|zero-shot|0|none|I-AUROC|mpdd|s13} and \val{SEED|zero-shot|0|none|I-AUROC|mpdd|s14}\,\%). The
-        cause seems to be the seed and not the compare block: all models we trained with seed 12, including AnomalyVFM
-        without the compare block, reach \val{ABM|nodrop|I-AUROC|k0} to \val{ABM|ref|I-AUROC|k0}\,\%
-        (\tabref{tab:ablationmaps}). AnomalyVFM may therefore vary as much, but we did not train it with other seeds.
-  \item \textbf{The add-on makes the result steadier.} At $k = 1$ the SD over the three runs falls from
-        \val{SEED|few-shot|1|none|I-AUROC|core|sd} points without the add-on to
-        \val{SEED|few-shot|1|add-on|I-AUROC|core|sd} with it.
-  \item \textbf{The better maps hold in every run.} With good photos, all three runs are above AnomalyVFM in AUPRO and
-        pixel AP. Without good photos, all three are slightly below it.
-  \item \textbf{Transductive setting.} All three runs are above SubspaceAD's batch mode in the mean, but on MVTec AD and
-        BTAD only two of the three are.
-\end{itemize}
-
 \section{Findings for Any Comparison}
 \label{sec:findings}
 
-\begin{itemize}
-  \item \textbf{``AP'' is not one quantity.} AdaptCLIP's own evaluator reports as ``AP'' a trapezoidal area under its
-        precision--recall curve, which on the same scores is up to 3.5 points below average precision (MPDD,
-        \emph{connector} class). Its published ``AP'' is therefore not comparable with other papers' average
-        precision.
-  \item \textbf{AUPRO depends on the map resolution.} Scoring the same maps at 256 instead of 518 pixels changes AUPRO
-        by about 17 points on Kvasir and TN3K (AdaptCLIP's AUPRO@30 at its native size 47.7 and 44.0; at 256 pixels
-        64.8 and 61.6), while pixel AUROC moves by less than 0.1 and MVTec AD's AUPRO by less than 0.05. The masks are
-        not the cause; shrinking a noisy map smooths it. All methods in our benchmark are scored at the same size, so
-        the comparison is fair, but absolute AUPRO values on these sets differ from papers that use other sizes.
-  \item \textbf{Threshold grids change PRO.} MRAD's evaluator samples 200 thresholds for PRO. Its fine-tuned maps put
-        95.8--99.2\,\% of normal pixels below 0.01, between two grid steps, so MRAD-FT's recorded PRO on MVTec AD is
-        73.42 against 85.4 reported, while the exact AUPRO is not affected.
-  \item \textbf{Mask resizing can change labels.} AnomalyVFM's loader shrinks masks to 96 pixels before deriving image
-        labels, and on KolektorSDD two small defects vanish, so two defective photos are scored as normal. The
-        benchmark takes labels from the dataset itself.
-  \item \textbf{Draws can repeat a photo.} AdaptCLIP's sampler draws good photos with replacement: 16 of its 531
-        recorded lists contain the same photo twice. All methods in our benchmark see the same lists, so the
-        comparison is fair, but a ``2-shot'' list can hold only one distinct photo.
+Our audit established five protocol pitfalls that alter metrics independently of model quality; \figref{fig:findings}
+reproduces the two spatial effects on real project images.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/fig_4_14_findings.pdf}
+  \caption[Reproduced mask-resizing label flip and resolution-dependent AUPRO]{Empirical reproductions of two spatial evaluation pitfalls. (a)~Official KolektorSDD defective masks \texttt{kos01/Part5} (1{,}143\,px) and \texttt{kos09/Part6} (1{,}603\,px) drop below 0.5 under 96\,px bilinear resizing (max 0.447 and 0.490), flipping both labels $1 \to 0$. (b)~Identical MRAD-FT Kvasir-SEG predictions scored at $518\times518$ vs.\ $256\times256$, separating one illustrative polyp (\texttt{kvasir\_009}) from the pooled 16-image shift.}
+  \label{fig:findings}
+\end{figure}
+
+\begin{itemize}[itemsep=1.5pt,topsep=3pt]
+  \item \textbf{``AP'' is not one quantity.} AdaptCLIP's evaluator reports trapezoidal PR area (\texttt{adeval} /
+        \texttt{sklearn.metrics.auc}) as ``AP'', up to 3.5\,pp below exact average precision on identical scores (MPDD
+        \texttt{connector}).
+  \item \textbf{AUPRO depends on scoring resolution.} Resizing identical AdaptCLIP maps from 518 to 256\,px shifts
+        AUPRO@30 by $+17.1$\,pp on Kvasir ($47.7 \to 64.8\,\%$) and $+17.6$\,pp on TN3K ($44.0 \to 61.6\,\%$), while
+        P-AUROC changes by $<0.1$\,pp and MVTec AD AUPRO@30 by $<0.05$\,pp. On 16 held-out Kvasir-SEG images with
+        identical MRAD-FT maps (\figref{fig:findings}(b)), pooled AUPRO@30 shifts by \textbf{$+7.17$\,pp}
+        ($60.96 \to 68.13\,\%$) and AUPRO@5 by $+4.06$\,pp, while P-AUROC ($-0.01$\,pp) and P-AP ($-0.005$\,pp) stay
+        flat; two masks (\texttt{kvasir\_002}, \texttt{kvasir\_009}) lose a 1-px speck at 256\,px, jumping single-image
+        AUPRO@30 by $+20.14$ and $+46.05$\,pp.
+  \item \textbf{Threshold grids distort PRO on saturated maps.} On identical 256\,px MVTec AD maps from MRAD-FT
+        (\texttt{stage1-models-ft-rerun}), MRAD's 200-step grid places 95.8--99.2\,\% of normal pixels below 0.01,
+        giving 73.15\,\% PRO@30 versus \val{AUPRO@30|zs|MRAD-FT|MVTec AD}\,\% exact AUPRO@30 ($+13.93$\,pp,
+        \figref{fig:protocol_diff}; an earlier reproduction logged 73.42\,\% vs.\ 85.4\,\% reported).
+  \item \textbf{96\,px bilinear mask resizing flips labels.} On the 399-image KolektorSDD archive, AnomalyVFM's 96\,px
+        mask loader erases 2 of 52 defective masks (\texttt{kos01/Part5}, \texttt{kos09/Part6};
+        \figref{fig:findings}(a)). Our benchmark always reads labels from original files.
+  \item \textbf{Draws can repeat a reference image.} AdaptCLIP's with-replacement sampler repeats reference files in
+        16 of 531 industrial groups (16 of 540 including Liver~CT), so a 2-shot draw can contain only one unique image.
 \end{itemize}
 
-\section{Tools and Resources}
-\label{sec:tools}
+\section{Cost at Test Time, Tools and Per-Class Tables}
+\label{sec:cost}
 
-\begin{itemize}
-  \item \textbf{Compute.} All GPU work ran on Kaggle's free tier: notebooks with two NVIDIA T4 GPUs (16\,GB each),
-        on two accounts. Part of MRAD's runs used Google Colab (L4 and A100 GPUs). No paid compute was used.
-  \item \textbf{Software.} Python 3.12 with \texttt{uv} for reproducible environments, PyTorch, scikit-learn,
-        NumPy and SciPy; each method's official code pinned to a fixed commit; matplotlib and TikZ for the figures and
-        LaTeX for this report.
-  \item \textbf{Data.} All datasets are public research datasets used under their licences (MVTec AD and MPDD
-        CC~BY-NC-SA~4.0, VisA CC~BY~4.0, and the others' own terms); none is redistributed.
-\end{itemize}
+\tabref{tab:cost} reports controlled test-time latency, GPU peak memory, one-time reference encoding time and parameter
+counts across all methods on the \textbf{same NVIDIA Tesla T4 GPU} (batch size~1, median of three passes over all 83
+MVTec AD \texttt{bottle} test images; \texttt{benchmark/SPEED.csv}). Timed image scores were verified against the
+benchmark's saved scores (maximum normalised difference $\le 3.87\times10^{-5}$). Reading an image from disk adds
+40--46\,ms uniformly (total end-to-end latency = model time + load time: 186\,ms for \OurModel{} $k=0$, 204\,ms at
+$k=1$, 248\,ms at $k=4$, 356--357\,ms for SubspaceAD, 610--619\,ms for MRAD and 517--630\,ms for AdaptCLIP).
+
+Without reference images, \OurModel{} matches AnomalyVFM at \textbf{145\,ms} model-only (1.6\,GB peak VRAM) because the
+compare block is bypassed. Adding one reference image adds only 18\,ms (163\,ms; 0.7\,s one-time setup, 75.5\,MB bank)
+and four add 63\,ms (208\,ms; 3.0\,s setup, 302.0\,MB bank, 2.1\,GB peak VRAM)---faster and leaner than SubspaceAD
+(316--317\,ms, 825\,M parameters, 3.9\,GB peak VRAM, and 11.8--49.3\,s one-time setup to encode 30 random rotations
+per reference). AdaptCLIP (471--585\,ms, 2.3--2.4\,GB) and MRAD-FT/CLIP (565--575\,ms, 2.2\,GB) run in FP32 in their
+released code and would run faster under FP16. Per-class MVTec~AD (15 classes) and VisA (12 classes) I-AUROC tables
+appear in Appendix~\ref{app:perclass}.
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.08}
+  \caption[Controlled test-time cost on one NVIDIA T4 GPU]{Controlled test-time cost on one NVIDIA Tesla T4 GPU, batch size~1 (median of three passes over 83 MVTec AD \texttt{bottle} images; disk I/O adds 40--46\,ms). Peak GPU memory records the highest allocation during scoring; reference encoding runs once per product class. $^*$Released AdaptCLIP (PyTorch 2.7.1) and MRAD (PyTorch 2.11.0) run in FP32; AnomalyVFM-Ref (PyTorch 2.10.0) and SubspaceAD (PyTorch 2.11.0) use FP16 autocast.}
+  \label{tab:cost}
+  \input{tables/cost}
+\end{table}
+
+\paragraph{Compute, software and data.} All GPU work ran on free cloud tiers (Kaggle 2$\times$T4; earlier MRAD runs on
+Colab L4/A100) in Python~3.12 (PyTorch, scikit-learn, NumPy, SciPy, Matplotlib, TikZ) with pinned upstream commits. All
+18 datasets are public research datasets used under their licences (MVTec AD/MPDD CC~BY-NC-SA~4.0; VisA CC~BY~4.0);
+none is redistributed.
 
 \section{Conclusion}
 
-Our runs reproduce AdaptCLIP, AnomalyVFM and SubspaceAD closely and MRAD with gaps of up to a few points on VisA. In
-the unified benchmark no method wins everywhere: AnomalyVFM leads zero-shot image detection, MRAD-FT and
-SubspaceAD give the best maps in their settings, and \OurModel{} with the residual add-on has the best image-level
-mean with good photos and in the transductive setting on industrial data. Its lead over both few-shot methods is
-significant on MVTec AD and VisA at every $k$ and on MPDD from $k = 2$, and it holds there in all three training runs.
-The ablation study shows that the add-on reaches the same image-level result on the original AnomalyVFM, and that our
-training improves the maps. The findings show that several published metrics
-cannot be compared across papers without care.
-The next chapter concludes the report and plans the second term.
+We reproduced AdaptCLIP, AnomalyVFM and SubspaceAD closely and MRAD with a $-3.33$\,pp FT gap on VisA. Under one
+evaluator, no method wins everywhere: AnomalyVFM leads zero-shot industrial detection, while MRAD-FT and SubspaceAD
+lead pixel localisation in their respective settings. On the six core industrial datasets, \OurModel{} + add-on leads
+both few-shot and transductive image detection across all three training seeds; in controlled single-T4 profiling
+(\tabref{tab:cost}), few-shot inference runs in 163\,ms at $k = 1$ and 208\,ms at $k = 4$ (model-only; no $m = 8$
+transductive timing was recorded). Controlled ablations show that the add-on provides the image-level gain even on
+unmodified AnomalyVFM, whereas \OurModel{} at $k = 1$ outperforms released AnomalyVFM ($k = 0$) in pixel localisation.
+The selected candidates contained no defects on the three brain datasets or KolektorSDD. The residual ranked these
+images poorly, and the reason for its weak performance on KolektorSDD remains open. \chapref{ch:conclusions} answers
+the three research questions directly and plans the second term.
