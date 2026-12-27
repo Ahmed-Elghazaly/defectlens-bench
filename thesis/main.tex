@@ -27,12 +27,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc,shapes.geometric,shapes.misc,decorations.pathreplacing}
 \usepackage{rotating}
-\usepackage{makecell,multirow}
-\usepackage[section]{placeins}  % figures and tables stay in their section
-\renewcommand{\topfraction}{0.9}  % larger figures may share a page with text,
-\renewcommand{\bottomfraction}{0.7}
-\renewcommand{\textfraction}{0.08}
-\renewcommand{\floatpagefraction}{0.75}  % and a page without text must be well filled
+\usepackage{makecell,multirow,placeins}
 \renewcommand{\cellalign}{cc}
 \renewcommand{\theadalign}{cc}
 
@@ -80,6 +75,11 @@
 \renewcommand{\arraystretch}{1.15}
 
 \input{config}
+\hypersetup{
+  pdftitle={\thesistitle},
+  pdfauthor={Ahmed Tamer Atef, Ahmed Ayman AbdelMoneim, Anwar Mohammed Anwar, Ezz Eldien Khaled, Bassel Ali Ahmed},
+  pdfsubject={\thesissubtitle\ --- \thesisdepartment, \thesisuniversity}
+}
 
 % numbers quoted in the prose come from tables/values.tex (generated with the tables): a missing key stops the build
 \makeatletter
@@ -101,7 +101,7 @@
 {\singlespacing
 \tableofcontents
 \listoffigures
-\listoftables
+{\let\dloldaddvspace\addvspace\renewcommand{\addvspace}[1]{\dloldaddvspace{3pt}}\titlespacing*{\chapter}{0pt}{-18pt}{14pt}\listoftables}
 }
 \input{frontmatter/acronyms}
 

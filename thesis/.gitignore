@@ -1,4 +1,4 @@
-# LaTeX build files (latexmk); the PDF is ignored repo-wide
+# LaTeX build files (latexmk); compiled PDFs and ZIPs are ignored repo-wide
 *.aux
 *.bbl
 *.blg
@@ -10,4 +10,6 @@
 *.out
 *.toc
 *.synctex.gz
+missfont.log
 thesis_overleaf.zip
+DefectLens_Thesis_Source.zip
