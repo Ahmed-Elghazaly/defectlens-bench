@@ -597,6 +597,11 @@ def values(sm: dict, sig: dict, psig: dict) -> None:
 
 
 def main() -> None:
+    if "--overwrite-approved" not in sys.argv:
+        raise SystemExit(
+            "thesis/tables/ contains the approved first-term final tables (83-page delivery).\n"
+            "Pass --overwrite-approved only if you intentionally want to regenerate them from benchmark files."
+        )
     OUT.mkdir(exist_ok=True)
     sm = mr.seed_means(mr.load_rows())
     sig = mr.load_significance()

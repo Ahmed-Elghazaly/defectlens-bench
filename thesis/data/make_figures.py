@@ -194,6 +194,11 @@ def transductive(sm: dict) -> None:
 
 
 def main() -> None:
+    if "--overwrite-approved" not in sys.argv:
+        raise SystemExit(
+            "Use thesis/data/make_final_charts.py for the approved final charts.\n"
+            "Pass --overwrite-approved only if you intentionally want to run the legacy chart generator."
+        )
     OUT.mkdir(exist_ok=True)
     sm = mr.seed_means(mr.load_rows())
     fewshot_curve(sm)
