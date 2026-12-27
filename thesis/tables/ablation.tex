@@ -1,6 +1,6 @@
 \begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{3}{c}{Six core sets} & \multicolumn{3}{c}{\makecell{Four sets not\\used for choosing}} \\
+ & \multicolumn{3}{c}{Six core sets} & \multicolumn{3}{c}{\makecell{Four non-selection\\core sets}} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}
 Variant & $k = 1$ & $k = 2$ & $k = 4$ & $k = 1$ & $k = 2$ & $k = 4$ \\
 \midrule
@@ -11,9 +11,9 @@ no compare block (our AnomalyVFM retrain) & 94.96 & 95.77 & 96.50 & 94.33 & 95.1
 original AnomalyVFM & 94.98 & 95.78 & 96.50 & 94.35 & 95.16 & 95.97 \\
 \midrule
 \multicolumn{7}{l}{\textit{Compare block (with the add-on)}} \\
-one view per good photo instead of four & 94.72 & 95.88 & 96.54 & 94.31 & 95.27 & 95.95 \\
+1 view per reference image (no rotations) & 94.72 & 95.88 & 96.54 & 94.31 & 95.27 & 95.95 \\
 no median/MAD normalisation & 94.95 & 95.78 & 96.51 & 94.31 & 95.13 & 95.97 \\
-a good photo in every training sample & 94.79 & 95.81 & 96.53 & 94.21 & 95.23 & 95.99 \\
+reference image in every training sample (no 30\% drop) & 94.79 & 95.81 & 96.53 & 94.21 & 95.23 & 95.99 \\
 \midrule
 \multicolumn{7}{l}{\textit{Residual map of the add-on}} \\
 layer 18, mean of the top 1\,\% (used) & 94.90 & 95.85 & 96.58 & 94.31 & 95.27 & 96.06 \\
